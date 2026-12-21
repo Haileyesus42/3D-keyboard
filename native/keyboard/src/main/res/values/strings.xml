@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_label">ፊደል ኪቦርድ</string>
+    <string name="widget_label">ፊደል ቀን</string>
+    <string name="widget_description">የዛሬን የኢትዮጵያና የግሪጎሪያን ቀን ያሳያል</string>
+    <string name="widget_loading">የዛሬ ቀን…</string>
+</resources>

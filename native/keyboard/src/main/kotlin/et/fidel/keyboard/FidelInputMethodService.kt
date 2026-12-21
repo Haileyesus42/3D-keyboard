@@ -1,0 +1,937 @@
+package et.fidel.keyboard
+
+import android.app.AlertDialog
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
+import android.os.Build
+import android.os.SystemClock
+import android.text.InputType
+import android.util.Log
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.SoundEffectConstants
+import android.view.View
+import android.view.ViewConfiguration
+import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
+import android.inputmethodservice.InputMethodService
+import android.widget.HorizontalScrollView
+import android.widget.LinearLayout
+import android.widget.TextView
+import et.fidel.engine.PersonalEntry
+import et.fidel.engine.EthiopianDate
+import et.fidel.engine.EthiopianCalendar
+import et.fidel.engine.EthiopianDateFormat
+import et.fidel.engine.EthiopianDateFormatter
+import et.fidel.engine.Transliterator
+import et.fidel.engine.Lexicon
+import java.util.concurrent.Executors
+import kotlin.math.abs
+import kotlin.math.max
+
+/**
+ * The native IME. It is deliberately built with plain Android views: a React
+ * Native root view is too heavy to start every time an edit field is focused.
+ */
+class FidelInputMethodService : InputMethodService() {
+    private companion object {
+        const val TAG = "FidelIME"
+    }
+
+    private enum class Mode { AMHARIC, FIDEL, ENGLISH, SYMBOLS }
+
+    private val settings by lazy { KeyboardSettings(this) }
+    private val store by lazy { EncryptedStore.getInstance(this) }
+    private val engine by lazy { Transliterator.default() }
+    private val englishLexicon by lazy { Lexicon.loadEnglishDefault() }
+
+    private var prefs = KeyboardPrefs("system", 48, true, true, true, true, true, true, "system", false)
+    private var palette = KeyboardTheme.palette(false)
+    private var keyHeightPx = 0
+    private var candidateHeightPx = 0
+    private var rootView: View? = null
+    private var candidateBar: LinearLayout? = null
+    private var candidateRow: LinearLayout? = null
+    private var rawButton: TextView? = null
+    private var emojiButton: TextView? = null
+    private var body: LinearLayout? = null
+    private var panel: EmojiStickerPanel? = null
+
+    private var currentMode = Mode.AMHARIC
+    private var returnMode = Mode.AMHARIC
+    private var shift = false
+    private var userRaw = false
+    private var sensitiveField = false
+    private var learningAllowed = true
+    private var latinBuffer = ""
+    private var compositionPrevious: String? = null
+    private var candidates: List<String> = emptyList()
+
+    @Volatile
+    private var memory: List<PersonalEntry> = emptyList()
+    private val memoryExecutor = Executors.newSingleThreadExecutor()
+    private var editorInfo: EditorInfo? = null
+
+    private val isRaw: Boolean get() = sensitiveField || userRaw
+
+    override fun onCreate() {
+        super.onCreate()
+        prefs = settings.snapshot()
+        palette = KeyboardTheme.palette(settings.isDark(this))
+        keyHeightPx = dp(prefs.keyHeightDp)
+        candidateHeightPx = dp(46)
+        loadMemory()
+        warmUp()
+    }
+
+    override fun onCreateInputView(): View {
+        val started = SystemClock.elapsedRealtime()
+        prefs = settings.snapshot()
+        palette = KeyboardTheme.palette(settings.isDark(this))
+        keyHeightPx = dp(prefs.keyHeightDp)
+        val view = buildRoot()
+        rootView = view
+        Log.i(TAG, "createInputView ${SystemClock.elapsedRealtime() - started} ms")
+        return view
+    }
+
+    override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
+        val started = SystemClock.elapsedRealtime()
+        super.onStartInputView(info, restarting)
+        editorInfo = info
+        val previous = prefs
+        val previousPalette = palette
+        prefs = settings.snapshot()
+        palette = KeyboardTheme.palette(settings.isDark(this))
+        keyHeightPx = dp(prefs.keyHeightDp)
+
+        sensitiveField = isSensitive(info)
+        learningAllowed = prefs.learning && !sensitiveField && !hasNoPersonalisedLearning(info)
+        loadMemory()
+        latinBuffer = ""
+        compositionPrevious = null
+        candidates = emptyList()
+        panel = null
+
+        if (sensitiveField) {
+            currentMode = Mode.AMHARIC
+            shift = false
+        } else if (currentMode == Mode.SYMBOLS) {
+            currentMode = returnMode
+        }
+
+        // A preference or theme change needs a fresh window tree. This is the
+        // only expensive operation, and it never runs on a normal key press.
+        if (rootView == null || previous.keyHeightDp != prefs.keyHeightDp || previousPalette != palette) {
+            setInputView(buildRoot().also { rootView = it })
+        } else {
+            renderBody()
+            updateCandidates()
+        }
+        Log.i(TAG, "startInputView ${SystemClock.elapsedRealtime() - started} ms")
+    }
+
+    override fun onFinishInput() {
+        super.onFinishInput()
+        latinBuffer = ""
+        compositionPrevious = null
+        candidates = emptyList()
+        panel = null
+        shift = false
+        editorInfo = null
+    }
+
+    override fun onDestroy() {
+        memoryExecutor.shutdownNow()
+        super.onDestroy()
+    }
+
+    override fun onEvaluateFullscreenMode(): Boolean = false
+
+    private fun warmUp() {
+        // First-open latency is dominated by loading the lexicons and building
+        // the view. Move the data loading off the critical path; the service is
+        // usually created when the keyboard is enabled, well before a field is
+        // focused.
+        memoryExecutor.execute {
+            runCatching {
+                engine.suggestions(null, limit = 1)
+                englishLexicon.commonPhrases(limit = 1)
+            }
+        }
+    }
+
+    private fun loadMemory() {
+        memoryExecutor.execute {
+            runCatching {
+                store.allMemory(limit = 3000).map {
+                    PersonalEntry(it.latin, it.fidel, it.count)
+                }
+            }.onSuccess { memory = it }
+        }
+    }
+
+    private fun buildRoot(): View {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(palette.background)
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            )
+        }
+
+        val candidateBar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setBackgroundColor(palette.candidateBackground)
+            setPadding(dp(4), 0, dp(4), 0)
+        }
+        candidateRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val scroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(candidateRow)
+        }
+        candidateBar.addView(scroll, LinearLayout.LayoutParams(0, candidateHeightPx, 1f))
+        rawButton = makeActionButton("abc", "Toggle raw Latin mode") {
+            if (!sensitiveField) {
+                if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+                userRaw = !userRaw
+                shift = false
+                updateRawButton()
+                updateCandidates()
+            }
+        }
+        emojiButton = makeActionButton("😊", "Emoji and stickers") {
+            if (panel == null) {
+                panel = EmojiStickerPanel(
+                    service = this,
+                    palette = palette,
+                    onEmoji = { insertEmoji(it) },
+                    onSticker = { sendSticker(it) },
+                    onClose = { closePanel() },
+                )
+                candidateBar?.visibility = View.GONE
+                renderBody()
+            } else {
+                closePanel()
+            }
+        }
+        candidateBar.addView(rawButton, LinearLayout.LayoutParams(dp(46), candidateHeightPx))
+        candidateBar.addView(emojiButton, LinearLayout.LayoutParams(dp(46), candidateHeightPx))
+        this.candidateBar = candidateBar
+
+        body = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
+        root.addView(candidateBar, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, candidateHeightPx,
+        ))
+        root.addView(body, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT,
+        ))
+        renderBody()
+        updateCandidates()
+        return root
+    }
+
+    private fun renderBody() {
+        val body = body ?: return
+        body.removeAllViews()
+        val panel = panel
+        if (panel != null) {
+            body.addView(panel.view)
+            candidateBar?.visibility = View.GONE
+            return
+        }
+        candidateBar?.visibility = View.VISIBLE
+        body.addView(
+            when (currentMode) {
+                Mode.AMHARIC -> buildQwerty(modernEthiopic = true)
+                Mode.FIDEL -> buildFidelKeyboard()
+                Mode.ENGLISH -> buildQwerty(modernEthiopic = false)
+                Mode.SYMBOLS -> buildSymbols()
+            },
+        )
+    }
+
+    private fun buildQwerty(modernEthiopic: Boolean): View {
+        val keyboard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(palette.keyboardBackground)
+            setPadding(dp(2), dp(2), dp(2), dp(3))
+        }
+
+        val rows = listOf(
+            "qwertyuiop".map { it.toString() },
+            "asdfghjkl".map { it.toString() },
+            buildList {
+                add("⇧")
+                addAll("zxcvbnm".map { it.toString() })
+                add("⌫")
+            },
+            listOf("?123", ",", "🌐", " ", ".", "⏎"),
+        )
+
+        rows.forEachIndexed { rowIndex, labels ->
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
+                )
+            }
+            labels.forEach { rawLabel ->
+                val isFunction = rawLabel in setOf("⇧", "⌫", "?123", "🌐", "⏎")
+                val display = if (rawLabel.length == 1 && rawLabel[0].isLetter() && shift) {
+                    rawLabel.uppercase()
+                } else {
+                    rawLabel
+                }
+                val weight = when (rawLabel) {
+                    " " -> 3.6f
+                    "⇧", "⌫" -> 1.35f
+                    "⏎", "?123" -> 1.4f
+                    "🌐" -> 1.15f
+                    else -> 1f
+                }
+                val key = makeKey(display, isFunction)
+                if (rawLabel.length == 1 && rawLabel[0].isLetter()) {
+                    key.setOnClickListener {
+                        feedback()
+                        onCharacter(display)
+                    }
+                } else {
+                    key.setOnClickListener {
+                        feedback()
+                        handleKey(rawLabel)
+                    }
+                }
+                row.addView(key, keyParams(weight))
+            }
+            keyboard.addView(row)
+            if (rowIndex == 0) {
+                // Keep rounded punctuation labels from inheriting Latin caps.
+                row.contentDescription = if (modernEthiopic) "Amharic Latin keyboard" else "English keyboard"
+            }
+        }
+        return keyboard
+    }
+
+    private fun buildFidelKeyboard(): View {
+        val keyboard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(palette.keyboardBackground)
+            setPadding(dp(2), dp(2), dp(2), dp(3))
+        }
+        val rows = listOf(
+            listOf(0x1200, 0x1208, 0x1210, 0x1218, 0x1228, 0x1230, 0x1238, 0x1240, 0x1260, 0x1268),
+            listOf(0x1270, 0x1278, 0x1290, 0x1298, 0x12A8, 0x12B8, 0x12C8, 0x12D8, 0x12E0, 0x12E8),
+            listOf(0x12F0, 0x1300, 0x1308, 0x1320, 0x1328, 0x1330, 0x1338, 0x1348, 0x1350),
+        )
+
+        rows.forEachIndexed { index, bases ->
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
+                )
+            }
+            bases.forEach { base ->
+                val forms = et.fidel.engine.FidelAlphabet.row(base)
+                val key = makeKey(forms[0], false)
+                key.contentDescription = "${forms[0]} — hold or swipe for the seven orders and wa"
+                key.setOnClickListener {
+                    feedback()
+                    commitDirect(forms[0])
+                }
+                key.setOnLongClickListener {
+                    feedback()
+                    showOrderPicker(forms)
+                    true
+                }
+                attachSwipeGesture(key, forms)
+                row.addView(key, keyParams(1f))
+            }
+            if (index == 2) {
+                val backspace = makeKey("⌫", true)
+                backspace.setOnClickListener {
+                    feedback()
+                    onBackspace()
+                }
+                row.addView(backspace, keyParams(1.1f))
+            }
+            keyboard.addView(row)
+        }
+
+        val bottom = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
+            )
+        }
+        listOf("?123" to 1.35f, "፣" to 1f, "።" to 1f, "🌐" to 1.15f, " " to 3.6f, "⏎" to 1.4f)
+            .forEach { (label, weight) ->
+                val key = makeKey(label, label in setOf("?123", "🌐", "⏎"))
+                key.setOnClickListener {
+                    feedback()
+                    handleKey(label)
+                }
+                bottom.addView(key, keyParams(weight))
+            }
+        keyboard.addView(bottom)
+        return keyboard
+    }
+
+    private fun buildSymbols(): View {
+        val keyboard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(palette.keyboardBackground)
+            setPadding(dp(2), dp(2), dp(2), dp(3))
+        }
+        val rows = listOf(
+            "1234567890".map { it.toString() },
+            listOf("፩", "፪", "፫", "፬", "፭", "፮", "፯", "፰", "፱", "፲"),
+            listOf("፳", "፴", "፵", "፶", "፷", "፸", "፹", "፺", "፻", "፼"),
+            listOf("።", "፣", "፤", "፥", "፦", "?", "!", ".", ",", ":"),
+        )
+        rows.forEach { labels ->
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
+                )
+            }
+            labels.forEach { label ->
+                val key = makeKey(label, false)
+                key.setOnClickListener {
+                    feedback()
+                    if (label in setOf(".", ",", ":", "?", "!")) onSymbol(label) else commitDirect(label)
+                }
+                row.addView(key, keyParams(1f))
+            }
+            keyboard.addView(row)
+        }
+        val bottom = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
+            )
+        }
+        listOf("ABC" to 1.3f, "ቀን" to 1.15f, "🌐" to 1.05f, " " to 3.4f, "⌫" to 1.2f, "⏎" to 1.3f)
+            .forEach { (label, weight) ->
+                val key = makeKey(label, true)
+                key.setOnClickListener {
+                    feedback()
+                    handleKey(label)
+                }
+                bottom.addView(key, keyParams(weight))
+            }
+        keyboard.addView(bottom)
+        return keyboard
+    }
+
+    private fun makeKey(label: String, function: Boolean): TextView = TextView(this).apply {
+        text = label
+        textSize = if (label.length > 1 && function) 15f else 21f
+        typeface = Typeface.create("sans-serif", if (function) Typeface.NORMAL else Typeface.NORMAL)
+        gravity = Gravity.CENTER
+        setTextColor(palette.keyText)
+        isClickable = true
+        isFocusable = true
+        includeFontPadding = false
+        contentDescription = keyDescription(label)
+        background = pressableBackground(
+            if (function) palette.functionKey else palette.key,
+            if (function) palette.functionKeyPressed else palette.keyPressed,
+        )
+        setPadding(0, 0, 0, 0)
+    }
+
+    private fun keyParams(weight: Float): LinearLayout.LayoutParams =
+        LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, weight).apply {
+            setMargins(dp(2), dp(2), dp(2), dp(2))
+        }
+
+    private fun makeActionButton(label: String, description: String, onClick: () -> Unit): TextView =
+        TextView(this).apply {
+            text = label
+            textSize = 20f
+            gravity = Gravity.CENTER
+            setTextColor(palette.accent)
+            contentDescription = description
+            isClickable = true
+            background = pressableBackground(palette.candidateBackground, palette.keyPressed)
+            setOnClickListener {
+                feedback()
+                onClick()
+            }
+        }
+
+    private fun updateRawButton() {
+        val raw = rawButton ?: return
+        raw.visibility = if (currentMode == Mode.AMHARIC && !sensitiveField) View.VISIBLE else View.GONE
+        raw.text = if (isRaw) "ፊደል" else "abc"
+        raw.contentDescription = if (isRaw) "Switch back to Fidel" else "Raw Latin mode"
+    }
+
+    private fun renderCandidates(items: List<String>) {
+        val row = candidateRow ?: return
+        row.removeAllViews()
+        updateRawButton()
+        if (items.isEmpty()) {
+            row.addView(TextView(this).apply {
+                text = candidateHint()
+                textSize = 13f
+                setTextColor(palette.hint)
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(8), 0, dp(8), 0)
+            })
+            return
+        }
+        items.forEach { candidate ->
+            val chip = TextView(this).apply {
+                text = candidate
+                textSize = 19f
+                gravity = Gravity.CENTER
+                setTextColor(palette.candidateText)
+                includeFontPadding = false
+                setPadding(dp(12), dp(3), dp(12), dp(3))
+                background = rounded(palette.candidateBackground, palette.accent, strokeWidthDp = 1)
+                contentDescription = "Candidate $candidate"
+                setOnClickListener {
+                    feedback()
+                    commitCandidate(candidate)
+                }
+            }
+            row.addView(chip, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, dp(36),
+            ).apply { setMargins(dp(3), 0, dp(3), 0) })
+        }
+    }
+
+    private fun candidateHint(): String = when {
+        sensitiveField -> "🔒 Private field — suggestions off"
+        !prefs.suggestions -> "Suggestions off"
+        currentMode == Mode.SYMBOLS -> "ፊደልና ቁጥሮች"
+        isRaw -> "Raw mode — Latin letters as typed"
+        currentMode == Mode.ENGLISH -> "Type in English"
+        else -> "በላቲን ፊደል ይጻፉ · type Latin letters"
+    }
+
+    private fun updateCandidates() {
+        if (panel != null) return
+        candidates = when {
+            !prefs.suggestions || sensitiveField || currentMode == Mode.SYMBOLS -> emptyList()
+            latinBuffer.isNotEmpty() -> when (currentMode) {
+                Mode.ENGLISH -> englishLexicon.complete(
+                    latinBuffer,
+                    compositionPrevious?.lowercase(),
+                    limit = 3,
+                    caseSensitive = false,
+                )
+                Mode.AMHARIC -> engine.candidates(
+                    latinBuffer,
+                    compositionPrevious,
+                    memory,
+                    limit = 3,
+                )
+                else -> emptyList()
+            }
+            currentMode == Mode.ENGLISH -> {
+                val previous = previousWordFromText()?.lowercase()
+                val predicted = if (previous == null) emptyList() else englishLexicon.predictNext(previous, 4)
+                (predicted + englishLexicon.commonPhrases(4)).distinct().take(3)
+            }
+            isRaw -> emptyList()
+            else -> engine.suggestions(previousWordFromText(), limit = 3)
+        }
+        renderCandidates(candidates)
+    }
+
+    private fun onCharacter(label: String) {
+        when (currentMode) {
+            Mode.AMHARIC -> {
+                if (isRaw) {
+                    commitDirect(label)
+                } else {
+                    appendLatin(label)
+                }
+            }
+            Mode.ENGLISH -> appendEnglish(label)
+            Mode.FIDEL -> commitDirect(label)
+            Mode.SYMBOLS -> commitDirect(label)
+        }
+    }
+
+    private fun appendLatin(letter: String) {
+        if (latinBuffer.isEmpty()) compositionPrevious = previousWordFromText()
+        if (latinBuffer.length >= 80) return
+        latinBuffer += letter
+        updateComposing()
+    }
+
+    private fun appendEnglish(letter: String) {
+        if (latinBuffer.isEmpty()) compositionPrevious = previousWordFromText()
+        if (latinBuffer.length >= 80) return
+        latinBuffer += letter
+        if (shift) {
+            shift = false
+            renderBody()
+        }
+        updateComposing()
+    }
+
+    private fun updateComposing() {
+        val inputConnection = currentInputConnection
+        if (latinBuffer.isEmpty()) {
+            inputConnection?.setComposingText("", 1)
+            compositionPrevious = null
+            updateCandidates()
+            return
+        }
+        when (currentMode) {
+            Mode.AMHARIC -> {
+                val result = engine.candidates(latinBuffer, compositionPrevious, memory, limit = 3)
+                candidates = result
+                inputConnection?.setComposingText(result.firstOrNull() ?: latinBuffer, 1)
+            }
+            Mode.ENGLISH -> {
+                candidates = englishLexicon.complete(
+                    latinBuffer,
+                    compositionPrevious?.lowercase(),
+                    limit = 3,
+                    caseSensitive = false,
+                )
+                inputConnection?.setComposingText(latinBuffer, 1)
+            }
+            else -> Unit
+        }
+        renderCandidates(candidates)
+    }
+
+    private fun commitCandidate(candidate: String) {
+        if (latinBuffer.isNotEmpty()) {
+            commitBufferWord(candidate, trailingSpace = true)
+        } else {
+            feedbackNoop()
+            currentInputConnection?.commitText("$candidate ", 1)
+            updateCandidates()
+        }
+    }
+
+    private fun commitBufferWord(word: String, trailingSpace: Boolean) {
+        val inputConnection = currentInputConnection ?: return
+        feedbackNoop()
+        inputConnection.commitText(word + if (trailingSpace) " " else "", 1)
+        if (currentMode == Mode.AMHARIC && !isRaw) learn(latinBuffer, word)
+        latinBuffer = ""
+        compositionPrevious = null
+        shift = false
+        candidates = emptyList()
+        updateCandidates()
+    }
+
+    private fun onSpace() {
+        if (latinBuffer.isNotEmpty()) {
+            val word = when (currentMode) {
+                Mode.ENGLISH -> preferredEnglishWord()
+                Mode.AMHARIC -> candidates.firstOrNull() ?: engine.toFidel(latinBuffer, compositionPrevious)
+                else -> latinBuffer
+            }
+            commitBufferWord(word, trailingSpace = true)
+        } else {
+            currentInputConnection?.commitText(" ", 1)
+            updateCandidates()
+        }
+    }
+
+    private fun preferredEnglishWord(): String {
+        val typed = latinBuffer
+        if (!prefs.autocorrect || typed.isEmpty()) return typed
+        val completion = candidates.firstOrNull() ?: return typed
+        if (completion.length <= typed.length || !completion.lowercase().startsWith(typed.lowercase())) {
+            return typed
+        }
+        return if (typed.first().isUpperCase()) {
+            completion.replaceFirstChar { it.uppercase() }
+        } else {
+            completion
+        }
+    }
+
+    private fun onEnter() {
+        if (latinBuffer.isNotEmpty()) {
+            val word = if (currentMode == Mode.ENGLISH) preferredEnglishWord() else {
+                candidates.firstOrNull() ?: engine.toFidel(latinBuffer, compositionPrevious)
+            }
+            commitBufferWord(word, trailingSpace = false)
+        }
+        if (!sendDefaultEditorAction(true)) {
+            currentInputConnection?.commitText("\n", 1)
+        }
+        updateCandidates()
+    }
+
+    private fun onBackspace() {
+        val inputConnection = currentInputConnection
+        if (latinBuffer.isNotEmpty()) {
+            latinBuffer = latinBuffer.substring(0, latinBuffer.offsetByCodePoints(latinBuffer.length, -1))
+            if (latinBuffer.isEmpty()) {
+                compositionPrevious = null
+                inputConnection?.setComposingText("", 1)
+                updateCandidates()
+            } else {
+                updateComposing()
+            }
+        } else {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                inputConnection?.deleteSurroundingTextInCodePoints(1, 0)
+            } else {
+                inputConnection?.deleteSurroundingText(1, 0)
+            }
+            updateCandidates()
+        }
+    }
+
+    private fun onPunctuation(label: String) {
+        if (latinBuffer.isNotEmpty()) {
+            val word = if (currentMode == Mode.ENGLISH) preferredEnglishWord() else {
+                candidates.firstOrNull() ?: engine.toFidel(latinBuffer, compositionPrevious)
+            }
+            commitBufferWord(word, trailingSpace = false)
+        }
+        val mapped = if (
+            label == "," && currentMode == Mode.AMHARIC && !isRaw && prefs.commaToFidel
+        ) "፣" else label
+        currentInputConnection?.commitText(mapped, 1)
+        updateCandidates()
+    }
+
+    private fun onSymbol(label: String) {
+        if (label == ":") {
+            val inputConnection = currentInputConnection
+            val before = inputConnection?.getTextBeforeCursor(1, 0)?.toString()
+            if (before == ":" && returnMode != Mode.ENGLISH) {
+                inputConnection?.deleteSurroundingText(1, 1)
+                inputConnection?.commitText("።", 1)
+            } else {
+                inputConnection?.commitText(":", 1)
+            }
+            return
+        }
+        if (label == "," && returnMode == Mode.AMHARIC && prefs.commaToFidel) {
+            commitDirect("፣")
+            return
+        }
+        commitDirect(label)
+    }
+
+    private fun handleKey(label: String) {
+        when (label) {
+            "⇧" -> {
+                shift = !shift
+                renderBody()
+            }
+            "⌫" -> onBackspace()
+            "?123" -> {
+                if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+                returnMode = if (currentMode == Mode.SYMBOLS) returnMode else currentMode
+                currentMode = Mode.SYMBOLS
+                shift = false
+                closePanel()
+                renderBody()
+                updateCandidates()
+            }
+            "ABC" -> {
+                currentMode = returnMode
+                shift = false
+                renderBody()
+                updateCandidates()
+            }
+            "🌐" -> cycleLanguage()
+            "ቀን" -> commitDirect(
+                EthiopianDateFormatter.format(
+                    EthiopianCalendar.today(),
+                    EthiopianDateFormat.ARABIC_NUMERALS,
+                ),
+            )
+            " " -> onSpace()
+            "⏎" -> onEnter()
+            "," -> onPunctuation(",")
+            "." -> onPunctuation(".")
+            else -> onCharacter(label)
+        }
+    }
+
+    private fun cycleLanguage() {
+        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+        val base = if (currentMode == Mode.SYMBOLS) returnMode else currentMode
+        currentMode = when (base) {
+            Mode.AMHARIC -> Mode.FIDEL
+            Mode.FIDEL -> Mode.ENGLISH
+            Mode.ENGLISH -> Mode.AMHARIC
+            Mode.SYMBOLS -> Mode.AMHARIC
+        }
+        returnMode = currentMode
+        shift = false
+        closePanel()
+        renderBody()
+        updateCandidates()
+    }
+
+    private fun flushPending(trailingSpace: Boolean) {
+        if (latinBuffer.isEmpty()) return
+        val word = when (currentMode) {
+            Mode.ENGLISH -> preferredEnglishWord()
+            Mode.AMHARIC -> candidates.firstOrNull() ?: engine.toFidel(latinBuffer, compositionPrevious)
+            else -> latinBuffer
+        }
+        commitBufferWord(word, trailingSpace)
+    }
+
+    private fun commitDirect(text: String) {
+        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+        currentInputConnection?.commitText(text, 1)
+        updateCandidates()
+    }
+
+    private fun insertEmoji(emoji: String) {
+        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+        currentInputConnection?.commitText(emoji, 1)
+        updateCandidates()
+    }
+
+    private fun sendSticker(item: StickerItem) {
+        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+        StickerCommitter.send(this, item)
+    }
+
+    private fun closePanel() {
+        if (panel == null) return
+        panel = null
+        renderBody()
+        updateCandidates()
+    }
+
+    private fun showOrderPicker(forms: List<String>) {
+        AlertDialog.Builder(this)
+            .setTitle("${forms[0]} — 7 orders + wa")
+            .setItems(forms.map { it as CharSequence }.toTypedArray()) { _, which ->
+                commitDirect(forms[which])
+            }
+            .show()
+    }
+
+    private fun attachSwipeGesture(key: TextView, forms: List<String>) {
+        val slop = ViewConfiguration.get(this).scaledTouchSlop
+        var downX = 0f
+        var downY = 0f
+        key.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> {
+                    downX = event.x
+                    downY = event.y
+                    false
+                }
+                android.view.MotionEvent.ACTION_UP -> {
+                    if (abs(event.x - downX) > slop || abs(event.y - downY) > slop) {
+                        feedback()
+                        showOrderPicker(forms)
+                        true
+                    } else {
+                        false
+                    }
+                }
+                else -> false
+            }
+        }
+    }
+
+    private fun learn(latin: String, fidel: String) {
+        if (!learningAllowed || sensitiveField || latin.isBlank() || fidel.isBlank()) return
+        if (fidel.contains(' ')) return
+        val memoryEntry = PersonalEntry(latin, fidel, 1)
+        val updated = memory.filterNot { it.latin == latin && it.fidel == fidel } +
+            memoryEntry.copy(count = (memory.firstOrNull { it.latin == latin && it.fidel == fidel }?.count ?: 0) + 1)
+        memory = updated.takeLast(3000)
+        memoryExecutor.execute {
+            runCatching { store.upsertMemory(latin, fidel, 1) }
+        }
+    }
+
+    private fun previousWordFromText(): String? {
+        val before = currentInputConnection?.getTextBeforeCursor(160, 0)?.toString() ?: return null
+        val trimmed = before.trimEnd()
+        if (trimmed.isEmpty()) return null
+        val token = trimmed.substringAfterLast(' ')
+        return token.trim { it in ".,!?;:\"'()[]{}።፣፤፥፦" }.ifEmpty { null }
+    }
+
+    private fun isSensitive(info: EditorInfo?): Boolean {
+        val inputType = info?.inputType ?: return false
+        val variation = inputType and InputType.TYPE_MASK_VARIATION
+        return when (inputType and InputType.TYPE_MASK_CLASS) {
+            InputType.TYPE_CLASS_TEXT -> variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
+                variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD ||
+                variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD ||
+                variation == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS ||
+                variation == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS
+            InputType.TYPE_CLASS_NUMBER -> variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD
+            else -> false
+        }
+    }
+
+    private fun hasNoPersonalisedLearning(info: EditorInfo?): Boolean =
+        info != null && (info.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0
+
+    private fun keyDescription(label: String): String = when (label) {
+        "⇧" -> "Shift"
+        "⌫" -> "Backspace"
+        "?123" -> "Numbers and symbols"
+        "ABC" -> "Letters"
+        "🌐" -> "Switch language"
+        "ቀን" -> "Insert today's Ethiopian date"
+        "⏎" -> "Enter"
+        " " -> "Space"
+        "," -> "Comma"
+        "." -> "Period"
+        else -> label
+    }
+
+    private fun pressableBackground(normal: Int, pressed: Int): StateListDrawable =
+        StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), rounded(pressed, pressed, 0))
+            addState(intArrayOf(), rounded(normal, normal, 0))
+        }
+
+    private fun rounded(color: Int, strokeColor: Int, strokeWidthDp: Int): GradientDrawable =
+        GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = dp(8).toFloat()
+            setColor(color)
+            if (strokeWidthDp > 0) setStroke(dp(strokeWidthDp), strokeColor)
+        }
+
+    private fun feedbackNoop() = Unit
+
+    private fun feedback() {
+        if (prefs.vibration) {
+            rootView?.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        }
+        if (prefs.sound) {
+            rootView?.playSoundEffect(SoundEffectConstants.CLICK)
+        }
+    }
+
+    private fun dp(value: Int): Int =
+        TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            value.toFloat(),
+            resources.displayMetrics,
+        ).toInt()
+}

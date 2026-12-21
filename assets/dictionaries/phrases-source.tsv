@@ -1,0 +1,107 @@
+# Curated conversational Amharic utterances.
+# fidel<TAB>canonical Latin spelling. Five spelling variants per row are generated
+# by scripts/generate-datasets.mjs and checked for collisions.
+ሰላም	selam
+ሰላም ነህ	selam neh
+ሰላም ነሽ	selam nesh
+እንዴት ነህ	endet neh
+እንዴት ነሽ	endet nesh
+ደህና ነህ	dehna neh
+ደህና ነሽ	dehna nesh
+እኔ ደህና ነኝ	ene dehna negn
+እንደዚህ ነው	endezih new
+ምን አዲስ ነው	min adis new
+እንዴት ነው	endet new
+ጎበዝ ነህ	gobez neh
+በጣም ጥሩ ነው	betam tiru new
+እሺ ደህና	ishi dehna
+ደህና ሁን	dehna hun
+አመሰግናለሁ	amesegnalehu
+አመሰግናለህ	amesegnaleh
+እናመሰግናለን	enamesegnalen
+በጣም አመሰግናለሁ	betam amesegnalehu
+እባክህ	ebakih
+እባክሽ	ebakish
+አይዞህ	ayzoh
+አይዞሽ	ayzosh
+ይቅርታ	yikerta
+ምንም አይደለም	minim aydelam
+ጤና ይስጥልኝ	tena yistilign
+ጤና ይስጥልሽ	tena yistilish
+እግዚአብሔር ይመስገን	egziabher yimesgen
+እግዚአብሔር ይርዳህ	egziabher yirdah
+እግዚአብሔር ይባርክህ	egziabher yibarkih
+ደህና እደር	dehna ider
+ደህና እደሪ	dehna ideri
+መልካም አደራ	melkam adera
+መልካም ቀን	melkam ken
+መልካም ምሽት	melkam misht
+መልካም ወቅት	melkam wakht
+መልካም በዓል	melkam bahl
+እንኳን አደረሳችሁ	enkwan aderachu
+እንኳን አደረሰህ	enkwan adereseh
+እንኳን አደረሰሽ	enkwan aderesh
+መልካም ገና	melkam gena
+መልካም ጥምቀት	melkam timket
+መልካም ፋሲካ	melkam fasika
+ዛሬ ምን ታደርጋለህ	zare min taderigaleh
+ነገ ትመጣለህ	nege tmetaleh
+እኔ ነገ እመጣለሁ	ene nege emetalehu
+እንሄድ	enhed
+በኋላ እናያለን	behwala enayalen
+ስልክ አድርግልኝ	silk adirgilin
+መልእክት ላክ	melikt lak
+አሁን እመጣለሁ	ahun emetalehu
+ትንሽ ጠብቀኝ	tinish tebikeny
+ቤት ነው	bet new
+ስራ ላይ ነኝ	sira lay negn
+እየመጣሁ ነው	eyemetahu new
+እጅግ አመሰግናለሁ	ijig amesegnalehu
+እርዳታህን አመሰግናለሁ	irditahin amesegnalehu
+ድንቅ ነው	dink new
+ተመስገን	temesgen
+እግዚአብሔር ይስጥህ	egziabher yistih
+እናቴ	enate
+አባቴ	abate
+ወንድሜ	wendime
+እህቴ	ihte
+ጓደኛዬ	guadenyaye
+ቤተሰቤ	betesebe
+ልጄ	lije
+ሚስቴ	miste
+ባለቤቴ	balebetie
+ወዳጄ	wedaje
+ቡና አግባ	buna agba
+ምግብ በላ	migib bela
+እንጀራ አለ	injera ale
+ዶሮ ወጥ	doro wet
+ሾርባ አለ	shorba ale
+ብርቱካን ጠጣ	birtukan teta
+ውሃ አምጣ	wiha amta
+ቡና እንጠጣ	buna enteta
+ጣፋጭ ነው	tafach new
+ብዙ በላ	bizu bela
+ወደ ቤት እሄዳለሁ	wede bet ehedalehu
+ወደ ስራ እሄዳለሁ	wede sira ehedalehu
+አዲስ አበባ	adis abeba
+ባሕር ዳር	bahir dar
+መቀሌ	mekelle
+ጎንደር	gondar
+ሐዋሳ	hawassa
+ድሬዳዋ	diredawa
+አዲስ ነው	adis new
+ቤት ላይ ነኝ	bet lay negn
+ዋይ	way
+አንቺ	anchi
+እሱ	isu
+እሷ	iswa
+እነሱ	inesu
+እኛ	egna
+እኔ	ene
+አንተ	ante
+እርስዎ	irsewo
+# Required acceptance vectors that are not ordinary first-person chat lines.
+ኢትዮጵያ	ethiopia
+ኢትዮጵያ	ityopya
+ጤና ይስጥልኝ	tenaystlgn
+ጤና ይስጥልኝ	t'ena yisTilign

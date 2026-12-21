@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Fidel",
+    "slug": "fidel-keyboard",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "fidelkeyboard",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/images/icon.png",
+    "android": {
+      "package": "et.fidel.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0B6B3A",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26,
+            "compileSdkVersion": 37,
+            "targetSdkVersion": 36,
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "enablePngCrunchInReleaseBuilds": true,
+            "buildToolsVersion": "37.0.0",
+            "useLegacyPackaging": true
+          }
+        }
+      ],
+      "expo-router",
+      "./plugins/with-keyboard"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
