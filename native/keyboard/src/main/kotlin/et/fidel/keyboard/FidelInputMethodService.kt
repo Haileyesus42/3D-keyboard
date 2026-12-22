@@ -11,7 +11,10 @@ import android.graphics.drawable.Drawable
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.DynamicDrawableSpan
+import android.text.style.AbsoluteSizeSpan
+import android.text.style.ForegroundColorSpan
 import android.text.style.ImageSpan
+import androidx.core.graphics.ColorUtils
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.media.MediaRecorder
@@ -55,6 +58,9 @@ import kotlin.math.max
 class FidelInputMethodService : InputMethodService() {
     private companion object {
         const val TAG = "FidelIME"
+
+        /** The vowel each Fidel order carries, in order, then the wa form. */
+        val ORDER_VOWELS = listOf("ä", "u", "i", "a", "e", "ə", "o", "wa")
     }
 
     private enum class Mode { AMHARIC, TIGRINYA, FIDEL, OROMO, ENGLISH, SYMBOLS }
@@ -90,6 +96,7 @@ class FidelInputMethodService : InputMethodService() {
     /** Orders of the Fidel consonant just typed, offered in the bar for one tap. */
     private var orderForms: List<String>? = null
     private var orderCommitted: String? = null
+    private val orderTones = OrderTones()
 
     private var currentMode = Mode.AMHARIC
     private var returnMode = Mode.AMHARIC
@@ -225,6 +232,7 @@ class FidelInputMethodService : InputMethodService() {
         memoryExecutor.shutdownNow()
         voiceExecutor.shutdownNow()
         mainHandler.removeCallbacksAndMessages(null)
+        orderTones.release()
         super.onDestroy()
     }
 
@@ -497,7 +505,7 @@ class FidelInputMethodService : InputMethodService() {
                 val key = makeKey(forms[0], false)
                 key.contentDescription = "${forms[0]}, then pick another order above the keys"
                 key.setOnClickListener {
-                    feedback()
+                    feedback(order = 0)
                     typeFidel(forms)
                 }
                 row.addView(key, keyParams(1f))
@@ -1010,21 +1018,25 @@ class FidelInputMethodService : InputMethodService() {
         rawButton?.visibility = View.GONE
         val fits = forms.size <= 8
         forms.forEachIndexed { index, form ->
+            // The ቀ key carries a second row (ቐ); its orders repeat the vowels.
+            val order = index % 8
+            val vowel = ORDER_VOWELS[order]
+            val label = SpannableString("$form\n$vowel").apply {
+                val start = form.length + 1
+                setSpan(AbsoluteSizeSpan(11, true), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(ForegroundColorSpan(palette.hint), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
             val cell = TextView(this).apply {
-                text = form
-                textSize = 22f
+                text = label
+                textSize = 20f
                 gravity = Gravity.CENTER
                 includeFontPadding = false
+                setLineSpacing(0f, 0.9f)
                 setTextColor(palette.keyText)
-                // The order already typed is marked so the row reads as a choice.
-                background = if (index == 0) {
-                    pressableBackground(palette.keyPressed, palette.keyPressed)
-                } else {
-                    pressableBackground(palette.key, palette.keyPressed)
-                }
-                contentDescription = if (index == 0) "$form, typed" else "Change to $form"
+                background = orderBackground(order, typed = index == 0)
+                contentDescription = if (index == 0) "$form, $vowel, typed" else "Change to $form, $vowel"
                 setOnClickListener {
-                    feedback()
+                    feedback(order = order)
                     if (index == 0) {
                         clearOrders()
                         updateCandidates()
@@ -1034,13 +1046,33 @@ class FidelInputMethodService : InputMethodService() {
                 }
             }
             val params = if (fits) {
-                LinearLayout.LayoutParams(0, dp(38), 1f)
+                LinearLayout.LayoutParams(0, dp(42), 1f)
             } else {
-                LinearLayout.LayoutParams(dp(44), dp(38))
+                LinearLayout.LayoutParams(dp(44), dp(42))
             }
             row.addView(cell, params.apply { setMargins(dp(2), 0, dp(2), 0) })
         }
         candidateScroll?.scrollTo(0, 0)
+    }
+
+    /**
+     * One shade per order: the key colour deepens a step toward the ink from
+     * ä to o, so each order keeps the same tone on every consonant. The wa
+     * form stays plain, and the order already typed gets an ink ring.
+     */
+    private fun orderBackground(order: Int, typed: Boolean): StateListDrawable {
+        val depth = if (order < 7) order * 0.03f else 0f
+        val face = ColorUtils.blendARGB(palette.key, palette.keyText, depth)
+        fun shape(color: Int) = GradientDrawable().apply {
+            cornerRadius = dp(8).toFloat()
+            setColor(color)
+            // A hairline keeps the deeper shades reading as keys on the ground.
+            if (typed) setStroke(dp(2), palette.keyText) else setStroke(dp(1), palette.divider)
+        }
+        return StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), shape(palette.keyPressed))
+            addState(intArrayOf(), shape(face))
+        }
     }
 
     private fun candidateHint(): String = when {
@@ -1489,12 +1521,20 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun feedbackNoop() = Unit
 
-    private fun feedback() {
+    /**
+     * Key feedback. With [order] set (0 = ä … 6 = o) the key sound is that
+     * order's note instead of the click, so each vowel has its own pitch.
+     */
+    private fun feedback(order: Int? = null) {
         if (prefs.vibration) {
             rootView?.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
         }
         if (prefs.sound) {
-            rootView?.playSoundEffect(SoundEffectConstants.CLICK)
+            if (order != null && order in 0..6) {
+                orderTones.play(order)
+            } else {
+                rootView?.playSoundEffect(SoundEffectConstants.CLICK)
+            }
         }
     }
 

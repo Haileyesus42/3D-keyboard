@@ -191,6 +191,8 @@ Controls use 12px corners, keys 8px, the tab indicator and the key-height steppe
 
 - **Keyboard tools.** While no word is being typed, the suggestion bar starts with a calendar and a scan button and a hairline after them. They hide once typing starts so suggestions keep the full width. The calendar opens a month panel in place of the keys: today has a ring, feasts are in rubric and the selected day is filled with ink. Date forms appear as chips below the grid, and tapping one types it. Scan opens the app's Scan screen with the camera.
 
+- **Fidel order bar.** Tapping a consonant types the first order and lays all of its orders across the suggestion bar, always in the same spots: ä u i a e ə o, then wa. Each cell shows the vowel in small Latin type under the letter. Its shade deepens 3% toward the ink from ä to o (wa stays plain), with a hairline border, and the order already typed has a 2px ink ring. With key sound on, each order plays its own note, rising through C major from C5 (ä) to B5 (o).
+
 ### Keyboard looks
 The keyboard has three looks, chosen under Settings › Keyboard look. They apply to the keyboard only; the app keeps Manuscript ink.
 - **Plain** (default): the flat keys described above.
