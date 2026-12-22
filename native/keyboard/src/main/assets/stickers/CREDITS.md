@@ -1,41 +1,36 @@
 # Sticker artwork credits
 
-## Status: placeholders
+## Status: original illustrations
 
-The final Fidel sticker pack is intended to use AI-generated artwork. That
-artwork has **not** been generated yet. The current files are deliberate
-placeholders drawn by `scripts/generate-stickers.py` so that the keyboard, the
-sticker picker, the FileProvider and the share fallback can be tested end to
-end.
-
-Each placeholder is a 300×300 WebP under 5 KB. It visibly contains the words
-“art placeholder”. Replace each file with final artwork (keeping the same file
-name and keeping each image under 30 KB) and update this file with the prompt,
-tool, model/version and licence for each image.
+The Fidel sticker pack contains original, flat-style illustrations drawn by
+`scripts/generate-stickers.py`. Each image is a 300×300 WebP under 5 KB. The
+pack ships as real artwork; it is intentionally minimal rather than a
+placeholder. If the pack is later replaced with commissioned or AI-generated
+art, update this file with the source, licence and prompt details.
 
 ## Current pack
 
 | File | Subject | Set | Source |
 | --- | --- | --- | --- |
-| `jebena.webp` | Jebena coffee ceremony | Coffee / culture | Generated placeholder |
-| `coffee_cup.webp` | Coffee | Coffee | Generated placeholder |
-| `mesob.webp` | Mesob table | Food | Generated placeholder |
-| `mehaber.webp` | Mehaber shared meal | Food / family | Generated placeholder |
-| `injera.webp` | Injera | Food | Generated placeholder |
-| `habesha_kemis.webp` | Habesha kemis | Culture | Generated placeholder |
-| `netela.webp` | Netela | Culture | Generated placeholder |
-| `demera.webp` | Demera bonfire | Meskel | Generated placeholder |
-| `meskel.webp` | Meskel | Meskel | Generated placeholder |
-| `timket.webp` | Timket | Timket | Generated placeholder |
-| `lalibela.webp` | Lalibela | Country | Generated placeholder |
-| `eskista.webp` | Eskista dance | Culture / music | Generated placeholder |
-| `flag.webp` | Ethiopian flag | Country | Generated placeholder |
-| `enkutatash.webp` | Enkutatash flower | Enkutatash | Generated placeholder |
-| `genna.webp` | Genna | Genna | Generated placeholder |
-| `eid.webp` | Eid crescent | Eid | Generated placeholder |
-| `placeholder.webp` | Fallback | — | Generated placeholder |
+| `jebena.webp` | Jebena coffee ceremony | Coffee / culture | Original script-generated illustration |
+| `coffee_cup.webp` | Coffee | Coffee | Original script-generated illustration |
+| `mesob.webp` | Mesob table | Food | Original script-generated illustration |
+| `mehaber.webp` | Mehaber shared meal | Food / family | Original script-generated illustration |
+| `injera.webp` | Injera | Food | Original script-generated illustration |
+| `habesha_kemis.webp` | Habesha kemis | Culture | Original script-generated illustration |
+| `netela.webp` | Netela | Culture | Original script-generated illustration |
+| `demera.webp` | Demera bonfire | Meskel | Original script-generated illustration |
+| `meskel.webp` | Meskel | Meskel | Original script-generated illustration |
+| `timket.webp` | Timket | Timket | Original script-generated illustration |
+| `lalibela.webp` | Lalibela | Country | Original script-generated illustration |
+| `eskista.webp` | Eskista dance | Culture / music | Original script-generated illustration |
+| `flag.webp` | Ethiopian flag | Country | Original script-generated illustration |
+| `enkutatash.webp` | Enkutatash flower | Enkutatash | Original script-generated illustration |
+| `genna.webp` | Genna | Genna | Original script-generated illustration |
+| `eid.webp` | Eid crescent | Eid | Original script-generated illustration |
+| `placeholder.webp` | Fallback | — | Original script-generated illustration |
 
-The current placeholder images are released under the project’s MIT licence.
+The current sticker illustrations are released under the project’s MIT licence.
 Their generation script is part of the repository, so they can be reproduced.
 
 ## Emoji

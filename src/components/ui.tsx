@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import {
+  ActivityIndicator,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -12,8 +13,12 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import { fonts, radii, spacing } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
 
 type ScreenProps = {
   children: ReactNode;
@@ -114,55 +119,102 @@ export function Button({
   onPress,
   kind = 'primary',
   disabled = false,
+  loading = false,
   icon,
   style,
+  accessibilityLabel,
 }: {
   label: string;
   onPress: () => void;
   kind?: 'primary' | 'secondary' | 'danger' | 'quiet';
   disabled?: boolean;
-  icon?: string;
+  loading?: boolean;
+  icon?: ReactNode;
   style?: StyleProp<ViewStyle>;
+  accessibilityLabel?: string;
 }) {
   const theme = useAppTheme();
-  const backgroundColor =
-    kind === 'primary'
+  const mutedState = disabled && !loading;
+  const backgroundColor = mutedState
+    ? theme.cardAlt
+    : kind === 'primary'
       ? theme.accent
       : kind === 'danger'
         ? theme.danger
         : kind === 'quiet'
           ? 'transparent'
           : theme.cardAlt;
-  const color =
-    kind === 'primary'
+  const color = mutedState
+    ? theme.muted
+    : kind === 'primary'
       ? theme.accentText
       : kind === 'danger'
-        ? theme.dark
-          ? '#3A0A07'
-          : '#FFFFFF'
+        ? theme.dangerText
         : kind === 'quiet'
           ? theme.accent
           : theme.text;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
-      disabled={disabled}
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ disabled: disabled || loading }}
+      disabled={disabled || loading}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
         {
           backgroundColor,
-          opacity: disabled ? 0.45 : pressed ? 0.82 : 1,
-          borderColor: kind === 'secondary' ? theme.border : 'transparent',
+          opacity: disabled ? 1 : pressed ? 0.78 : 1,
+          borderColor: mutedState || kind === 'secondary' ? theme.border : 'transparent',
         },
         style,
       ]}
     >
-      <Text style={[styles.buttonLabel, { color }]}>
-        {icon ? `${icon}  ` : ''}
-        {label}
-      </Text>
+      <View style={styles.buttonContent}>
+        {loading ? (
+          <ActivityIndicator size="small" color={color} />
+        ) : icon && !mutedState ? (
+          <View style={styles.buttonIcon}>{icon}</View>
+        ) : null}
+        <Text style={[styles.buttonLabel, { color }]}>{label}</Text>
+      </View>
+    </Pressable>
+  );
+}
+
+export function IconButton({
+  name,
+  label,
+  onPress,
+  disabled = false,
+  kind = 'quiet',
+}: {
+  name: IconName;
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  kind?: 'quiet' | 'secondary';
+}) {
+  const theme = useAppTheme();
+  const color = kind === 'quiet' ? theme.accent : theme.text;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      hitSlop={6}
+      style={({ pressed }) => [
+        styles.iconButton,
+        {
+          backgroundColor: kind === 'secondary' ? theme.cardAlt : 'transparent',
+          borderColor: kind === 'secondary' ? theme.border : 'transparent',
+          opacity: disabled ? 0.4 : pressed ? 0.65 : 1,
+        },
+      ]}
+    >
+      <Ionicons name={name} size={22} color={color} />
     </Pressable>
   );
 }
@@ -231,8 +283,9 @@ export function ToggleRow({
         value={value}
         onValueChange={onValueChange}
         trackColor={{ false: theme.border, true: theme.accent }}
-        thumbColor={theme.card}
+        thumbColor={theme.switchThumb}
         accessibilityLabel={label}
+        accessibilityRole="switch"
       />
     </View>
   );
@@ -260,12 +313,19 @@ export function LabeledInput({
   secureTextEntry?: boolean;
 }) {
   const theme = useAppTheme();
+  const [focused, setFocused] = useState(false);
   return (
     <View style={style}>
-      {label ? <Text style={[styles.inputLabel, { color: theme.muted }]}>{label}</Text> : null}
+      {label ? (
+        <Text style={[styles.inputLabel, { color: focused ? theme.accent : theme.muted }]}>
+          {label}
+        </Text>
+      ) : null}
       <TextInput
         value={value}
         onChangeText={onChangeText}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         placeholder={placeholder}
         placeholderTextColor={theme.muted}
         keyboardType={keyboardType}
@@ -275,13 +335,15 @@ export function LabeledInput({
         autoCapitalize="none"
         autoCorrect={false}
         spellCheck={false}
+        selectionColor={theme.accent}
+        accessibilityLabel={label}
         style={[
           styles.input,
           multiline && styles.inputMultiline,
           {
             color: theme.text,
             backgroundColor: theme.input,
-            borderColor: theme.border,
+            borderColor: focused ? theme.focus : theme.border,
           },
         ]}
       />
@@ -301,7 +363,7 @@ export function Pill({
     tone === 'muted'
       ? { bg: theme.cardAlt, fg: theme.muted }
       : tone === 'warning'
-        ? { bg: '#F7E6B5', fg: '#6A4B00' }
+        ? { bg: theme.warningSoft, fg: theme.warningText }
         : { bg: theme.accentSoft, fg: theme.accent };
   return (
     <View style={[styles.pill, { backgroundColor: colors.bg }]}>
@@ -335,79 +397,159 @@ export function CandidateChip({ label, onPress }: { label: string; onPress: () =
   );
 }
 
+export function EmptyState({
+  icon,
+  title,
+  body,
+  action,
+}: {
+  icon: IconName;
+  title: string;
+  body?: string;
+  action?: ReactNode;
+}) {
+  const theme = useAppTheme();
+  return (
+    <View style={styles.emptyState}>
+      <View style={[styles.emptyIcon, { backgroundColor: theme.accentSoft }]}>
+        <Ionicons name={icon} size={26} color={theme.accent} />
+      </View>
+      <Text style={[styles.emptyTitle, { color: theme.text }]}>{title}</Text>
+      {body ? <Text style={[styles.emptyBody, { color: theme.muted }]}>{body}</Text> : null}
+      {action ? <View style={styles.emptyAction}>{action}</View> : null}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   safe: { flex: 1 },
   scrollContent: { flexGrow: 1 },
-  screenContent: { paddingHorizontal: 18, paddingTop: 14, paddingBottom: 36 },
-  pageHeader: { marginBottom: 18 },
-  eyebrow: { fontSize: 12, fontWeight: '800', letterSpacing: 1.2, marginBottom: 8 },
-  pageTitle: { fontSize: 32, fontWeight: '800', lineHeight: 38 },
-  pageSubtitle: { fontSize: 15, lineHeight: 23, marginTop: 8 },
+  screenContent: {
+    width: '100%',
+    maxWidth: 760,
+    alignSelf: 'center',
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.xxxl,
+  },
+  pageHeader: { marginBottom: spacing.xl },
+  eyebrow: {
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.3,
+    marginBottom: spacing.xs,
+  },
+  pageTitle: {
+    fontFamily: fonts.display,
+    fontSize: 34,
+    fontWeight: '700',
+    lineHeight: 39,
+    letterSpacing: -0.4,
+  },
+  pageSubtitle: { fontSize: 15.5, lineHeight: 24, marginTop: spacing.sm },
   card: {
     borderWidth: 1,
-    borderRadius: 18,
-    padding: 16,
-    marginBottom: 14,
+    borderRadius: radii.lg,
+    padding: spacing.lg,
+    marginBottom: spacing.md,
   },
-  sectionTitle: { fontSize: 18, fontWeight: '700', marginBottom: 10 },
-  body: { fontSize: 15, lineHeight: 22 },
+  sectionTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    marginBottom: spacing.sm,
+    letterSpacing: -0.1,
+  },
+  body: { fontSize: 15, lineHeight: 23 },
   button: {
     minHeight: 48,
-    borderRadius: 14,
+    borderRadius: radii.md,
     borderWidth: 1,
-    paddingHorizontal: 16,
+    paddingHorizontal: spacing.md,
     alignItems: 'center',
     justifyContent: 'center',
-    marginVertical: 4,
+    marginVertical: spacing.xxs,
   },
-  buttonLabel: { fontSize: 15, fontWeight: '700' },
+  buttonContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  buttonIcon: { alignItems: 'center', justifyContent: 'center' },
+  buttonLabel: { fontSize: 15, fontWeight: '700', letterSpacing: 0.1 },
+  iconButton: {
+    width: 44,
+    height: 44,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   segmented: {
     flexDirection: 'row',
     borderWidth: 1,
-    borderRadius: 14,
+    borderRadius: radii.md,
     padding: 3,
     gap: 3,
   },
   segment: {
     flex: 1,
     minHeight: 44,
-    borderRadius: 11,
+    borderRadius: radii.sm,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 6,
   },
-  segmentLabel: { fontSize: 14, fontWeight: '600' },
+  segmentLabel: { fontSize: 13.5, fontWeight: '600' },
   toggleRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 14,
-    paddingVertical: 9,
+    gap: spacing.sm,
+    paddingVertical: 10,
   },
   toggleText: { flex: 1 },
-  rowLabel: { fontSize: 15, fontWeight: '600' },
+  rowLabel: { fontSize: 15.5, fontWeight: '600' },
   rowDescription: { fontSize: 12.5, lineHeight: 18, marginTop: 3 },
-  inputLabel: { fontSize: 12, fontWeight: '700', marginBottom: 5, letterSpacing: 0.4 },
+  inputLabel: {
+    fontSize: 11.5,
+    fontWeight: '800',
+    marginBottom: 6,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+  },
   input: {
     minHeight: 48,
     borderWidth: 1,
-    borderRadius: 13,
+    borderRadius: radii.md,
     paddingHorizontal: 13,
     paddingVertical: 10,
     fontSize: 16,
   },
-  inputMultiline: { minHeight: 86, textAlignVertical: 'top' },
-  pill: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, alignSelf: 'flex-start' },
-  pillLabel: { fontSize: 12, fontWeight: '700' },
-  divider: { height: StyleSheet.hairlineWidth, marginVertical: 14 },
+  inputMultiline: { minHeight: 92, textAlignVertical: 'top' },
+  pill: {
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: radii.pill,
+    alignSelf: 'flex-start',
+  },
+  pillLabel: { fontSize: 11.5, fontWeight: '700' },
+  divider: { height: StyleSheet.hairlineWidth, marginVertical: spacing.md },
   candidate: {
     borderWidth: 1,
-    borderRadius: 12,
+    borderRadius: radii.sm,
     paddingHorizontal: 13,
     paddingVertical: 9,
-    marginRight: 8,
-    marginBottom: 8,
+    marginRight: spacing.xs,
+    marginBottom: spacing.xs,
   },
   candidateText: { fontSize: 19, fontWeight: '600' },
+  emptyState: { alignItems: 'center', paddingVertical: spacing.lg, paddingHorizontal: spacing.md },
+  emptyIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: spacing.sm,
+  },
+  emptyTitle: { fontSize: 18, fontWeight: '700', textAlign: 'center' },
+  emptyBody: { fontSize: 14, lineHeight: 21, textAlign: 'center', marginTop: 6 },
+  emptyAction: { marginTop: spacing.md },
 });

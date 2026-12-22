@@ -81,14 +81,14 @@ The APKs in `artifacts/` are **local-development builds** wired to
 
 | Artifact | ABI | Bytes | Size |
 | --- | --- | ---: | ---: |
-| `fidel-arm64-v8a-release.apk` | arm64-v8a | 14,152,114 | 13.50 MiB / 14.15 MB |
-| `fidel-armeabi-v7a-release.apk` | armeabi-v7a | 13,170,194 | 12.56 MiB / 13.17 MB |
+| `fidel-arm64-v8a-release.apk` | arm64-v8a | 15,056,813 | 14.36 MiB / 15.06 MB |
+| `fidel-armeabi-v7a-release.apk` | armeabi-v7a | 14,270,083 | 13.61 MiB / 14.27 MB |
 
 SHA-256:
 
 ```text
-5005c9030b563afdfda7da6ffb2874d313ca46e2f733d1329e0733a0b2806a10  fidel-arm64-v8a-release.apk
-d9430e09ebcd1913c590017e2cdc8277156fde0ea535151168b2417b65051e7a  fidel-armeabi-v7a-release.apk
+48e1a2b0eca1bd28f8a5782479264d241ddcdcd3785bed598b30cdb989b79bf3  fidel-arm64-v8a-release.apk
+5e99a39efccd3e859ff33744d6d54ff0e3358ebaa76fe4eff5db9b7cc4019826  fidel-armeabi-v7a-release.apk
 ```
 
 The APK is larger than the Phase 2 build because the scanner adds camera,

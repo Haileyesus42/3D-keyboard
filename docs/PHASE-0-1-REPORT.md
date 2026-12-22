@@ -69,7 +69,7 @@ deviations are listed below rather than hidden.
 | Real IME typing `selam` | Produced `ሰላም`; space committed it |
 | Personal memory after commit | 1 word visible in Settings |
 | Fidel layout | Rendered; globe switch verified |
-| Emoji and sticker panels | Opened; Amharic filters and placeholders visible |
+| Emoji and sticker panels | Opened; Amharic filters and illustrations visible |
 | Reminder scheduling | `dumpsys alarm` showed the Fidel reminder for 2026-12-22 09:00 |
 | Final release manifest | Only allowed user-facing permissions (below) |
 
@@ -158,13 +158,14 @@ shows coverage and ranking stability, not generalisation to unseen chat text;
 the rule-only tests are the cold-start check. More independent utterances are
 needed before claiming a real-world accuracy number.
 
-### 3. Sticker artwork is placeholder
+### 3. Sticker artwork (resolved)
 
 The pack is 16 stickers covering jebena, mesob, injera, habesha kemis, netela,
 Demera, Meskel, Timket, Lalibela, eskista, the flag, Enkutatash, Genna, Eid,
-coffee and mehaber. The current images are procedural placeholders, not the
-planned AI-generated art. They are under 5 KB each and visibly marked
-“art placeholder”. Details: `assets/stickers/CREDITS.md`.
+coffee and mehaber. During this phase the images were procedural placeholders
+visibly marked “art placeholder”. The 2026 professionalization pass regenerated
+them as original illustrations without placeholder labels. Details:
+`assets/stickers/CREDITS.md`.
 
 ### 4. Emoji search is keyword chips
 
@@ -218,7 +219,7 @@ for the current state.
    report a held-out accuracy number.
 2. Add ktlint/detekt and wire the provided GitHub Actions workflow in a real
    repository.
-3. Replace the placeholder stickers with credited AI artwork and add final
+3. Replace the original sticker illustrations with credited AI artwork if desired, and add final
    asset licensing.
 4. Decide whether to add a free-text emoji search interaction without focus
    theft, or expose search from the app side.

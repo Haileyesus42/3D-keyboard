@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { CandidateChip, Pill } from '@/components/ui';
+import { CandidateChip } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { CoreEngine } from '@/lib/core';
 import { useAppTheme } from '@/lib/useAppTheme';
@@ -9,6 +9,7 @@ export function KeyboardDemo() {
   const theme = useAppTheme();
   const { t } = useI18n();
   const [text, setText] = useState('');
+  const [focused, setFocused] = useState(false);
   const [result, setResult] = useState<{
     text: string;
     candidates: string[];
@@ -43,6 +44,8 @@ export function KeyboardDemo() {
       <TextInput
         value={text}
         onChangeText={setText}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         placeholder={t('demo.placeholder')}
         placeholderTextColor={theme.muted}
         autoCapitalize="none"
@@ -50,13 +53,19 @@ export function KeyboardDemo() {
         spellCheck={false}
         style={[
           styles.input,
-          { color: theme.text, backgroundColor: theme.input, borderColor: theme.border },
+          {
+            color: theme.text,
+            backgroundColor: theme.input,
+            borderColor: focused ? theme.focus : theme.border,
+          },
         ]}
         accessibilityLabel={t('home.tryTitle')}
       />
       <View style={styles.resultHeader}>
         <Text style={[styles.label, { color: theme.muted }]}>{t('demo.candidates')}</Text>
-        {candidates.length > 0 ? <Pill label={`${candidates.length}/3`} /> : null}
+        {candidates.length > 0 ? (
+          <Text style={[styles.count, { color: theme.muted }]}>{candidates.length}</Text>
+        ) : null}
       </View>
       {failed ? (
         <Text style={[styles.message, { color: theme.danger }]}>{t('demo.error')}</Text>
@@ -98,7 +107,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 8,
   },
-  label: { fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
+  label: { fontSize: 11.5, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
+  count: { fontSize: 12, fontWeight: '700' },
   message: { fontSize: 14, lineHeight: 21 },
   candidates: { flexDirection: 'row', flexWrap: 'wrap' },
   hint: { fontSize: 12.5, marginTop: 2 },

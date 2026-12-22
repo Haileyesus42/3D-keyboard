@@ -1,7 +1,8 @@
+import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { KeyboardDemo } from '@/components/KeyboardDemo';
-import { BodyText, Button, Card, PageHeader, Pill, Screen, SectionTitle } from '@/components/ui';
+import { BodyText, Button, Card, Divider, PageHeader, Screen, SectionTitle } from '@/components/ui';
 import { useKeyboardStatus } from '@/hooks/useKeyboardStatus';
 import { useI18n } from '@/i18n';
 import { CoreEngine } from '@/lib/core';
@@ -19,7 +20,7 @@ function GuideStep({
   const theme = useAppTheme();
   return (
     <View style={styles.step}>
-      <View style={[styles.stepNumber, { backgroundColor: theme.accentSoft }]}>
+      <View style={[styles.stepNumber, { borderColor: theme.border }]}>
         <Text style={[styles.stepNumberText, { color: theme.accent }]}>{number}</Text>
       </View>
       <View style={styles.stepText}>
@@ -30,43 +31,47 @@ function GuideStep({
   );
 }
 
+function StatusRow({ ready, label }: { ready: boolean; label: string }) {
+  const theme = useAppTheme();
+  return (
+    <View style={styles.statusRow}>
+      <Ionicons
+        name={ready ? 'checkmark-circle' : 'ellipse-outline'}
+        size={20}
+        color={ready ? theme.accent : theme.muted}
+      />
+      <Text style={[styles.statusLabel, { color: theme.text }]}>{label}</Text>
+    </View>
+  );
+}
+
 export default function HomeScreen() {
   const { t } = useI18n();
   const theme = useAppTheme();
   const router = useRouter();
   const { status, refresh } = useKeyboardStatus();
+  const ready = status.enabled && status.selected;
 
   return (
     <Screen>
       <PageHeader
-        eyebrow={t('home.eyebrow')}
         title={`${t('home.title')}\n${t('home.titleLine2')}`}
         subtitle={t('home.subtitle')}
       />
-
-      <View style={styles.pillRow}>
-        <Pill label={t('home.offline')} />
-        <Pill label={t('home.noAds')} tone="muted" />
-        <Pill label={t('home.noTracking')} tone="muted" />
-      </View>
+      <Text style={[styles.meta, { color: theme.muted }]}>
+        {t('home.offline')} · {t('home.noAds')} · {t('home.noTracking')}
+      </Text>
 
       <Card>
         <SectionTitle>{t('home.status')}</SectionTitle>
-        <View style={styles.statusRow}>
-          <View style={[styles.dot, { backgroundColor: status.enabled ? theme.accent : theme.border }]} />
-          <Text style={[styles.statusLabel, { color: theme.text }]}>
-            {status.enabled ? t('home.enabled') : t('home.disabled')}
-          </Text>
-        </View>
-        <View style={styles.statusRow}>
-          <View style={[styles.dot, { backgroundColor: status.selected ? theme.accent : theme.border }]} />
-          <Text style={[styles.statusLabel, { color: theme.text }]}>
-            {status.selected ? t('home.selected') : t('home.notSelected')}
-          </Text>
-        </View>
+        <StatusRow ready={status.enabled} label={status.enabled ? t('home.enabled') : t('home.disabled')} />
+        <StatusRow
+          ready={status.selected}
+          label={status.selected ? t('home.selected') : t('home.notSelected')}
+        />
         <Button
           label={t('home.openSettings')}
-          icon="⌨"
+          icon={<Ionicons name="keypad-outline" size={18} color={theme.accentText} />}
           onPress={() => {
             CoreEngine.openKeyboardSettings();
             refresh();
@@ -76,6 +81,7 @@ export default function HomeScreen() {
         <Button
           label={t('home.chooseKeyboard')}
           kind="secondary"
+          icon={<Ionicons name="swap-horizontal-outline" size={18} color={theme.text} />}
           onPress={() => {
             CoreEngine.showKeyboardPicker();
             refresh();
@@ -83,17 +89,19 @@ export default function HomeScreen() {
         />
       </Card>
 
-      <Card>
-        <SectionTitle>{t('home.guideTitle')}</SectionTitle>
-        <GuideStep number="1" title={t('home.guide1Title')} body={t('home.guide1Body')} />
-        <GuideStep number="2" title={t('home.guide2Title')} body={t('home.guide2Body')} />
-        <GuideStep number="3" title={t('home.guide3Title')} body={t('home.guide3Body')} />
-        <Button
-          label={t('home.reviewGuide')}
-          kind="quiet"
-          onPress={() => router.push('/onboarding')}
-        />
-      </Card>
+      {!ready ? (
+        <Card>
+          <SectionTitle>{t('home.guideTitle')}</SectionTitle>
+          <GuideStep number="1" title={t('home.guide1Title')} body={t('home.guide1Body')} />
+          <GuideStep number="2" title={t('home.guide2Title')} body={t('home.guide2Body')} />
+          <GuideStep number="3" title={t('home.guide3Title')} body={t('home.guide3Body')} />
+          <Button
+            label={t('home.reviewGuide')}
+            kind="quiet"
+            onPress={() => router.push('/onboarding')}
+          />
+        </Card>
+      ) : null}
 
       <Card>
         <SectionTitle>{t('home.tryTitle')}</SectionTitle>
@@ -103,38 +111,45 @@ export default function HomeScreen() {
         <KeyboardDemo />
       </Card>
 
-      <Card tone="alt">
-        <BodyText muted>{t('home.privacyNote')}</BodyText>
+      <View style={styles.footer}>
+        <Divider />
+        <View style={styles.footerRow}>
+          <Ionicons name="shield-checkmark-outline" size={19} color={theme.accent} />
+          <BodyText muted style={styles.footerText}>
+            {t('home.privacyNote')}
+          </BodyText>
+        </View>
         <Button
           label={t('settings.privacy')}
           kind="quiet"
           onPress={() => router.push('/privacy')}
         />
-        <Text style={[styles.phaseNote, { color: theme.muted }]}>{t('home.phaseNote')}</Text>
-      </Card>
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 },
-  statusRow: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 8 },
-  dot: { width: 10, height: 10, borderRadius: 5 },
+  meta: { fontSize: 12.5, fontWeight: '600', letterSpacing: 0.3, marginTop: -8, marginBottom: 18 },
+  statusRow: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 7 },
   statusLabel: { fontSize: 15, fontWeight: '600' },
-  buttonTop: { marginTop: 8 },
-  step: { flexDirection: 'row', gap: 12, marginBottom: 14 },
+  buttonTop: { marginTop: 10 },
+  step: { flexDirection: 'row', gap: 12, marginBottom: 16 },
   stepNumber: {
     width: 30,
     height: 30,
     borderRadius: 15,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 1,
   },
-  stepNumberText: { fontSize: 14, fontWeight: '800' },
+  stepNumberText: { fontSize: 13, fontWeight: '800' },
   stepText: { flex: 1 },
   stepTitle: { fontSize: 15, fontWeight: '700', marginBottom: 3 },
   stepBody: { fontSize: 13, lineHeight: 19 },
   demoBody: { marginBottom: 12, fontSize: 13.5 },
-  phaseNote: { fontSize: 12, marginTop: 8, lineHeight: 18 },
+  footer: { marginTop: 2 },
+  footerRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 9 },
+  footerText: { flex: 1, fontSize: 13, lineHeight: 19 },
 });

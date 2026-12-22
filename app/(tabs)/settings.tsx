@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
@@ -46,7 +47,7 @@ export default function SettingsScreen() {
 
   return (
     <Screen>
-      <PageHeader title={t('settings.title')} />
+      <PageHeader title={t('settings.title')} subtitle={t('settings.subtitle')} />
 
       <Card>
         <SectionTitle>{t('settings.appearance')}</SectionTitle>
@@ -86,6 +87,7 @@ export default function SettingsScreen() {
           <Button
             label="−"
             kind="secondary"
+            accessibilityLabel={t('settings.decrease')}
             onPress={() => setHeight(-4)}
             disabled={settings.keyHeightDp <= 40}
             style={styles.stepButton}
@@ -93,6 +95,7 @@ export default function SettingsScreen() {
           <Button
             label="+"
             kind="secondary"
+            accessibilityLabel={t('settings.increase')}
             onPress={() => setHeight(4)}
             disabled={settings.keyHeightDp >= 64}
             style={styles.stepButton}
@@ -137,7 +140,7 @@ export default function SettingsScreen() {
         <Button
           label={`${t('settings.memory')}${memoryCount == null ? '' : ` · ${memoryCount} ${memoryCount === 1 ? t('memory.word') : t('memory.words')}`}`}
           kind="secondary"
-          icon="🔒"
+          icon={<Ionicons name="lock-closed-outline" size={18} color={theme.text} />}
           onPress={() => router.push('/memory')}
         />
         <BodyText muted style={styles.note}>
@@ -146,7 +149,7 @@ export default function SettingsScreen() {
         <Button
           label={t('settings.keyboardSettings')}
           kind="secondary"
-          icon="⌨"
+          icon={<Ionicons name="keypad-outline" size={18} color={theme.text} />}
           onPress={() => CoreEngine.openKeyboardSettings()}
         />
         <BodyText muted style={styles.note}>
@@ -155,7 +158,7 @@ export default function SettingsScreen() {
         <Button
           label={t('settings.privacy')}
           kind="secondary"
-          icon="🛡"
+          icon={<Ionicons name="shield-checkmark-outline" size={18} color={theme.text} />}
           onPress={() => router.push('/privacy')}
         />
       </Card>
@@ -164,7 +167,7 @@ export default function SettingsScreen() {
         <SectionTitle>{t('settings.about')}</SectionTitle>
         <BodyText muted>{t('settings.aboutBody')}</BodyText>
         <Text style={[styles.version, { color: theme.muted }]}>
-          {t('settings.version')} 1.3.0 · Phase 3
+          {t('settings.version')} 1.3.0
         </Text>
       </Card>
     </Screen>

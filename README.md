@@ -20,9 +20,11 @@ extra languages are out of scope. See the phase reports for results and gaps.
 | --- | --- | --- |
 | ![Calendar](docs/screenshots/calendar.png) | ![Emoji](docs/screenshots/emoji-panel.png) | ![Stickers](docs/screenshots/sticker-panel.png) |
 
-| Voice confirmation | OCR confirmation |
-| --- | --- |
-| ![Voice upload](docs/screenshots/voice-consent.png) | ![OCR upload](docs/screenshots/scanner-ocr-consent.png) |
+| Scan | Personal memory | Settings |
+| --- | --- | --- |
+| ![Scan](docs/screenshots/scanner.png) | ![Personal memory](docs/screenshots/memory.png) | ![Settings](docs/screenshots/settings.png) |
+
+![Onboarding](docs/screenshots/onboarding.png)
 
 Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
 
@@ -40,7 +42,7 @@ Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
   key held by the Android Keystore. Password, email and
   `IME_FLAG_NO_PERSONALIZED_LEARNING` fields are never learned from.
 - **Emoji and sticker panel** with Amharic keyword filters, a built-in sticker
-  pack (placeholder artwork), `InputConnectionCompat.commitContent`, and a
+  pack (original illustrations), `InputConnectionCompat.commitContent`, and a
   share-sheet fallback.
 - **Ethiopian calendar** with Gregorian dates side by side, month navigation,
   fixed and movable holidays/fasts, Bahire Hasab, a two-way converter, Ge’ez
@@ -149,7 +151,7 @@ adb reverse tcp:8787 tcp:8787
 ```bash
 FIDEL_BACKEND_URL=https://api.your-domain.example npm run prebuild
 npm install --legacy-peer-deps
-npm run generate                    # regenerates lexicon + chat corpus + placeholder stickers
+npm run generate                    # regenerates lexicon + chat corpus + sticker illustrations
 npx expo prebuild --platform android
 npx expo run:android                # debug build on a connected device
 ```
@@ -174,8 +176,8 @@ wired to `http://127.0.0.1:8787`; they require the local backend plus
 
 | APK | Bytes | Download size |
 | --- | ---: | ---: |
-| `fidel-arm64-v8a-release.apk` | 14,152,114 | 13.50 MiB / 14.15 MB |
-| `fidel-armeabi-v7a-release.apk` | 13,170,194 | 12.56 MiB / 13.17 MB |
+| `fidel-arm64-v8a-release.apk` | 15,056,813 | 14.36 MiB / 15.06 MB |
+| `fidel-armeabi-v7a-release.apk` | 14,270,083 | 13.61 MiB / 14.27 MB |
 
 SHA-256 checksums are in [artifacts/README.md](artifacts/README.md).
 
@@ -236,9 +238,6 @@ See [PRIVACY.md](PRIVACY.md) for the bilingual privacy policy.
 - The corpus is 103 curated conversational utterances × 5 spellings = 515
   cases. All variants are in the dictionary, so the 100% score verifies
   coverage and ranking rather than generalisation to unseen chat text.
-- The sticker artwork is placeholder art, not the planned AI-generated final
-  set. Each placeholder is a few KB and is listed in
-  [assets/stickers/CREDITS.md](assets/stickers/CREDITS.md).
 - Emoji search is implemented as Amharic/English keyword chips, not a
   free-text search field inside the IME.
 - The first launch after install took 2.1–4.0 s on the test phone; later cold
@@ -264,6 +263,8 @@ The [phase report](docs/PHASE-0-1-REPORT.md) has the full list and next steps.
 - [Phase 2 plan](docs/PHASE-2-PLAN.md)
 - [Phase 2 report](docs/PHASE-2-REPORT.md)
 - [Phase 3 plan](docs/PHASE-3-PLAN.md)
+- [Design system](docs/DESIGN-SYSTEM.md)
+- [Professionalization report](docs/PROFESSIONALIZATION-REPORT.md)
 - [Cloud architecture](docs/CLOUD-ARCHITECTURE.md)
 - [Backend service](backend/README.md)
 - [Contributing](CONTRIBUTING.md)

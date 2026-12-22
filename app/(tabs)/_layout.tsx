@@ -1,11 +1,22 @@
-import { Text, type ColorValue } from 'react-native';
+import type { ComponentProps } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useI18n } from '@/i18n';
 import { useAppTheme } from '@/lib/useAppTheme';
 
-function TabIcon({ glyph, color }: { glyph: string; color: ColorValue }) {
-  return <Text style={{ color, fontSize: 20, lineHeight: 24 }}>{glyph}</Text>;
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+function TabIcon({
+  name,
+  focused,
+  color,
+}: {
+  name: IconName;
+  focused: boolean;
+  color: string;
+}) {
+  return <Ionicons name={focused ? name : `${name}-outline` as IconName} size={23} color={color as string} />;
 }
 
 export default function TabsLayout() {
@@ -20,13 +31,14 @@ export default function TabsLayout() {
         tabBarActiveTintColor: theme.accent,
         tabBarInactiveTintColor: theme.tabInactive,
         tabBarHideOnKeyboard: true,
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
+        tabBarLabelStyle: { fontSize: 11.5, fontWeight: '600', letterSpacing: 0.1 },
         tabBarStyle: {
           backgroundColor: theme.tabBar,
           borderTopColor: theme.border,
-          height: 62 + insets.bottom,
-          paddingBottom: insets.bottom,
-          paddingTop: 5,
+          borderTopWidth: 1,
+          height: 66 + insets.bottom,
+          paddingBottom: insets.bottom + 4,
+          paddingTop: 6,
         },
       }}
     >
@@ -34,28 +46,36 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: t('tabs.home'),
-          tabBarIcon: ({ color }) => <TabIcon glyph="⌂" color={color} />,
+          tabBarIcon: ({ color, focused }) => (
+            <TabIcon name="home" focused={focused} color={color as string} />
+          ),
         }}
       />
       <Tabs.Screen
         name="calendar"
         options={{
           title: t('tabs.calendar'),
-          tabBarIcon: ({ color }) => <TabIcon glyph="▦" color={color} />,
+          tabBarIcon: ({ color, focused }) => (
+            <TabIcon name="calendar" focused={focused} color={color as string} />
+          ),
         }}
       />
       <Tabs.Screen
         name="scan"
         options={{
           title: t('tabs.scan'),
-          tabBarIcon: ({ color }) => <TabIcon glyph="▤" color={color} />,
+          tabBarIcon: ({ color, focused }) => (
+            <TabIcon name="scan" focused={focused} color={color as string} />
+          ),
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
           title: t('tabs.settings'),
-          tabBarIcon: ({ color }) => <TabIcon glyph="⚙" color={color} />,
+          tabBarIcon: ({ color, focused }) => (
+            <TabIcon name="settings" focused={focused} color={color as string} />
+          ),
         }}
       />
     </Tabs>

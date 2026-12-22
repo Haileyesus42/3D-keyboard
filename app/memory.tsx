@@ -1,11 +1,14 @@
 import { useCallback, useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
-  BodyText,
   Button,
   Card,
+  EmptyState,
+  IconButton,
   LabeledInput,
+  PageHeader,
   Pill,
   Screen,
   SectionTitle,
@@ -131,28 +134,26 @@ export default function MemoryScreen() {
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <Button label={t('common.back')} kind="quiet" icon="‹" onPress={() => router.back()} />
-      <Text style={[styles.title, { color: theme.text }]}>{t('memory.title')}</Text>
-      <View style={styles.pillRow}>
-        <Pill label={t('memory.encrypted')} />
-        <Pill label={`${records.length} ${records.length === 1 ? t('memory.word') : t('memory.words')}`} tone="muted" />
+      <View style={styles.topBar}>
+        <IconButton name="arrow-back" label={t('common.back')} onPress={() => router.back()} />
       </View>
-      <BodyText muted style={styles.subtitle}>
-        {t('memory.subtitle')}
-      </BodyText>
+      <PageHeader title={t('memory.title')} subtitle={t('memory.subtitle')} />
+      <Text style={[styles.meta, { color: theme.muted }]}>
+        {t('memory.encrypted')} · {records.length} {records.length === 1 ? t('memory.word') : t('memory.words')}
+      </Text>
 
       <View style={styles.actionRow}>
         <Button
           label={t('memory.export')}
           kind="secondary"
-          icon="⇩"
+          icon={<Ionicons name="download-outline" size={18} color={theme.text} />}
           onPress={exportBackup}
           style={styles.action}
         />
         <Button
           label={t('memory.clear')}
           kind="secondary"
-          icon="🗑"
+          icon={<Ionicons name="trash-outline" size={18} color={theme.text} />}
           onPress={clearAll}
           style={styles.action}
         />
@@ -194,6 +195,7 @@ export default function MemoryScreen() {
             label={t('common.save')}
             onPress={() => void save()}
             disabled={busy}
+            loading={busy}
             style={styles.formButton}
           />
           {editingId != null ? (
@@ -207,66 +209,89 @@ export default function MemoryScreen() {
         </View>
       </Card>
 
+      <SectionTitle>{t('memory.listTitle')}</SectionTitle>
       {records.length === 0 ? (
-        <Card tone="alt">
-          <BodyText muted>{t('memory.empty')}</BodyText>
+        <Card>
+          <EmptyState
+            icon="lock-closed-outline"
+            title={t('memory.emptyTitle')}
+            body={t('memory.empty')}
+          />
         </Card>
       ) : (
-        records.map((record) => (
-          <Card key={record.id}>
-            <View style={styles.recordTop}>
-              <Text style={[styles.latin, { color: theme.muted }]}>{record.latin}</Text>
-              <Pill label={`${record.count}×`} tone="muted" />
+        <Card style={styles.listCard}>
+          {records.map((record, index) => (
+            <View key={record.id}>
+              <View style={styles.record}>
+                <View style={styles.recordTop}>
+                  <Text style={[styles.latin, { color: theme.muted }]}>{record.latin}</Text>
+                  <Pill
+                    label={
+                      record.language === 'ti'
+                        ? t('language.tigrinya')
+                        : t('settings.amharic')
+                    }
+                    tone="muted"
+                  />
+                </View>
+                <View style={styles.fidelRow}>
+                  <Text style={[styles.fidel, { color: theme.text }]}>{record.fidel}</Text>
+                  <Text style={[styles.count, { color: theme.muted }]}>{record.count}×</Text>
+                </View>
+                <View style={styles.recordActions}>
+                  <Button
+                    label={t('common.edit')}
+                    kind="quiet"
+                    onPress={() => {
+                      setEditingId(record.id);
+                      setLatin(record.latin);
+                      setFidel(record.fidel);
+                      setCount(String(record.count));
+                      setLanguage(record.language);
+                    }}
+                    style={styles.recordButton}
+                  />
+                  <Button
+                    label={t('common.delete')}
+                    kind="quiet"
+                    onPress={() => remove(record)}
+                    style={styles.recordButton}
+                  />
+                </View>
+              </View>
+              {index < records.length - 1 ? <View style={[styles.rowDivider, { backgroundColor: theme.border }]} /> : null}
             </View>
-            <Text style={[styles.fidel, { color: theme.text }]}>{record.fidel}</Text>
-            <Pill
-              label={
-                record.language === 'ti'
-                  ? t('language.tigrinya')
-                  : t('settings.amharic')
-              }
-              tone="muted"
-            />
-            <View style={styles.recordActions}>
-              <Button
-                label={t('common.edit')}
-                kind="quiet"
-                onPress={() => {
-                  setEditingId(record.id);
-                  setLatin(record.latin);
-                  setFidel(record.fidel);
-                  setCount(String(record.count));
-                  setLanguage(record.language);
-                }}
-                style={styles.recordButton}
-              />
-              <Button
-                label={t('common.delete')}
-                kind="quiet"
-                onPress={() => remove(record)}
-                style={styles.recordButton}
-              />
-            </View>
-          </Card>
-        ))
+          ))}
+        </Card>
       )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 32, fontWeight: '800', marginTop: 4 },
-  pillRow: { flexDirection: 'row', gap: 8, marginTop: 12, marginBottom: 8 },
-  subtitle: { fontSize: 13.5, marginBottom: 14 },
+  topBar: { alignItems: 'flex-start', marginBottom: 4 },
+  meta: { fontSize: 12.5, fontWeight: '600', marginTop: -10, marginBottom: 16 },
   actionRow: { flexDirection: 'row', gap: 8, marginBottom: 8 },
   action: { flex: 1 },
   fieldSpacing: { marginTop: 10 },
-  formLabel: { fontSize: 12, fontWeight: '700', marginTop: 12, marginBottom: 6, letterSpacing: 0.4 },
+  formLabel: {
+    fontSize: 11.5,
+    fontWeight: '800',
+    marginTop: 14,
+    marginBottom: 6,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+  },
   formButtons: { flexDirection: 'row', gap: 8, marginTop: 8 },
   formButton: { flex: 1 },
+  listCard: { paddingVertical: 4 },
+  record: { paddingVertical: 12 },
   recordTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   latin: { fontSize: 13, fontWeight: '600' },
-  fidel: { fontSize: 26, fontWeight: '700', marginTop: 4, marginBottom: 2 },
-  recordActions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 2 },
+  fidelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 4 },
+  fidel: { fontSize: 27, fontWeight: '700' },
+  count: { fontSize: 12, fontWeight: '600' },
+  recordActions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 4 },
   recordButton: { minHeight: 44, paddingHorizontal: 10 },
+  rowDivider: { height: StyleSheet.hairlineWidth },
 });

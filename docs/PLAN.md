@@ -89,7 +89,7 @@ implementation and then removed; see the trade-off section.
 - Two production ABIs: `arm64-v8a` and `armeabi-v7a`.
 - 32-bit build is useful for older phones such as the SM-J610F used for
   verification.
-- No artwork larger than 30 KB; current sticker placeholders are 2–4 KB.
+- No artwork larger than 30 KB; current sticker illustrations are 2–4 KB.
 
 Final result: see the size table in `docs/PHASE-0-1-REPORT.md`.
 

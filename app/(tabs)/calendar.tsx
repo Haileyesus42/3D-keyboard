@@ -6,6 +6,7 @@ import {
   Button,
   Card,
   Divider,
+  IconButton,
   LabeledInput,
   PageHeader,
   Pill,
@@ -22,20 +23,40 @@ import {
   type GregorianDate,
 } from '@/lib/core';
 import { deleteEventReminder, scheduleEventReminder } from '@/lib/reminders';
+import { fonts } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
 
-const WEEKDAYS = ['እሑ', 'ሰኞ', 'ማክ', 'ረቡ', 'ሐሙ', 'ዓር', 'ቅዳ'];
-const GREGORIAN_MONTHS = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+const WEEKDAYS_AM = ['እሑ', 'ሰኞ', 'ማክ', 'ረቡ', 'ሐሙ', 'ዓር', 'ቅዳ'];
+const WEEKDAYS_EN = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const WEEKDAYS_FULL_EN = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
+const ETHIOPIAN_MONTHS_EN = [
+  'Meskerem',
+  'Tikimt',
+  'Hidar',
+  'Tahsas',
+  'Tir',
+  'Yekatit',
+  'Megabit',
+  'Miazia',
+  'Ginbot',
+  'Sene',
+  'Hamle',
+  'Nehase',
+  'Pagume',
 ];
 
-function gregorianShort(iso: string, amharic: boolean): string {
+function gregorianShort(iso: string): string {
   const [, month, day] = iso.split('-').map(Number);
-  if (amharic) {
-    return `${GREGORIAN_MONTHS[(month - 1) % 12]} ${day}`;
-  }
-  return `${GREGORIAN_MONTHS[(month - 1) % 12]} ${day}`;
+  const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${shortMonths[(month - 1) % 12]} ${day}`;
 }
 
 function numeric(value: string): number | null {
@@ -76,9 +97,15 @@ export default function CalendarScreen() {
       event.day === selected.day &&
       (event.repeatYearly || event.year === cursor.year),
   );
-  const monthHolidays = calendar.days.flatMap((day) =>
-    day.holidays.map((holiday) => ({ day: day.day, holiday })),
-  );
+
+  const isAmharic = language === 'am';
+  const weekdays = isAmharic ? WEEKDAYS_AM : WEEKDAYS_EN;
+  const monthName = isAmharic
+    ? calendar.monthName
+    : ETHIOPIAN_MONTHS_EN[(cursor.month - 1) % 13];
+  const selectedTitle = isAmharic
+    ? CoreEngine.formatDate(cursor.year, cursor.month, selected.day, 'geez', true)
+    : `${WEEKDAYS_FULL_EN[selected.weekday % 7]}, ${monthName} ${selected.day}, ${cursor.year}`;
 
   const reloadEvents = useCallback(async () => {
     try {
@@ -219,18 +246,25 @@ export default function CalendarScreen() {
 
       <Card>
         <View style={styles.monthBar}>
-          <Button label="‹" kind="secondary" onPress={() => shiftMonth(-1)} style={styles.monthButton} />
-          <View style={styles.monthTitleWrap}>
-            <Text style={[styles.monthTitle, { color: theme.text }]}>
-              {calendar.monthName} {calendar.year}
-            </Text>
-            <Text style={[styles.monthSub, { color: theme.muted }]}>{selected.weekdayName}</Text>
-          </View>
-          <Button label="›" kind="secondary" onPress={() => shiftMonth(1)} style={styles.monthButton} />
+          <IconButton
+            name="chevron-back"
+            label={t('calendar.previous')}
+            kind="secondary"
+            onPress={() => shiftMonth(-1)}
+          />
+          <Text style={[styles.monthTitle, { color: theme.text }]}>
+            {monthName} {calendar.year}
+          </Text>
+          <IconButton
+            name="chevron-forward"
+            label={t('calendar.next')}
+            kind="secondary"
+            onPress={() => shiftMonth(1)}
+          />
         </View>
 
         <View style={styles.weekHeader}>
-          {WEEKDAYS.map((weekday) => (
+          {weekdays.map((weekday) => (
             <Text key={weekday} style={[styles.weekHeaderText, { color: theme.muted }]}>
               {weekday}
             </Text>
@@ -247,11 +281,15 @@ export default function CalendarScreen() {
                 cursor.month === todayEth.month &&
                 day.day === todayEth.day;
               const holiday = day.holidays.length > 0;
+              const weekdayLabel = isAmharic
+                ? day.weekdayName
+                : WEEKDAYS_FULL_EN[day.weekday % 7];
               return (
                 <Pressable
                   key={day.day}
                   accessibilityRole="button"
-                  accessibilityLabel={`${day.weekdayName} ${day.day}`}
+                  accessibilityLabel={`${weekdayLabel} ${day.day}`}
+                  accessibilityState={{ selected: isSelected }}
                   onPress={() => setSelectedDay(day.day)}
                   style={[
                     styles.dayCell,
@@ -263,9 +301,16 @@ export default function CalendarScreen() {
                     isToday && !isSelected && { borderColor: theme.accent },
                   ]}
                 >
-                  <Text style={[styles.dayNumber, { color: theme.text }]}>{day.day}</Text>
+                  <Text
+                    style={[
+                      styles.dayNumber,
+                      { color: isSelected ? theme.accent : theme.text },
+                    ]}
+                  >
+                    {day.day}
+                  </Text>
                   <Text style={[styles.gregDate, { color: theme.muted }]}>
-                    {gregorianShort(day.gregorian, language === 'am')}
+                    {gregorianShort(day.gregorian)}
                   </Text>
                   {holiday ? <View style={[styles.holidayDot, { backgroundColor: theme.warning }]} /> : null}
                 </Pressable>
@@ -285,17 +330,19 @@ export default function CalendarScreen() {
       </Card>
 
       <Card>
-        <View style={styles.selectedHeader}>
-          <SectionTitle>{t('calendar.selected')}</SectionTitle>
-          <Pill label={t('calendar.ethiopian')} />
-        </View>
-        <Text style={[styles.selectedTitle, { color: theme.text }]}>
-          {CoreEngine.formatDate(cursor.year, cursor.month, selected.day, 'geez', true)}
-        </Text>
-        <BodyText muted>
-          {CoreEngine.formatDate(cursor.year, cursor.month, selected.day, 'words', false)}
-        </BodyText>
+        <SectionTitle>{t('calendar.selected')}</SectionTitle>
+        <Text style={[styles.selectedTitle, { color: theme.text }]}>{selectedTitle}</Text>
+        {isAmharic ? (
+          <BodyText muted>
+            {CoreEngine.formatDate(cursor.year, cursor.month, selected.day, 'words', false)}
+          </BodyText>
+        ) : (
+          <BodyText muted>
+            {CoreEngine.formatDate(cursor.year, cursor.month, selected.day, 'geez', true)}
+          </BodyText>
+        )}
         <BodyText muted>{selected.gregorian}</BodyText>
+
         <Divider />
         <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.holidays')}</Text>
         {selected.holidays.length === 0 ? (
@@ -315,55 +362,41 @@ export default function CalendarScreen() {
             </View>
           ))
         )}
-      </Card>
 
-      {monthHolidays.length > 0 ? (
-        <Card tone="alt">
-          <SectionTitle>{t('calendar.holidays')}</SectionTitle>
-          {monthHolidays.map(({ day, holiday }) => (
-            <View key={`${day}-${holiday.nameEn}-${holiday.category}`} style={styles.monthHolidayRow}>
-              <Text style={[styles.monthHolidayDay, { color: theme.accent }]}>{day}</Text>
-              <Text style={[styles.monthHolidayName, { color: theme.text }]}>
-                {holiday.nameAm}
-                {holiday.approximate ? ' *' : ''}
-              </Text>
-            </View>
-          ))}
-          <Text style={[styles.approxNote, { color: theme.muted }]}>
-            {monthHolidays.some((item) => item.holiday.approximate)
-              ? `${t('calendar.approximate')} *`
-              : ''}
-          </Text>
-        </Card>
-      ) : null}
-
-      <Card>
-        <SectionTitle>{t('calendar.events')}</SectionTitle>
+        <Divider />
+        <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.events')}</Text>
         {selectedEvents.length === 0 ? (
           <BodyText muted>{t('calendar.noEvents')}</BodyText>
         ) : (
-          selectedEvents.map((event) => (
-            <View key={event.id} style={[styles.eventRow, { borderColor: theme.border }]}>
-              <View style={styles.eventText}>
-                <Text style={[styles.eventTitle, { color: theme.text }]}>{event.title}</Text>
-                <Text style={[styles.eventMeta, { color: theme.muted }]}>
-                  {event.repeatYearly ? '↻ ' : ''}
-                  {event.reminderHour != null
-                    ? `⏰ ${event.reminderHour.toString().padStart(2, '0')}:${(event.reminderMinute ?? 0)
-                        .toString()
-                        .padStart(2, '0')}`
-                    : t('calendar.noReminder')}
-                </Text>
+          selectedEvents.map((event) => {
+            const meta: string[] = [];
+            if (event.repeatYearly) meta.push(t('calendar.repeats'));
+            meta.push(
+              event.reminderHour != null
+                ? `${t('calendar.reminder')} ${event.reminderHour
+                    .toString()
+                    .padStart(2, '0')}:${(event.reminderMinute ?? 0).toString().padStart(2, '0')}`
+                : t('calendar.noReminder'),
+            );
+            return (
+              <View key={event.id} style={[styles.eventRow, { borderColor: theme.border }]}>
+                <View style={styles.eventText}>
+                  <Text style={[styles.eventTitle, { color: theme.text }]}>{event.title}</Text>
+                  <Text style={[styles.eventMeta, { color: theme.muted }]}>
+                    {meta.join(' · ')}
+                  </Text>
+                </View>
+                <Button
+                  label={t('common.delete')}
+                  kind="quiet"
+                  onPress={() => removeEvent(event)}
+                  style={styles.eventDelete}
+                />
               </View>
-              <Button
-                label={t('common.delete')}
-                kind="quiet"
-                onPress={() => removeEvent(event)}
-                style={styles.eventDelete}
-              />
-            </View>
-          ))
+            );
+          })
         )}
+
         <Divider />
         <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.addEvent')}</Text>
         <LabeledInput
@@ -406,6 +439,7 @@ export default function CalendarScreen() {
           label={t('calendar.saveEvent')}
           onPress={() => void saveEvent()}
           disabled={saving || !eventTitle.trim()}
+          loading={saving}
         />
       </Card>
 
@@ -492,17 +526,25 @@ export default function CalendarScreen() {
 }
 
 const styles = StyleSheet.create({
-  monthBar: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
-  monthButton: { width: 52, paddingHorizontal: 0 },
-  monthTitleWrap: { flex: 1, alignItems: 'center' },
-  monthTitle: { fontSize: 22, fontWeight: '800' },
-  monthSub: { fontSize: 12, marginTop: 2 },
+  monthBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 16,
+  },
+  monthTitle: {
+    fontFamily: fonts.display,
+    fontSize: 22,
+    fontWeight: '700',
+    textAlign: 'center',
+    flex: 1,
+  },
   weekHeader: { flexDirection: 'row', marginBottom: 4 },
-  weekHeaderText: { flex: 1, textAlign: 'center', fontSize: 11, fontWeight: '700' },
+  weekHeaderText: { flex: 1, textAlign: 'center', fontSize: 11, fontWeight: '800', letterSpacing: 0.3 },
   week: { flexDirection: 'row' },
   dayCell: {
     flex: 1,
-    height: 52,
+    height: 54,
     margin: 2,
     borderRadius: 10,
     alignItems: 'center',
@@ -512,20 +554,28 @@ const styles = StyleSheet.create({
   },
   dayPressable: { borderWidth: 1, borderColor: 'transparent' },
   dayNumber: { fontSize: 17, fontWeight: '700' },
-  gregDate: { fontSize: 9.5, marginTop: 1 },
-  holidayDot: { width: 5, height: 5, borderRadius: 3, marginTop: 2 },
-  selectedHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  selectedTitle: { fontSize: 20, fontWeight: '700', marginBottom: 3 },
-  subLabel: { fontSize: 12, fontWeight: '800', letterSpacing: 0.5, marginBottom: 6, marginTop: 2 },
+  gregDate: { fontSize: 10.5, marginTop: 1 },
+  holidayDot: { width: 5, height: 5, borderRadius: 3 },
+  selectedTitle: {
+    fontFamily: fonts.display,
+    fontSize: 21,
+    fontWeight: '700',
+    marginBottom: 4,
+    lineHeight: 28,
+  },
+  subLabel: {
+    fontSize: 11.5,
+    fontWeight: '800',
+    letterSpacing: 0.7,
+    marginBottom: 7,
+    marginTop: 2,
+    textTransform: 'uppercase',
+  },
   holidayRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 7 },
   holidayText: { flex: 1 },
   holidayName: { fontSize: 15, fontWeight: '600' },
   holidayEn: { fontSize: 12.5, marginTop: 1 },
   holidayNote: { fontSize: 11.5, marginTop: 2, lineHeight: 16 },
-  monthHolidayRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
-  monthHolidayDay: { width: 24, fontSize: 14, fontWeight: '800' },
-  monthHolidayName: { flex: 1, fontSize: 14 },
-  approxNote: { fontSize: 11, marginTop: 6 },
   eventRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -538,7 +588,7 @@ const styles = StyleSheet.create({
   eventText: { flex: 1 },
   eventTitle: { fontSize: 15, fontWeight: '600' },
   eventMeta: { fontSize: 12, marginTop: 2 },
-  eventDelete: { minHeight: 40, paddingHorizontal: 4 },
+  eventDelete: { minHeight: 44, paddingHorizontal: 4 },
   timeRow: { flexDirection: 'row', gap: 8 },
   timeField: { flex: 1 },
   converterHint: { marginBottom: 12, fontSize: 13.5 },

@@ -1,22 +1,44 @@
 import { useEffect, useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { KeyboardDemo } from '@/components/KeyboardDemo';
-import { BodyText, Button, Card, Pill, Screen } from '@/components/ui';
+import { BodyText, Button, Card, Divider, Screen } from '@/components/ui';
 import { useKeyboardStatus } from '@/hooks/useKeyboardStatus';
 import { useI18n } from '@/i18n';
 import { CoreEngine } from '@/lib/core';
 import { useSettings } from '@/lib/settings';
+import { fonts } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
 
 function StepHeader({ number, title }: { number: string; title: string }) {
   const theme = useAppTheme();
   return (
     <View style={styles.stepHeader}>
-      <View style={[styles.stepBadge, { backgroundColor: theme.accentSoft }]}>
+      <View style={[styles.stepBadge, { borderColor: theme.border }]}>
         <Text style={[styles.stepBadgeText, { color: theme.accent }]}>{number}</Text>
       </View>
       <Text style={[styles.stepTitle, { color: theme.text }]}>{title}</Text>
+    </View>
+  );
+}
+
+function StatusLine({
+  ready,
+  label,
+}: {
+  ready: boolean;
+  label: string;
+}) {
+  const theme = useAppTheme();
+  return (
+    <View style={styles.statusLine}>
+      <Ionicons
+        name={ready ? 'checkmark-circle' : 'ellipse-outline'}
+        size={18}
+        color={ready ? theme.accent : theme.muted}
+      />
+      <Text style={[styles.statusText, { color: ready ? theme.accent : theme.muted }]}>{label}</Text>
     </View>
   );
 }
@@ -48,11 +70,6 @@ export default function OnboardingScreen() {
         </View>
         <Text style={[styles.title, { color: theme.text }]}>{t('onboarding.title')}</Text>
         <Text style={[styles.subtitle, { color: theme.muted }]}>{t('onboarding.subtitle')}</Text>
-        <View style={styles.pillRow}>
-          <Pill label={t('home.offline')} />
-          <Pill label={t('home.noAds')} tone="muted" />
-          <Pill label={t('home.noTracking')} tone="muted" />
-        </View>
       </View>
 
       <Card>
@@ -60,42 +77,38 @@ export default function OnboardingScreen() {
         <BodyText muted>{t('home.guide1Body')}</BodyText>
         <Button
           label={t('home.openSettings')}
-          icon="⌨"
+          icon={<Ionicons name="keypad-outline" size={18} color={theme.accentText} />}
           onPress={() => {
             CoreEngine.openKeyboardSettings();
             refresh();
           }}
         />
-        <View style={styles.statusLine}>
-          <View style={[styles.dot, { backgroundColor: status.enabled ? theme.accent : theme.border }]} />
-          <Text style={[styles.statusText, { color: theme.muted }]}>
-            {status.enabled ? t('onboarding.statusEnabled') : t('home.disabled')}
-          </Text>
-        </View>
-      </Card>
+        <StatusLine
+          ready={status.enabled}
+          label={status.enabled ? t('onboarding.statusEnabled') : t('home.disabled')}
+        />
 
-      <Card>
+        <Divider />
+
         <StepHeader number="2" title={t('home.guide2Title')} />
         <BodyText muted>{t('home.guide2Body')}</BodyText>
         <Button
           label={t('home.chooseKeyboard')}
           kind="secondary"
-          icon="⇄"
+          icon={<Ionicons name="swap-horizontal-outline" size={18} color={theme.text} />}
           onPress={() => {
             CoreEngine.showKeyboardPicker();
             refresh();
           }}
         />
-        <View style={styles.statusLine}>
-          <View style={[styles.dot, { backgroundColor: status.selected ? theme.accent : theme.border }]} />
-          <Text style={[styles.statusText, { color: theme.muted }]}>
-            {status.selected ? t('onboarding.statusSelected') : t('home.notSelected')}
-          </Text>
-        </View>
+        <StatusLine
+          ready={status.selected}
+          label={status.selected ? t('onboarding.statusSelected') : t('home.notSelected')}
+        />
         <Text style={[styles.tip, { color: theme.muted }]}>{t('onboarding.tip')}</Text>
-      </Card>
 
-      <Card>
+        <Divider />
+
         <StepHeader number="3" title={t('home.guide3Title')} />
         <BodyText muted style={styles.demoBody}>
           {t('home.tryBody')}
@@ -122,18 +135,30 @@ export default function OnboardingScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', marginBottom: 20, paddingTop: 8 },
-  logo: { width: 74, height: 74, borderRadius: 24, alignItems: 'center', justifyContent: 'center', marginBottom: 14 },
-  logoText: { fontSize: 40, fontWeight: '800', lineHeight: 48 },
-  title: { fontSize: 30, fontWeight: '800', textAlign: 'center' },
-  subtitle: { fontSize: 15, lineHeight: 23, textAlign: 'center', marginTop: 10, marginBottom: 14 },
-  pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
+  hero: { alignItems: 'center', marginBottom: 22, paddingTop: 8 },
+  logo: {
+    width: 72,
+    height: 72,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 14,
+  },
+  logoText: { fontFamily: fonts.display, fontSize: 40, fontWeight: '700', lineHeight: 48 },
+  title: { fontFamily: fonts.display, fontSize: 31, fontWeight: '700', textAlign: 'center', letterSpacing: -0.3 },
+  subtitle: { fontSize: 15, lineHeight: 23, textAlign: 'center', marginTop: 10 },
   stepHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
-  stepBadge: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  stepBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   stepBadgeText: { fontSize: 13, fontWeight: '800' },
   stepTitle: { fontSize: 17, fontWeight: '700', flex: 1 },
-  statusLine: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 7 },
-  dot: { width: 9, height: 9, borderRadius: 5 },
+  statusLine: { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 7 },
   statusText: { fontSize: 13, fontWeight: '600' },
   tip: { fontSize: 12.5, lineHeight: 18, marginTop: 8 },
   demoBody: { marginBottom: 12 },

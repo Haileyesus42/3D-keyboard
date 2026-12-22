@@ -1,13 +1,6 @@
 import { useCallback, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Image,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Alert, Image, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import * as ImagePicker from 'expo-image-picker';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
@@ -17,11 +10,11 @@ import {
   BodyText,
   Button,
   Card,
+  EmptyState,
   LabeledInput,
   PageHeader,
   Pill,
   Screen,
-  SectionTitle,
 } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { CoreEngine } from '@/lib/core';
@@ -218,8 +211,10 @@ export default function ScanScreen() {
         </BodyText>
         <Button
           label={capturing ? t('scan.capturing') : t('scan.capture')}
+          icon={<Ionicons name="camera-outline" size={19} color={theme.accentText} />}
+          loading={capturing}
           onPress={() => void capture()}
-          disabled={capturing || pdfBusy}
+          disabled={pdfBusy}
         />
         <View style={styles.actionRow}>
           <Button
@@ -253,15 +248,16 @@ export default function ScanScreen() {
       ) : null}
 
       {message ? (
-        <BodyText muted style={styles.message}>
-          {message}
-        </BodyText>
+        <Text style={[styles.message, { color: theme.accent }]}>{message}</Text>
       ) : null}
 
       {pages.length === 0 ? (
         <Card>
-          <SectionTitle>{t('scan.emptyTitle')}</SectionTitle>
-          <BodyText muted>{t('scan.emptyBody')}</BodyText>
+          <EmptyState
+            icon="document-text-outline"
+            title={t('scan.emptyTitle')}
+            body={t('scan.emptyBody')}
+          />
         </Card>
       ) : null}
 
@@ -288,18 +284,16 @@ export default function ScanScreen() {
               source={{ uri: page.uri }}
               style={[
                 styles.pageImage,
-                { backgroundColor: theme.cardAlt, aspectRatio: page.width / page.height || 3 / 4 },
+                { backgroundColor: theme.cardAlt },
               ]}
-              resizeMode="contain"
+              resizeMode="cover"
             />
             <Button
               label={busyId === page.id ? t('scan.extracting') : page.text ? t('scan.extractAgain') : t('scan.extract')}
+              loading={busyId === page.id}
               onPress={() => extractText(page)}
-              disabled={busyId != null}
+              disabled={busyId != null && busyId !== page.id}
             />
-            {busyId === page.id ? (
-              <ActivityIndicator color={theme.accent} style={styles.spinner} />
-            ) : null}
             <TextInput
               value={page.text}
               onChangeText={(text) => updateText(page.id, text)}
@@ -340,19 +334,16 @@ export default function ScanScreen() {
 }
 
 const styles = StyleSheet.create({
-  statusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  settingsButton: { marginBottom: 0, paddingVertical: 6, paddingHorizontal: 10, minHeight: 34 },
-  cloudDetail: { fontSize: 12, lineHeight: 18, marginTop: 8, marginBottom: 12 },
+  cloudDetail: { fontSize: 12.5, lineHeight: 19, marginBottom: 14 },
   actionRow: { flexDirection: 'row', gap: 8, alignItems: 'stretch' },
   flexButton: { flex: 1 },
   captureNote: { fontSize: 11.5, lineHeight: 17, marginTop: 8 },
   search: { marginTop: 2 },
-  message: { fontSize: 12, marginBottom: 4 },
+  message: { fontSize: 12.5, fontWeight: '600', marginBottom: 8 },
   noMatches: { textAlign: 'center', marginVertical: 16 },
   pageHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
-  pageTitle: { fontSize: 20, fontWeight: '800' },
-  pageImage: { width: '100%', borderRadius: 12, marginBottom: 10 },
-  spinner: { marginVertical: 4 },
+  pageTitle: { fontSize: 19, fontWeight: '700' },
+  pageImage: { width: '100%', height: 200, borderRadius: 10, marginBottom: 12 },
   ocrText: {
     minHeight: 110,
     maxHeight: 260,
