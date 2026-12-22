@@ -12,6 +12,7 @@ import {
   Segmented,
   ToggleRow,
 } from '@/components/ui';
+import { KeyboardStylePicker } from '@/components/KeyboardStylePicker';
 import { useI18n } from '@/i18n';
 import type { TranslationKey } from '@/i18n/strings';
 import { CoreEngine } from '@/lib/core';
@@ -71,6 +72,16 @@ export default function SettingsScreen() {
       <PageHeader title={t('settings.title')} />
 
       <Section label={t('settings.keyboard')} style={styles.first}>
+        <KeyboardStylePicker
+          label={t('settings.keyboardLook')}
+          value={settings.keyboardStyle}
+          onChange={(value) => updateSetting('keyboardStyle', value)}
+          options={[
+            { value: 'default', label: t('settings.lookPlain') },
+            { value: 'raised', label: t('settings.lookRaised') },
+            { value: 'genna', label: t('settings.lookGenna') },
+          ]}
+        />
         <Row
           title={t('settings.keyHeight')}
           subtitle={t(sizeName(settings.keyHeightDp))}

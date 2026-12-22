@@ -18,6 +18,7 @@ const fallback: KeyboardSettings = {
   commaToFidel: true,
   appLanguage: 'system',
   onboardingDone: false,
+  keyboardStyle: 'default',
 };
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);

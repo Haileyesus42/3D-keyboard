@@ -458,6 +458,7 @@ class CoreEngineModule : Module() {
         "commaToFidel" to prefs.commaToFidel,
         "appLanguage" to prefs.appLanguage,
         "onboardingDone" to prefs.onboardingDone,
+        "keyboardStyle" to prefs.keyboardStyle,
     )
 
     private fun styleOf(value: String?): EthiopianDateFormat = when (value) {

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eight-pointed Genna star, drawn for Fidel. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFD29A2E"
+        android:strokeColor="#FF9A6A12"
+        android:strokeWidth="0.8"
+        android:strokeLineJoin="round"
+        android:pathData="M12.00,2.00 L13.65,8.03 L19.07,4.93 L15.97,10.35 L22.00,12.00 L15.97,13.65 L19.07,19.07 L13.65,15.97 L12.00,22.00 L10.35,15.97 L4.93,19.07 L8.03,13.65 L2.00,12.00 L8.03,10.35 L4.93,4.93 L10.35,8.03Z" />
+    <path
+        android:fillColor="#FFF6DFA4"
+        android:pathData="M12,9.6 L13.2,12 L12,14.4 L10.8,12 Z" />
+</vector>

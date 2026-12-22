@@ -14,6 +14,8 @@ data class KeyboardPrefs(
     val commaToFidel: Boolean,
     val appLanguage: String,
     val onboardingDone: Boolean = false,
+    /** default, raised or genna. */
+    val keyboardStyle: String = "default",
 )
 
 /** SharedPreferences shared by the IME, the widget, and the Expo module. */
@@ -32,6 +34,8 @@ class KeyboardSettings(context: Context) {
         commaToFidel = prefs.getBoolean(KEY_COMMA, true),
         appLanguage = prefs.getString(KEY_APP_LANGUAGE, "system") ?: "system",
         onboardingDone = prefs.getBoolean(KEY_ONBOARDING_DONE, false),
+        keyboardStyle = prefs.getString(KEY_KEYBOARD_STYLE, "default")
+            ?.takeIf { it in KEYBOARD_STYLES } ?: "default",
     )
 
     fun setTheme(value: String) = prefs.edit().putString(KEY_THEME, value).apply()
@@ -44,6 +48,8 @@ class KeyboardSettings(context: Context) {
     fun setCommaToFidel(value: Boolean) = prefs.edit().putBoolean(KEY_COMMA, value).apply()
     fun setAppLanguage(value: String) = prefs.edit().putString(KEY_APP_LANGUAGE, value).apply()
     fun setOnboardingDone(value: Boolean) = prefs.edit().putBoolean(KEY_ONBOARDING_DONE, value).apply()
+    fun setKeyboardStyle(value: String) =
+        prefs.edit().putString(KEY_KEYBOARD_STYLE, value.takeIf { it in KEYBOARD_STYLES } ?: "default").apply()
 
     fun isDark(context: Context = appContext): Boolean = when (prefs.getString(KEY_THEME, "system") ?: "system") {
         "dark" -> true
@@ -64,6 +70,7 @@ class KeyboardSettings(context: Context) {
             "commaToFidel" -> setCommaToFidel(value == true || value.toString() == "true")
             "appLanguage" -> setAppLanguage(value.toString())
             "onboardingDone" -> setOnboardingDone(value == true || value.toString() == "true")
+            "keyboardStyle" -> setKeyboardStyle(value.toString())
             else -> error("Unknown keyboard setting: $key")
         }
     }
@@ -80,5 +87,7 @@ class KeyboardSettings(context: Context) {
         private const val KEY_COMMA = "comma_to_fidel"
         private const val KEY_APP_LANGUAGE = "app_language"
         private const val KEY_ONBOARDING_DONE = "onboarding_done"
+        private const val KEY_KEYBOARD_STYLE = "keyboard_style"
+        private val KEYBOARD_STYLES = setOf("default", "raised", "genna")
     }
 }

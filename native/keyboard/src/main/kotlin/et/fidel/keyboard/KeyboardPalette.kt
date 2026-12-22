@@ -2,10 +2,14 @@ package et.fidel.keyboard
 
 import android.graphics.Color
 
+/** How keys are drawn: flat tiles, or raised keys with a side that press down. */
+enum class KeyStyle { FLAT, RAISED }
+
 /**
- * Keyboard colours, matching the app's "Manuscript ink" tokens in
- * src/lib/theme.ts: neutral keys, black ink, Fidel green for actions and one
- * rubric red that marks the active typing mode on the space bar.
+ * Keyboard colours. The default look matches the app's "Manuscript ink"
+ * tokens in src/lib/theme.ts. "Raised" keeps those colours on 3D keys, and
+ * "Genna" is the seasonal theme: cream keys, red function keys, a woven
+ * tibeb band and a gold star.
  */
 data class KeyboardPalette(
     val dark: Boolean,
@@ -24,6 +28,17 @@ data class KeyboardPalette(
     val divider: Int,
     val panelBackground: Int,
     val panelCard: Int,
+    val style: KeyStyle = KeyStyle.FLAT,
+    /** The visible side of a raised key, below its face. */
+    val keyEdge: Int = key,
+    val functionKeyEdge: Int = functionKey,
+    /** Top of the face gradient on raised keys. */
+    val keyHighlight: Int = key,
+    val functionKeyHighlight: Int = functionKey,
+    /** Label and icon colour on function keys. */
+    val functionKeyText: Int = keyText,
+    /** Genna only: woven band and gold star. */
+    val festive: Boolean = false,
 )
 
 object KeyboardTheme {
@@ -65,5 +80,64 @@ object KeyboardTheme {
         panelCard = Color.parseColor("#2E322F"),
     )
 
-    fun palette(dark: Boolean): KeyboardPalette = if (dark) darkPalette else lightPalette
+    private val raisedLight = lightPalette.copy(
+        style = KeyStyle.RAISED,
+        keyPressed = Color.parseColor("#EEF0ED"),
+        keyEdge = Color.parseColor("#B9BFBB"),
+        keyHighlight = Color.parseColor("#FFFFFF"),
+        key = Color.parseColor("#F7F8F6"),
+        functionKey = Color.parseColor("#CDD2CE"),
+        functionKeyPressed = Color.parseColor("#C2C7C3"),
+        functionKeyEdge = Color.parseColor("#9EA5A0"),
+        functionKeyHighlight = Color.parseColor("#DCE0DD"),
+    )
+
+    private val raisedDark = darkPalette.copy(
+        style = KeyStyle.RAISED,
+        keyboardBackground = Color.parseColor("#151816"),
+        background = Color.parseColor("#151816"),
+        candidateBackground = Color.parseColor("#151816"),
+        panelBackground = Color.parseColor("#151816"),
+        key = Color.parseColor("#353A36"),
+        keyPressed = Color.parseColor("#3F4540"),
+        keyEdge = Color.parseColor("#0B0D0C"),
+        keyHighlight = Color.parseColor("#444A45"),
+        functionKey = Color.parseColor("#272B28"),
+        functionKeyPressed = Color.parseColor("#2F3430"),
+        functionKeyEdge = Color.parseColor("#070808"),
+        functionKeyHighlight = Color.parseColor("#323733"),
+    )
+
+    /** One look for day and night, like a holiday dress. */
+    private val genna = KeyboardPalette(
+        dark = false,
+        background = Color.parseColor("#F3E6D3"),
+        keyboardBackground = Color.parseColor("#F3E6D3"),
+        key = Color.parseColor("#FBF1E2"),
+        keyPressed = Color.parseColor("#F1E2CB"),
+        functionKey = Color.parseColor("#B4231C"),
+        functionKeyPressed = Color.parseColor("#9C1C16"),
+        keyText = Color.parseColor("#3B1D12"),
+        accent = Color.parseColor("#0B6B3A"),
+        rubric = Color.parseColor("#B4231C"),
+        candidateBackground = Color.parseColor("#F3E6D3"),
+        candidateText = Color.parseColor("#3B1D12"),
+        hint = Color.parseColor("#7A5B48"),
+        divider = Color.parseColor("#D9C2A3"),
+        panelBackground = Color.parseColor("#F3E6D3"),
+        panelCard = Color.parseColor("#FBF1E2"),
+        style = KeyStyle.RAISED,
+        keyEdge = Color.parseColor("#D4B48C"),
+        keyHighlight = Color.parseColor("#FFFBF4"),
+        functionKeyEdge = Color.parseColor("#6E0F0B"),
+        functionKeyHighlight = Color.parseColor("#D6463A"),
+        functionKeyText = Color.parseColor("#FFF6E8"),
+        festive = true,
+    )
+
+    fun palette(dark: Boolean, style: String = "default"): KeyboardPalette = when (style) {
+        "genna" -> genna
+        "raised" -> if (dark) raisedDark else raisedLight
+        else -> if (dark) darkPalette else lightPalette
+    }
 }

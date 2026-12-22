@@ -138,7 +138,7 @@ class EmojiStickerPanel(
             text = label
             textSize = 13f
             gravity = Gravity.CENTER
-            setTextColor(if (selected) palette.candidateText else palette.keyText)
+            setTextColor(if (selected) palette.candidateText else palette.functionKeyText)
             background = if (selected) {
                 rounded(palette.candidateBackground, palette.accent)
             } else {

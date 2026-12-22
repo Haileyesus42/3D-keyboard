@@ -4,7 +4,14 @@ import android.Manifest
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.DynamicDrawableSpan
+import android.text.style.ImageSpan
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.media.MediaRecorder
@@ -76,6 +83,7 @@ class FidelInputMethodService : InputMethodService() {
     private var emojiButton: TextView? = null
     private var voiceButton: TextView? = null
     private var body: LinearLayout? = null
+    private var tibebBand: View? = null
     private var panel: EmojiStickerPanel? = null
 
     private var currentMode = Mode.AMHARIC
@@ -131,7 +139,7 @@ class FidelInputMethodService : InputMethodService() {
         super.onCreate()
         LegacyCloudCleanup.purge(this)
         prefs = settings.snapshot()
-        palette = KeyboardTheme.palette(settings.isDark(this))
+        palette = KeyboardTheme.palette(settings.isDark(this), prefs.keyboardStyle)
         keyHeightPx = dp(prefs.keyHeightDp)
         candidateHeightPx = dp(46)
         loadMemory()
@@ -141,7 +149,7 @@ class FidelInputMethodService : InputMethodService() {
     override fun onCreateInputView(): View {
         val started = SystemClock.elapsedRealtime()
         prefs = settings.snapshot()
-        palette = KeyboardTheme.palette(settings.isDark(this))
+        palette = KeyboardTheme.palette(settings.isDark(this), prefs.keyboardStyle)
         keyHeightPx = dp(prefs.keyHeightDp)
         val view = buildRoot()
         rootView = view
@@ -157,7 +165,7 @@ class FidelInputMethodService : InputMethodService() {
         val previous = prefs
         val previousPalette = palette
         prefs = settings.snapshot()
-        palette = KeyboardTheme.palette(settings.isDark(this))
+        palette = KeyboardTheme.palette(settings.isDark(this), prefs.keyboardStyle)
         keyHeightPx = dp(prefs.keyHeightDp)
 
         sensitiveField = isSensitive(info)
@@ -330,6 +338,12 @@ class FidelInputMethodService : InputMethodService() {
         root.addView(candidateBar, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, candidateHeightPx,
         ))
+        if (palette.festive) {
+            tibebBand = View(this).apply { background = TibebBandDrawable(dp(14).toFloat()) }
+            root.addView(tibebBand, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(8),
+            ))
+        }
         root.addView(body, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT,
         ))
@@ -345,9 +359,11 @@ class FidelInputMethodService : InputMethodService() {
         if (panel != null) {
             body.addView(panel.view)
             candidateBar?.visibility = View.GONE
+            tibebBand?.visibility = View.GONE
             return
         }
         candidateBar?.visibility = View.VISIBLE
+        tibebBand?.visibility = View.VISIBLE
         body.addView(
             when (currentMode) {
                 Mode.AMHARIC, Mode.TIGRINYA -> buildQwerty(modernEthiopic = true)
@@ -361,7 +377,7 @@ class FidelInputMethodService : InputMethodService() {
     private fun buildQwerty(modernEthiopic: Boolean): View {
         val keyboard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(palette.keyboardBackground)
+            background = groundDrawable()
             setPadding(dp(2), dp(2), dp(2), dp(3))
         }
 
@@ -423,7 +439,7 @@ class FidelInputMethodService : InputMethodService() {
     private fun buildFidelKeyboard(): View {
         val keyboard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(palette.keyboardBackground)
+            background = groundDrawable()
             setPadding(dp(2), dp(2), dp(2), dp(3))
         }
         val rows = listOf(
@@ -493,7 +509,7 @@ class FidelInputMethodService : InputMethodService() {
     private fun buildSymbols(): View {
         val keyboard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(palette.keyboardBackground)
+            background = groundDrawable()
             setPadding(dp(2), dp(2), dp(2), dp(3))
         }
         val rows = listOf(
@@ -538,33 +554,76 @@ class FidelInputMethodService : InputMethodService() {
         return keyboard
     }
 
-    private fun makeKey(label: String, function: Boolean): TextView = TextView(this).apply {
-        text = label
-        textSize = if (label.length > 1 && function) 15f else 21f
-        typeface = Typeface.create("sans-serif", if (function) Typeface.NORMAL else Typeface.NORMAL)
-        gravity = Gravity.CENTER
-        setTextColor(palette.keyText)
-        isClickable = true
-        isFocusable = true
-        includeFontPadding = false
-        contentDescription = keyDescription(label)
-        background = pressableBackground(
-            if (function) palette.functionKey else palette.key,
-            if (function) palette.functionKeyPressed else palette.keyPressed,
-        )
-        setPadding(0, 0, 0, 0)
-        iconFor(label)?.let { icon ->
-            text = ""
-            setIcon(this, icon, palette.keyText)
+    private fun makeKey(label: String, functionKey: Boolean): TextView {
+        // The space bar always reads as a letter key, so its mode label shows.
+        val function = functionKey && label != " "
+        val raised = palette.style == KeyStyle.RAISED
+        val ink = if (function) palette.functionKeyText else palette.keyText
+        return KeyView(this, if (raised) keyDepthPx() else 0).apply {
+            text = label
+            textSize = if (label.length > 1 && function) 15f else 21f
+            typeface = Typeface.create("sans-serif", Typeface.NORMAL)
+            gravity = Gravity.CENTER
+            setTextColor(ink)
+            isClickable = true
+            isFocusable = true
+            includeFontPadding = false
+            contentDescription = keyDescription(label)
+            background = if (raised) {
+                KeyArt.raisedKey(
+                    face = if (function) palette.functionKey else palette.key,
+                    highlight = if (function) palette.functionKeyHighlight else palette.keyHighlight,
+                    pressedFace = if (function) palette.functionKeyPressed else palette.keyPressed,
+                    edge = if (function) palette.functionKeyEdge else palette.keyEdge,
+                    radiusPx = dp(9).toFloat(),
+                    depthPx = keyDepthPx(),
+                    onePx = dp(1),
+                    // A bright rim outlines keys at night; keep it faint there.
+                    rimAlpha = if (palette.dark) 26 else 90,
+                )
+            } else {
+                pressableBackground(
+                    if (function) palette.functionKey else palette.key,
+                    if (function) palette.functionKeyPressed else palette.keyPressed,
+                )
+            }
+            setPadding(0, 0, 0, 0)
+            iconFor(label)?.let { icon ->
+                text = ""
+                setIcon(this, icon, ink)
+            }
+            if (label == " ") {
+                // The rubric mark: the active mode, in red, on the space bar.
+                val mode = modeLabel()
+                text = if (palette.festive) gennaSpaceLabel(mode) else mode
+                textSize = 13f
+                setTextColor(palette.rubric)
+                contentDescription = if (mode.isEmpty()) "Space" else "Space, $mode"
+            }
         }
-        if (label == " ") {
-            // The rubric mark: the active mode, in red, on the space bar.
-            val mode = modeLabel()
-            text = mode
-            textSize = 13f
-            setTextColor(palette.rubric)
-            contentDescription = if (mode.isEmpty()) "Space" else "Space, $mode"
+    }
+
+    private fun keyDepthPx(): Int = dp(4)
+
+    /** The Genna star before the mode name on the space bar. */
+    private fun gennaSpaceLabel(mode: String): CharSequence {
+        val star = ContextCompat.getDrawable(this, R.drawable.ic_genna_star)?.mutate() ?: return mode
+        val size = dp(16)
+        star.setBounds(0, 0, size, size)
+        val align = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            DynamicDrawableSpan.ALIGN_CENTER
+        } else {
+            DynamicDrawableSpan.ALIGN_BOTTOM
         }
+        return SpannableString("*  $mode").apply {
+            setSpan(ImageSpan(star, align), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+    }
+
+    private fun groundDrawable(): Drawable = if (palette.festive) {
+        WeaveDrawable(palette.keyboardBackground, Color.argb(20, 120, 70, 30), dp(6))
+    } else {
+        ColorDrawable(palette.keyboardBackground)
     }
 
     private fun keyParams(weight: Float): LinearLayout.LayoutParams =
@@ -591,7 +650,7 @@ class FidelInputMethodService : InputMethodService() {
                 text = label
                 textSize = 14f
                 typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-                setTextColor(palette.keyText)
+                setTextColor(palette.functionKeyText)
                 setPadding(dp(12), 0, dp(12), 0)
                 background = pressableBackground(palette.functionKey, palette.functionKeyPressed)
             }
@@ -1240,6 +1299,7 @@ class FidelInputMethodService : InputMethodService() {
                 }
                 android.view.MotionEvent.ACTION_UP -> {
                     if (abs(event.x - downX) > slop || abs(event.y - downY) > slop) {
+                        key.isPressed = false
                         feedback()
                         showOrderPicker(forms)
                         true

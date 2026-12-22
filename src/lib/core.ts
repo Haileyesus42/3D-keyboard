@@ -54,6 +54,8 @@ export type CalendarMonth = {
 
 export type MemoryLanguage = 'am' | 'ti';
 
+export type KeyboardStyle = 'default' | 'raised' | 'genna';
+
 export type KeyboardSettings = {
   theme: 'system' | 'light' | 'dark';
   keyHeightDp: number;
@@ -65,6 +67,7 @@ export type KeyboardSettings = {
   commaToFidel: boolean;
   appLanguage: 'system' | 'am' | 'en';
   onboardingDone: boolean;
+  keyboardStyle: KeyboardStyle;
 };
 
 export type MemoryRecord = {

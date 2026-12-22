@@ -189,6 +189,14 @@ Controls use 12px corners, keys 8px, the tab indicator and the key-height steppe
 - **Setup steps.** A numbered circle per step: rubric ring on the current step, green check when done, and one primary button for the next step.
 - **Keyboard.** White keys on a grey ground, vector icons for shift, backspace, globe, enter, mic and emoji, the first suggestion in medium weight, a hairline before the abc/ፊደል pill, and the active mode in rubric on the space bar.
 
+### Keyboard looks
+The keyboard has three looks, chosen under Settings › Keyboard look. They apply to the keyboard only; the app keeps Manuscript ink.
+- **Plain** (default): the flat keys described above.
+- **Raised**: the same colours on 3D keys. Each key has a soft shadow, a 4dp darker side, a face lit from above and a faint light rim. Pressed, the face and its label drop onto the side. The rim is fainter at night.
+- **Genna**: a seasonal look for Ethiopian Christmas, the same in day and night. Cream keys (#FBF1E2 with a #D4B48C side) and red function keys (#B4231C with a #6E0F0B side and cream labels) sit on a woven linen ground (#F3E6D3). A tibeb band runs between the suggestions and the keys, and a gold eight-pointed star sits before the mode name on the space bar. All of the art is original and drawn in code. A plush, fabric finish would need painted image assets.
+
+**The Seasonal Exception Rule.** Genna is the one place red appears on keys that are not the active mode. It stays inside the Genna look and never reaches the app screens.
+
 ## Do's and Don'ts
 
 ### Do:
