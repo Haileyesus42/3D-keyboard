@@ -63,14 +63,16 @@ Defined in `src/lib/theme.ts`.
 
 - `Screen` caps content at 760 px and uses a 20 px page gutter.
 - `PageHeader` provides a serif display title, optional eyebrow and a readable
-  subtitle.
+  subtitle. Screens that need a more compact top area can use the `compact`
+  variant (used on Home).
 - `Card` is a 1 px outlined surface with no shadow. Screens should avoid
   wrapping cards inside cards.
 - `Button` has primary, secondary, danger and quiet variants, supports icons and
   loading, and uses an explicit neutral disabled state.
 - `IconButton` is the 44 px square action for navigation (back, month change).
 - `Segmented`, `ToggleRow`, `LabeledInput`, `Pill`, `Divider` and
-  `CandidateChip` cover the remaining controls.
+  `CandidateChip` cover the remaining controls. Suggestion chips are borderless:
+  the text is the affordance, with only a soft pressed tint.
 - `EmptyState` is the shared empty/error presentation with an icon, title,
   explanation and optional action.
 

@@ -8,25 +8,14 @@ import { useI18n } from '@/i18n';
 import { CoreEngine } from '@/lib/core';
 import { useAppTheme } from '@/lib/useAppTheme';
 
-function GuideStep({
-  number,
-  title,
-  body,
-}: {
-  number: string;
-  title: string;
-  body: string;
-}) {
+function GuideStep({ number, title }: { number: string; title: string }) {
   const theme = useAppTheme();
   return (
     <View style={styles.step}>
       <View style={[styles.stepNumber, { borderColor: theme.border }]}>
         <Text style={[styles.stepNumberText, { color: theme.accent }]}>{number}</Text>
       </View>
-      <View style={styles.stepText}>
-        <Text style={[styles.stepTitle, { color: theme.text }]}>{title}</Text>
-        <Text style={[styles.stepBody, { color: theme.muted }]}>{body}</Text>
-      </View>
+      <Text style={[styles.stepTitle, { color: theme.text }]}>{title}</Text>
     </View>
   );
 }
@@ -54,10 +43,7 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <PageHeader
-        title={`${t('home.title')}\n${t('home.titleLine2')}`}
-        subtitle={t('home.subtitle')}
-      />
+      <PageHeader title={t('home.title')} subtitle={t('home.subtitle')} compact />
       <Text style={[styles.meta, { color: theme.muted }]}>
         {t('home.offline')} · {t('home.noAds')} · {t('home.noTracking')}
       </Text>
@@ -92,9 +78,9 @@ export default function HomeScreen() {
       {!ready ? (
         <Card>
           <SectionTitle>{t('home.guideTitle')}</SectionTitle>
-          <GuideStep number="1" title={t('home.guide1Title')} body={t('home.guide1Body')} />
-          <GuideStep number="2" title={t('home.guide2Title')} body={t('home.guide2Body')} />
-          <GuideStep number="3" title={t('home.guide3Title')} body={t('home.guide3Body')} />
+          <GuideStep number="1" title={t('home.guide1Title')} />
+          <GuideStep number="2" title={t('home.guide2Title')} />
+          <GuideStep number="3" title={t('home.guide3Title')} />
           <Button
             label={t('home.reviewGuide')}
             kind="quiet"
@@ -105,9 +91,6 @@ export default function HomeScreen() {
 
       <Card>
         <SectionTitle>{t('home.tryTitle')}</SectionTitle>
-        <BodyText muted style={styles.demoBody}>
-          {t('home.tryBody')}
-        </BodyText>
         <KeyboardDemo />
       </Card>
 
@@ -130,25 +113,21 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  meta: { fontSize: 12.5, fontWeight: '600', letterSpacing: 0.3, marginTop: -8, marginBottom: 18 },
+  meta: { fontSize: 12.5, fontWeight: '600', letterSpacing: 0.3, marginTop: -6, marginBottom: 16 },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 7 },
   statusLabel: { fontSize: 15, fontWeight: '600' },
   buttonTop: { marginTop: 10 },
-  step: { flexDirection: 'row', gap: 12, marginBottom: 16 },
+  step: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 },
   stepNumber: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 1,
   },
-  stepNumberText: { fontSize: 13, fontWeight: '800' },
-  stepText: { flex: 1 },
-  stepTitle: { fontSize: 15, fontWeight: '700', marginBottom: 3 },
-  stepBody: { fontSize: 13, lineHeight: 19 },
-  demoBody: { marginBottom: 12, fontSize: 13.5 },
+  stepNumberText: { fontSize: 12, fontWeight: '800' },
+  stepTitle: { fontSize: 14.5, fontWeight: '700', flex: 1 },
   footer: { marginTop: 2 },
   footerRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 9 },
   footerText: { flex: 1, fontSize: 13, lineHeight: 19 },

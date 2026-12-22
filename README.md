@@ -176,8 +176,8 @@ wired to `http://127.0.0.1:8787`; they require the local backend plus
 
 | APK | Bytes | Download size |
 | --- | ---: | ---: |
-| `fidel-arm64-v8a-release.apk` | 15,056,813 | 14.36 MiB / 15.06 MB |
-| `fidel-armeabi-v7a-release.apk` | 14,270,083 | 13.61 MiB / 14.27 MB |
+| `fidel-arm64-v8a-release.apk` | 15,054,485 | 14.36 MiB / 15.06 MB |
+| `fidel-armeabi-v7a-release.apk` | 14,267,755 | 13.61 MiB / 14.27 MB |
 
 SHA-256 checksums are in [artifacts/README.md](artifacts/README.md).
 

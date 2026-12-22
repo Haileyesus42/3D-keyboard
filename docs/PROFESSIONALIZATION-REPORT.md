@@ -18,6 +18,8 @@ scanner, calendar, reminders and accessibility behavior were preserved.
 - Removed roadmap labels, phase-language, developer build instructions, fake
   claims and stale provider-configuration copy.
 - Added a documented design system and refreshed the README screenshots.
+- Compacted the Home header and copy, and made suggestion chips borderless and
+  smaller in both the app preview and the native keyboard.
 - Removed visible "art placeholder" labels from the sticker pack and documented
   the illustrations as original project artwork.
 
@@ -25,14 +27,14 @@ scanner, calendar, reminders and accessibility behavior were preserved.
 
 | Screen | Main changes |
 | --- | --- |
-| Home | Editorial header, status-only-when-needed setup guide, quieter status rows, real "Try the keyboard" preview, privacy footer |
+| Home | Compact single-line header, short subtitle, status-only-when-needed setup guide with titles only, borderless candidate preview, one-line privacy footer |
 | Onboarding | Single setup surface with numbered steps and live status |
 | Ethiopian calendar | Consolidated month/selected-day/converter, English month and weekday labels, English date transliteration, one-line events, no duplicate month-holiday card |
 | Document scanner | Clear capture action, neutral disabled state, compact page previews, shared empty state |
 | Settings | Page subtitle, semantic icons, version copy without phase label |
 | Privacy | Editorial document with per-page Amharic/English switch and no card wrappers |
 | Personal memory | Form and one list surface, language pills, list heading, icon actions |
-| Native keyboard | Light/dark palettes aligned with the app tokens |
+| Native keyboard | Light/dark palettes aligned with the app tokens; 16 sp borderless candidate chips with press-only tint |
 
 ## 3. Generic patterns removed
 
@@ -54,6 +56,7 @@ scanner, calendar, reminders and accessibility behavior were preserved.
   `Divider`, `CandidateChip` and `EmptyState`.
 - `Button` now supports icons, loading, explicit accessibility labels, a
   neutral disabled state and 48 px minimum height.
+- `CandidateChip` is borderless, uses a soft pressed tint and 16 sp text.
 - `LabeledInput` now has label/focus treatment; `ToggleRow` announces controls;
   `IconButton` is a 44 px action.
 - Tab navigation uses one consistent Ionicons family and active/outline pairs.
@@ -61,6 +64,8 @@ scanner, calendar, reminders and accessibility behavior were preserved.
 ## 5. Content improved
 
 - Removed all user-facing phase/roadmap language.
+- Removed the Home demo explanation and candidate-preview hint; the preview is
+  quiet until the user types.
 - Corrected the false "no internet needed" onboarding claim.
 - Replaced "built for cheap phones" with "fast on everyday phones".
 - Replaced the internal "Kotlin engine" demo explanation.
@@ -122,8 +127,8 @@ scanner, calendar, reminders and accessibility behavior were preserved.
 | `npx expo lint` | Pass, no warnings |
 | `npx expo-doctor` | 20/20 checks pass |
 | `./gradlew :fidel-engine:test` | Pass, 15 test methods |
-| Release build, `armeabi-v7a` | Success, 14,270,083 bytes |
-| Release build, `arm64-v8a` | Success, 15,056,813 bytes |
+| Release build, `armeabi-v7a` | Success, 14,267,755 bytes |
+| Release build, `arm64-v8a` | Success, 15,054,485 bytes |
 | Install and launch on SM-J610F (Android 10) | Pass |
 | Light/dark visual review | Home, Calendar, Settings, keyboard, emoji and sticker panels reviewed; other screens reviewed in light |
 | Home status/setup conditional | Verified selected and unselected states |

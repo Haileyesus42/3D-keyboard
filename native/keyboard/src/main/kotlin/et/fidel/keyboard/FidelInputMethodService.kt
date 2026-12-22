@@ -781,12 +781,12 @@ class FidelInputMethodService : InputMethodService() {
         items.forEach { candidate ->
             val chip = TextView(this).apply {
                 text = candidate
-                textSize = 19f
+                textSize = 16f
                 gravity = Gravity.CENTER
                 setTextColor(palette.candidateText)
                 includeFontPadding = false
-                setPadding(dp(12), dp(3), dp(12), dp(3))
-                background = rounded(palette.candidateBackground, palette.accent, strokeWidthDp = 1)
+                setPadding(dp(8), dp(3), dp(8), dp(3))
+                background = pressableBackground(palette.candidateBackground, palette.keyPressed)
                 contentDescription = "Candidate $candidate"
                 setOnClickListener {
                     feedback()
@@ -794,8 +794,8 @@ class FidelInputMethodService : InputMethodService() {
                 }
             }
             row.addView(chip, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, dp(36),
-            ).apply { setMargins(dp(3), 0, dp(3), 0) })
+                LinearLayout.LayoutParams.WRAP_CONTENT, dp(34),
+            ).apply { setMargins(dp(2), 0, dp(2), 0) })
         }
     }
 

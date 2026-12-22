@@ -61,45 +61,44 @@ export function KeyboardDemo() {
         ]}
         accessibilityLabel={t('home.tryTitle')}
       />
-      <View style={styles.resultHeader}>
-        <Text style={[styles.label, { color: theme.muted }]}>{t('demo.candidates')}</Text>
-        {candidates.length > 0 ? (
-          <Text style={[styles.count, { color: theme.muted }]}>{candidates.length}</Text>
-        ) : null}
-      </View>
-      {failed ? (
-        <Text style={[styles.message, { color: theme.danger }]}>{t('demo.error')}</Text>
-      ) : candidates.length === 0 ? (
-        <Text style={[styles.message, { color: theme.muted }]}>
-          {text.trim() ? t('demo.emptyAfter') : t('demo.empty')}
-        </Text>
-      ) : (
+      {text.trim() ? (
         <>
-          <View style={styles.candidates}>
-            {candidates.map((candidate) => (
-              <CandidateChip
-                key={candidate}
-                label={candidate}
-                onPress={() => setText(candidate)}
-              />
-            ))}
+          <View style={styles.resultHeader}>
+            <Text style={[styles.label, { color: theme.muted }]}>{t('demo.candidates')}</Text>
+            {candidates.length > 0 ? (
+              <Text style={[styles.count, { color: theme.muted }]}>{candidates.length}</Text>
+            ) : null}
           </View>
-          <Text style={[styles.hint, { color: theme.muted }]}>{t('demo.hint')}</Text>
+          {failed ? (
+            <Text style={[styles.message, { color: theme.danger }]}>{t('demo.error')}</Text>
+          ) : candidates.length === 0 ? (
+            <Text style={[styles.message, { color: theme.muted }]}>{t('demo.emptyAfter')}</Text>
+          ) : (
+            <View style={styles.candidates}>
+              {candidates.map((candidate) => (
+                <CandidateChip
+                  key={candidate}
+                  label={candidate}
+                  onPress={() => setText(candidate)}
+                />
+              ))}
+            </View>
+          )}
         </>
-      )}
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   input: {
-    minHeight: 56,
+    minHeight: 52,
     borderWidth: 1,
-    borderRadius: 15,
+    borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 19,
-    marginBottom: 14,
+    paddingVertical: 10,
+    fontSize: 17,
+    marginBottom: 10,
   },
   resultHeader: {
     flexDirection: 'row',
@@ -111,5 +110,4 @@ const styles = StyleSheet.create({
   count: { fontSize: 12, fontWeight: '700' },
   message: { fontSize: 14, lineHeight: 21 },
   candidates: { flexDirection: 'row', flexWrap: 'wrap' },
-  hint: { fontSize: 12.5, marginTop: 2 },
 });

@@ -52,20 +52,28 @@ export function PageHeader({
   eyebrow,
   title,
   subtitle,
+  compact = false,
 }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
+  compact?: boolean;
 }) {
   const theme = useAppTheme();
   return (
-    <View style={styles.pageHeader}>
+    <View style={[styles.pageHeader, compact && styles.pageHeaderCompact]}>
       {eyebrow ? (
         <Text style={[styles.eyebrow, { color: theme.accent }]}>{eyebrow.toUpperCase()}</Text>
       ) : null}
-      <Text style={[styles.pageTitle, { color: theme.text }]}>{title}</Text>
+      <Text style={[styles.pageTitle, compact && styles.pageTitleCompact, { color: theme.text }]}>
+        {title}
+      </Text>
       {subtitle ? (
-        <Text style={[styles.pageSubtitle, { color: theme.muted }]}>{subtitle}</Text>
+        <Text
+          style={[styles.pageSubtitle, compact && styles.pageSubtitleCompact, { color: theme.muted }]}
+        >
+          {subtitle}
+        </Text>
       ) : null}
     </View>
   );
@@ -386,10 +394,7 @@ export function CandidateChip({ label, onPress }: { label: string; onPress: () =
       onPress={onPress}
       style={({ pressed }) => [
         styles.candidate,
-        {
-          backgroundColor: pressed ? theme.accentSoft : theme.card,
-          borderColor: theme.border,
-        },
+        { backgroundColor: pressed ? theme.accentSoft : theme.card },
       ]}
     >
       <Text style={[styles.candidateText, { color: theme.text }]}>{label}</Text>
@@ -434,6 +439,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxxl,
   },
   pageHeader: { marginBottom: spacing.xl },
+  pageHeaderCompact: { marginBottom: spacing.lg },
   eyebrow: {
     fontSize: 11,
     fontWeight: '800',
@@ -447,7 +453,9 @@ const styles = StyleSheet.create({
     lineHeight: 39,
     letterSpacing: -0.4,
   },
+  pageTitleCompact: { fontSize: 28, lineHeight: 33 },
   pageSubtitle: { fontSize: 15.5, lineHeight: 24, marginTop: spacing.sm },
+  pageSubtitleCompact: { fontSize: 14.5, lineHeight: 21, marginTop: spacing.xs },
   card: {
     borderWidth: 1,
     borderRadius: radii.lg,
@@ -455,7 +463,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   sectionTitle: {
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
     marginBottom: spacing.sm,
     letterSpacing: -0.1,
@@ -532,14 +540,13 @@ const styles = StyleSheet.create({
   pillLabel: { fontSize: 11.5, fontWeight: '700' },
   divider: { height: StyleSheet.hairlineWidth, marginVertical: spacing.md },
   candidate: {
-    borderWidth: 1,
     borderRadius: radii.sm,
-    paddingHorizontal: 13,
-    paddingVertical: 9,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
     marginRight: spacing.xs,
     marginBottom: spacing.xs,
   },
-  candidateText: { fontSize: 19, fontWeight: '600' },
+  candidateText: { fontSize: 16, fontWeight: '600' },
   emptyState: { alignItems: 'center', paddingVertical: spacing.lg, paddingHorizontal: spacing.md },
   emptyIcon: {
     width: 52,
