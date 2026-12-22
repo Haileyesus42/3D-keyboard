@@ -1,5 +1,9 @@
 # Phase 0 and Phase 1 plan
 
+> Historical note: this plan describes the Phase 0/1 build before later scope
+> changes. Phase 2 now includes cloud voice, and games, translation and offline
+> speech were removed. See the current phase reports for the active scope.
+
 This is the plan used for the Phase 0/1 build. It records the files, libraries
 and size trade-offs before implementation and is updated with the measured
 result.

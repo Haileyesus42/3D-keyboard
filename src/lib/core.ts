@@ -52,15 +52,13 @@ export type CalendarMonth = {
   days: CalendarDay[];
 };
 
-export type GameScores = {
-  fidelBest: number;
-  speedBest: number;
-  wordsBest: number;
-  dailyBest: number;
-  dailyDate: string;
-};
-
 export type MemoryLanguage = 'am' | 'ti';
+
+export type CloudVoiceSettings = {
+  baseUrl: string;
+  speechModel: string;
+  hasApiKey: boolean;
+};
 
 export type KeyboardSettings = {
   theme: 'system' | 'light' | 'dark';
@@ -161,8 +159,13 @@ type NativeCoreEngine = {
   ): Promise<boolean>;
   cancelReminder(eventId: string): Promise<boolean>;
   areNotificationsEnabled(): boolean;
-  getGameScores(): GameScores;
-  recordGameScore(kind: 'fidel' | 'speed' | 'words' | 'daily', value: number, date: string | null): GameScores;
+  getCloudVoiceSettings(): CloudVoiceSettings;
+  saveCloudVoiceSettings(
+    baseUrl: string,
+    speechModel: string,
+    apiKey: string | null,
+  ): Promise<CloudVoiceSettings>;
+  clearCloudVoiceApiKey(): Promise<CloudVoiceSettings>;
   nextOccurrence(
     year: number,
     month: number,

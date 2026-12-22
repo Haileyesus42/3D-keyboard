@@ -1,10 +1,16 @@
 package et.fidel.keyboard
 
+import android.Manifest
 import android.app.AlertDialog
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
+import android.media.MediaRecorder
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.text.InputType
 import android.util.Log
@@ -15,11 +21,14 @@ import android.view.SoundEffectConstants
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.inputmethodservice.InputMethodService
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import et.fidel.engine.PersonalEntry
 import et.fidel.engine.EthiopianDate
@@ -28,6 +37,7 @@ import et.fidel.engine.EthiopianDateFormat
 import et.fidel.engine.EthiopianDateFormatter
 import et.fidel.engine.Transliterator
 import et.fidel.engine.Lexicon
+import java.io.File
 import java.util.concurrent.Executors
 import kotlin.math.abs
 import kotlin.math.max
@@ -45,6 +55,7 @@ class FidelInputMethodService : InputMethodService() {
 
     private val settings by lazy { KeyboardSettings(this) }
     private val store by lazy { EncryptedStore.getInstance(this) }
+    private val cloudSettings by lazy { CloudSettings(this) }
     private val engine by lazy { Transliterator.default() }
     private val tigrinyaEngine by lazy {
         Transliterator(
@@ -64,6 +75,7 @@ class FidelInputMethodService : InputMethodService() {
     private var candidateRow: LinearLayout? = null
     private var rawButton: TextView? = null
     private var emojiButton: TextView? = null
+    private var voiceButton: TextView? = null
     private var body: LinearLayout? = null
     private var panel: EmojiStickerPanel? = null
 
@@ -80,6 +92,15 @@ class FidelInputMethodService : InputMethodService() {
     @Volatile
     private var memory: List<PersonalEntry> = emptyList()
     private val memoryExecutor = Executors.newSingleThreadExecutor()
+    private val voiceExecutor = Executors.newSingleThreadExecutor()
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var mediaRecorder: MediaRecorder? = null
+    private var voiceFile: File? = null
+    private var voiceRecording = false
+    private var voiceBusy = false
+    private var awaitingVoicePermission = false
+    private var voiceLanguage: String? = null
+    private var voiceAutoStop: Runnable? = null
     private var editorInfo: EditorInfo? = null
 
     private val isRaw: Boolean get() = sensitiveField || userRaw
@@ -168,6 +189,7 @@ class FidelInputMethodService : InputMethodService() {
 
     override fun onFinishInput() {
         super.onFinishInput()
+        cancelVoiceRecording()
         latinBuffer = ""
         compositionPrevious = null
         candidates = emptyList()
@@ -176,8 +198,18 @@ class FidelInputMethodService : InputMethodService() {
         editorInfo = null
     }
 
+    override fun onWindowHidden() {
+        cancelVoiceRecording()
+        super.onWindowHidden()
+    }
+
     override fun onDestroy() {
+        cancelVoiceRecording()
+        awaitingVoicePermission = false
+        VoicePermissionBridge.clear()
         memoryExecutor.shutdownNow()
+        voiceExecutor.shutdownNow()
+        mainHandler.removeCallbacksAndMessages(null)
         super.onDestroy()
     }
 
@@ -258,6 +290,9 @@ class FidelInputMethodService : InputMethodService() {
                 updateCandidates()
             }
         }
+        voiceButton = makeActionButton("🎤", "Cloud voice typing") {
+            onVoiceButton()
+        }
         emojiButton = makeActionButton("😊", "Emoji and stickers") {
             if (panel == null) {
                 panel = EmojiStickerPanel(
@@ -274,6 +309,7 @@ class FidelInputMethodService : InputMethodService() {
             }
         }
         candidateBar.addView(rawButton, LinearLayout.LayoutParams(dp(46), candidateHeightPx))
+        candidateBar.addView(voiceButton, LinearLayout.LayoutParams(dp(46), candidateHeightPx))
         candidateBar.addView(emojiButton, LinearLayout.LayoutParams(dp(46), candidateHeightPx))
         this.candidateBar = candidateBar
 
@@ -535,10 +571,204 @@ class FidelInputMethodService : InputMethodService() {
         raw.contentDescription = if (isRaw) "Switch back to Fidel" else "Raw Latin mode"
     }
 
+    private fun onVoiceButton() {
+        if (voiceBusy) {
+            Toast.makeText(this, "Still transcribing…", Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (voiceRecording) {
+            stopVoiceRecording()
+            return
+        }
+        if (sensitiveField) return
+        if (!cloudSettings.isConfigured()) {
+            Toast.makeText(
+                this,
+                "Set up Cloud Voice with your API key in Fidel settings first.",
+                Toast.LENGTH_LONG,
+            ).show()
+            return
+        }
+        if (
+            ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            awaitingVoicePermission = true
+            VoicePermissionBridge.onGranted = {
+                if (awaitingVoicePermission) {
+                    awaitingVoicePermission = false
+                    Toast.makeText(
+                        this,
+                        "Microphone ready. Tap the mic again to record.",
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+            }
+            VoicePermissionBridge.onDenied = {
+                awaitingVoicePermission = false
+                Toast.makeText(this, "Microphone permission is needed for voice typing.", Toast.LENGTH_LONG)
+                    .show()
+            }
+            startActivity(
+                Intent(this, VoicePermissionActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+            return
+        }
+        showVoiceConsent()
+    }
+
+    private fun showVoiceConsent() {
+        if (!cloudSettings.isConfigured() || sensitiveField) return
+        val host = cloudSettings.host()
+        showImeDialog(
+            AlertDialog.Builder(this)
+                .setTitle("Upload audio to $host?")
+                .setMessage(
+                    "This short recording will be sent to the cloud provider you configured for " +
+                        "transcription. It is deleted from this phone after the request.",
+                )
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Record") { _, _ -> startVoiceRecording() },
+        )
+    }
+
+    private fun startVoiceRecording() {
+        if (voiceRecording || voiceBusy || sensitiveField) return
+        if (!cloudSettings.isConfigured()) return
+        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = true)
+
+        val file = File(cacheDir, "fidel-voice-${System.currentTimeMillis()}.m4a")
+        val recorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            MediaRecorder(this)
+        } else {
+            MediaRecorder()
+        }
+        try {
+            recorder.setAudioSource(MediaRecorder.AudioSource.MIC)
+            recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+            recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+            recorder.setAudioSamplingRate(16_000)
+            recorder.setAudioEncodingBitRate(64_000)
+            recorder.setOutputFile(file.absolutePath)
+            recorder.prepare()
+            recorder.start()
+        } catch (error: Exception) {
+            Log.w(TAG, "voice recorder start failed", error)
+            runCatching { recorder.release() }
+            file.delete()
+            Toast.makeText(this, "Could not start the microphone.", Toast.LENGTH_LONG).show()
+            updateVoiceButton()
+            return
+        }
+
+        mediaRecorder = recorder
+        voiceFile = file
+        voiceLanguage = voiceLanguageCode()
+        voiceRecording = true
+        Toast.makeText(this, "Listening… tap the mic again to stop.", Toast.LENGTH_SHORT).show()
+        updateVoiceButton()
+
+        val autoStop = Runnable { if (voiceRecording) stopVoiceRecording() }
+        voiceAutoStop = autoStop
+        mainHandler.postDelayed(autoStop, 60_000)
+    }
+
+    private fun stopVoiceRecording() {
+        if (!voiceRecording) return
+        voiceRecording = false
+        voiceAutoStop?.let { mainHandler.removeCallbacks(it) }
+        voiceAutoStop = null
+
+        val recorder = mediaRecorder
+        mediaRecorder = null
+        runCatching { recorder?.stop() }
+        runCatching { recorder?.release() }
+
+        val file = voiceFile
+        voiceFile = null
+        if (file == null || !file.exists() || file.length() < 100L) {
+            file?.delete()
+            Toast.makeText(this, "Recording was too short.", Toast.LENGTH_SHORT).show()
+            voiceBusy = false
+            updateVoiceButton()
+            return
+        }
+
+        voiceBusy = true
+        updateVoiceButton()
+        Toast.makeText(this, "Transcribing…", Toast.LENGTH_SHORT).show()
+        val language = voiceLanguage
+        voiceExecutor.execute {
+            try {
+                val text = CloudVoiceClient.transcribe(this, file, cloudSettings, language)
+                mainHandler.post {
+                    voiceBusy = false
+                    if (text.isNotBlank()) {
+                        currentInputConnection?.commitText(text.trim() + " ", 1)
+                    }
+                    updateCandidates()
+                    updateVoiceButton()
+                }
+            } catch (error: Exception) {
+                Log.w(TAG, "cloud voice failed", error)
+                val message = error.message?.take(180) ?: "Cloud voice failed"
+                mainHandler.post {
+                    voiceBusy = false
+                    Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+                    updateCandidates()
+                    updateVoiceButton()
+                }
+            } finally {
+                file.delete()
+            }
+        }
+    }
+
+    private fun cancelVoiceRecording() {
+        voiceAutoStop?.let { mainHandler.removeCallbacks(it) }
+        voiceAutoStop = null
+        val recorder = mediaRecorder
+        mediaRecorder = null
+        if (voiceRecording) {
+            runCatching { recorder?.stop() }
+        }
+        runCatching { recorder?.release() }
+        voiceRecording = false
+        voiceFile?.delete()
+        voiceFile = null
+        updateVoiceButton()
+    }
+
+    private fun voiceLanguageCode(): String? = when (currentMode) {
+        Mode.AMHARIC, Mode.FIDEL -> "am"
+        Mode.TIGRINYA -> "ti"
+        Mode.OROMO -> "om"
+        Mode.ENGLISH -> "en"
+        Mode.SYMBOLS -> null
+    }
+
+    private fun updateVoiceButton() {
+        val button = voiceButton ?: return
+        button.visibility = if (sensitiveField) View.GONE else View.VISIBLE
+        button.text = when {
+            voiceBusy -> "…"
+            voiceRecording -> "⏹"
+            else -> "🎤"
+        }
+        button.contentDescription = when {
+            voiceBusy -> "Transcribing"
+            voiceRecording -> "Stop recording"
+            else -> "Cloud voice typing"
+        }
+        button.isEnabled = !voiceBusy
+    }
+
     private fun renderCandidates(items: List<String>) {
         val row = candidateRow ?: return
         row.removeAllViews()
         updateRawButton()
+        updateVoiceButton()
         if (items.isEmpty()) {
             row.addView(TextView(this).apply {
                 text = candidateHint()
@@ -900,12 +1130,28 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun showOrderPicker(forms: List<String>) {
-        AlertDialog.Builder(this)
-            .setTitle("${forms[0]} — 7 orders + wa")
-            .setItems(forms.map { it as CharSequence }.toTypedArray()) { _, which ->
-                commitDirect(forms[which])
-            }
-            .show()
+        showImeDialog(
+            AlertDialog.Builder(this)
+                .setTitle("${forms[0]} — 7 orders + wa")
+                .setItems(forms.map { it as CharSequence }.toTypedArray()) { _, which ->
+                    commitDirect(forms[which])
+                },
+        )
+    }
+
+    /**
+     * InputMethodService is not an Activity. Its AlertDialogs need the IME
+     * window token and the dedicated input-method dialog type or the window
+     * manager rejects them with BadTokenException.
+     */
+    private fun showImeDialog(builder: AlertDialog.Builder) {
+        val dialog = builder.create()
+        dialog.window?.setType(WindowManager.LayoutParams.TYPE_INPUT_METHOD)
+        val token = this.window?.window?.attributes?.token
+        if (token != null) {
+            dialog.window?.attributes?.token = token
+        }
+        dialog.show()
     }
 
     private fun attachSwipeGesture(key: TextView, forms: List<String>) {

@@ -11,6 +11,7 @@ import {
   Segmented,
   ToggleRow,
 } from '@/components/ui';
+import { CloudVoiceSettings } from '@/components/CloudVoiceSettings';
 import { useI18n } from '@/i18n';
 import { CoreEngine } from '@/lib/core';
 import { useSettings } from '@/lib/settings';
@@ -132,6 +133,8 @@ export default function SettingsScreen() {
         />
       </Card>
 
+      <CloudVoiceSettings />
+
       <Card>
         <SectionTitle>{t('settings.data')}</SectionTitle>
         <Button
@@ -164,7 +167,7 @@ export default function SettingsScreen() {
         <SectionTitle>{t('settings.about')}</SectionTitle>
         <BodyText muted>{t('settings.aboutBody')}</BodyText>
         <Text style={[styles.version, { color: theme.muted }]}>
-          {t('settings.version')} 1.1.0 · Phase 2
+          {t('settings.version')} 1.2.0 · Phase 2
         </Text>
       </Card>
     </Screen>

@@ -93,14 +93,14 @@ launch after installation.
 
 | Artifact | ABI | Bytes | Size |
 | --- | --- | ---: | ---: |
-| `artifacts/fidel-arm64-v8a-release.apk` | arm64-v8a | 12,324,647 | 11.75 MiB / 12.32 MB |
-| `artifacts/fidel-armeabi-v7a-release.apk` | armeabi-v7a | 11,537,917 | 11.00 MiB / 11.54 MB |
+| `artifacts/fidel-arm64-v8a-release.apk` | arm64-v8a | 12,298,803 | 11.73 MiB / 12.30 MB |
+| `artifacts/fidel-armeabi-v7a-release.apk` | armeabi-v7a | 11,512,073 | 10.98 MiB / 11.51 MB |
 
 SHA-256:
 
 ```text
-324ebab55c004c688064e893a131dbf81c47baab9a95098db8229ad937046ec4  fidel-arm64-v8a-release.apk
-d694f136f0f62564b1c308a090b20e4478aa3e151c9ecea6f691a61a576bb717  fidel-armeabi-v7a-release.apk
+b80e9f38b674bbbb87c9575f52d4bc59c3c0d640c1ca51d75defb9dc496a2901  fidel-arm64-v8a-release.apk
+463a3fb8a5ea686170aa0f039b204d1492c41418d0af333d93c7292e309f3498  fidel-armeabi-v7a-release.apk
 ```
 
 The per-ABI download is below 12 MiB. The core 12 MB target is therefore met in
@@ -203,11 +203,14 @@ implemented as Amharic/English keyword chips (`ፍቅር`, `ሳቅ`, `ምግብ`
   and no network permission use. The INTERNET permission is reserved for later
   optional pack downloads.
 
-## Not started
+## Not started at Phase 1
 
 Per the instruction to work in phases, Phase 2 (voice typing, Afaan Oromo,
 Tigrinya, games) and Phase 3 (OCR scanner, translation, additional languages)
-were not started. The Games tab is a clear Phase 2 placeholder.
+were not started at that time. Later scope decisions removed games, translation
+and offline speech, and moved voice and OCR to user-configured cloud providers.
+See the [Phase 2 report](PHASE-2-REPORT.md) and [Phase 3 plan](PHASE-3-PLAN.md)
+for the current state.
 
 ## Next steps
 

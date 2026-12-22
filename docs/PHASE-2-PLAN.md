@@ -1,65 +1,47 @@
-# Phase 2 plan
+# Phase 2 plan (revised)
 
-## Scope
+## Final scope
 
-1. **Afaan Oromo and Tigrinya typing** in the keyboard.
-2. **Typing games**: Fidel learning (with kids mode), speed typing, word puzzles,
-   a daily challenge, and local high scores.
-3. **Voice dictation**: mic button, offline speech packs, Amharic/Tigrinya Fidel
-   or Latin output, punctuation, personal-memory boosts and a ≤15% Amharic WER.
+1. **Tigrinya and Afaan Oromo typing** in the keyboard.
+2. **Cloud voice typing** using the user's own OpenAI-compatible transcription
+   endpoint and API key.
 
-## Dependency decision — voice is blocked
+Removed from scope by product decision:
 
-The voice requirement needs a downloadable, redistributable **Whisper-class
-Amharic model**, plus a labelled Amharic audio test set and a runtime (ONNX
-Runtime Mobile, whisper.cpp, etc.). As of this phase:
+- The Fidel/speed/word/daily games, their tab, data and high scores.
+- Offline, on-device voice models. No WER target is claimed.
 
-- No usable model is present in the repository.
-- The publicly available ONNX exports checked during planning are 286 MB–1.2 GB
-  before any runtime is added; that exceeds the 40–150 MB speech-pack budget.
-- Adding a 20 MB+ ONNX runtime to the core APK would also break the ≤12 MB core
-  download target.
-- The available test phone is 32-bit armv7; a Whisper-class model on that class
-  of hardware would not meet the 300 ms word latency target.
-- No labelled Amharic audio evaluation set has been supplied, so a ≤15% WER
-  claim cannot be honestly verified.
+## Cloud voice design
 
-The rest of Phase 2 is useful without dictation, but it is **not** equivalent
-to completing the voice feature. This phase does not ship a microphone button
-pretending to be an offline Whisper pack. The talk-back into Phase 2 is:
-choose a model pack/licence and a WER test set, then add the runtime.
+- The user configures a base URL, speech model and API key in Settings.
+- The key is encrypted through `EncryptedStore` (AES-256-GCM, Android Keystore).
+- `RECORD_AUDIO` is requested the first time the microphone is tapped.
+- Every recording is prefaced by an in-keyboard confirmation showing the
+  provider host; audio is uploaded only after the user chooses **Record**.
+- The keyboard records a short AAC/M4A clip, posts it as
+  `multipart/form-data` to `<base>/audio/transcriptions`, and inserts the
+  returned text.
+- Recordings are deleted after transcription. There is no app server, no
+  bundled model, no speech pack and no background upload.
+- No app-owned API key is embedded. Provider billing and retention terms apply.
 
-## Library additions
+## Keyboard changes
 
-| Dependency | Purpose | Cost |
-| --- | --- | --- |
-| none for language engine | Tigrinya/Oromo dictionaries are TSV resources | small, generated |
-| none for games | React Native components + existing native score prefs | small |
-| native score prefs | local high scores | SharedPreferences only |
+- Microphone action in the candidate bar.
+- Recording, transcribing and stop/start states.
+- No voice in password, email or no-personalised-learning fields.
+- Language hint (`am`, `ti`, `om`, `en`) sent with the request when known.
 
-No new third-party library is added in this phase.
+## Acceptance for this phase
 
-## Files
+- Globe key reaches Amharic, Tigrinya, Fidel, Afaan Oromo and English.
+- Cloud voice settings save an endpoint/model/key; the key is not returned to
+  JavaScript.
+- With a provider configured, the mic asks for permission once and shows the
+  per-recording upload confirmation.
+- With no key, the mic shows a setup message and does not record.
+- Release builds remain within the existing size/privacy constraints, except
+  for the intentionally added cloud network and microphone permission.
 
-```text
-native/engine/src/main/resources/lexicon-ti.tsv
-native/engine/src/main/resources/lexicon-om.tsv
-native/engine/src/test/kotlin/.../TigrinyaTransliteratorTest.kt
-native/engine/src/test/kotlin/.../OromoTransliterationTest.kt
-native/keyboard/.../GameScoreStore.kt
-src/data/games.ts
-src/components/games/*.tsx
-app/(tabs)/games.tsx
-docs/PHASE-2-REPORT.md
-```
-
-## Acceptance for this phase slice
-
-- Tigrinya Latin input produces the expected Fidel for required test phrases;
-  the globe key reaches Tigrinya and Afaan Oromo.
-- Afaan Oromo Qubee is a direct QWERTY layout with word suggestions.
-- All four game modes are playable, reuse the engine for checking, and persist
-  local high scores.
-- Release builds still meet size/privacy budgets.
-
-Voice acceptance remains pending and will be reported separately.
+Live transcription quality cannot be evaluated in the repository because no
+provider API key is supplied.

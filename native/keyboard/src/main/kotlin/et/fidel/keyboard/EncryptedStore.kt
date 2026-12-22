@@ -226,6 +226,38 @@ class EncryptedStore private constructor(context: Context) {
         helper.writableDatabase.delete(TABLE_EVENTS, null, null)
     }
 
+    /** Encrypted key/value storage for provider credentials. */
+    @Synchronized
+    fun putSecret(name: String, value: String) {
+        val values = ContentValues().apply {
+            put("name", name)
+            put(COL_CIPHERTEXT, SecretBox.encrypt(value, key))
+            put(COL_UPDATED_AT, System.currentTimeMillis())
+        }
+        helper.writableDatabase.insertWithOnConflict(
+            TABLE_SECRETS, null, values, SQLiteDatabase.CONFLICT_REPLACE,
+        )
+    }
+
+    @Synchronized
+    fun getSecret(name: String): String? {
+        helper.readableDatabase.query(
+            TABLE_SECRETS,
+            arrayOf(COL_CIPHERTEXT),
+            "name = ?",
+            arrayOf(name),
+            null, null, null, "1",
+        ).use { cursor ->
+            if (!cursor.moveToFirst()) return null
+            return runCatching { SecretBox.decrypt(cursor.getString(0), key) }.getOrNull()
+        }
+    }
+
+    @Synchronized
+    fun deleteSecret(name: String) {
+        helper.writableDatabase.delete(TABLE_SECRETS, "name = ?", arrayOf(name))
+    }
+
     private fun loadOrCreateKey(): SecretKey {
         val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
         (keyStore.getEntry(KEY_ALIAS, null) as? KeyStore.SecretKeyEntry)?.secretKey?.let { return it }
@@ -259,19 +291,33 @@ class EncryptedStore private constructor(context: Context) {
                     "$COL_CIPHERTEXT TEXT NOT NULL, " +
                     "$COL_UPDATED_AT INTEGER NOT NULL)",
             )
+            db.execSQL(
+                "CREATE TABLE $TABLE_SECRETS (" +
+                    "name TEXT PRIMARY KEY, " +
+                    "$COL_CIPHERTEXT TEXT NOT NULL, " +
+                    "$COL_UPDATED_AT INTEGER NOT NULL)",
+            )
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-            // Version 1 is the initial schema. Future migrations should be
-            // additive; never drop the user's encrypted memory silently.
+            // Additive migrations only; never drop encrypted user data.
+            if (oldVersion < 2) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS $TABLE_SECRETS (" +
+                        "name TEXT PRIMARY KEY, " +
+                        "$COL_CIPHERTEXT TEXT NOT NULL, " +
+                        "$COL_UPDATED_AT INTEGER NOT NULL)",
+                )
+            }
         }
     }
 
     companion object {
         private const val DATABASE_NAME = "fidel_private.db"
-        private const val DATABASE_VERSION = 1
+        private const val DATABASE_VERSION = 2
         private const val TABLE_MEMORY = "memory"
         private const val TABLE_EVENTS = "events"
+        private const val TABLE_SECRETS = "secrets"
         private const val COL_ID = "id"
         private const val COL_CIPHERTEXT = "ciphertext"
         private const val COL_UPDATED_AT = "updated_at"

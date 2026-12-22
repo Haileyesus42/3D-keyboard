@@ -19,8 +19,8 @@ import et.fidel.engine.Holiday
 import et.fidel.engine.HolidayCalendar
 import et.fidel.engine.Lexicon
 import et.fidel.engine.Transliterator
+import et.fidel.keyboard.CloudSettings
 import et.fidel.keyboard.EncryptedStore
-import et.fidel.keyboard.GameScoreStore
 import et.fidel.keyboard.EventRecord
 import et.fidel.keyboard.KeyboardPrefs
 import et.fidel.keyboard.KeyboardSettings
@@ -47,8 +47,8 @@ class CoreEngineModule : Module() {
     private val keyboardSettings: KeyboardSettings
         get() = KeyboardSettings(context)
 
-    private val gameScores: GameScoreStore
-        get() = GameScoreStore(context)
+    private val cloudSettings: CloudSettings
+        get() = CloudSettings(context)
 
     override fun definition() = ModuleDefinition {
         Name("CoreEngine")
@@ -197,6 +197,20 @@ class CoreEngineModule : Module() {
             )
         }
 
+        // ---- Cloud voice configuration ---------------------------------
+        Function("getCloudVoiceSettings") { cloudVoiceMap(cloudSettings.snapshot()) }
+
+        AsyncFunction("saveCloudVoiceSettings") {
+                baseUrl: String, speechModel: String, apiKey: String?,
+            ->
+            cloudVoiceMap(cloudSettings.save(baseUrl, speechModel, apiKey))
+        }
+
+        AsyncFunction("clearCloudVoiceApiKey") {
+            cloudSettings.clearApiKey()
+            cloudVoiceMap(cloudSettings.snapshot())
+        }
+
         // ---- Personal memory -------------------------------------------
         AsyncFunction("listMemory") {
             store.allMemory(limit = 100_000).map { memoryMap(it) }
@@ -255,13 +269,6 @@ class CoreEngineModule : Module() {
                 putExtra(Intent.EXTRA_TITLE, "fidel-memory-backup.json")
             }
             activity.startActivityForResult(intent, REQUEST_EXPORT_MEMORY)
-        }
-
-        // ---- Typing game scores ----------------------------------------
-        Function("getGameScores") { gameScoreMap(gameScores.snapshot()) }
-
-        Function("recordGameScore") { kind: String, value: Int, date: String? ->
-            gameScoreMap(gameScores.record(kind, value, date))
         }
 
         // ---- Local reminders --------------------------------------------
@@ -412,12 +419,10 @@ class CoreEngineModule : Module() {
         "note" to holiday.note,
     )
 
-    private fun gameScoreMap(scores: et.fidel.keyboard.GameScores): Map<String, Any?> = mapOf(
-        "fidelBest" to scores.fidelBest,
-        "speedBest" to scores.speedBest,
-        "wordsBest" to scores.wordsBest,
-        "dailyBest" to scores.dailyBest,
-        "dailyDate" to scores.dailyDate,
+    private fun cloudVoiceMap(config: et.fidel.keyboard.CloudVoiceConfig): Map<String, Any?> = mapOf(
+        "baseUrl" to config.baseUrl,
+        "speechModel" to config.speechModel,
+        "hasApiKey" to config.hasApiKey,
     )
 
     private fun memoryMap(record: MemoryRecord): Map<String, Any?> = mapOf(

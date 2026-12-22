@@ -1,15 +1,17 @@
 # Fidel Keyboard · ፊደል ኪቦርድ
 
-A free, offline, ad-free Android keyboard that turns Latin letters into Ge’ez
-script as you type. Built with React Native + Expo for the app shell and a
-native Kotlin `InputMethodService` for the keyboard itself.
+A free, ad-free Android keyboard that turns Latin letters into Ge’ez script as
+you type. Built with React Native + Expo for the app shell and a native Kotlin
+`InputMethodService` for the keyboard itself. Typing, calendar and personal
+memory work offline. Cloud voice and the planned scanner use a provider you
+configure.
 
-**Phase 0, Phase 1 and the language/game parts of Phase 2 are implemented.**
-The offline voice-dictation part of Phase 2 is blocked on a suitable Amharic
-speech model and audio test set; it is documented rather than faked. OCR and
-translation are still Phase 3. See the
+**Phase 0, Phase 1 and the revised Phase 2 are implemented.** Phase 2 now has
+Tigrinya/Afaan Oromo typing and cloud voice dictation; the games were removed
+from scope. Phase 3 is the cloud-VLM document scanner. Translation, Tesseract
+and the extra languages are out of scope. See the
 [Phase 0/1 report](docs/PHASE-0-1-REPORT.md) and
-[Phase 2 report](docs/PHASE-2-REPORT.md) for measured results and known gaps.
+[Phase 2 report](docs/PHASE-2-REPORT.md) for results and known gaps.
 
 | Home | Fidel keyboard | Fidel layout |
 | --- | --- | --- |
@@ -19,7 +21,9 @@ translation are still Phase 3. See the
 | --- | --- | --- |
 | ![Calendar](docs/screenshots/calendar.png) | ![Emoji](docs/screenshots/emoji-panel.png) | ![Stickers](docs/screenshots/sticker-panel.png) |
 
-![Typing games](docs/screenshots/games.png)
+| Cloud voice settings | Upload confirmation |
+| --- | --- |
+| ![Cloud voice settings](docs/screenshots/cloud-voice-settings.png) | ![Upload confirmation](docs/screenshots/cloud-voice-consent.png) |
 
 Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
 
@@ -49,7 +53,7 @@ Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
   follows the system language by default.
 - **No ads, analytics, crash reporting, accounts or tracking SDKs.**
 
-## Phase 2 (languages and games)
+## Phase 2 (languages and cloud voice)
 
 - **Tigrinya Latin → Fidel** mode with its own starter dictionary (including
   `Q`/ቐ and the `kh` series). The Tigrinya `ቀ` key exposes the ቐ row in the
@@ -57,19 +61,23 @@ Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
 - **Afaan Oromo Qubee** mode as a direct QWERTY layout with Oromo word
   suggestions and next-word hints.
 - The globe key cycles **Amharic → Tigrinya → Fidel → Afaan Oromo → English**.
-- **Fidel learning** game with a kids mode, **60-second speed typing**, word
-  puzzles (unscramble, missing letter, proverb) and a deterministic **daily
-  challenge**. High scores stay on the device.
-- Personal memory is now language-tagged, so Tigrinya and Amharic picks do not
+- Personal memory is language-tagged, so Tigrinya and Amharic picks do not
   boost each other.
+- **Cloud voice typing** on the keyboard mic button. The user configures an
+  OpenAI-compatible base URL, speech model and their own API key in settings.
+  The key is encrypted with the Android Keystore. Audio is uploaded only after
+  the mic is tapped and an upload confirmation is accepted. Recordings are
+  deleted from the phone after transcription.
+- The games (Fidel learning, speed typing, word puzzles and the daily
+  challenge) were **removed from scope**, along with their tab, data and high
+  scores.
 
-### Speech status
+### Voice status
 
-Voice dictation is **not implemented**. A downloadable Whisper-class model,
-an ONNX/whisper.cpp runtime that fits the core size budget, and a labelled
-Amharic audio evaluation set are required before a ≤15% WER claim is honest.
-The source contains no microphone button that pretends otherwise. Details and
-the model-size research are in [the Phase 2 plan](docs/PHASE-2-PLAN.md).
+Voice is online by design and uses the provider the user configures. Fidel has
+no server and no bundled speech model. Accuracy and latency depend on the
+provider, model and network; no offline WER target is claimed. See the
+[Phase 2 report](docs/PHASE-2-REPORT.md) for the provider flow and test limits.
 
 ## Repository layout
 
@@ -77,7 +85,6 @@ the model-size research are in [the Phase 2 plan](docs/PHASE-2-PLAN.md).
 app/                         Expo Router screens
   (tabs)/index.tsx           Home: setup guide + try-it box
   (tabs)/calendar.tsx        Month view, converter, events
-  (tabs)/games.tsx           Fidel, speed, word and daily games
   (tabs)/settings.tsx        Theme, keyboard, language, data
   onboarding.tsx             Three-step first-launch guide
   privacy.tsx                Bilingual privacy page
@@ -134,8 +141,8 @@ A prebuilt copy of the two release split APKs is in
 
 | APK | Bytes | Download size |
 | --- | ---: | ---: |
-| `fidel-arm64-v8a-release.apk` | 12,324,647 | 11.75 MiB / 12.32 MB |
-| `fidel-armeabi-v7a-release.apk` | 11,537,917 | 11.00 MiB / 11.54 MB |
+| `fidel-arm64-v8a-release.apk` | 12,298,803 | 11.73 MiB / 12.30 MB |
+| `fidel-armeabi-v7a-release.apk` | 11,512,073 | 10.98 MiB / 11.51 MB |
 
 SHA-256 checksums are in [artifacts/README.md](artifacts/README.md).
 
@@ -156,14 +163,15 @@ Expected engine result: **15 tests pass**, **515/515 corpus cases in the top
 three**, and a warm JVM benchmark around **0.06 ms per transliteration call**.
 These numbers are reproduced in the phase report.
 
-## Privacy and offline behaviour
+## Privacy and network behaviour
 
-The Phase 1 app contains no application network code and no Firebase, analytics
-or install-referrer SDK. The manifest keeps only `INTERNET`,
-`POST_NOTIFICATIONS`, `VIBRATE`, and the system-bound `BIND_INPUT_METHOD`
-service permission (plus AndroidX’s auto-generated receiver permission). `INTERNET` is reserved for optional
-downloadable packs in later phases and has no Phase 1 caller. The app has no
-Firebase, analytics or install-referrer dependency.
+The app has no Firebase, analytics, install-referrer or tracking SDK. The
+manifest keeps `INTERNET`, `RECORD_AUDIO`, `POST_NOTIFICATIONS`, `VIBRATE` and
+the system-bound `BIND_INPUT_METHOD` service permission (plus AndroidX’s
+auto-generated receiver permission). `RECORD_AUDIO` is requested only when the
+mic button is first tapped; `INTERNET` is used by the cloud voice request.
+Cloud OCR is not implemented yet and will add camera permission only when the
+scanner is built.
 
 Personal memory and calendar events are encrypted with an Android Keystore key.
 A reminder is scheduled with the native `AlarmManager`; no notification or
@@ -177,8 +185,11 @@ See [PRIVACY.md](PRIVACY.md) for the bilingual privacy policy.
 
 ## Known gaps
 
-- **Voice dictation is missing** (Phase 2 acceptance not met). It needs an
-  offline Amharic model pack and a WER test set. See the Phase 2 report.
+- Cloud voice requires internet and a provider API key. It has not been tested
+  with a live provider in this repository because no key was supplied; the
+  settings, permission, recording and HTTP paths are implemented and
+  compile-tested. Provider privacy terms and billing apply.
+- The planned Phase 3 cloud-VLM scanner and OCR are not implemented yet.
 - The corpus is 103 curated conversational utterances × 5 spellings = 515
   cases. All variants are in the dictionary, so the 100% score verifies
   coverage and ranking rather than generalisation to unseen chat text.
@@ -209,6 +220,7 @@ The [phase report](docs/PHASE-0-1-REPORT.md) has the full list and next steps.
 - [Phase 0/1 report](docs/PHASE-0-1-REPORT.md)
 - [Phase 2 plan](docs/PHASE-2-PLAN.md)
 - [Phase 2 report](docs/PHASE-2-REPORT.md)
+- [Phase 3 plan](docs/PHASE-3-PLAN.md)
 - [Contributing](CONTRIBUTING.md)
 - [Privacy](PRIVACY.md)
 

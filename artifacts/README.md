@@ -1,4 +1,4 @@
-# Release artifacts
+# Release artifacts (v1.2.0, Phase 2)
 
 These APKs were built from this repository with Expo SDK 58, JDK 17, Android SDK
 37 and R8/resource shrinking enabled. They are signed with the generated local
@@ -7,8 +7,8 @@ before publishing.
 
 | File | ABI | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| `fidel-arm64-v8a-release.apk` | arm64-v8a | 12,324,647 | `324ebab55c004c688064e893a131dbf81c47baab9a95098db8229ad937046ec4` |
-| `fidel-armeabi-v7a-release.apk` | armeabi-v7a | 11,537,917 | `d694f136f0f62564b1c308a090b20e4478aa3e151c9ecea6f691a61a576bb717` |
+| `fidel-arm64-v8a-release.apk` | arm64-v8a | 12,298,803 | `b80e9f38b674bbbb87c9575f52d4bc59c3c0d640c1ca51d75defb9dc496a2901` |
+| `fidel-armeabi-v7a-release.apk` | armeabi-v7a | 11,512,073 | `463a3fb8a5ea686170aa0f039b204d1492c41418d0af333d93c7292e309f3498` |
 
 Rebuild them with:
 

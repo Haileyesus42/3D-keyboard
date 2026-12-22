@@ -247,6 +247,7 @@ export function LabeledInput({
   multiline = false,
   style,
   editable = true,
+  secureTextEntry = false,
 }: {
   label?: string;
   value: string;
@@ -256,6 +257,7 @@ export function LabeledInput({
   multiline?: boolean;
   style?: StyleProp<ViewStyle>;
   editable?: boolean;
+  secureTextEntry?: boolean;
 }) {
   const theme = useAppTheme();
   return (
@@ -269,6 +271,7 @@ export function LabeledInput({
         keyboardType={keyboardType}
         multiline={multiline}
         editable={editable}
+        secureTextEntry={secureTextEntry}
         autoCapitalize="none"
         autoCorrect={false}
         spellCheck={false}
