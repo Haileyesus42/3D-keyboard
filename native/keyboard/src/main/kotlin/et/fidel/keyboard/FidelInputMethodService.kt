@@ -410,7 +410,8 @@ class FidelInputMethodService : InputMethodService() {
                 addAll("zxcvbnm".map { it.toString() })
                 add("⌫")
             },
-            listOf("?123", ",", "🌐", " ", ".", "⏎"),
+            // The globe sits bottom-left, right above the system hide-keyboard arrow.
+            listOf("🌐", "?123", ",", " ", ".", "⏎"),
         )
 
         rows.forEachIndexed { rowIndex, labels ->
@@ -514,7 +515,7 @@ class FidelInputMethodService : InputMethodService() {
                 LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
             )
         }
-        listOf("?123" to 1.35f, "፣" to 1f, "።" to 1f, "🌐" to 1.15f, " " to 3.6f, "⏎" to 1.4f)
+        listOf("🌐" to 1.15f, "?123" to 1.35f, "፣" to 1f, "።" to 1f, " " to 3.6f, "⏎" to 1.4f)
             .forEach { (label, weight) ->
                 val key = makeKey(label, label in setOf("?123", "🌐", "⏎"))
                 key.setOnClickListener {
@@ -562,7 +563,7 @@ class FidelInputMethodService : InputMethodService() {
                 LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
             )
         }
-        listOf("ABC" to 1.3f, "ቀን" to 1.15f, "🌐" to 1.05f, " " to 3.4f, "⌫" to 1.2f, "⏎" to 1.3f)
+        listOf("🌐" to 1.05f, "ABC" to 1.3f, "ቀን" to 1.15f, " " to 3.4f, "⌫" to 1.2f, "⏎" to 1.3f)
             .forEach { (label, weight) ->
                 val key = makeKey(label, true)
                 key.setOnClickListener {
