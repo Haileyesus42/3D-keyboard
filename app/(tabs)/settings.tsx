@@ -3,7 +3,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
-  BodyText,
   Button,
   Card,
   PageHeader,
@@ -47,7 +46,7 @@ export default function SettingsScreen() {
 
   return (
     <Screen>
-      <PageHeader title={t('settings.title')} subtitle={t('settings.subtitle')} />
+      <PageHeader title={t('settings.title')} />
 
       <Card>
         <SectionTitle>{t('settings.appearance')}</SectionTitle>
@@ -129,7 +128,6 @@ export default function SettingsScreen() {
         />
         <ToggleRow
           label={t('settings.comma')}
-          description={t('settings.commaHint')}
           value={settings.commaToFidel}
           onValueChange={(value) => updateSetting('commaToFidel', value)}
         />
@@ -143,29 +141,18 @@ export default function SettingsScreen() {
           icon={<Ionicons name="lock-closed-outline" size={18} color={theme.text} />}
           onPress={() => router.push('/memory')}
         />
-        <BodyText muted style={styles.note}>
-          {t('settings.memoryHint')}
-        </BodyText>
         <Button
           label={t('settings.keyboardSettings')}
           kind="secondary"
           icon={<Ionicons name="keypad-outline" size={18} color={theme.text} />}
           onPress={() => CoreEngine.openKeyboardSettings()}
         />
-        <BodyText muted style={styles.note}>
-          {t('settings.keyboardSettingsHint')}
-        </BodyText>
         <Button
           label={t('settings.privacy')}
           kind="secondary"
           icon={<Ionicons name="shield-checkmark-outline" size={18} color={theme.text} />}
           onPress={() => router.push('/privacy')}
         />
-      </Card>
-
-      <Card tone="alt">
-        <SectionTitle>{t('settings.about')}</SectionTitle>
-        <BodyText muted>{t('settings.aboutBody')}</BodyText>
         <Text style={[styles.version, { color: theme.muted }]}>
           {t('settings.version')} 1.3.0
         </Text>
@@ -175,13 +162,12 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  fieldLabel: { fontSize: 12, fontWeight: '700', marginBottom: 7, letterSpacing: 0.4 },
-  spaced: { marginTop: 16 },
+  fieldLabel: { fontSize: 11.5, fontWeight: '700', marginBottom: 5, letterSpacing: 0.3 },
+  spaced: { marginTop: 12 },
   heightRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
   heightText: { flex: 1 },
-  rowLabel: { fontSize: 15, fontWeight: '600' },
-  rowDescription: { fontSize: 12.5, marginTop: 3 },
+  rowLabel: { fontSize: 14.5, fontWeight: '600' },
+  rowDescription: { fontSize: 12, marginTop: 2 },
   stepButton: { minWidth: 50, paddingHorizontal: 10 },
-  note: { fontSize: 12.5, lineHeight: 18, marginBottom: 10 },
-  version: { fontSize: 12, marginTop: 10 },
+  version: { fontSize: 12, marginTop: 10, textAlign: 'center' },
 });

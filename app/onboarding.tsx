@@ -69,7 +69,6 @@ export default function OnboardingScreen() {
           <Text style={[styles.logoText, { color: theme.accentText }]}>ፊ</Text>
         </View>
         <Text style={[styles.title, { color: theme.text }]}>{t('onboarding.title')}</Text>
-        <Text style={[styles.subtitle, { color: theme.muted }]}>{t('onboarding.subtitle')}</Text>
       </View>
 
       <Card>
@@ -105,7 +104,6 @@ export default function OnboardingScreen() {
           ready={status.selected}
           label={status.selected ? t('onboarding.statusSelected') : t('home.notSelected')}
         />
-        <Text style={[styles.tip, { color: theme.muted }]}>{t('onboarding.tip')}</Text>
 
         <Divider />
 
@@ -135,32 +133,30 @@ export default function OnboardingScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', marginBottom: 22, paddingTop: 8 },
+  hero: { alignItems: 'center', marginBottom: 12 },
   logo: {
-    width: 72,
-    height: 72,
-    borderRadius: 20,
+    width: 56,
+    height: 56,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 14,
+    marginBottom: 8,
   },
-  logoText: { fontFamily: fonts.display, fontSize: 40, fontWeight: '700', lineHeight: 48 },
-  title: { fontFamily: fonts.display, fontSize: 31, fontWeight: '700', textAlign: 'center', letterSpacing: -0.3 },
-  subtitle: { fontSize: 15, lineHeight: 23, textAlign: 'center', marginTop: 10 },
-  stepHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
+  logoText: { fontFamily: fonts.display, fontSize: 32, fontWeight: '700', lineHeight: 38 },
+  title: { fontFamily: fonts.display, fontSize: 26, fontWeight: '700', textAlign: 'center', letterSpacing: -0.3 },
+  stepHeader: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 8 },
   stepBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepBadgeText: { fontSize: 13, fontWeight: '800' },
-  stepTitle: { fontSize: 17, fontWeight: '700', flex: 1 },
+  stepBadgeText: { fontSize: 12, fontWeight: '800' },
+  stepTitle: { fontSize: 15.5, fontWeight: '700', flex: 1 },
   statusLine: { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 7 },
-  statusText: { fontSize: 13, fontWeight: '600' },
-  tip: { fontSize: 12.5, lineHeight: 18, marginTop: 8 },
-  demoBody: { marginBottom: 12 },
+  statusText: { fontSize: 12.5, fontWeight: '600' },
+  demoBody: { marginBottom: 8 },
   finish: { marginTop: 4 },
 });

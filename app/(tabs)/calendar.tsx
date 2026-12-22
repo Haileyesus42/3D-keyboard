@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import {
@@ -11,7 +12,6 @@ import {
   PageHeader,
   Pill,
   Screen,
-  SectionTitle,
   ToggleRow,
 } from '@/components/ui';
 import { useI18n } from '@/i18n';
@@ -79,6 +79,8 @@ export default function CalendarScreen() {
   const [reminderHour, setReminderHour] = useState('9');
   const [reminderMinute, setReminderMinute] = useState('0');
   const [saving, setSaving] = useState(false);
+  const [showEventForm, setShowEventForm] = useState(false);
+  const [showConverter, setShowConverter] = useState(false);
 
   const [etYear, setEtYear] = useState(String(todayEth.year));
   const [etMonth, setEtMonth] = useState(String(todayEth.month));
@@ -165,6 +167,7 @@ export default function CalendarScreen() {
         minute,
       );
       setEventTitle('');
+      setShowEventForm(false);
       await reloadEvents();
       const reminderResult = await scheduleEventReminder(saved, remindMe);
       if (reminderResult === 'denied') Alert.alert(t('calendar.reminderDenied'));
@@ -261,6 +264,14 @@ export default function CalendarScreen() {
             kind="secondary"
             onPress={() => shiftMonth(1)}
           />
+          <IconButton
+            name="today-outline"
+            label={t('calendar.today')}
+            onPress={() => {
+              setCursor({ year: todayEth.year, month: todayEth.month });
+              setSelectedDay(todayEth.day);
+            }}
+          />
         </View>
 
         <View style={styles.weekHeader}>
@@ -319,49 +330,31 @@ export default function CalendarScreen() {
           </View>
         ))}
 
-        <Button
-          label={t('calendar.today')}
-          kind="quiet"
-          onPress={() => {
-            setCursor({ year: todayEth.year, month: todayEth.month });
-            setSelectedDay(todayEth.day);
-          }}
-        />
       </Card>
 
       <Card>
-        <SectionTitle>{t('calendar.selected')}</SectionTitle>
         <Text style={[styles.selectedTitle, { color: theme.text }]}>{selectedTitle}</Text>
-        {isAmharic ? (
-          <BodyText muted>
-            {CoreEngine.formatDate(cursor.year, cursor.month, selected.day, 'words', false)}
-          </BodyText>
-        ) : (
-          <BodyText muted>
-            {CoreEngine.formatDate(cursor.year, cursor.month, selected.day, 'geez', true)}
-          </BodyText>
-        )}
         <BodyText muted>{selected.gregorian}</BodyText>
 
-        <Divider />
-        <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.holidays')}</Text>
-        {selected.holidays.length === 0 ? (
-          <BodyText muted>{t('calendar.noHoliday')}</BodyText>
-        ) : (
-          selected.holidays.map((holiday) => (
-            <View key={`${holiday.nameEn}-${holiday.date.day}`} style={styles.holidayRow}>
-              <View style={[styles.holidayDot, { backgroundColor: theme.warning }]} />
-              <View style={styles.holidayText}>
-                <Text style={[styles.holidayName, { color: theme.text }]}>{holiday.nameAm}</Text>
-                <Text style={[styles.holidayEn, { color: theme.muted }]}>{holiday.nameEn}</Text>
-                {holiday.note ? (
-                  <Text style={[styles.holidayNote, { color: theme.muted }]}>{holiday.note}</Text>
-                ) : null}
+        {selected.holidays.length > 0 ? (
+          <>
+            <Divider />
+            <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.holidays')}</Text>
+            {selected.holidays.map((holiday) => (
+              <View key={`${holiday.nameEn}-${holiday.date.day}`} style={styles.holidayRow}>
+                <View style={[styles.holidayDot, { backgroundColor: theme.warning }]} />
+                <View style={styles.holidayText}>
+                  <Text style={[styles.holidayName, { color: theme.text }]}>{holiday.nameAm}</Text>
+                  <Text style={[styles.holidayEn, { color: theme.muted }]}>{holiday.nameEn}</Text>
+                  {holiday.note ? (
+                    <Text style={[styles.holidayNote, { color: theme.muted }]}>{holiday.note}</Text>
+                  ) : null}
+                </View>
+                {holiday.approximate ? <Pill label={t('calendar.approximate')} tone="warning" /> : null}
               </View>
-              {holiday.approximate ? <Pill label={t('calendar.approximate')} tone="warning" /> : null}
-            </View>
-          ))
-        )}
+            ))}
+          </>
+        ) : null}
 
         <Divider />
         <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.events')}</Text>
@@ -398,58 +391,81 @@ export default function CalendarScreen() {
         )}
 
         <Divider />
-        <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.addEvent')}</Text>
-        <LabeledInput
-          label={t('calendar.eventTitle')}
-          value={eventTitle}
-          onChangeText={setEventTitle}
-          placeholder={t('calendar.eventTitlePlaceholder')}
-        />
-        <ToggleRow
-          label={t('calendar.repeat')}
-          description={t('calendar.repeatHint')}
-          value={repeatYearly}
-          onValueChange={setRepeatYearly}
-        />
-        <ToggleRow
-          label={t('calendar.remindMe')}
-          description={t('calendar.reminderHint')}
-          value={remindMe}
-          onValueChange={setRemindMe}
-        />
-        {remindMe ? (
-          <View style={styles.timeRow}>
-            <LabeledInput
-              label={t('calendar.hour')}
-              value={reminderHour}
-              onChangeText={setReminderHour}
-              keyboardType="number-pad"
-              style={styles.timeField}
+        <Button
+          label={showEventForm ? t('common.cancel') : t('calendar.addEvent')}
+          kind="secondary"
+          icon={
+            <Ionicons
+              name={showEventForm ? 'close-outline' : 'add-outline'}
+              size={18}
+              color={theme.text}
             />
+          }
+          onPress={() => setShowEventForm((value) => !value)}
+        />
+        {showEventForm ? (
+          <View style={styles.eventForm}>
             <LabeledInput
-              label={t('calendar.minute')}
-              value={reminderMinute}
-              onChangeText={setReminderMinute}
-              keyboardType="number-pad"
-              style={styles.timeField}
+              label={t('calendar.eventTitle')}
+              value={eventTitle}
+              onChangeText={setEventTitle}
+              placeholder={t('calendar.eventTitlePlaceholder')}
+            />
+            <ToggleRow
+              label={t('calendar.repeat')}
+              description={t('calendar.repeatHint')}
+              value={repeatYearly}
+              onValueChange={setRepeatYearly}
+            />
+            <ToggleRow
+              label={t('calendar.remindMe')}
+              description={t('calendar.reminderHint')}
+              value={remindMe}
+              onValueChange={setRemindMe}
+            />
+            {remindMe ? (
+              <View style={styles.timeRow}>
+                <LabeledInput
+                  label={t('calendar.hour')}
+                  value={reminderHour}
+                  onChangeText={setReminderHour}
+                  keyboardType="number-pad"
+                  style={styles.timeField}
+                />
+                <LabeledInput
+                  label={t('calendar.minute')}
+                  value={reminderMinute}
+                  onChangeText={setReminderMinute}
+                  keyboardType="number-pad"
+                  style={styles.timeField}
+                />
+              </View>
+            ) : null}
+            <Button
+              label={t('calendar.saveEvent')}
+              onPress={() => void saveEvent()}
+              disabled={saving || !eventTitle.trim()}
+              loading={saving}
             />
           </View>
         ) : null}
-        <Button
-          label={t('calendar.saveEvent')}
-          onPress={() => void saveEvent()}
-          disabled={saving || !eventTitle.trim()}
-          loading={saving}
-        />
       </Card>
 
-      <Card>
-        <SectionTitle>{t('calendar.converter')}</SectionTitle>
-        <BodyText muted style={styles.converterHint}>
-          {t('calendar.converterHint')}
-        </BodyText>
-
-        <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.toGregorian')}</Text>
+      <Button
+        label={showConverter ? t('common.close') : t('calendar.converter')}
+        kind="secondary"
+        icon={
+          <Ionicons
+            name={showConverter ? 'close-outline' : 'swap-horizontal-outline'}
+            size={18}
+            color={theme.text}
+          />
+        }
+        onPress={() => setShowConverter((value) => !value)}
+      />
+      {showConverter ? (
+        <Card>
+          <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.toGregorian')}</Text>
         <View style={styles.convertRow}>
           <LabeledInput
             label={t('calendar.year')}
@@ -520,7 +536,8 @@ export default function CalendarScreen() {
             </BodyText>
           </View>
         ) : null}
-      </Card>
+        </Card>
+      ) : null}
     </Screen>
   );
 }
@@ -530,70 +547,70 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 16,
+    gap: 2,
+    marginBottom: 10,
   },
   monthTitle: {
     fontFamily: fonts.display,
-    fontSize: 22,
+    fontSize: 19,
     fontWeight: '700',
     textAlign: 'center',
     flex: 1,
   },
-  weekHeader: { flexDirection: 'row', marginBottom: 4 },
-  weekHeaderText: { flex: 1, textAlign: 'center', fontSize: 11, fontWeight: '800', letterSpacing: 0.3 },
+  weekHeader: { flexDirection: 'row', marginBottom: 2 },
+  weekHeaderText: { flex: 1, textAlign: 'center', fontSize: 10, fontWeight: '800', letterSpacing: 0.2 },
   week: { flexDirection: 'row' },
   dayCell: {
     flex: 1,
-    height: 54,
+    height: 46,
     margin: 2,
-    borderRadius: 10,
+    borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: 'transparent',
   },
   dayPressable: { borderWidth: 1, borderColor: 'transparent' },
-  dayNumber: { fontSize: 17, fontWeight: '700' },
-  gregDate: { fontSize: 10.5, marginTop: 1 },
+  dayNumber: { fontSize: 15.5, fontWeight: '700' },
+  gregDate: { fontSize: 10, marginTop: 1 },
   holidayDot: { width: 5, height: 5, borderRadius: 3 },
   selectedTitle: {
     fontFamily: fonts.display,
-    fontSize: 21,
+    fontSize: 18,
     fontWeight: '700',
-    marginBottom: 4,
-    lineHeight: 28,
+    marginBottom: 2,
+    lineHeight: 24,
   },
   subLabel: {
-    fontSize: 11.5,
+    fontSize: 10.5,
     fontWeight: '800',
-    letterSpacing: 0.7,
-    marginBottom: 7,
-    marginTop: 2,
+    letterSpacing: 0.6,
+    marginBottom: 6,
     textTransform: 'uppercase',
   },
-  holidayRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 7 },
+  holidayRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 4 },
   holidayText: { flex: 1 },
-  holidayName: { fontSize: 15, fontWeight: '600' },
-  holidayEn: { fontSize: 12.5, marginTop: 1 },
-  holidayNote: { fontSize: 11.5, marginTop: 2, lineHeight: 16 },
+  holidayName: { fontSize: 14, fontWeight: '600' },
+  holidayEn: { fontSize: 12, marginTop: 1 },
+  holidayNote: { fontSize: 11, marginTop: 1, lineHeight: 15 },
   eventRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     borderLeftWidth: 3,
-    paddingLeft: 10,
-    paddingVertical: 6,
-    marginBottom: 7,
+    paddingLeft: 9,
+    paddingVertical: 4,
+    marginBottom: 4,
   },
   eventText: { flex: 1 },
-  eventTitle: { fontSize: 15, fontWeight: '600' },
-  eventMeta: { fontSize: 12, marginTop: 2 },
+  eventTitle: { fontSize: 14, fontWeight: '600' },
+  eventMeta: { fontSize: 11.5, marginTop: 2 },
   eventDelete: { minHeight: 44, paddingHorizontal: 4 },
+  eventForm: { marginTop: 4 },
   timeRow: { flexDirection: 'row', gap: 8 },
   timeField: { flex: 1 },
-  converterHint: { marginBottom: 12, fontSize: 13.5 },
   convertRow: { flexDirection: 'row', gap: 6, marginBottom: 4 },
   convertField: { flex: 1 },
-  convertResult: { fontSize: 18, fontWeight: '700', marginTop: 6, marginBottom: 4 },
+  convertResult: { fontSize: 16, fontWeight: '700', marginTop: 6, marginBottom: 4 },
   ethResult: { marginTop: 6 },
 });

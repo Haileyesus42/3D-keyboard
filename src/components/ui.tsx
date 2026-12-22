@@ -51,12 +51,10 @@ export function Screen({ children, scroll = true, edges = ['top'], contentStyle 
 export function PageHeader({
   eyebrow,
   title,
-  subtitle,
   compact = false,
 }: {
   eyebrow?: string;
   title: string;
-  subtitle?: string;
   compact?: boolean;
 }) {
   const theme = useAppTheme();
@@ -68,13 +66,6 @@ export function PageHeader({
       <Text style={[styles.pageTitle, compact && styles.pageTitleCompact, { color: theme.text }]}>
         {title}
       </Text>
-      {subtitle ? (
-        <Text
-          style={[styles.pageSubtitle, compact && styles.pageSubtitleCompact, { color: theme.muted }]}
-        >
-          {subtitle}
-        </Text>
-      ) : null}
     </View>
   );
 }
@@ -434,12 +425,12 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 760,
     alignSelf: 'center',
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.xxxl,
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.xl,
   },
-  pageHeader: { marginBottom: spacing.xl },
-  pageHeaderCompact: { marginBottom: spacing.lg },
+  pageHeader: { marginBottom: spacing.md },
+  pageHeaderCompact: { marginBottom: spacing.sm },
   eyebrow: {
     fontSize: 11,
     fontWeight: '800',
@@ -448,27 +439,25 @@ const styles = StyleSheet.create({
   },
   pageTitle: {
     fontFamily: fonts.display,
-    fontSize: 34,
+    fontSize: 24,
     fontWeight: '700',
-    lineHeight: 39,
-    letterSpacing: -0.4,
+    lineHeight: 29,
+    letterSpacing: -0.3,
   },
-  pageTitleCompact: { fontSize: 28, lineHeight: 33 },
-  pageSubtitle: { fontSize: 15.5, lineHeight: 24, marginTop: spacing.sm },
-  pageSubtitleCompact: { fontSize: 14.5, lineHeight: 21, marginTop: spacing.xs },
+  pageTitleCompact: { fontSize: 22, lineHeight: 27 },
   card: {
     borderWidth: 1,
     borderRadius: radii.lg,
-    padding: spacing.lg,
-    marginBottom: spacing.md,
+    padding: spacing.md,
+    marginBottom: spacing.sm,
   },
   sectionTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '700',
-    marginBottom: spacing.sm,
+    marginBottom: spacing.xs,
     letterSpacing: -0.1,
   },
-  body: { fontSize: 15, lineHeight: 23 },
+  body: { fontSize: 14, lineHeight: 21 },
   button: {
     minHeight: 48,
     borderRadius: radii.md,
@@ -480,7 +469,7 @@ const styles = StyleSheet.create({
   },
   buttonContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   buttonIcon: { alignItems: 'center', justifyContent: 'center' },
-  buttonLabel: { fontSize: 15, fontWeight: '700', letterSpacing: 0.1 },
+  buttonLabel: { fontSize: 14.5, fontWeight: '700', letterSpacing: 0.1 },
   iconButton: {
     width: 44,
     height: 44,
@@ -510,11 +499,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.sm,
-    paddingVertical: 10,
+    paddingVertical: 6,
   },
   toggleText: { flex: 1 },
-  rowLabel: { fontSize: 15.5, fontWeight: '600' },
-  rowDescription: { fontSize: 12.5, lineHeight: 18, marginTop: 3 },
+  rowLabel: { fontSize: 14.5, fontWeight: '600' },
+  rowDescription: { fontSize: 12, lineHeight: 17, marginTop: 2 },
   inputLabel: {
     fontSize: 11.5,
     fontWeight: '800',
@@ -526,9 +515,9 @@ const styles = StyleSheet.create({
     minHeight: 48,
     borderWidth: 1,
     borderRadius: radii.md,
-    paddingHorizontal: 13,
-    paddingVertical: 10,
-    fontSize: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    fontSize: 15.5,
   },
   inputMultiline: { minHeight: 92, textAlignVertical: 'top' },
   pill: {
@@ -538,7 +527,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   pillLabel: { fontSize: 11.5, fontWeight: '700' },
-  divider: { height: StyleSheet.hairlineWidth, marginVertical: spacing.md },
+  divider: { height: StyleSheet.hairlineWidth, marginVertical: spacing.sm },
   candidate: {
     borderRadius: radii.sm,
     paddingHorizontal: 10,
@@ -547,16 +536,16 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   candidateText: { fontSize: 16, fontWeight: '600' },
-  emptyState: { alignItems: 'center', paddingVertical: spacing.lg, paddingHorizontal: spacing.md },
+  emptyState: { alignItems: 'center', paddingVertical: spacing.md, paddingHorizontal: spacing.sm },
   emptyIcon: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.sm,
   },
-  emptyTitle: { fontSize: 18, fontWeight: '700', textAlign: 'center' },
-  emptyBody: { fontSize: 14, lineHeight: 21, textAlign: 'center', marginTop: 6 },
+  emptyTitle: { fontSize: 16, fontWeight: '700', textAlign: 'center' },
+  emptyBody: { fontSize: 13, lineHeight: 19, textAlign: 'center', marginTop: 4 },
   emptyAction: { marginTop: spacing.md },
 });

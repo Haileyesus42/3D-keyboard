@@ -55,7 +55,7 @@ export default function MemoryScreen() {
 
   const save = async () => {
     if (!latin.trim() || !fidel.trim()) {
-      Alert.alert(t('common.error'), t('settings.memoryHint'));
+      Alert.alert(t('common.error'), t('memory.required'));
       return;
     }
     const parsedCount = Math.max(1, Number.parseInt(count, 10) || 1);
@@ -137,7 +137,7 @@ export default function MemoryScreen() {
       <View style={styles.topBar}>
         <IconButton name="arrow-back" label={t('common.back')} onPress={() => router.back()} />
       </View>
-      <PageHeader title={t('memory.title')} subtitle={t('memory.subtitle')} />
+      <PageHeader title={t('memory.title')} />
       <Text style={[styles.meta, { color: theme.muted }]}>
         {t('memory.encrypted')} · {records.length} {records.length === 1 ? t('memory.word') : t('memory.words')}
       </Text>

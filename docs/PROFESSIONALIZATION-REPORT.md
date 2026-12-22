@@ -20,6 +20,11 @@ scanner, calendar, reminders and accessibility behavior were preserved.
 - Added a documented design system and refreshed the README screenshots.
 - Compacted the Home header and copy, and made suggestion chips borderless and
   smaller in both the app preview and the native keyboard.
+- Reduced page titles to 24 pt (22 pt compact), section headings to 15 pt, page
+  gutters/card padding to 16 pt and card spacing to 12 pt.
+- Removed promotional meta labels, page subtitles, helper notes, the Home setup
+  guide, and the Settings About card; collapsed the event form and date
+  converter on Calendar.
 - Removed visible "art placeholder" labels from the sticker pack and documented
   the illustrations as original project artwork.
 
@@ -27,11 +32,11 @@ scanner, calendar, reminders and accessibility behavior were preserved.
 
 | Screen | Main changes |
 | --- | --- |
-| Home | Compact single-line header, short subtitle, status-only-when-needed setup guide with titles only, borderless candidate preview, one-line privacy footer |
-| Onboarding | Single setup surface with numbered steps and live status |
-| Ethiopian calendar | Consolidated month/selected-day/converter, English month and weekday labels, English date transliteration, one-line events, no duplicate month-holiday card |
-| Document scanner | Clear capture action, neutral disabled state, compact page previews, shared empty state |
-| Settings | Page subtitle, semantic icons, version copy without phase label |
+| Home | Single compact title, status card, borderless candidate preview and privacy link; no promotional meta row or setup-guide card |
+| Onboarding | Single compact setup surface, no tagline or tip, live status and finish/skip actions |
+| Ethiopian calendar | Compact grid and 15 pt card headings, Today icon in month bar, conditional holiday section, collapsed event form and date converter; English month/weekday and date labels retained |
+| Document scanner | No page subtitle or capture note, one-line upload confirmation, compact empty state |
+| Settings | No subtitle, no About card or helper notes, tighter cards, version moved into Data card |
 | Privacy | Editorial document with per-page Amharic/English switch and no card wrappers |
 | Personal memory | Form and one list surface, language pills, list heading, icon actions |
 | Native keyboard | Light/dark palettes aligned with the app tokens; 16 sp borderless candidate chips with press-only tint |
@@ -47,6 +52,11 @@ scanner, calendar, reminders and accessibility behavior were preserved.
   configure".
 - Duplicate Gregorian-short branches and duplicate selected-month naming.
 - Placeholder sticker labels and conflicting placeholder documentation.
+- Promotional Home labels such as "Works offline", "No ads" and "No tracking".
+- Page subtitles on Settings, Scanner and Memory.
+- Settings About/help copy and the Privacy developer note.
+- Redundant Home setup-guide card, Calendar "Selected day" label, empty holiday
+  message and converter hint.
 
 ## 4. Components created or improved
 
@@ -73,6 +83,10 @@ scanner, calendar, reminders and accessibility behavior were preserved.
 - Updated the policy date and app version copy.
 - Added English transliterations for Ethiopian calendar month/weekday and
   selected-date display.
+- Removed Home tagline, meta rows, setup-guide card and privacy summary while
+  keeping the privacy link.
+- Removed onboarding tagline and tip information.
+- Removed all calendar helper copy, leaving the date controls and forms.
 - Added saved-word list heading and clearer memory empty state.
 
 ## 6. Code quality
@@ -127,8 +141,8 @@ scanner, calendar, reminders and accessibility behavior were preserved.
 | `npx expo lint` | Pass, no warnings |
 | `npx expo-doctor` | 20/20 checks pass |
 | `./gradlew :fidel-engine:test` | Pass, 15 test methods |
-| Release build, `armeabi-v7a` | Success, 14,267,755 bytes |
-| Release build, `arm64-v8a` | Success, 15,054,485 bytes |
+| Release build, `armeabi-v7a` | Success, 14,260,539 bytes |
+| Release build, `arm64-v8a` | Success, 15,047,269 bytes |
 | Install and launch on SM-J610F (Android 10) | Pass |
 | Light/dark visual review | Home, Calendar, Settings, keyboard, emoji and sticker panels reviewed; other screens reviewed in light |
 | Home status/setup conditional | Verified selected and unselected states |
@@ -144,6 +158,9 @@ scanner, calendar, reminders and accessibility behavior were preserved.
   local mock provider.
 - No tablet, landscape or Android 11+ device regression run was performed.
 - There are no automated React Native UI tests; visual verification is manual.
+- Settings still needs a short scroll for the remaining six toggles and data
+  actions; further reduction would require a different settings navigation
+  pattern.
 - The release APK size is above the original 12 MiB target because the scanner,
   vector icon font and Expo modules are bundled.
 - The Expo dependency tree has the audit advisories noted above.

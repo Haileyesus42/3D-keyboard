@@ -203,7 +203,7 @@ export default function ScanScreen() {
 
   return (
     <Screen>
-      <PageHeader title={t('scan.title')} subtitle={t('scan.subtitle')} />
+      <PageHeader title={t('scan.title')} />
 
       <Card>
         <BodyText muted style={styles.cloudDetail}>
@@ -232,9 +232,6 @@ export default function ScanScreen() {
             style={styles.flexButton}
           />
         </View>
-        <BodyText muted style={styles.captureNote}>
-          {t('scan.captureNote')}
-        </BodyText>
       </Card>
 
       {pages.length > 0 ? (
@@ -337,7 +334,6 @@ const styles = StyleSheet.create({
   cloudDetail: { fontSize: 12.5, lineHeight: 19, marginBottom: 14 },
   actionRow: { flexDirection: 'row', gap: 8, alignItems: 'stretch' },
   flexButton: { flex: 1 },
-  captureNote: { fontSize: 11.5, lineHeight: 17, marginTop: 8 },
   search: { marginTop: 2 },
   message: { fontSize: 12.5, fontWeight: '600', marginBottom: 8 },
   noMatches: { textAlign: 'center', marginVertical: 16 },

@@ -55,12 +55,6 @@ export default function PrivacyScreen() {
         </View>
       ))}
 
-      <Divider />
-      <BodyText muted style={styles.policyNote}>
-        {pageLanguage === 'am'
-          ? 'ሙሉ መመሪያው በማከማቻው ውስጥ በ PRIVACY.md ተቀምጧል።'
-          : 'The full policy is also kept in PRIVACY.md in the repository.'}
-      </BodyText>
     </Screen>
   );
 }
@@ -75,10 +69,10 @@ const styles = StyleSheet.create({
   languageSwitch: { width: 190 },
   title: {
     fontFamily: fonts.display,
-    fontSize: 36,
+    fontSize: 26,
     fontWeight: '700',
-    letterSpacing: -0.5,
-    marginBottom: 6,
+    letterSpacing: -0.4,
+    marginBottom: 4,
   },
   updated: {
     fontSize: 11,
@@ -88,6 +82,5 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   intro: { marginBottom: 18, fontSize: 15.5, lineHeight: 24 },
-  sectionTitle: { fontSize: 18, fontWeight: '700', marginBottom: 6 },
-  policyNote: { fontSize: 12.5, lineHeight: 19 },
+  sectionTitle: { fontSize: 16, fontWeight: '700', marginBottom: 4 },
 });

@@ -3,7 +3,8 @@
 Fidel is a utility used while writing, not a feed or dashboard. The interface is
 deliberately editorial: serif display type, warm paper surfaces, deep green ink
 and a restrained set of states. Cards are used to group actions, not as a
-default wrapper for every block.
+default wrapper for every block. Card padding is 16 px and card spacing is
+12 px.
 
 ## Principles
 
@@ -61,10 +62,9 @@ Defined in `src/lib/theme.ts`.
 
 ## Components
 
-- `Screen` caps content at 760 px and uses a 20 px page gutter.
-- `PageHeader` provides a serif display title, optional eyebrow and a readable
-  subtitle. Screens that need a more compact top area can use the `compact`
-  variant (used on Home).
+- `Screen` caps content at 760 px and uses a 16 px page gutter.
+- `PageHeader` provides a compact serif display title and optional eyebrow.
+  Home uses the compact variant.
 - `Card` is a 1 px outlined surface with no shadow. Screens should avoid
   wrapping cards inside cards.
 - `Button` has primary, secondary, danger and quiet variants, supports icons and
