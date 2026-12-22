@@ -9,9 +9,10 @@ import {
   Pill,
   Screen,
   SectionTitle,
+  Segmented,
 } from '@/components/ui';
 import { useI18n } from '@/i18n';
-import { CoreEngine, type MemoryRecord } from '@/lib/core';
+import { CoreEngine, type MemoryLanguage, type MemoryRecord } from '@/lib/core';
 import { useAppTheme } from '@/lib/useAppTheme';
 
 export default function MemoryScreen() {
@@ -23,6 +24,7 @@ export default function MemoryScreen() {
   const [latin, setLatin] = useState('');
   const [fidel, setFidel] = useState('');
   const [count, setCount] = useState('1');
+  const [language, setLanguage] = useState<MemoryLanguage>('am');
   const [busy, setBusy] = useState(false);
 
   const reload = useCallback(async () => {
@@ -45,6 +47,7 @@ export default function MemoryScreen() {
     setLatin('');
     setFidel('');
     setCount('1');
+    setLanguage('am');
   };
 
   const save = async () => {
@@ -56,9 +59,9 @@ export default function MemoryScreen() {
     setBusy(true);
     try {
       if (editingId == null) {
-        await CoreEngine.addMemory(latin.trim(), fidel.trim(), parsedCount);
+        await CoreEngine.addMemory(latin.trim(), fidel.trim(), parsedCount, language);
       } else {
-        await CoreEngine.updateMemory(editingId, latin.trim(), fidel.trim(), parsedCount);
+        await CoreEngine.updateMemory(editingId, latin.trim(), fidel.trim(), parsedCount, language);
       }
       resetForm();
       await reload();
@@ -170,6 +173,15 @@ export default function MemoryScreen() {
           placeholder="ሰላም"
           style={styles.fieldSpacing}
         />
+        <Text style={[styles.formLabel, { color: theme.muted }]}>{t('memory.language')}</Text>
+        <Segmented
+          value={language}
+          onChange={setLanguage}
+          options={[
+            { label: t('settings.amharic'), value: 'am' },
+            { label: t('language.tigrinya'), value: 'ti' },
+          ]}
+        />
         <LabeledInput
           label={t('memory.count')}
           value={count}
@@ -207,6 +219,14 @@ export default function MemoryScreen() {
               <Pill label={`${record.count}×`} tone="muted" />
             </View>
             <Text style={[styles.fidel, { color: theme.text }]}>{record.fidel}</Text>
+            <Pill
+              label={
+                record.language === 'ti'
+                  ? t('language.tigrinya')
+                  : t('settings.amharic')
+              }
+              tone="muted"
+            />
             <View style={styles.recordActions}>
               <Button
                 label={t('common.edit')}
@@ -216,6 +236,7 @@ export default function MemoryScreen() {
                   setLatin(record.latin);
                   setFidel(record.fidel);
                   setCount(String(record.count));
+                  setLanguage(record.language);
                 }}
                 style={styles.recordButton}
               />
@@ -240,6 +261,7 @@ const styles = StyleSheet.create({
   actionRow: { flexDirection: 'row', gap: 8, marginBottom: 8 },
   action: { flex: 1 },
   fieldSpacing: { marginTop: 10 },
+  formLabel: { fontSize: 12, fontWeight: '700', marginTop: 12, marginBottom: 6, letterSpacing: 0.4 },
   formButtons: { flexDirection: 'row', gap: 8, marginTop: 8 },
   formButton: { flex: 1 },
   recordTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

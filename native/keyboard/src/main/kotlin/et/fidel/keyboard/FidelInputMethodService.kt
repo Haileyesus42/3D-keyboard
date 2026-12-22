@@ -41,12 +41,19 @@ class FidelInputMethodService : InputMethodService() {
         const val TAG = "FidelIME"
     }
 
-    private enum class Mode { AMHARIC, FIDEL, ENGLISH, SYMBOLS }
+    private enum class Mode { AMHARIC, TIGRINYA, FIDEL, OROMO, ENGLISH, SYMBOLS }
 
     private val settings by lazy { KeyboardSettings(this) }
     private val store by lazy { EncryptedStore.getInstance(this) }
     private val engine by lazy { Transliterator.default() }
+    private val tigrinyaEngine by lazy {
+        Transliterator(
+            Lexicon.loadTigrinyaDefault(),
+            initialAGlottalOrder = et.fidel.engine.FidelAlphabet.ORDER_A,
+        )
+    }
     private val englishLexicon by lazy { Lexicon.loadEnglishDefault() }
+    private val oromoLexicon by lazy { Lexicon.loadOromoDefault() }
 
     private var prefs = KeyboardPrefs("system", 48, true, true, true, true, true, true, "system", false)
     private var palette = KeyboardTheme.palette(false)
@@ -76,6 +83,29 @@ class FidelInputMethodService : InputMethodService() {
     private var editorInfo: EditorInfo? = null
 
     private val isRaw: Boolean get() = sensitiveField || userRaw
+
+    private val isTransliterationMode: Boolean
+        get() = currentMode == Mode.AMHARIC || currentMode == Mode.TIGRINYA
+
+    private fun transliterationEngine(mode: Mode = currentMode): Transliterator? = when (mode) {
+        Mode.AMHARIC -> engine
+        Mode.TIGRINYA -> tigrinyaEngine
+        else -> null
+    }
+
+    private fun latinLexicon(mode: Mode = currentMode): Lexicon? = when (mode) {
+        Mode.ENGLISH -> englishLexicon
+        Mode.OROMO -> oromoLexicon
+        else -> null
+    }
+
+    private fun languageCode(mode: Mode = currentMode): String = when (mode) {
+        Mode.TIGRINYA -> "ti"
+        else -> "am"
+    }
+
+    private fun personalFor(mode: Mode = currentMode) =
+        memory.filter { it.language == languageCode(mode) }
 
     override fun onCreate() {
         super.onCreate()
@@ -177,7 +207,9 @@ class FidelInputMethodService : InputMethodService() {
         memoryExecutor.execute {
             runCatching {
                 engine.suggestions(null, limit = 1)
+                tigrinyaEngine.suggestions(null, limit = 1)
                 englishLexicon.commonPhrases(limit = 1)
+                oromoLexicon.commonPhrases(limit = 1)
             }
         }
     }
@@ -186,7 +218,7 @@ class FidelInputMethodService : InputMethodService() {
         memoryExecutor.execute {
             runCatching {
                 store.allMemory(limit = 3000).map {
-                    PersonalEntry(it.latin, it.fidel, it.count)
+                    PersonalEntry(it.latin, it.fidel, it.count, it.language)
                 }
             }.onSuccess { memory = it }
         }
@@ -271,9 +303,9 @@ class FidelInputMethodService : InputMethodService() {
         candidateBar?.visibility = View.VISIBLE
         body.addView(
             when (currentMode) {
-                Mode.AMHARIC -> buildQwerty(modernEthiopic = true)
+                Mode.AMHARIC, Mode.TIGRINYA -> buildQwerty(modernEthiopic = true)
                 Mode.FIDEL -> buildFidelKeyboard()
-                Mode.ENGLISH -> buildQwerty(modernEthiopic = false)
+                Mode.OROMO, Mode.ENGLISH -> buildQwerty(modernEthiopic = false)
                 Mode.SYMBOLS -> buildSymbols()
             },
         )
@@ -361,7 +393,12 @@ class FidelInputMethodService : InputMethodService() {
                 )
             }
             bases.forEach { base ->
-                val forms = et.fidel.engine.FidelAlphabet.row(base)
+                // The ቀ key also exposes the Tigrinya ቐ row through its picker.
+                val forms = if (base == 0x1240) {
+                    et.fidel.engine.FidelAlphabet.row(base) + et.fidel.engine.FidelAlphabet.row(0x1250)
+                } else {
+                    et.fidel.engine.FidelAlphabet.row(base)
+                }
                 val key = makeKey(forms[0], false)
                 key.contentDescription = "${forms[0]} — hold or swipe for the seven orders and wa"
                 key.setOnClickListener {
@@ -493,7 +530,7 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun updateRawButton() {
         val raw = rawButton ?: return
-        raw.visibility = if (currentMode == Mode.AMHARIC && !sensitiveField) View.VISIBLE else View.GONE
+        raw.visibility = if (isTransliterationMode && !sensitiveField) View.VISIBLE else View.GONE
         raw.text = if (isRaw) "ፊደል" else "abc"
         raw.contentDescription = if (isRaw) "Switch back to Fidel" else "Raw Latin mode"
     }
@@ -539,6 +576,7 @@ class FidelInputMethodService : InputMethodService() {
         currentMode == Mode.SYMBOLS -> "ፊደልና ቁጥሮች"
         isRaw -> "Raw mode — Latin letters as typed"
         currentMode == Mode.ENGLISH -> "Type in English"
+        currentMode == Mode.OROMO -> "Type in Afaan Oromoo"
         else -> "በላቲን ፊደል ይጻፉ · type Latin letters"
     }
 
@@ -546,42 +584,46 @@ class FidelInputMethodService : InputMethodService() {
         if (panel != null) return
         candidates = when {
             !prefs.suggestions || sensitiveField || currentMode == Mode.SYMBOLS -> emptyList()
-            latinBuffer.isNotEmpty() -> when (currentMode) {
-                Mode.ENGLISH -> englishLexicon.complete(
-                    latinBuffer,
-                    compositionPrevious?.lowercase(),
-                    limit = 3,
-                    caseSensitive = false,
-                )
-                Mode.AMHARIC -> engine.candidates(
-                    latinBuffer,
-                    compositionPrevious,
-                    memory,
-                    limit = 3,
-                )
-                else -> emptyList()
+            latinBuffer.isNotEmpty() -> {
+                val translationEngine = transliterationEngine()
+                if (translationEngine != null) {
+                    translationEngine.candidates(
+                        latinBuffer,
+                        compositionPrevious,
+                        personalFor(),
+                        limit = 3,
+                    )
+                } else {
+                    latinLexicon()?.complete(
+                        latinBuffer,
+                        compositionPrevious?.lowercase(),
+                        limit = 3,
+                        caseSensitive = false,
+                    ).orEmpty()
+                }
             }
-            currentMode == Mode.ENGLISH -> {
+            !isTransliterationMode && latinLexicon() != null -> {
+                val dictionary = latinLexicon()!!
                 val previous = previousWordFromText()?.lowercase()
-                val predicted = if (previous == null) emptyList() else englishLexicon.predictNext(previous, 4)
-                (predicted + englishLexicon.commonPhrases(4)).distinct().take(3)
+                val predicted = if (previous == null) emptyList() else dictionary.predictNext(previous, 4)
+                (predicted + dictionary.commonPhrases(4)).distinct().take(3)
             }
             isRaw -> emptyList()
-            else -> engine.suggestions(previousWordFromText(), limit = 3)
+            else -> transliterationEngine()?.suggestions(previousWordFromText(), limit = 3).orEmpty()
         }
         renderCandidates(candidates)
     }
 
     private fun onCharacter(label: String) {
         when (currentMode) {
-            Mode.AMHARIC -> {
+            Mode.AMHARIC, Mode.TIGRINYA -> {
                 if (isRaw) {
                     commitDirect(label)
                 } else {
                     appendLatin(label)
                 }
             }
-            Mode.ENGLISH -> appendEnglish(label)
+            Mode.ENGLISH, Mode.OROMO -> appendLatinWord(label)
             Mode.FIDEL -> commitDirect(label)
             Mode.SYMBOLS -> commitDirect(label)
         }
@@ -594,7 +636,7 @@ class FidelInputMethodService : InputMethodService() {
         updateComposing()
     }
 
-    private fun appendEnglish(letter: String) {
+    private fun appendLatinWord(letter: String) {
         if (latinBuffer.isEmpty()) compositionPrevious = previousWordFromText()
         if (latinBuffer.length >= 80) return
         latinBuffer += letter
@@ -613,22 +655,24 @@ class FidelInputMethodService : InputMethodService() {
             updateCandidates()
             return
         }
-        when (currentMode) {
-            Mode.AMHARIC -> {
-                val result = engine.candidates(latinBuffer, compositionPrevious, memory, limit = 3)
-                candidates = result
-                inputConnection?.setComposingText(result.firstOrNull() ?: latinBuffer, 1)
-            }
-            Mode.ENGLISH -> {
-                candidates = englishLexicon.complete(
-                    latinBuffer,
-                    compositionPrevious?.lowercase(),
-                    limit = 3,
-                    caseSensitive = false,
-                )
-                inputConnection?.setComposingText(latinBuffer, 1)
-            }
-            else -> Unit
+        val translationEngine = transliterationEngine()
+        if (translationEngine != null) {
+            val result = translationEngine.candidates(
+                latinBuffer,
+                compositionPrevious,
+                personalFor(),
+                limit = 3,
+            )
+            candidates = result
+            inputConnection?.setComposingText(result.firstOrNull() ?: latinBuffer, 1)
+        } else {
+            candidates = latinLexicon()?.complete(
+                latinBuffer,
+                compositionPrevious?.lowercase(),
+                limit = 3,
+                caseSensitive = false,
+            ).orEmpty()
+            inputConnection?.setComposingText(latinBuffer, 1)
         }
         renderCandidates(candidates)
     }
@@ -647,7 +691,7 @@ class FidelInputMethodService : InputMethodService() {
         val inputConnection = currentInputConnection ?: return
         feedbackNoop()
         inputConnection.commitText(word + if (trailingSpace) " " else "", 1)
-        if (currentMode == Mode.AMHARIC && !isRaw) learn(latinBuffer, word)
+        if (isTransliterationMode && !isRaw) learn(latinBuffer, word, languageCode())
         latinBuffer = ""
         compositionPrevious = null
         shift = false
@@ -657,9 +701,11 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun onSpace() {
         if (latinBuffer.isNotEmpty()) {
-            val word = when (currentMode) {
-                Mode.ENGLISH -> preferredEnglishWord()
-                Mode.AMHARIC -> candidates.firstOrNull() ?: engine.toFidel(latinBuffer, compositionPrevious)
+            val word = when {
+                currentMode == Mode.ENGLISH -> preferredEnglishWord()
+                isTransliterationMode -> candidates.firstOrNull()
+                    ?: transliterationEngine()?.toFidel(latinBuffer, compositionPrevious)
+                    ?: latinBuffer
                 else -> latinBuffer
             }
             commitBufferWord(word, trailingSpace = true)
@@ -685,8 +731,12 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun onEnter() {
         if (latinBuffer.isNotEmpty()) {
-            val word = if (currentMode == Mode.ENGLISH) preferredEnglishWord() else {
-                candidates.firstOrNull() ?: engine.toFidel(latinBuffer, compositionPrevious)
+            val word = when {
+                currentMode == Mode.ENGLISH -> preferredEnglishWord()
+                isTransliterationMode -> candidates.firstOrNull()
+                    ?: transliterationEngine()?.toFidel(latinBuffer, compositionPrevious)
+                    ?: latinBuffer
+                else -> latinBuffer
             }
             commitBufferWord(word, trailingSpace = false)
         }
@@ -719,8 +769,12 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun onPunctuation(label: String) {
         if (latinBuffer.isNotEmpty()) {
-            val word = if (currentMode == Mode.ENGLISH) preferredEnglishWord() else {
-                candidates.firstOrNull() ?: engine.toFidel(latinBuffer, compositionPrevious)
+            val word = when {
+                currentMode == Mode.ENGLISH -> preferredEnglishWord()
+                isTransliterationMode -> candidates.firstOrNull()
+                    ?: transliterationEngine()?.toFidel(latinBuffer, compositionPrevious)
+                    ?: latinBuffer
+                else -> latinBuffer
             }
             commitBufferWord(word, trailingSpace = false)
         }
@@ -735,7 +789,7 @@ class FidelInputMethodService : InputMethodService() {
         if (label == ":") {
             val inputConnection = currentInputConnection
             val before = inputConnection?.getTextBeforeCursor(1, 0)?.toString()
-            if (before == ":" && returnMode != Mode.ENGLISH) {
+            if (before == ":" && returnMode != Mode.ENGLISH && returnMode != Mode.OROMO) {
                 inputConnection?.deleteSurroundingText(1, 1)
                 inputConnection?.commitText("።", 1)
             } else {
@@ -743,7 +797,11 @@ class FidelInputMethodService : InputMethodService() {
             }
             return
         }
-        if (label == "," && returnMode == Mode.AMHARIC && prefs.commaToFidel) {
+        if (
+            label == "," &&
+            (returnMode == Mode.AMHARIC || returnMode == Mode.TIGRINYA) &&
+            prefs.commaToFidel
+        ) {
             commitDirect("፣")
             return
         }
@@ -791,8 +849,10 @@ class FidelInputMethodService : InputMethodService() {
         if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
         val base = if (currentMode == Mode.SYMBOLS) returnMode else currentMode
         currentMode = when (base) {
-            Mode.AMHARIC -> Mode.FIDEL
-            Mode.FIDEL -> Mode.ENGLISH
+            Mode.AMHARIC -> Mode.TIGRINYA
+            Mode.TIGRINYA -> Mode.FIDEL
+            Mode.FIDEL -> Mode.OROMO
+            Mode.OROMO -> Mode.ENGLISH
             Mode.ENGLISH -> Mode.AMHARIC
             Mode.SYMBOLS -> Mode.AMHARIC
         }
@@ -805,9 +865,11 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun flushPending(trailingSpace: Boolean) {
         if (latinBuffer.isEmpty()) return
-        val word = when (currentMode) {
-            Mode.ENGLISH -> preferredEnglishWord()
-            Mode.AMHARIC -> candidates.firstOrNull() ?: engine.toFidel(latinBuffer, compositionPrevious)
+        val word = when {
+            currentMode == Mode.ENGLISH -> preferredEnglishWord()
+            isTransliterationMode -> candidates.firstOrNull()
+                ?: transliterationEngine()?.toFidel(latinBuffer, compositionPrevious)
+                ?: latinBuffer
             else -> latinBuffer
         }
         commitBufferWord(word, trailingSpace)
@@ -871,15 +933,19 @@ class FidelInputMethodService : InputMethodService() {
         }
     }
 
-    private fun learn(latin: String, fidel: String) {
+    private fun learn(latin: String, fidel: String, language: String) {
         if (!learningAllowed || sensitiveField || latin.isBlank() || fidel.isBlank()) return
         if (fidel.contains(' ')) return
-        val memoryEntry = PersonalEntry(latin, fidel, 1)
-        val updated = memory.filterNot { it.latin == latin && it.fidel == fidel } +
-            memoryEntry.copy(count = (memory.firstOrNull { it.latin == latin && it.fidel == fidel }?.count ?: 0) + 1)
+        val existingCount = memory.firstOrNull {
+            it.latin == latin && it.fidel == fidel && it.language == language
+        }?.count ?: 0
+        val memoryEntry = PersonalEntry(latin, fidel, existingCount + 1, language)
+        val updated = memory.filterNot {
+            it.latin == latin && it.fidel == fidel && it.language == language
+        } + memoryEntry
         memory = updated.takeLast(3000)
         memoryExecutor.execute {
-            runCatching { store.upsertMemory(latin, fidel, 1) }
+            runCatching { store.upsertMemory(latin, fidel, 1, language) }
         }
     }
 

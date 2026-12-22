@@ -52,6 +52,16 @@ export type CalendarMonth = {
   days: CalendarDay[];
 };
 
+export type GameScores = {
+  fidelBest: number;
+  speedBest: number;
+  wordsBest: number;
+  dailyBest: number;
+  dailyDate: string;
+};
+
+export type MemoryLanguage = 'am' | 'ti';
+
 export type KeyboardSettings = {
   theme: 'system' | 'light' | 'dark';
   keyHeightDp: number;
@@ -70,6 +80,7 @@ export type MemoryRecord = {
   latin: string;
   fidel: string;
   count: number;
+  language: MemoryLanguage;
   updatedAt: number;
 };
 
@@ -114,8 +125,19 @@ type NativeCoreEngine = {
   month(year: number, month: number): CalendarMonth;
   holidays(year: number): Holiday[];
   listMemory(): Promise<MemoryRecord[]>;
-  addMemory(latin: string, fidel: string, count: number | null): Promise<MemoryRecord>;
-  updateMemory(id: number, latin: string, fidel: string, count: number): Promise<MemoryRecord>;
+  addMemory(
+    latin: string,
+    fidel: string,
+    count: number | null,
+    language: MemoryLanguage | null,
+  ): Promise<MemoryRecord>;
+  updateMemory(
+    id: number,
+    latin: string,
+    fidel: string,
+    count: number,
+    language: MemoryLanguage | null,
+  ): Promise<MemoryRecord>;
   deleteMemory(id: number): Promise<boolean>;
   clearMemory(): Promise<boolean>;
   exportMemory(): Promise<boolean>;
@@ -139,6 +161,8 @@ type NativeCoreEngine = {
   ): Promise<boolean>;
   cancelReminder(eventId: string): Promise<boolean>;
   areNotificationsEnabled(): boolean;
+  getGameScores(): GameScores;
+  recordGameScore(kind: 'fidel' | 'speed' | 'words' | 'daily', value: number, date: string | null): GameScores;
   nextOccurrence(
     year: number,
     month: number,

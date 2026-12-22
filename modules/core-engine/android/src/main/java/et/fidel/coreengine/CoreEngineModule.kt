@@ -20,6 +20,7 @@ import et.fidel.engine.HolidayCalendar
 import et.fidel.engine.Lexicon
 import et.fidel.engine.Transliterator
 import et.fidel.keyboard.EncryptedStore
+import et.fidel.keyboard.GameScoreStore
 import et.fidel.keyboard.EventRecord
 import et.fidel.keyboard.KeyboardPrefs
 import et.fidel.keyboard.KeyboardSettings
@@ -45,6 +46,9 @@ class CoreEngineModule : Module() {
 
     private val keyboardSettings: KeyboardSettings
         get() = KeyboardSettings(context)
+
+    private val gameScores: GameScoreStore
+        get() = GameScoreStore(context)
 
     override fun definition() = ModuleDefinition {
         Name("CoreEngine")
@@ -198,15 +202,30 @@ class CoreEngineModule : Module() {
             store.allMemory(limit = 100_000).map { memoryMap(it) }
         }
 
-        AsyncFunction("addMemory") { latin: String, fidel: String, count: Int? ->
-            memoryMap(store.upsertMemory(latin.trim(), fidel.trim(), count ?: 1))
+        AsyncFunction("addMemory") { latin: String, fidel: String, count: Int?, language: String? ->
+            memoryMap(
+                store.upsertMemory(
+                    latin.trim(),
+                    fidel.trim(),
+                    count ?: 1,
+                    language ?: "am",
+                ),
+            )
         }
 
-        AsyncFunction("updateMemory") { id: Long, latin: String, fidel: String, count: Int ->
+        AsyncFunction("updateMemory") {
+                id: Long, latin: String, fidel: String, count: Int, language: String?,
+            ->
             val existing = store.allMemory(limit = 100_000).firstOrNull { it.id == id }
                 ?: error("Memory record $id does not exist")
-            store.replaceMemory(existing.copy(latin = latin.trim(), fidel = fidel.trim(), count = count.coerceAtLeast(1)))
-            memoryMap(existing.copy(latin = latin.trim(), fidel = fidel.trim(), count = count.coerceAtLeast(1)))
+            val updated = existing.copy(
+                latin = latin.trim(),
+                fidel = fidel.trim(),
+                count = count.coerceAtLeast(1),
+                language = language ?: existing.language,
+            )
+            store.replaceMemory(updated)
+            memoryMap(updated)
         }
 
         AsyncFunction("deleteMemory") { id: Long ->
@@ -236,6 +255,13 @@ class CoreEngineModule : Module() {
                 putExtra(Intent.EXTRA_TITLE, "fidel-memory-backup.json")
             }
             activity.startActivityForResult(intent, REQUEST_EXPORT_MEMORY)
+        }
+
+        // ---- Typing game scores ----------------------------------------
+        Function("getGameScores") { gameScoreMap(gameScores.snapshot()) }
+
+        Function("recordGameScore") { kind: String, value: Int, date: String? ->
+            gameScoreMap(gameScores.record(kind, value, date))
         }
 
         // ---- Local reminders --------------------------------------------
@@ -386,11 +412,20 @@ class CoreEngineModule : Module() {
         "note" to holiday.note,
     )
 
+    private fun gameScoreMap(scores: et.fidel.keyboard.GameScores): Map<String, Any?> = mapOf(
+        "fidelBest" to scores.fidelBest,
+        "speedBest" to scores.speedBest,
+        "wordsBest" to scores.wordsBest,
+        "dailyBest" to scores.dailyBest,
+        "dailyDate" to scores.dailyDate,
+    )
+
     private fun memoryMap(record: MemoryRecord): Map<String, Any?> = mapOf(
         "id" to record.id.toDouble(),
         "latin" to record.latin,
         "fidel" to record.fidel,
         "count" to record.count,
+        "language" to record.language,
         "updatedAt" to record.updatedAt.toDouble(),
     )
 

@@ -20,6 +20,8 @@ data class MemoryRecord(
     val fidel: String,
     val count: Int,
     val updatedAt: Long,
+    /** "am" for Amharic, "ti" for Tigrinya. Older rows default to Amharic. */
+    val language: String = "am",
 )
 
 data class EventRecord(
@@ -66,6 +68,7 @@ class EncryptedStore private constructor(context: Context) {
                             fidel = json.getString("fidel"),
                             count = json.optInt("count", 1),
                             updatedAt = updatedAt,
+                            language = json.optString("language", "am"),
                         )
                     }
                 }
@@ -75,13 +78,18 @@ class EncryptedStore private constructor(context: Context) {
     }
 
     @Synchronized
-    fun upsertMemory(latin: String, fidel: String, delta: Int = 1): MemoryRecord {
+    fun upsertMemory(
+        latin: String,
+        fidel: String,
+        delta: Int = 1,
+        language: String = "am",
+    ): MemoryRecord {
         val existing = allMemory(limit = 100_000).firstOrNull {
-            it.latin == latin && it.fidel == fidel
+            it.latin == latin && it.fidel == fidel && it.language == language
         }
         val now = System.currentTimeMillis()
         val record = if (existing == null) {
-            MemoryRecord(0, latin, fidel, delta.coerceAtLeast(1), now)
+            MemoryRecord(0, latin, fidel, delta.coerceAtLeast(1), now, language)
         } else {
             existing.copy(count = (existing.count + delta).coerceAtLeast(0), updatedAt = now)
         }
@@ -95,6 +103,7 @@ class EncryptedStore private constructor(context: Context) {
             .put("latin", record.latin)
             .put("fidel", record.fidel)
             .put("count", record.count)
+            .put("language", record.language)
             .toString()
         val ciphertext = SecretBox.encrypt(payload, key)
         val values = ContentValues().apply {
@@ -123,6 +132,7 @@ class EncryptedStore private constructor(context: Context) {
             .put("latin", record.latin)
             .put("fidel", record.fidel)
             .put("count", record.count.coerceAtLeast(1))
+            .put("language", record.language)
             .toString()
         val values = ContentValues().apply {
             put(COL_CIPHERTEXT, SecretBox.encrypt(payload, key))
@@ -147,6 +157,7 @@ class EncryptedStore private constructor(context: Context) {
                     .put("latin", record.latin)
                     .put("fidel", record.fidel)
                     .put("count", record.count)
+                    .put("language", record.language)
                     .put("updatedAt", record.updatedAt),
             )
         }

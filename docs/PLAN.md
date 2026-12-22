@@ -115,7 +115,7 @@ Final result: see the size table in `docs/PHASE-0-1-REPORT.md`.
 
 - Engine tests: 11 passed.
 - Corpus: 515 cases, 100% top-3 (all in the lexicon).
-- Release APKs: 11.72 MiB (arm64) and 10.96 MiB (armeabi-v7a).
+- Release APKs: 11.75 MiB (arm64) and 11.00 MiB (armeabi-v7a).
 - On the SM-J610F: IME view work 64–80 ms + 41–66 ms; first launch after
   install 2.1–4.0 s, later starts about 0.9–1.3 s.
 - Reminder alarm verified in `dumpsys alarm`; spelling memory verified after a

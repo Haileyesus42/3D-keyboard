@@ -93,14 +93,14 @@ launch after installation.
 
 | Artifact | ABI | Bytes | Size |
 | --- | --- | ---: | ---: |
-| `artifacts/fidel-arm64-v8a-release.apk` | arm64-v8a | 12,284,775 | 11.72 MiB / 12.28 MB |
-| `artifacts/fidel-armeabi-v7a-release.apk` | armeabi-v7a | 11,498,045 | 10.96 MiB / 11.50 MB |
+| `artifacts/fidel-arm64-v8a-release.apk` | arm64-v8a | 12,324,647 | 11.75 MiB / 12.32 MB |
+| `artifacts/fidel-armeabi-v7a-release.apk` | armeabi-v7a | 11,537,917 | 11.00 MiB / 11.54 MB |
 
 SHA-256:
 
 ```text
-1f2d9b2ae60b311286b5493566547365ab2af450554feb32300b6d96e1b34b7a  fidel-arm64-v8a-release.apk
-3012504cf046cbe546350af487aa66893d6c1a2bfd32c2d3090018002069d387  fidel-armeabi-v7a-release.apk
+324ebab55c004c688064e893a131dbf81c47baab9a95098db8229ad937046ec4  fidel-arm64-v8a-release.apk
+d694f136f0f62564b1c308a090b20e4478aa3e151c9ecea6f691a61a576bb717  fidel-armeabi-v7a-release.apk
 ```
 
 The per-ABI download is below 12 MiB. The core 12 MB target is therefore met in

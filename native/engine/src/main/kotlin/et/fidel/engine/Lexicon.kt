@@ -133,6 +133,14 @@ class Lexicon private constructor(
             load(javaClass.getResourceAsStream("/english.tsv")
                 ?: error("Missing English lexicon resource /english.tsv"))
 
+        fun loadTigrinyaDefault(): Lexicon =
+            load(javaClass.getResourceAsStream("/lexicon-ti.tsv")
+                ?: error("Missing Tigrinya lexicon resource /lexicon-ti.tsv"))
+
+        fun loadOromoDefault(): Lexicon =
+            load(javaClass.getResourceAsStream("/lexicon-om.tsv")
+                ?: error("Missing Oromo lexicon resource /lexicon-om.tsv"))
+
         fun load(stream: java.io.InputStream): Lexicon {
             val parsed = mutableListOf<LexiconEntry>()
             BufferedReader(InputStreamReader(stream, StandardCharsets.UTF_8)).useLines { lines ->

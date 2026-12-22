@@ -4,9 +4,12 @@ A free, offline, ad-free Android keyboard that turns Latin letters into Ge’ez
 script as you type. Built with React Native + Expo for the app shell and a
 native Kotlin `InputMethodService` for the keyboard itself.
 
-**Phase 0 and Phase 1 are implemented.** Voice typing, games, OCR and
-translation are deliberately left for later phases. See the
-[Phase 0/1 report](docs/PHASE-0-1-REPORT.md) for measured results and known gaps.
+**Phase 0, Phase 1 and the language/game parts of Phase 2 are implemented.**
+The offline voice-dictation part of Phase 2 is blocked on a suitable Amharic
+speech model and audio test set; it is documented rather than faked. OCR and
+translation are still Phase 3. See the
+[Phase 0/1 report](docs/PHASE-0-1-REPORT.md) and
+[Phase 2 report](docs/PHASE-2-REPORT.md) for measured results and known gaps.
 
 | Home | Fidel keyboard | Fidel layout |
 | --- | --- | --- |
@@ -15,6 +18,8 @@ translation are deliberately left for later phases. See the
 | Calendar | Emoji panel | Sticker panel |
 | --- | --- | --- |
 | ![Calendar](docs/screenshots/calendar.png) | ![Emoji](docs/screenshots/emoji-panel.png) | ![Stickers](docs/screenshots/sticker-panel.png) |
+
+![Typing games](docs/screenshots/games.png)
 
 Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
 
@@ -44,13 +49,35 @@ Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
   follows the system language by default.
 - **No ads, analytics, crash reporting, accounts or tracking SDKs.**
 
+## Phase 2 (languages and games)
+
+- **Tigrinya Latin → Fidel** mode with its own starter dictionary (including
+  `Q`/ቐ and the `kh` series). The Tigrinya `ቀ` key exposes the ቐ row in the
+  Fidel order picker.
+- **Afaan Oromo Qubee** mode as a direct QWERTY layout with Oromo word
+  suggestions and next-word hints.
+- The globe key cycles **Amharic → Tigrinya → Fidel → Afaan Oromo → English**.
+- **Fidel learning** game with a kids mode, **60-second speed typing**, word
+  puzzles (unscramble, missing letter, proverb) and a deterministic **daily
+  challenge**. High scores stay on the device.
+- Personal memory is now language-tagged, so Tigrinya and Amharic picks do not
+  boost each other.
+
+### Speech status
+
+Voice dictation is **not implemented**. A downloadable Whisper-class model,
+an ONNX/whisper.cpp runtime that fits the core size budget, and a labelled
+Amharic audio evaluation set are required before a ≤15% WER claim is honest.
+The source contains no microphone button that pretends otherwise. Details and
+the model-size research are in [the Phase 2 plan](docs/PHASE-2-PLAN.md).
+
 ## Repository layout
 
 ```text
 app/                         Expo Router screens
   (tabs)/index.tsx           Home: setup guide + try-it box
   (tabs)/calendar.tsx        Month view, converter, events
-  (tabs)/games.tsx           Phase 2 placeholder
+  (tabs)/games.tsx           Fidel, speed, word and daily games
   (tabs)/settings.tsx        Theme, keyboard, language, data
   onboarding.tsx             Three-step first-launch guide
   privacy.tsx                Bilingual privacy page
@@ -107,8 +134,8 @@ A prebuilt copy of the two release split APKs is in
 
 | APK | Bytes | Download size |
 | --- | ---: | ---: |
-| `fidel-arm64-v8a-release.apk` | 12,284,775 | 11.72 MiB / 12.28 MB |
-| `fidel-armeabi-v7a-release.apk` | 11,498,045 | 10.96 MiB / 11.50 MB |
+| `fidel-arm64-v8a-release.apk` | 12,324,647 | 11.75 MiB / 12.32 MB |
+| `fidel-armeabi-v7a-release.apk` | 11,537,917 | 11.00 MiB / 11.54 MB |
 
 SHA-256 checksums are in [artifacts/README.md](artifacts/README.md).
 
@@ -125,7 +152,7 @@ npm run lint
 npx expo-doctor
 ```
 
-Expected engine result: **11 tests pass**, **515/515 corpus cases in the top
+Expected engine result: **15 tests pass**, **515/515 corpus cases in the top
 three**, and a warm JVM benchmark around **0.06 ms per transliteration call**.
 These numbers are reproduced in the phase report.
 
@@ -150,6 +177,8 @@ See [PRIVACY.md](PRIVACY.md) for the bilingual privacy policy.
 
 ## Known gaps
 
+- **Voice dictation is missing** (Phase 2 acceptance not met). It needs an
+  offline Amharic model pack and a WER test set. See the Phase 2 report.
 - The corpus is 103 curated conversational utterances × 5 spellings = 515
   cases. All variants are in the dictionary, so the 100% score verifies
   coverage and ranking rather than generalisation to unseen chat text.
@@ -178,6 +207,8 @@ The [phase report](docs/PHASE-0-1-REPORT.md) has the full list and next steps.
 - [Transliteration design](docs/TRANSLITERATION.md)
 - [Phase 0/1 plan](docs/PLAN.md)
 - [Phase 0/1 report](docs/PHASE-0-1-REPORT.md)
+- [Phase 2 plan](docs/PHASE-2-PLAN.md)
+- [Phase 2 report](docs/PHASE-2-REPORT.md)
 - [Contributing](CONTRIBUTING.md)
 - [Privacy](PRIVACY.md)
 

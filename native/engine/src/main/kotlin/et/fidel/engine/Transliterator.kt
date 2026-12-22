@@ -7,6 +7,8 @@ data class PersonalEntry(
     val latin: String,
     val fidel: String,
     val count: Int = 1,
+    /** "am" for Amharic, "ti" for Tigrinya. */
+    val language: String = "am",
 )
 
 /**
@@ -21,6 +23,11 @@ data class PersonalEntry(
 class Transliterator(
     private val lexicon: Lexicon,
     private val beamWidth: Int = 128,
+    /**
+     * Amharic starts an `a` word with አ (first order). Tigrinya uses ኣ (fourth
+     * order), so the same rule engine can serve both languages.
+     */
+    private val initialAGlottalOrder: Int = FidelAlphabet.ORDER_FIRST,
 ) {
     private data class Spec(val base: Int, val penalty: Double = 0.0)
     private data class ConsonantRule(val token: String, val specs: List<Spec>)
@@ -75,8 +82,8 @@ class Transliterator(
             VowelRule("ie", listOf(FidelAlphabet.ORDER_E to 0.0)),
             VowelRule("E", listOf(FidelAlphabet.ORDER_E to 0.0)),
             VowelRule("é", listOf(FidelAlphabet.ORDER_E to 0.0)),
-            VowelRule("a", listOf(FidelAlphabet.ORDER_FIRST to 0.0)),
-            VowelRule("A", listOf(FidelAlphabet.ORDER_FIRST to 0.0)),
+            VowelRule("a", listOf(initialAGlottalOrder to 0.0)),
+            VowelRule("A", listOf(initialAGlottalOrder to 0.0)),
             VowelRule("u", listOf(FidelAlphabet.ORDER_U to 0.0)),
             VowelRule("U", listOf(FidelAlphabet.ORDER_U to 0.0)),
             VowelRule("i", listOf(FidelAlphabet.ORDER_I to 0.0)),
@@ -85,7 +92,7 @@ class Transliterator(
             VowelRule("I", listOf(FidelAlphabet.ORDER_SIXTH to 0.0)),
             VowelRule("e", listOf(
                 FidelAlphabet.ORDER_SIXTH to 0.0,
-                FidelAlphabet.ORDER_FIRST to -0.55,
+                initialAGlottalOrder to -0.55,
                 FidelAlphabet.ORDER_E to -0.80,
             )),
         )

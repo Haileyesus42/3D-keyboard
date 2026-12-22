@@ -164,7 +164,7 @@ export default function SettingsScreen() {
         <SectionTitle>{t('settings.about')}</SectionTitle>
         <BodyText muted>{t('settings.aboutBody')}</BodyText>
         <Text style={[styles.version, { color: theme.muted }]}>
-          {t('settings.version')} 1.0.0 · Phase 1
+          {t('settings.version')} 1.1.0 · Phase 2
         </Text>
       </Card>
     </Screen>
