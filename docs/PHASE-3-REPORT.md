@@ -61,11 +61,18 @@ auto-capture, perspective correction and filters.
 | Backend `/health`, `/v1/voice/transcribe`, `/v1/ocr` against mock provider | Pass |
 | Release build, R8 and lintVital | Pass |
 
-Device verification of the scanner on the pre-refactor build covered camera
-capture, crop, page persistence, PDF share, OCR confirmation and the error path
-when the image path was wrong. The image-URI bug was fixed and the backend
-mock returned text. The final local-backend APK could not be installed for this
-report because the test phone was not connected to ADB at build time.
+Device verification on the final local-backend APK (SM-J610F, `adb reverse`
+to the local backend with the mock provider):
+
+- Camera capture, system crop, page persistence and the Fidel OCR confirmation
+  dialog worked with no cloud-settings screen.
+- OCR returned `mock ocr text` and displayed it in the editable text field.
+- Voice consent, recording, upload and insertion of `mock transcript` worked.
+- Camera and microphone permissions were requested on first use.
+- The image-URI bug in the OCR bridge was fixed and verified.
+
+This verifies the complete client -> local backend -> mock provider path. A real
+provider was not tested because no server-side provider key was supplied.
 
 ## Artifacts
 
@@ -93,9 +100,8 @@ per-ABI target is no longer met.
 - No automatic document-border detection, auto-capture, perspective correction
   or image filters. The user frames the page in the system camera and can crop
   it manually.
-- Cloud OCR through a real provider was not tested in this repository; the
-  backend proxy was tested with a mock provider and the device UI paths were
-  tested on the pre-refactor build.
+- Cloud OCR/voice through a real provider were not tested in this repository;
+  the local backend was tested with a mock provider on the device.
 - Page images and OCR text are stored unencrypted in app storage until deleted.
 - The app sent no client credential to the backend. Production deployment must
   add HTTPS, rate limiting at the edge and, if needed, a non-secret app

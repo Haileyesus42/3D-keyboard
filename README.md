@@ -20,6 +20,10 @@ extra languages are out of scope. See the phase reports for results and gaps.
 | --- | --- | --- |
 | ![Calendar](docs/screenshots/calendar.png) | ![Emoji](docs/screenshots/emoji-panel.png) | ![Stickers](docs/screenshots/sticker-panel.png) |
 
+| Voice confirmation | OCR confirmation |
+| --- | --- |
+| ![Voice upload](docs/screenshots/voice-consent.png) | ![OCR upload](docs/screenshots/scanner-ocr-consent.png) |
+
 Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
 
 ## What is in Phase 1
@@ -214,10 +218,11 @@ See [PRIVACY.md](PRIVACY.md) for the bilingual privacy policy.
 
 ## Known gaps
 
-- Cloud voice and OCR require internet and a configured Fidel backend. They
-  have not been tested against the production backend because its URL was not
-  supplied. The backend proxy itself was tested with a mock provider, and the
-  client permission/confirmation/recording/PDF paths were device-tested.
+- Cloud voice and OCR require internet and a configured Fidel backend. The
+  local-backend APK was device-tested end-to-end with a mock provider: voice
+  inserted `mock transcript` and OCR returned `mock ocr text`. The real provider
+  was not tested because no server-side provider key was supplied. The backend
+  must still be deployed with HTTPS and protected at the edge.
 - The client contains no provider API key or provider setting. Provider
   credentials exist only in the server environment; the server must be deployed
   and protected with HTTPS/rate limits.
