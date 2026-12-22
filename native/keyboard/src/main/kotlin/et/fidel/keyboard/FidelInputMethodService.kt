@@ -26,7 +26,6 @@ import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.SoundEffectConstants
 import android.view.View
-import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
@@ -86,6 +85,11 @@ class FidelInputMethodService : InputMethodService() {
     private var tibebBand: View? = null
     private var panel: KeyboardPanel? = null
     private var toolButtons: View? = null
+    private var actionsDivider: View? = null
+    private var candidateScroll: HorizontalScrollView? = null
+    /** Orders of the Fidel consonant just typed, offered in the bar for one tap. */
+    private var orderForms: List<String>? = null
+    private var orderCommitted: String? = null
 
     private var currentMode = Mode.AMHARIC
     private var returnMode = Mode.AMHARIC
@@ -176,6 +180,8 @@ class FidelInputMethodService : InputMethodService() {
         compositionPrevious = null
         candidates = emptyList()
         panel = null
+        orderForms = null
+        orderCommitted = null
 
         if (sensitiveField) {
             currentMode = Mode.AMHARIC
@@ -287,8 +293,11 @@ class FidelInputMethodService : InputMethodService() {
         }
         val scroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
+            // Lets the order row stretch its cells across the whole bar.
+            isFillViewport = true
             addView(candidateRow)
         }
+        candidateScroll = scroll
         // Tools sit at the start of the bar while no word is being typed, and
         // step aside for suggestions as soon as one is.
         val tools = LinearLayout(this).apply {
@@ -311,8 +320,9 @@ class FidelInputMethodService : InputMethodService() {
         candidateBar.addView(tools)
         candidateBar.addView(scroll, LinearLayout.LayoutParams(0, candidateHeightPx, 1f))
         // A hairline separates suggestions from the bar's fixed actions.
+        actionsDivider = View(this).apply { setBackgroundColor(palette.divider) }
         candidateBar.addView(
-            View(this).apply { setBackgroundColor(palette.divider) },
+            actionsDivider,
             LinearLayout.LayoutParams(dp(1), dp(24)).apply { setMargins(dp(4), 0, dp(4), 0) },
         )
         rawButton = makeActionButton("abc", null, "Toggle raw Latin mode") {
@@ -485,17 +495,11 @@ class FidelInputMethodService : InputMethodService() {
                     et.fidel.engine.FidelAlphabet.row(base)
                 }
                 val key = makeKey(forms[0], false)
-                key.contentDescription = "${forms[0]} — hold or swipe for the seven orders and wa"
+                key.contentDescription = "${forms[0]}, then pick another order above the keys"
                 key.setOnClickListener {
                     feedback()
-                    commitDirect(forms[0])
+                    typeFidel(forms)
                 }
-                key.setOnLongClickListener {
-                    feedback()
-                    showOrderPicker(forms)
-                    true
-                }
-                attachSwipeGesture(key, forms)
                 row.addView(key, keyParams(1f))
             }
             if (index == 2) {
@@ -919,6 +923,13 @@ class FidelInputMethodService : InputMethodService() {
         row.removeAllViews()
         updateRawButton()
         updateVoiceButton()
+        val forms = orderForms
+        if (forms != null) {
+            renderOrders(row, forms)
+            return
+        }
+        actionsDivider?.visibility = View.VISIBLE
+        emojiButton?.visibility = View.VISIBLE
         toolButtons?.visibility = if (latinBuffer.isEmpty() && !sensitiveField) View.VISIBLE else View.GONE
         if (items.isEmpty()) {
             row.addView(TextView(this).apply {
@@ -953,6 +964,83 @@ class FidelInputMethodService : InputMethodService() {
                 LinearLayout.LayoutParams.WRAP_CONTENT, dp(34),
             ).apply { setMargins(dp(2), 0, dp(2), 0) })
         }
+    }
+
+    /**
+     * Types the first order at once, then lays every order of that consonant
+     * across the bar, so any other order is one more tap.
+     */
+    private fun typeFidel(forms: List<String>) {
+        commitDirect(forms[0])
+        orderForms = forms.filter { Character.isDefined(it.codePointAt(0)) }
+        orderCommitted = forms[0]
+        renderCandidates(candidates)
+    }
+
+    /** Swaps the consonant just typed for the chosen order. */
+    private fun pickOrder(form: String) {
+        val typed = orderCommitted
+        val inputConnection = currentInputConnection
+        if (typed != null && inputConnection != null &&
+            inputConnection.getTextBeforeCursor(typed.length, 0)?.toString() == typed
+        ) {
+            inputConnection.beginBatchEdit()
+            inputConnection.deleteSurroundingText(typed.length, 0)
+            inputConnection.commitText(form, 1)
+            inputConnection.endBatchEdit()
+        } else {
+            // The cursor moved since the key was typed: add the order instead.
+            inputConnection?.commitText(form, 1)
+        }
+        clearOrders()
+        updateCandidates()
+    }
+
+    private fun clearOrders() {
+        if (orderForms == null) return
+        orderForms = null
+        orderCommitted = null
+    }
+
+    private fun renderOrders(row: LinearLayout, forms: List<String>) {
+        toolButtons?.visibility = View.GONE
+        actionsDivider?.visibility = View.GONE
+        voiceButton?.visibility = View.GONE
+        emojiButton?.visibility = View.GONE
+        rawButton?.visibility = View.GONE
+        val fits = forms.size <= 8
+        forms.forEachIndexed { index, form ->
+            val cell = TextView(this).apply {
+                text = form
+                textSize = 22f
+                gravity = Gravity.CENTER
+                includeFontPadding = false
+                setTextColor(palette.keyText)
+                // The order already typed is marked so the row reads as a choice.
+                background = if (index == 0) {
+                    pressableBackground(palette.keyPressed, palette.keyPressed)
+                } else {
+                    pressableBackground(palette.key, palette.keyPressed)
+                }
+                contentDescription = if (index == 0) "$form, typed" else "Change to $form"
+                setOnClickListener {
+                    feedback()
+                    if (index == 0) {
+                        clearOrders()
+                        updateCandidates()
+                    } else {
+                        pickOrder(form)
+                    }
+                }
+            }
+            val params = if (fits) {
+                LinearLayout.LayoutParams(0, dp(38), 1f)
+            } else {
+                LinearLayout.LayoutParams(dp(44), dp(38))
+            }
+            row.addView(cell, params.apply { setMargins(dp(2), 0, dp(2), 0) })
+        }
+        candidateScroll?.scrollTo(0, 0)
     }
 
     private fun candidateHint(): String = when {
@@ -1132,6 +1220,7 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun onBackspace() {
+        clearOrders()
         val inputConnection = currentInputConnection
         if (latinBuffer.isNotEmpty()) {
             latinBuffer = latinBuffer.substring(0, latinBuffer.offsetByCodePoints(latinBuffer.length, -1))
@@ -1194,6 +1283,7 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun handleKey(label: String) {
+        clearOrders()
         when (label) {
             "⇧" -> {
                 shift = !shift
@@ -1261,6 +1351,7 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun commitDirect(text: String) {
+        clearOrders()
         if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
         currentInputConnection?.commitText(text, 1)
         updateCandidates()
@@ -1312,16 +1403,6 @@ class FidelInputMethodService : InputMethodService() {
         updateCandidates()
     }
 
-    private fun showOrderPicker(forms: List<String>) {
-        showImeDialog(
-            AlertDialog.Builder(this)
-                .setTitle("${forms[0]} — 7 orders + wa")
-                .setItems(forms.map { it as CharSequence }.toTypedArray()) { _, which ->
-                    commitDirect(forms[which])
-                },
-        )
-    }
-
     /**
      * InputMethodService is not an Activity. Its AlertDialogs need the IME
      * window token and the dedicated input-method dialog type or the window
@@ -1335,32 +1416,6 @@ class FidelInputMethodService : InputMethodService() {
             dialog.window?.attributes?.token = token
         }
         dialog.show()
-    }
-
-    private fun attachSwipeGesture(key: TextView, forms: List<String>) {
-        val slop = ViewConfiguration.get(this).scaledTouchSlop
-        var downX = 0f
-        var downY = 0f
-        key.setOnTouchListener { _, event ->
-            when (event.actionMasked) {
-                android.view.MotionEvent.ACTION_DOWN -> {
-                    downX = event.x
-                    downY = event.y
-                    false
-                }
-                android.view.MotionEvent.ACTION_UP -> {
-                    if (abs(event.x - downX) > slop || abs(event.y - downY) > slop) {
-                        key.isPressed = false
-                        feedback()
-                        showOrderPicker(forms)
-                        true
-                    } else {
-                        false
-                    }
-                }
-                else -> false
-            }
-        }
     }
 
     private fun learn(latin: String, fidel: String, language: String) {
