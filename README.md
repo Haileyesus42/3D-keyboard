@@ -107,8 +107,8 @@ A prebuilt copy of the two release split APKs is in
 
 | APK | Bytes | Download size |
 | --- | ---: | ---: |
-| `fidel-arm64-v8a-release.apk` | 12,283,635 | 11.72 MiB / 12.28 MB |
-| `fidel-armeabi-v7a-release.apk` | 11,496,905 | 10.96 MiB / 11.50 MB |
+| `fidel-arm64-v8a-release.apk` | 12,284,775 | 11.72 MiB / 12.28 MB |
+| `fidel-armeabi-v7a-release.apk` | 11,498,045 | 10.96 MiB / 11.50 MB |
 
 SHA-256 checksums are in [artifacts/README.md](artifacts/README.md).
 

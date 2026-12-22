@@ -20,6 +20,7 @@ import android.inputmethodservice.InputMethodService
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.view.WindowInsetsControllerCompat
 import et.fidel.engine.PersonalEntry
 import et.fidel.engine.EthiopianDate
 import et.fidel.engine.EthiopianCalendar
@@ -93,6 +94,7 @@ class FidelInputMethodService : InputMethodService() {
         keyHeightPx = dp(prefs.keyHeightDp)
         val view = buildRoot()
         rootView = view
+        applyWindowChrome()
         Log.i(TAG, "createInputView ${SystemClock.elapsedRealtime() - started} ms")
         return view
     }
@@ -130,6 +132,7 @@ class FidelInputMethodService : InputMethodService() {
             renderBody()
             updateCandidates()
         }
+        applyWindowChrome()
         Log.i(TAG, "startInputView ${SystemClock.elapsedRealtime() - started} ms")
     }
 
@@ -149,6 +152,22 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     override fun onEvaluateFullscreenMode(): Boolean = false
+
+    /**
+     * Samsung and other OEMs paint the area below the IME white by default.
+     * Match it to the keyboard background and keep the navigation icons light,
+     * otherwise the gesture bar and the hide-keyboard chevron look detached
+     * from the dark keyboard (or from the light one in light mode).
+     */
+    private fun applyWindowChrome() {
+        val dialogWindow = window?.window ?: return
+        dialogWindow.navigationBarColor = palette.keyboardBackground
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            dialogWindow.isNavigationBarContrastEnforced = false
+        }
+        WindowInsetsControllerCompat(dialogWindow, dialogWindow.decorView)
+            .isAppearanceLightNavigationBars = false
+    }
 
     private fun warmUp() {
         // First-open latency is dominated by loading the lexicons and building

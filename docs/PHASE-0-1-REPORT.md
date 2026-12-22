@@ -46,6 +46,8 @@ deviations are listed below rather than hidden.
 - Amharic + English app UI, onboarding, settings, privacy page.
 - Release build: R8, resource shrinking, per-ABI splits, compressed native libs,
   manifest cleanup, R8 keep rules for the IME/widget.
+- IME navigation bar now matches the keyboard background (light icons and no
+  white strip under the keyboard), verified on the phone.
 
 ## Test results
 
@@ -91,14 +93,14 @@ launch after installation.
 
 | Artifact | ABI | Bytes | Size |
 | --- | --- | ---: | ---: |
-| `artifacts/fidel-arm64-v8a-release.apk` | arm64-v8a | 12,283,635 | 11.72 MiB / 12.28 MB |
-| `artifacts/fidel-armeabi-v7a-release.apk` | armeabi-v7a | 11,496,905 | 10.96 MiB / 11.50 MB |
+| `artifacts/fidel-arm64-v8a-release.apk` | arm64-v8a | 12,284,775 | 11.72 MiB / 12.28 MB |
+| `artifacts/fidel-armeabi-v7a-release.apk` | armeabi-v7a | 11,498,045 | 10.96 MiB / 11.50 MB |
 
 SHA-256:
 
 ```text
-14c98f61aa08ac33960d20d524af2a9e5685adfba7a97678ce900144b0fc5809  fidel-arm64-v8a-release.apk
-f2cc79993ba45704c743f9f4ee6628f5418a8e863714b437f564cff76ae6229e  fidel-armeabi-v7a-release.apk
+1f2d9b2ae60b311286b5493566547365ab2af450554feb32300b6d96e1b34b7a  fidel-arm64-v8a-release.apk
+3012504cf046cbe546350af487aa66893d6c1a2bfd32c2d3090018002069d387  fidel-armeabi-v7a-release.apk
 ```
 
 The per-ABI download is below 12 MiB. The core 12 MB target is therefore met in

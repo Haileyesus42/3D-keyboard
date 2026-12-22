@@ -7,8 +7,8 @@ before publishing.
 
 | File | ABI | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| `fidel-arm64-v8a-release.apk` | arm64-v8a | 12,283,635 | `14c98f61aa08ac33960d20d524af2a9e5685adfba7a97678ce900144b0fc5809` |
-| `fidel-armeabi-v7a-release.apk` | armeabi-v7a | 11,496,905 | `f2cc79993ba45704c743f9f4ee6628f5418a8e863714b437f564cff76ae6229e` |
+| `fidel-arm64-v8a-release.apk` | arm64-v8a | 12,284,775 | `1f2d9b2ae60b311286b5493566547365ab2af450554feb32300b6d96e1b34b7a` |
+| `fidel-armeabi-v7a-release.apk` | armeabi-v7a | 11,498,045 | `3012504cf046cbe546350af487aa66893d6c1a2bfd32c2d3090018002069d387` |
 
 Rebuild them with:
 
