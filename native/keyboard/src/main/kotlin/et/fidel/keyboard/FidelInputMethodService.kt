@@ -84,7 +84,8 @@ class FidelInputMethodService : InputMethodService() {
     private var voiceButton: TextView? = null
     private var body: LinearLayout? = null
     private var tibebBand: View? = null
-    private var panel: EmojiStickerPanel? = null
+    private var panel: KeyboardPanel? = null
+    private var toolButtons: View? = null
 
     private var currentMode = Mode.AMHARIC
     private var returnMode = Mode.AMHARIC
@@ -288,6 +289,26 @@ class FidelInputMethodService : InputMethodService() {
             isHorizontalScrollBarEnabled = false
             addView(candidateRow)
         }
+        // Tools sit at the start of the bar while no word is being typed, and
+        // step aside for suggestions as soon as one is.
+        val tools = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(
+                makeActionButton(null, R.drawable.ic_key_calendar, "Ethiopian calendar") { openCalendarPanel() },
+                LinearLayout.LayoutParams(dp(44), candidateHeightPx),
+            )
+            addView(
+                makeActionButton(null, R.drawable.ic_key_scan, "Scan text with the camera") { openScanner() },
+                LinearLayout.LayoutParams(dp(44), candidateHeightPx),
+            )
+            addView(
+                View(this@FidelInputMethodService).apply { setBackgroundColor(palette.divider) },
+                LinearLayout.LayoutParams(dp(1), dp(24)).apply { setMargins(dp(4), 0, dp(2), 0) },
+            )
+        }
+        toolButtons = tools
+        candidateBar.addView(tools)
         candidateBar.addView(scroll, LinearLayout.LayoutParams(0, candidateHeightPx, 1f))
         // A hairline separates suggestions from the bar's fixed actions.
         candidateBar.addView(
@@ -897,6 +918,7 @@ class FidelInputMethodService : InputMethodService() {
         row.removeAllViews()
         updateRawButton()
         updateVoiceButton()
+        toolButtons?.visibility = if (latinBuffer.isEmpty() && !sensitiveField) View.VISIBLE else View.GONE
         if (items.isEmpty()) {
             row.addView(TextView(this).apply {
                 text = candidateHint()
@@ -1252,6 +1274,34 @@ class FidelInputMethodService : InputMethodService() {
     private fun sendSticker(item: StickerItem) {
         if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
         StickerCommitter.send(this, item)
+    }
+
+    private fun openCalendarPanel() {
+        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+        panel = CalendarPanel(
+            context = this,
+            palette = palette,
+            onInsert = { text ->
+                commitDirect(text)
+                closePanel()
+            },
+            onClose = { closePanel() },
+        )
+        renderBody()
+    }
+
+    /** Opens Fidel's Scan screen with the camera; the text can be copied back from there. */
+    private fun openScanner() {
+        val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("fidelkeyboard://scan?capture=1")).apply {
+            setPackage(packageName)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching {
+            requestHideSelf(0)
+            startActivity(intent)
+        }.onFailure {
+            Toast.makeText(this, "Open Fidel to scan", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun closePanel() {

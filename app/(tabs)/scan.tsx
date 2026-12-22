@@ -1,10 +1,10 @@
-import { Fragment, useCallback, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import * as ImagePicker from 'expo-image-picker';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import * as Sharing from 'expo-sharing';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Button,
   Divider,
@@ -36,6 +36,9 @@ export default function ScanScreen() {
   const [search, setSearch] = useState('');
   const [pdfBusy, setPdfBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const router = useRouter();
+  // The keyboard's scan button opens fidelkeyboard://scan?capture=1.
+  const { capture: captureParam } = useLocalSearchParams<{ capture?: string }>();
 
   useFocusEffect(
     useCallback(() => {
@@ -88,6 +91,17 @@ export default function ScanScreen() {
       setCapturing(false);
     }
   };
+
+  useEffect(() => {
+    if (captureParam !== '1') return;
+    const id = setTimeout(() => {
+      router.setParams({ capture: undefined });
+      void capture();
+    }, 0);
+    return () => clearTimeout(id);
+    // Run once per keyboard request; capture() guards against overlap.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [captureParam]);
 
   const runOcr = async (page: ScanPage) => {
     if (busyId) return;

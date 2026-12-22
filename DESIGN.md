@@ -189,6 +189,8 @@ Controls use 12px corners, keys 8px, the tab indicator and the key-height steppe
 - **Setup steps.** A numbered circle per step: rubric ring on the current step, green check when done, and one primary button for the next step.
 - **Keyboard.** White keys on a grey ground, vector icons for shift, backspace, globe, enter, mic and emoji, the first suggestion in medium weight, a hairline before the abc/ፊደል pill, and the active mode in rubric on the space bar.
 
+- **Keyboard tools.** While no word is being typed, the suggestion bar starts with a calendar and a scan button and a hairline after them. They hide once typing starts so suggestions keep the full width. The calendar opens a month panel in place of the keys: today has a ring, feasts are in rubric and the selected day is filled with ink. Date forms appear as chips below the grid, and tapping one types it. Scan opens the app's Scan screen with the camera.
+
 ### Keyboard looks
 The keyboard has three looks, chosen under Settings › Keyboard look. They apply to the keyboard only; the app keeps Manuscript ink.
 - **Plain** (default): the flat keys described above.

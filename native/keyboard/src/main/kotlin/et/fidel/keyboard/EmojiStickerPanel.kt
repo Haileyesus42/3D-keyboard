@@ -35,8 +35,8 @@ class EmojiStickerPanel(
     private val onEmoji: (String) -> Unit,
     private val onSticker: (StickerItem) -> Unit,
     private val onClose: () -> Unit,
-) {
-    val view: View
+) : KeyboardPanel {
+    override val view: View
     private val emoji = loadEmojis()
     private val stickers = loadStickers()
     private val stickerBitmaps = HashMap<String, Bitmap?>()
