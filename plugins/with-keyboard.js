@@ -79,6 +79,9 @@ function withKeyboard(config) {
       // Personal memory and calendar events must not be copied by cloud backup.
       application.$['android:allowBackup'] = 'false';
       application.$['android:fullBackupContent'] = 'false';
+      // Cleartext is allowed only for a developer-running local backend. All
+      // remote endpoints must be HTTPS.
+      application.$['android:networkSecurityConfig'] = '@xml/network_security_config';
     }
 
     // INTERNET is declared for future optional model packs only. Phase 1 makes
@@ -135,6 +138,19 @@ function withKeyboard(config) {
       // the release variant and keep the debug overlay working for developers.
       const releaseDir = path.join(cfg.modRequest.platformProjectRoot, 'app/src/release');
       fs.mkdirSync(releaseDir, { recursive: true });
+      const xmlDir = path.join(cfg.modRequest.platformProjectRoot, 'app/src/main/res/xml');
+      fs.mkdirSync(xmlDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(xmlDir, 'network_security_config.xml'),
+        '<?xml version="1.0" encoding="utf-8"?>\n' +
+          '<network-security-config>\n' +
+          '  <domain-config cleartextTrafficPermitted="true">\n' +
+          '    <domain includeSubdomains="false">localhost</domain>\n' +
+          '    <domain includeSubdomains="false">127.0.0.1</domain>\n' +
+          '    <domain includeSubdomains="false">10.0.2.2</domain>\n' +
+          '  </domain-config>\n' +
+          '</network-security-config>\n',
+      );
       fs.writeFileSync(
         path.join(releaseDir, 'AndroidManifest.xml'),
         '<?xml version="1.0" encoding="utf-8"?>\n' +

@@ -1,0 +1,13 @@
+{
+  "name": "fidel-cloud-backend",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Central Fidel backend proxy for voice transcription and VLM OCR.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

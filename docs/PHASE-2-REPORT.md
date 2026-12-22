@@ -1,5 +1,10 @@
 # Phase 2 report (revised)
 
+> Superseded: the client-side provider-key configuration described in this
+> document was removed. Cloud voice/OCR now use the managed Fidel backend; see
+> [CLOUD-ARCHITECTURE.md](CLOUD-ARCHITECTURE.md) and [PHASE-3-REPORT.md](PHASE-3-REPORT.md).
+
+
 Date: 2026-12-22 · Device: Samsung SM-J610F (Android 10, armv7) · App version:
 **1.2.0 (versionCode 3)** · Build: Expo SDK 58.1.4, React Native 0.88.2,
 compileSdk 37, minSdk 26.
@@ -14,7 +19,7 @@ compileSdk 37, minSdk 26.
 | Games (Fidel, speed, word, daily) | **Removed from scope** |
 | Offline speech / WER target | **Removed from scope** |
 | Translation | Removed from scope |
-| Scanner / cloud VLM OCR | Phase 3, not implemented |
+| Scanner / cloud VLM OCR | Implemented in Phase 3 (see Phase 3 report) |
 
 The earlier voice-blocker decision was superseded by a product decision to move
 voice to the cloud. It uses the user's own provider key and has no on-device
@@ -112,7 +117,7 @@ b80e9f38b674bbbb87c9575f52d4bc59c3c0d640c1ca51d75defb9dc496a2901  fidel-arm64-v8
 - No live cloud transcription test or accuracy measurement; that needs a real
   provider API key and a labelled Amharic audio set if quality is to be claimed.
 - Provider latency, retention and billing are outside the app's control.
-- The planned Phase 3 cloud-VLM OCR scanner is not implemented.
+- The scanner is implemented in Phase 3; see the Phase 3 report for its own gaps.
 - The scanner's camera/OpenCV work and the shared cloud credential flow for OCR
   remain open.
 - Games, translation, Tesseract, offline speech packs and Somali/Sidama/Wolaytta
@@ -121,4 +126,5 @@ b80e9f38b674bbbb87c9575f52d4bc59c3c0d640c1ca51d75defb9dc496a2901  fidel-arm64-v8
 ## Phase 3 note
 
 The revised Phase 3 is scanner + cloud VLM OCR only. Translation, Tesseract and
-the extra languages were removed. See [the Phase 3 plan](PHASE-3-PLAN.md).
+the extra languages were removed. See [the Phase 3 plan](PHASE-3-PLAN.md) and
+[the Phase 3 report](PHASE-3-REPORT.md).

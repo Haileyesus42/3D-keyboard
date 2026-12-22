@@ -3,6 +3,7 @@ package et.fidel.coreengine
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import expo.modules.kotlin.Promise
@@ -19,14 +20,17 @@ import et.fidel.engine.Holiday
 import et.fidel.engine.HolidayCalendar
 import et.fidel.engine.Lexicon
 import et.fidel.engine.Transliterator
-import et.fidel.keyboard.CloudSettings
+import et.fidel.keyboard.CloudVlmClient
 import et.fidel.keyboard.EncryptedStore
 import et.fidel.keyboard.EventRecord
 import et.fidel.keyboard.KeyboardPrefs
 import et.fidel.keyboard.KeyboardSettings
+import et.fidel.keyboard.LegacyCloudCleanup
 import et.fidel.keyboard.MemoryRecord
 import et.fidel.keyboard.ReminderScheduler
 import org.json.JSONObject
+import java.io.File
+import java.util.concurrent.Executors
 
 /**
  * Bridges the pure Kotlin engine, the encrypted store, and keyboard settings to
@@ -37,6 +41,7 @@ class CoreEngineModule : Module() {
     private val engine by lazy { Transliterator.default() }
     private val englishLexicon by lazy { Lexicon.loadEnglishDefault() }
     private var exportPromise: Promise? = null
+    private val ocrExecutor = Executors.newSingleThreadExecutor()
 
     private val context: Context
         get() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
@@ -46,9 +51,6 @@ class CoreEngineModule : Module() {
 
     private val keyboardSettings: KeyboardSettings
         get() = KeyboardSettings(context)
-
-    private val cloudSettings: CloudSettings
-        get() = CloudSettings(context)
 
     override fun definition() = ModuleDefinition {
         Name("CoreEngine")
@@ -197,18 +199,24 @@ class CoreEngineModule : Module() {
             )
         }
 
-        // ---- Cloud voice configuration ---------------------------------
-        Function("getCloudVoiceSettings") { cloudVoiceMap(cloudSettings.snapshot()) }
-
-        AsyncFunction("saveCloudVoiceSettings") {
-                baseUrl: String, speechModel: String, apiKey: String?,
-            ->
-            cloudVoiceMap(cloudSettings.save(baseUrl, speechModel, apiKey))
+        OnCreate {
+            LegacyCloudCleanup.purge(context)
         }
 
-        AsyncFunction("clearCloudVoiceApiKey") {
-            cloudSettings.clearApiKey()
-            cloudVoiceMap(cloudSettings.snapshot())
+        AsyncFunction("ocrImage") { imagePath: String, promise: Promise ->
+            val appContext = context
+            val file = if (imagePath.startsWith("file://")) {
+                File(Uri.parse(imagePath).path ?: imagePath)
+            } else {
+                File(imagePath)
+            }
+            ocrExecutor.execute {
+                try {
+                    promise.resolve(CloudVlmClient.extractText(appContext, file))
+                } catch (error: Exception) {
+                    promise.reject("E_OCR", error.message ?: "Cloud OCR failed", error)
+                }
+            }
         }
 
         // ---- Personal memory -------------------------------------------
@@ -417,12 +425,6 @@ class CoreEngineModule : Module() {
         "category" to holiday.category.name,
         "approximate" to holiday.approximate,
         "note" to holiday.note,
-    )
-
-    private fun cloudVoiceMap(config: et.fidel.keyboard.CloudVoiceConfig): Map<String, Any?> = mapOf(
-        "baseUrl" to config.baseUrl,
-        "speechModel" to config.speechModel,
-        "hasApiKey" to config.hasApiKey,
     )
 
     private fun memoryMap(record: MemoryRecord): Map<String, Any?> = mapOf(

@@ -9,8 +9,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * Sends one short recording to an OpenAI-compatible
- * /audio/transcriptions endpoint using the user's own key.
+ * Sends one short recording to the Fidel voice service. The service holds all
+ * third-party provider credentials.
  *
  * Network and file I/O must run off the main thread. Audio is deleted by the
  * caller after the request finishes.
@@ -19,12 +19,13 @@ object CloudVoiceClient {
     fun transcribe(
         context: Context,
         audioFile: File,
-        settings: CloudSettings,
         language: String?,
     ): String {
-        val apiKey = settings.apiKey() ?: throw IOException("Cloud voice API key is not configured")
-        val url = URL(settings.endpoint())
-        if (url.protocol != "https") throw IOException("Cloud voice endpoint must use https")
+        if (!CloudBackend.isConfigured) throw IOException("Cloud voice service is unavailable")
+        val url = URL(CloudBackend.voiceUrl())
+        if (url.protocol != "https" && !CloudBackend.allowsCleartext) {
+            throw IOException("Cloud voice service must use https")
+        }
 
         val boundary = "----FidelVoice${System.currentTimeMillis()}"
         val connection = (url.openConnection() as HttpURLConnection).apply {
@@ -32,15 +33,12 @@ object CloudVoiceClient {
             doOutput = true
             connectTimeout = 30_000
             readTimeout = 90_000
-            setRequestProperty("Authorization", "Bearer $apiKey")
             setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
             setRequestProperty("Accept", "application/json")
         }
 
         try {
             DataOutputStream(connection.outputStream.buffered()).use { output ->
-                writeField(output, boundary, "model", settings.speechModel())
-                writeField(output, boundary, "response_format", "json")
                 language?.let { writeField(output, boundary, "language", it) }
                 writeField(
                     output,

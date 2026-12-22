@@ -55,7 +55,6 @@ class FidelInputMethodService : InputMethodService() {
 
     private val settings by lazy { KeyboardSettings(this) }
     private val store by lazy { EncryptedStore.getInstance(this) }
-    private val cloudSettings by lazy { CloudSettings(this) }
     private val engine by lazy { Transliterator.default() }
     private val tigrinyaEngine by lazy {
         Transliterator(
@@ -130,6 +129,7 @@ class FidelInputMethodService : InputMethodService() {
 
     override fun onCreate() {
         super.onCreate()
+        LegacyCloudCleanup.purge(this)
         prefs = settings.snapshot()
         palette = KeyboardTheme.palette(settings.isDark(this))
         keyHeightPx = dp(prefs.keyHeightDp)
@@ -581,10 +581,10 @@ class FidelInputMethodService : InputMethodService() {
             return
         }
         if (sensitiveField) return
-        if (!cloudSettings.isConfigured()) {
+        if (!CloudBackend.isConfigured) {
             Toast.makeText(
                 this,
-                "Set up Cloud Voice with your API key in Fidel settings first.",
+                "Cloud voice is unavailable in this build.",
                 Toast.LENGTH_LONG,
             ).show()
             return
@@ -619,13 +619,12 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun showVoiceConsent() {
-        if (!cloudSettings.isConfigured() || sensitiveField) return
-        val host = cloudSettings.host()
+        if (!CloudBackend.isConfigured || sensitiveField) return
         showImeDialog(
             AlertDialog.Builder(this)
-                .setTitle("Upload audio to $host?")
+                .setTitle("Upload audio to Fidel voice service?")
                 .setMessage(
-                    "This short recording will be sent to the cloud provider you configured for " +
+                    "This short recording will be sent to Fidel's voice service for " +
                         "transcription. It is deleted from this phone after the request.",
                 )
                 .setNegativeButton("Cancel", null)
@@ -635,7 +634,7 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun startVoiceRecording() {
         if (voiceRecording || voiceBusy || sensitiveField) return
-        if (!cloudSettings.isConfigured()) return
+        if (!CloudBackend.isConfigured) return
         if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = true)
 
         val file = File(cacheDir, "fidel-voice-${System.currentTimeMillis()}.m4a")
@@ -701,7 +700,7 @@ class FidelInputMethodService : InputMethodService() {
         val language = voiceLanguage
         voiceExecutor.execute {
             try {
-                val text = CloudVoiceClient.transcribe(this, file, cloudSettings, language)
+                val text = CloudVoiceClient.transcribe(this, file, language)
                 mainHandler.post {
                     voiceBusy = false
                     if (text.isNotBlank()) {

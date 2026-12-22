@@ -1,5 +1,10 @@
 # Phase 2 plan (revised)
 
+> Superseded: the client-side provider-key configuration described in this
+> document was removed. Cloud voice/OCR now use the managed Fidel backend; see
+> [CLOUD-ARCHITECTURE.md](CLOUD-ARCHITECTURE.md) and [PHASE-3-REPORT.md](PHASE-3-REPORT.md).
+
+
 ## Final scope
 
 1. **Tigrinya and Afaan Oromo typing** in the keyboard.

@@ -226,36 +226,10 @@ class EncryptedStore private constructor(context: Context) {
         helper.writableDatabase.delete(TABLE_EVENTS, null, null)
     }
 
-    /** Encrypted key/value storage for provider credentials. */
+    /** Remove legacy provider credentials left by older client-side-key builds. */
     @Synchronized
-    fun putSecret(name: String, value: String) {
-        val values = ContentValues().apply {
-            put("name", name)
-            put(COL_CIPHERTEXT, SecretBox.encrypt(value, key))
-            put(COL_UPDATED_AT, System.currentTimeMillis())
-        }
-        helper.writableDatabase.insertWithOnConflict(
-            TABLE_SECRETS, null, values, SQLiteDatabase.CONFLICT_REPLACE,
-        )
-    }
-
-    @Synchronized
-    fun getSecret(name: String): String? {
-        helper.readableDatabase.query(
-            TABLE_SECRETS,
-            arrayOf(COL_CIPHERTEXT),
-            "name = ?",
-            arrayOf(name),
-            null, null, null, "1",
-        ).use { cursor ->
-            if (!cursor.moveToFirst()) return null
-            return runCatching { SecretBox.decrypt(cursor.getString(0), key) }.getOrNull()
-        }
-    }
-
-    @Synchronized
-    fun deleteSecret(name: String) {
-        helper.writableDatabase.delete(TABLE_SECRETS, "name = ?", arrayOf(name))
+    fun purgeSecrets() {
+        helper.writableDatabase.delete(TABLE_SECRETS, null, null)
     }
 
     private fun loadOrCreateKey(): SecretKey {

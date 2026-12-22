@@ -3,15 +3,14 @@
 A free, ad-free Android keyboard that turns Latin letters into Ge’ez script as
 you type. Built with React Native + Expo for the app shell and a native Kotlin
 `InputMethodService` for the keyboard itself. Typing, calendar and personal
-memory work offline. Cloud voice and the planned scanner use a provider you
-configure.
+memory work offline. Cloud voice and scanner OCR are provided by Fidel's
+central backend service; users never configure providers or supply API keys.
 
-**Phase 0, Phase 1 and the revised Phase 2 are implemented.** Phase 2 now has
-Tigrinya/Afaan Oromo typing and cloud voice dictation; the games were removed
-from scope. Phase 3 is the cloud-VLM document scanner. Translation, Tesseract
-and the extra languages are out of scope. See the
-[Phase 0/1 report](docs/PHASE-0-1-REPORT.md) and
-[Phase 2 report](docs/PHASE-2-REPORT.md) for results and known gaps.
+**Phases 0–3 are implemented at this snapshot.** Phase 2 has Tigrinya/Afaan
+Oromo typing and cloud voice; games were removed. Phase 3 is the cloud-VLM
+scanner with multi-page capture, searchable/editable OCR text and PDF export.
+Translation, Tesseract, automatic edge detection/perspective correction and the
+extra languages are out of scope. See the phase reports for results and gaps.
 
 | Home | Fidel keyboard | Fidel layout |
 | --- | --- | --- |
@@ -20,10 +19,6 @@ and the extra languages are out of scope. See the
 | Calendar | Emoji panel | Sticker panel |
 | --- | --- | --- |
 | ![Calendar](docs/screenshots/calendar.png) | ![Emoji](docs/screenshots/emoji-panel.png) | ![Stickers](docs/screenshots/sticker-panel.png) |
-
-| Cloud voice settings | Upload confirmation |
-| --- | --- |
-| ![Cloud voice settings](docs/screenshots/cloud-voice-settings.png) | ![Upload confirmation](docs/screenshots/cloud-voice-consent.png) |
 
 Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
 
@@ -63,21 +58,38 @@ Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
 - The globe key cycles **Amharic → Tigrinya → Fidel → Afaan Oromo → English**.
 - Personal memory is language-tagged, so Tigrinya and Amharic picks do not
   boost each other.
-- **Cloud voice typing** on the keyboard mic button. The user configures an
-  OpenAI-compatible base URL, speech model and their own API key in settings.
-  The key is encrypted with the Android Keystore. Audio is uploaded only after
-  the mic is tapped and an upload confirmation is accepted. Recordings are
-  deleted from the phone after transcription.
+- **Cloud voice typing** on the keyboard mic button. The app sends the
+  recording to Fidel's backend service, which holds all provider credentials.
+  There is no API-key or provider configuration in the app. Audio is uploaded
+  only after the mic is tapped and an upload confirmation is accepted.
+  Recordings are deleted from the phone after transcription.
 - The games (Fidel learning, speed typing, word puzzles and the daily
   challenge) were **removed from scope**, along with their tab, data and high
   scores.
 
 ### Voice status
 
-Voice is online by design and uses the provider the user configures. Fidel has
-no server and no bundled speech model. Accuracy and latency depend on the
-provider, model and network; no offline WER target is claimed. See the
-[Phase 2 report](docs/PHASE-2-REPORT.md) for the provider flow and test limits.
+Voice is online by design and uses Fidel's backend service. The client stores
+no provider key and exposes no provider configuration. Accuracy and latency
+depend on the server-side model and the network; no offline WER target is
+claimed. See the [Phase 2 report](docs/PHASE-2-REPORT.md) and
+[cloud architecture](docs/CLOUD-ARCHITECTURE.md).
+
+## Phase 3 (cloud-VLM scanner)
+
+- **Document capture** from the system camera with a manual crop step.
+- **Multi-page list** stored in app storage. Pages can be deleted or cleared.
+- **Cloud VLM OCR** through Fidel's backend service. Provider credentials,
+  base URLs and model choice live only on the server; there is no cloud
+  configuration UI in the app.
+- Each page is uploaded only after an explicit **Extract text** confirmation.
+- Extracted text is editable, searchable and copyable. No translation action.
+- **PDF export** through the share sheet, built locally from the page images.
+- Camera permission is requested when the first page is captured.
+
+Not implemented from the original scanner target: live edge detection, automatic
+perspective correction, filters and auto-capture. Capture currently uses the
+system camera and its manual crop screen.
 
 ## Repository layout
 
@@ -85,7 +97,8 @@ provider, model and network; no offline WER target is claimed. See the
 app/                         Expo Router screens
   (tabs)/index.tsx           Home: setup guide + try-it box
   (tabs)/calendar.tsx        Month view, converter, events
-  (tabs)/settings.tsx        Theme, keyboard, language, data
+  (tabs)/scan.tsx            Cloud-VLM scanner, pages, OCR text, PDF
+  (tabs)/settings.tsx        Theme, keyboard, language, cloud, data
   onboarding.tsx             Three-step first-launch guide
   privacy.tsx                Bilingual privacy page
   memory.tsx                 View/edit/export/clear personal memory
@@ -117,7 +130,20 @@ Expo SDK 58 compiles against API 37. The app itself has `minSdk 26` (Android
 
 ## Build and run
 
+The cloud features require a build-time backend URL. No user-facing cloud
+configuration exists.
+
+For local development, run the reference backend and reverse its port:
+
 ```bash
+cd backend && cp .env.example .env   # fill server-only provider key
+cd .. && ./scripts/run-local-backend.sh
+adb reverse tcp:8787 tcp:8787
+# then build with FIDEL_BACKEND_URL=http://127.0.0.1:8787
+```
+
+```bash
+FIDEL_BACKEND_URL=https://api.your-domain.example npm run prebuild
 npm install --legacy-peer-deps
 npm run generate                    # regenerates lexicon + chat corpus + placeholder stickers
 npx expo prebuild --platform android
@@ -128,7 +154,8 @@ For a release APK:
 
 ```bash
 cd android
-./gradlew :app:assembleRelease      # builds arm64-v8a + armeabi-v7a split APKs
+FIDEL_BACKEND_URL=https://api.your-domain.example \
+  ./gradlew :app:assembleRelease    # builds arm64-v8a + armeabi-v7a split APKs
 ```
 
 The release variant is minified with R8, resource-shrunk, and uses
@@ -136,13 +163,15 @@ The release variant is minified with R8, resource-shrunk, and uses
 signed with the generated debug keystore for local installation; create a real
 upload key before publishing.
 
-A prebuilt copy of the two release split APKs is in
-[`artifacts/`](artifacts). Sizes:
+The current APKs in [`artifacts/`](artifacts) are **local-development builds**
+wired to `http://127.0.0.1:8787`; they require the local backend plus
+`adb reverse`. A production APK must be rebuilt with the public HTTPS
+`FIDEL_BACKEND_URL`. Sizes:
 
 | APK | Bytes | Download size |
 | --- | ---: | ---: |
-| `fidel-arm64-v8a-release.apk` | 12,298,803 | 11.73 MiB / 12.30 MB |
-| `fidel-armeabi-v7a-release.apk` | 11,512,073 | 10.98 MiB / 11.51 MB |
+| `fidel-arm64-v8a-release.apk` | 14,152,114 | 13.50 MiB / 14.15 MB |
+| `fidel-armeabi-v7a-release.apk` | 13,170,194 | 12.56 MiB / 13.17 MB |
 
 SHA-256 checksums are in [artifacts/README.md](artifacts/README.md).
 
@@ -166,12 +195,12 @@ These numbers are reproduced in the phase report.
 ## Privacy and network behaviour
 
 The app has no Firebase, analytics, install-referrer or tracking SDK. The
-manifest keeps `INTERNET`, `RECORD_AUDIO`, `POST_NOTIFICATIONS`, `VIBRATE` and
-the system-bound `BIND_INPUT_METHOD` service permission (plus AndroidX’s
-auto-generated receiver permission). `RECORD_AUDIO` is requested only when the
-mic button is first tapped; `INTERNET` is used by the cloud voice request.
-Cloud OCR is not implemented yet and will add camera permission only when the
-scanner is built.
+manifest keeps `INTERNET`, `CAMERA`, `RECORD_AUDIO`, `POST_NOTIFICATIONS`,
+`VIBRATE` and the system-bound `BIND_INPUT_METHOD` service permission (plus
+AndroidX’s auto-generated receiver permission). `RECORD_AUDIO` is requested only
+when the mic button is first tapped, and `CAMERA` only when the scanner captures
+a page. The legacy `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE`
+permissions pulled by the image picker are explicitly blocked.
 
 Personal memory and calendar events are encrypted with an Android Keystore key.
 A reminder is scheduled with the native `AlarmManager`; no notification or
@@ -185,11 +214,20 @@ See [PRIVACY.md](PRIVACY.md) for the bilingual privacy policy.
 
 ## Known gaps
 
-- Cloud voice requires internet and a provider API key. It has not been tested
-  with a live provider in this repository because no key was supplied; the
-  settings, permission, recording and HTTP paths are implemented and
-  compile-tested. Provider privacy terms and billing apply.
-- The planned Phase 3 cloud-VLM scanner and OCR are not implemented yet.
+- Cloud voice and OCR require internet and a configured Fidel backend. They
+  have not been tested against the production backend because its URL was not
+  supplied. The backend proxy itself was tested with a mock provider, and the
+  client permission/confirmation/recording/PDF paths were device-tested.
+- The client contains no provider API key or provider setting. Provider
+  credentials exist only in the server environment; the server must be deployed
+  and protected with HTTPS/rate limits.
+- The scanner uses the system camera and manual crop. Live edge detection,
+  perspective correction, filters and auto-capture are not implemented.
+- Scanned pages and OCR text are stored unencrypted in app storage. They stay
+  until the user deletes them. This differs from the encrypted personal-memory
+  store.
+- The scanner adds native dependencies and was expected to raise APK size; see
+  the artifact table.
 - The corpus is 103 curated conversational utterances × 5 spellings = 515
   cases. All variants are in the dictionary, so the 100% score verifies
   coverage and ranking rather than generalisation to unseen chat text.
@@ -221,6 +259,8 @@ The [phase report](docs/PHASE-0-1-REPORT.md) has the full list and next steps.
 - [Phase 2 plan](docs/PHASE-2-PLAN.md)
 - [Phase 2 report](docs/PHASE-2-REPORT.md)
 - [Phase 3 plan](docs/PHASE-3-PLAN.md)
+- [Cloud architecture](docs/CLOUD-ARCHITECTURE.md)
+- [Backend service](backend/README.md)
 - [Contributing](CONTRIBUTING.md)
 - [Privacy](PRIVACY.md)
 

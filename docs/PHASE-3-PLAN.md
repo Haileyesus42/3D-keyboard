@@ -1,34 +1,38 @@
-# Phase 3 plan
+# Phase 3 plan (revised)
 
-## Scope
+> Superseded: the client-side provider-key configuration described in this
+> document was removed. Cloud voice/OCR now use the managed Fidel backend; see
+> [CLOUD-ARCHITECTURE.md](CLOUD-ARCHITECTURE.md) and [PHASE-3-REPORT.md](PHASE-3-REPORT.md).
 
-Phase 3 is a **document scanner with cloud VLM OCR only**.
 
-Removed from scope: translation, Tesseract and offline OCR packs, voice packs,
-games, and Somali/Sidama/Wolaytta typing.
+## Final scope
 
-## Scanner
+Phase 3 is a **document capture + cloud VLM OCR scanner** using the user's own
+OpenAI-compatible provider and API key.
 
-- Camera page capture with edge detection, manual corners, perspective
-  correction, crop, filters and multi-page documents.
-- Local PDF/image export through the Android share sheet.
-- No upload while capturing, cropping or exporting.
-- `CAMERA` permission requested only when the scanner is first opened.
+Removed from scope: translation, Tesseract and offline OCR packs, the extra
+languages, games and offline speech.
 
-## Cloud VLM OCR
+## Implemented approach
 
-- Settings: OpenAI-compatible base URL, vision model and user API key.
-- Reuse the user-key/Keystore model established for cloud voice.
-- Only the cropped page image is uploaded, and only after an explicit
-  **Extract text** action with a confirmation showing the provider host.
-- Returned text is editable, copyable and searchable. There is no translate
-  action.
-- No Tesseract, no OCR model pack, no background uploads, no app server.
-- OCR requires internet and the provider's billing/privacy terms apply.
+- The system camera captures one page at a time. The system crop screen lets
+  the user trim the photo before it is added.
+- Pages are resized to at most 1600 px wide, compressed to JPEG and stored in
+  app storage. The page list, order and OCR text are persistent.
+- **Cloud OCR** reuses the cloud base URL and API key created for cloud voice.
+  A separate vision model setting is stored.
+- OCR sends the page only after an explicit Extract text action and a
+  confirmation naming the provider host.
+- Returned text is editable, searchable and copyable.
+- Multi-page PDF export is built locally and shared through the system share
+  sheet.
+- Camera permission is requested only when the first page is captured.
 
-## Open implementation work
+## Deliberate gaps versus the original scanner target
 
-- Camera/OpenCV native integration and scanner UI.
-- Vision model setting and shared cloud credentials.
-- OCR prompt/response parsing, error handling and text actions.
-- Privacy copy for image upload and provider terms.
+- No live edge detection or auto-capture.
+- No automatic perspective correction.
+- No page filters (grayscale/black-and-white etc.).
+- The page guide is the system crop UI, not a real-time document frame.
+
+These are recorded in the Phase 3 report rather than claimed as working.

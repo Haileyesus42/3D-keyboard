@@ -6,6 +6,12 @@ plugins {
 group = "et.fidel"
 version = "1.0.0"
 
+// Central Fidel backend. Production builds must provide this property or
+// environment variable; the default is intentionally a placeholder.
+val fidelBackendUrl = providers.gradleProperty("FIDEL_BACKEND_URL")
+    .orElse(providers.environmentVariable("FIDEL_BACKEND_URL"))
+    .orElse("https://fidel-backend.example.com")
+
 android {
     namespace = "et.fidel.keyboard"
     compileSdk = 37
@@ -13,6 +19,7 @@ android {
     defaultConfig {
         minSdk = 26
         consumerProguardFiles("consumer-rules.pro")
+        buildConfigField("String", "FIDEL_BACKEND_URL", "\"${fidelBackendUrl.get()}\"")
     }
 
     compileOptions {
@@ -25,7 +32,7 @@ android {
     }
 
     buildFeatures {
-        buildConfig = false
+        buildConfig = true
     }
 }
 

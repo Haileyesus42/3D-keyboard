@@ -27,3 +27,5 @@ native/.gradle/
 .kotlin/
 **/build/
 **/.cxx/
+
+backend/.env

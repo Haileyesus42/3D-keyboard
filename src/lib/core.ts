@@ -54,12 +54,6 @@ export type CalendarMonth = {
 
 export type MemoryLanguage = 'am' | 'ti';
 
-export type CloudVoiceSettings = {
-  baseUrl: string;
-  speechModel: string;
-  hasApiKey: boolean;
-};
-
 export type KeyboardSettings = {
   theme: 'system' | 'light' | 'dark';
   keyHeightDp: number;
@@ -159,13 +153,7 @@ type NativeCoreEngine = {
   ): Promise<boolean>;
   cancelReminder(eventId: string): Promise<boolean>;
   areNotificationsEnabled(): boolean;
-  getCloudVoiceSettings(): CloudVoiceSettings;
-  saveCloudVoiceSettings(
-    baseUrl: string,
-    speechModel: string,
-    apiKey: string | null,
-  ): Promise<CloudVoiceSettings>;
-  clearCloudVoiceApiKey(): Promise<CloudVoiceSettings>;
+  ocrImage(imagePath: string): Promise<string>;
   nextOccurrence(
     year: number,
     month: number,
