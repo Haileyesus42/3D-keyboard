@@ -195,8 +195,8 @@ Controls use 12px corners, keys 8px, the tab indicator and the key-height steppe
 
 ### Keyboard looks
 The keyboard has three looks, chosen under Settings › Keyboard look. They apply to the keyboard only; the app keeps Manuscript ink.
-- **Plain** (default): the flat keys described above.
-- **Raised**: the same colours on 3D keys. Each key has a soft shadow, a 4dp darker side, a face lit from above and a faint light rim. Pressed, the face and its label drop onto the side. The rim is fainter at night.
+- **Raised** (default): 3D keys in stone grey, dimmer than Plain so long sessions are easier on the eyes. By day: #DCDFDB keys with a #9AA29C side on a #C7CCC7 ground, and #B3BAB4 function keys; the rubric deepens to #A82A1F to keep its contrast. At night it uses the dark colours. A coarse, faint grain (1dp specks, at most 16/255 by day and 13/255 at night) covers the ground and every key face for a matte, tactile finish. Each key has a soft shadow, a 4dp darker side, a face lit from above and a faint light rim. Pressed, the face and its label drop onto the side. The rim is fainter at night.
+- **Plain**: the flat keys described above, with no texture.
 - **Genna**: a seasonal look for Ethiopian Christmas, the same in day and night. Cream keys (#FBF1E2 with a #D4B48C side) and red function keys (#B4231C with a #6E0F0B side and cream labels) sit on a woven linen ground (#F3E6D3). A tibeb band runs between the suggestions and the keys, and a gold eight-pointed star sits before the mode name on the space bar. All of the art is original and drawn in code. A plush, fabric finish would need painted image assets.
 
 **The Seasonal Exception Rule.** Genna is the one place red appears on keys that are not the active mode. It stays inside the Genna look and never reaches the app screens.

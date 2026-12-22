@@ -80,16 +80,29 @@ object KeyboardTheme {
         panelCard = Color.parseColor("#2E322F"),
     )
 
+    /**
+     * The default look: stone-grey 3D keys, dimmer than the flat white keys
+     * so a long typing session is easier on the eyes. Ink and rubric keep
+     * AA contrast on these faces.
+     */
     private val raisedLight = lightPalette.copy(
         style = KeyStyle.RAISED,
-        keyPressed = Color.parseColor("#EEF0ED"),
-        keyEdge = Color.parseColor("#B9BFBB"),
-        keyHighlight = Color.parseColor("#FFFFFF"),
-        key = Color.parseColor("#F7F8F6"),
-        functionKey = Color.parseColor("#CDD2CE"),
-        functionKeyPressed = Color.parseColor("#C2C7C3"),
-        functionKeyEdge = Color.parseColor("#9EA5A0"),
-        functionKeyHighlight = Color.parseColor("#DCE0DD"),
+        background = Color.parseColor("#C7CCC7"),
+        keyboardBackground = Color.parseColor("#C7CCC7"),
+        candidateBackground = Color.parseColor("#C7CCC7"),
+        panelBackground = Color.parseColor("#C7CCC7"),
+        panelCard = Color.parseColor("#DCDFDB"),
+        key = Color.parseColor("#DCDFDB"),
+        keyHighlight = Color.parseColor("#E5E8E4"),
+        keyPressed = Color.parseColor("#CDD1CC"),
+        keyEdge = Color.parseColor("#9AA29C"),
+        functionKey = Color.parseColor("#B3BAB4"),
+        functionKeyHighlight = Color.parseColor("#BEC4BF"),
+        functionKeyPressed = Color.parseColor("#A6ADA7"),
+        functionKeyEdge = Color.parseColor("#7F8781"),
+        hint = Color.parseColor("#474E49"),
+        divider = Color.parseColor("#A3AAA4"),
+        rubric = Color.parseColor("#A82A1F"),
     )
 
     private val raisedDark = darkPalette.copy(
@@ -135,9 +148,9 @@ object KeyboardTheme {
         festive = true,
     )
 
-    fun palette(dark: Boolean, style: String = "default"): KeyboardPalette = when (style) {
+    fun palette(dark: Boolean, style: String = "raised"): KeyboardPalette = when (style) {
         "genna" -> genna
-        "raised" -> if (dark) raisedDark else raisedLight
-        else -> if (dark) darkPalette else lightPalette
+        "default" -> if (dark) darkPalette else lightPalette
+        else -> if (dark) raisedDark else raisedLight
     }
 }

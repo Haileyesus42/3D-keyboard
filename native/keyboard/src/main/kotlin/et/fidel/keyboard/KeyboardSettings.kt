@@ -14,8 +14,8 @@ data class KeyboardPrefs(
     val commaToFidel: Boolean,
     val appLanguage: String,
     val onboardingDone: Boolean = false,
-    /** default, raised or genna. */
-    val keyboardStyle: String = "default",
+    /** default (flat), raised or genna. Raised is the out-of-the-box look. */
+    val keyboardStyle: String = "raised",
 )
 
 /** SharedPreferences shared by the IME, the widget, and the Expo module. */
@@ -34,8 +34,8 @@ class KeyboardSettings(context: Context) {
         commaToFidel = prefs.getBoolean(KEY_COMMA, true),
         appLanguage = prefs.getString(KEY_APP_LANGUAGE, "system") ?: "system",
         onboardingDone = prefs.getBoolean(KEY_ONBOARDING_DONE, false),
-        keyboardStyle = prefs.getString(KEY_KEYBOARD_STYLE, "default")
-            ?.takeIf { it in KEYBOARD_STYLES } ?: "default",
+        keyboardStyle = prefs.getString(KEY_KEYBOARD_STYLE, "raised")
+            ?.takeIf { it in KEYBOARD_STYLES } ?: "raised",
     )
 
     fun setTheme(value: String) = prefs.edit().putString(KEY_THEME, value).apply()
@@ -49,7 +49,7 @@ class KeyboardSettings(context: Context) {
     fun setAppLanguage(value: String) = prefs.edit().putString(KEY_APP_LANGUAGE, value).apply()
     fun setOnboardingDone(value: Boolean) = prefs.edit().putBoolean(KEY_ONBOARDING_DONE, value).apply()
     fun setKeyboardStyle(value: String) =
-        prefs.edit().putString(KEY_KEYBOARD_STYLE, value.takeIf { it in KEYBOARD_STYLES } ?: "default").apply()
+        prefs.edit().putString(KEY_KEYBOARD_STYLE, value.takeIf { it in KEYBOARD_STYLES } ?: "raised").apply()
 
     fun isDark(context: Context = appContext): Boolean = when (prefs.getString(KEY_THEME, "system") ?: "system") {
         "dark" -> true

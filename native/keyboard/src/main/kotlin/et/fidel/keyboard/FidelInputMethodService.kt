@@ -282,7 +282,7 @@ class FidelInputMethodService : InputMethodService() {
     private fun buildRoot(): View {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(palette.background)
+            background = groundDrawable()
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -292,7 +292,7 @@ class FidelInputMethodService : InputMethodService() {
         val candidateBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(palette.candidateBackground)
+            // Transparent so the bar sits on the same textured ground as the keys.
             setPadding(dp(4), 0, dp(4), 0)
         }
         candidateRow = LinearLayout(this).apply {
@@ -614,6 +614,7 @@ class FidelInputMethodService : InputMethodService() {
                     onePx = dp(1),
                     // A bright rim outlines keys at night; keep it faint there.
                     rimAlpha = if (palette.dark) 26 else 90,
+                    grain = Grain.tile(resources.displayMetrics.density, palette.dark),
                 )
             } else {
                 pressableBackground(
@@ -654,10 +655,11 @@ class FidelInputMethodService : InputMethodService() {
         }
     }
 
-    private fun groundDrawable(): Drawable = if (palette.festive) {
-        WeaveDrawable(palette.keyboardBackground, Color.argb(20, 120, 70, 30), dp(6))
-    } else {
-        ColorDrawable(palette.keyboardBackground)
+    private fun groundDrawable(): Drawable = when {
+        palette.festive -> WeaveDrawable(palette.keyboardBackground, Color.argb(20, 120, 70, 30), dp(6))
+        palette.style == KeyStyle.RAISED ->
+            GrainyGround(palette.keyboardBackground, Grain.tile(resources.displayMetrics.density, palette.dark))
+        else -> ColorDrawable(palette.keyboardBackground)
     }
 
     private fun keyParams(weight: Float): LinearLayout.LayoutParams =
@@ -678,7 +680,7 @@ class FidelInputMethodService : InputMethodService() {
             if (iconRes != null) {
                 text = ""
                 setIcon(this, iconRes, palette.keyText)
-                background = pressableBackground(palette.candidateBackground, palette.keyPressed)
+                background = pressableBackground(Color.TRANSPARENT, palette.keyPressed)
             } else {
                 // Text actions (the abc / ፊደል switch) read as a small pill.
                 text = label
@@ -961,7 +963,7 @@ class FidelInputMethodService : InputMethodService() {
                 setTextColor(palette.candidateText)
                 includeFontPadding = false
                 setPadding(dp(10), dp(3), dp(10), dp(3))
-                background = pressableBackground(palette.candidateBackground, palette.keyPressed)
+                background = pressableBackground(Color.TRANSPARENT, palette.keyPressed)
                 contentDescription = "Candidate $candidate"
                 setOnClickListener {
                     feedback()

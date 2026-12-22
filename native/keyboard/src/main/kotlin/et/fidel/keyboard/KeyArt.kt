@@ -65,6 +65,7 @@ object KeyArt {
         depthPx: Int,
         onePx: Int,
         rimAlpha: Int = 90,
+        grain: Bitmap? = null,
     ): StateListDrawable {
         fun shape(color: Int) = GradientDrawable().apply {
             cornerRadius = radiusPx
@@ -80,17 +81,21 @@ object KeyArt {
             setColor(Color.TRANSPARENT)
             setStroke(onePx, Color.argb(rimAlpha, 255, 255, 255))
         }
-        val normal = LayerDrawable(arrayOf(shadow, shape(edge), normalFace, rim)).apply {
+        val normalLayers = mutableListOf<Drawable>(shadow, shape(edge), normalFace)
+        if (grain != null) normalLayers += GrainDrawable(grain, radiusPx)
+        normalLayers += rim
+        val normal = LayerDrawable(normalLayers.toTypedArray()).apply {
             setLayerInset(0, 0, depthPx, 0, 0)
             setLayerInset(1, 0, 0, 0, onePx)
-            setLayerInset(2, 0, 0, 0, depthPx)
-            setLayerInset(3, 0, 0, 0, depthPx)
+            for (i in 2 until numberOfLayers) setLayerInset(i, 0, 0, 0, depthPx)
         }
 
         val pressedTop = depthPx * 2 / 3
-        val pressed = LayerDrawable(arrayOf(shape(edge), shape(pressedFace))).apply {
+        val pressedLayers = mutableListOf<Drawable>(shape(edge), shape(pressedFace))
+        if (grain != null) pressedLayers += GrainDrawable(grain, radiusPx)
+        val pressed = LayerDrawable(pressedLayers.toTypedArray()).apply {
             setLayerInset(0, 0, pressedTop, 0, 0)
-            setLayerInset(1, 0, pressedTop, 0, depthPx - pressedTop)
+            for (i in 1 until numberOfLayers) setLayerInset(i, 0, pressedTop, 0, depthPx - pressedTop)
         }
 
         return StateListDrawable().apply {
@@ -175,6 +180,90 @@ class TibebBandDrawable(private val unitPx: Float) : Drawable() {
     override fun setAlpha(alpha: Int) = Unit
 
     override fun setColorFilter(colorFilter: ColorFilter?) = Unit
+
+    @Deprecated("Deprecated in Java")
+    override fun getOpacity(): Int = PixelFormat.OPAQUE
+}
+
+/**
+ * Coarse grain: a tile of blocky light and dark specks, made once per
+ * density and theme and repeated. It gives the keys and the ground the feel
+ * of a matte, slightly rough surface instead of flat plastic.
+ */
+object Grain {
+    private val cache = HashMap<String, Bitmap>()
+
+    fun tile(density: Float, dark: Boolean): Bitmap {
+        val key = "$density-$dark"
+        return cache.getOrPut(key) { build(density, dark) }
+    }
+
+    private fun build(density: Float, dark: Boolean): Bitmap {
+        val cell = density.toInt().coerceAtLeast(2)
+        val cells = 64
+        val size = cell * cells
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val paint = Paint()
+        val random = java.util.Random(0x0F1DE1L)
+        val strength = if (dark) 13 else 16
+        for (y in 0 until cells) {
+            for (x in 0 until cells) {
+                // Roughly normal values, so most specks are faint and a few stand out.
+                val v = (random.nextGaussian() * 0.6).coerceIn(-1.0, 1.0)
+                val alpha = (kotlin.math.abs(v) * strength).toInt()
+                if (alpha == 0) continue
+                paint.color = if (v > 0) Color.argb(alpha, 255, 255, 255) else Color.argb(alpha, 0, 0, 0)
+                canvas.drawRect(
+                    (x * cell).toFloat(), (y * cell).toFloat(),
+                    ((x + 1) * cell).toFloat(), ((y + 1) * cell).toFloat(), paint,
+                )
+            }
+        }
+        return bitmap
+    }
+}
+
+/** Draws the grain tile inside a rounded rectangle, over a key face. */
+class GrainDrawable(tile: Bitmap, private val radiusPx: Float) : Drawable() {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        shader = BitmapShader(tile, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
+    }
+    private val rect = android.graphics.RectF()
+
+    override fun draw(canvas: Canvas) {
+        rect.set(bounds)
+        canvas.drawRoundRect(rect, radiusPx, radiusPx, paint)
+    }
+
+    override fun setAlpha(alpha: Int) {
+        paint.alpha = alpha
+    }
+
+    override fun setColorFilter(colorFilter: ColorFilter?) {
+        paint.colorFilter = colorFilter
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
+}
+
+/** A flat ground colour with the grain over it. */
+class GrainyGround(private val base: Int, tile: Bitmap) : Drawable() {
+    private val paint = Paint().apply {
+        shader = BitmapShader(tile, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
+    }
+
+    override fun draw(canvas: Canvas) {
+        canvas.drawColor(base)
+        canvas.drawRect(bounds, paint)
+    }
+
+    override fun setAlpha(alpha: Int) = Unit
+
+    override fun setColorFilter(colorFilter: ColorFilter?) {
+        paint.colorFilter = colorFilter
+    }
 
     @Deprecated("Deprecated in Java")
     override fun getOpacity(): Int = PixelFormat.OPAQUE

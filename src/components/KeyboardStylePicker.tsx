@@ -17,7 +17,7 @@ function previewColors(style: KeyboardStyle, dark: boolean) {
       : { ground: '#1A1D1B', key: '#2E322F', edge: '#2E322F', fn: '#242725', fnEdge: '#242725', ink: '#F1F2EF', fnInk: '#F1F2EF' };
   }
   return style === 'raised'
-    ? { ground: '#E9EBE8', key: '#F7F8F6', edge: '#B9BFBB', fn: '#CDD2CE', fnEdge: '#9EA5A0', ink: '#121513', fnInk: '#121513' }
+    ? { ground: '#C7CCC7', key: '#DCDFDB', edge: '#9AA29C', fn: '#B3BAB4', fnEdge: '#7F8781', ink: '#121513', fnInk: '#121513' }
     : { ground: '#E9EBE8', key: '#FFFFFF', edge: '#FFFFFF', fn: '#D3D7D4', fnEdge: '#D3D7D4', ink: '#121513', fnInk: '#121513' };
 }
 
