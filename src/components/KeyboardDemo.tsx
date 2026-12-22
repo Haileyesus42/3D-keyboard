@@ -1,24 +1,32 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { CandidateChip } from '@/components/ui';
+import { StyleSheet, Text, View } from 'react-native';
+import { CandidateChip, TextField } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { CoreEngine } from '@/lib/core';
+import { spacing, type } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
 
-export function KeyboardDemo() {
+const LATIN = /[A-Za-z]/;
+
+/**
+ * A place to try typing. With Fidel active the field fills with Fidel as you
+ * type; with another keyboard, Latin text gets tappable Fidel readings below.
+ */
+export function KeyboardDemo({ autoFocus = false }: { autoFocus?: boolean }) {
   const theme = useAppTheme();
   const { t } = useI18n();
   const [text, setText] = useState('');
-  const [focused, setFocused] = useState(false);
-  const [result, setResult] = useState<{
-    text: string;
-    candidates: string[];
-    failed: boolean;
-  }>({ text: '', candidates: [], failed: false });
+  const [result, setResult] = useState<{ text: string; candidates: string[]; failed: boolean }>({
+    text: '',
+    candidates: [],
+    failed: false,
+  });
+
+  const latin = LATIN.test(text);
 
   useEffect(() => {
     let alive = true;
-    if (!text.trim()) {
+    if (!latin) {
       return () => {
         alive = false;
       };
@@ -33,81 +41,36 @@ export function KeyboardDemo() {
     return () => {
       alive = false;
     };
-  }, [text]);
+  }, [text, latin]);
 
-  const active = text.trim() && result.text === text ? result : null;
-  const candidates = active?.candidates ?? [];
-  const failed = active?.failed ?? false;
+  const active = latin && result.text === text ? result : null;
 
   return (
     <View>
-      <TextInput
+      <TextField
+        label={t('home.tryTitle')}
         value={text}
         onChangeText={setText}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
         placeholder={t('demo.placeholder')}
-        placeholderTextColor={theme.muted}
-        autoCapitalize="none"
-        autoCorrect={false}
-        spellCheck={false}
-        style={[
-          styles.input,
-          {
-            color: theme.text,
-            backgroundColor: theme.input,
-            borderColor: focused ? theme.focus : theme.border,
-          },
-        ]}
-        accessibilityLabel={t('home.tryTitle')}
+        multiline
+        autoFocus={autoFocus}
+        inputStyle={styles.input}
       />
-      {text.trim() ? (
-        <>
-          <View style={styles.resultHeader}>
-            <Text style={[styles.label, { color: theme.muted }]}>{t('demo.candidates')}</Text>
-            {candidates.length > 0 ? (
-              <Text style={[styles.count, { color: theme.muted }]}>{candidates.length}</Text>
-            ) : null}
-          </View>
-          {failed ? (
-            <Text style={[styles.message, { color: theme.danger }]}>{t('demo.error')}</Text>
-          ) : candidates.length === 0 ? (
-            <Text style={[styles.message, { color: theme.muted }]}>{t('demo.emptyAfter')}</Text>
-          ) : (
-            <View style={styles.candidates}>
-              {candidates.map((candidate) => (
-                <CandidateChip
-                  key={candidate}
-                  label={candidate}
-                  onPress={() => setText(candidate)}
-                />
-              ))}
-            </View>
-          )}
-        </>
+      {active?.failed ? (
+        <Text style={[type.secondary, styles.message, { color: theme.danger }]}>{t('demo.error')}</Text>
+      ) : active && active.candidates.length > 0 ? (
+        <View style={styles.candidates} accessibilityLabel={t('demo.candidates')}>
+          {active.candidates.map((candidate) => (
+            <CandidateChip key={candidate} label={candidate} onPress={() => setText(candidate)} />
+          ))}
+        </View>
       ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  input: {
-    minHeight: 52,
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    fontSize: 17,
-    marginBottom: 10,
-  },
-  resultHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 8,
-  },
-  label: { fontSize: 11.5, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
-  count: { fontSize: 12, fontWeight: '700' },
-  message: { fontSize: 14, lineHeight: 21 },
-  candidates: { flexDirection: 'row', flexWrap: 'wrap' },
+  input: { fontSize: 20, lineHeight: 30, minHeight: 120 },
+  message: { marginTop: spacing.xs },
+  candidates: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.sm },
 });

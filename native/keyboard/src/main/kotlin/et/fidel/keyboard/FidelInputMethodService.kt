@@ -217,9 +217,9 @@ class FidelInputMethodService : InputMethodService() {
 
     /**
      * Samsung and other OEMs paint the area below the IME white by default.
-     * Match it to the keyboard background and keep the navigation icons light,
-     * otherwise the gesture bar and the hide-keyboard chevron look detached
-     * from the dark keyboard (or from the light one in light mode).
+     * Match it to the keyboard background and pick navigation icons that read
+     * on it, otherwise the gesture bar and the hide-keyboard chevron look
+     * detached from the keyboard.
      */
     private fun applyWindowChrome() {
         val dialogWindow = window?.window ?: return
@@ -228,7 +228,7 @@ class FidelInputMethodService : InputMethodService() {
             dialogWindow.isNavigationBarContrastEnforced = false
         }
         WindowInsetsControllerCompat(dialogWindow, dialogWindow.decorView)
-            .isAppearanceLightNavigationBars = false
+            .isAppearanceLightNavigationBars = !palette.dark
     }
 
     private fun warmUp() {
@@ -281,19 +281,25 @@ class FidelInputMethodService : InputMethodService() {
             addView(candidateRow)
         }
         candidateBar.addView(scroll, LinearLayout.LayoutParams(0, candidateHeightPx, 1f))
-        rawButton = makeActionButton("abc", "Toggle raw Latin mode") {
+        // A hairline separates suggestions from the bar's fixed actions.
+        candidateBar.addView(
+            View(this).apply { setBackgroundColor(palette.divider) },
+            LinearLayout.LayoutParams(dp(1), dp(24)).apply { setMargins(dp(4), 0, dp(4), 0) },
+        )
+        rawButton = makeActionButton("abc", null, "Toggle raw Latin mode") {
             if (!sensitiveField) {
                 if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
                 userRaw = !userRaw
                 shift = false
                 updateRawButton()
+                renderBody()
                 updateCandidates()
             }
         }
-        voiceButton = makeActionButton("🎤", "Cloud voice typing") {
+        voiceButton = makeActionButton(null, R.drawable.ic_key_mic, "Cloud voice typing") {
             onVoiceButton()
         }
-        emojiButton = makeActionButton("😊", "Emoji and stickers") {
+        emojiButton = makeActionButton(null, R.drawable.ic_key_emoji, "Emoji and stickers") {
             if (panel == null) {
                 panel = EmojiStickerPanel(
                     service = this,
@@ -308,7 +314,12 @@ class FidelInputMethodService : InputMethodService() {
                 closePanel()
             }
         }
-        candidateBar.addView(rawButton, LinearLayout.LayoutParams(dp(46), candidateHeightPx))
+        candidateBar.addView(
+            rawButton,
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(32)).apply {
+                setMargins(dp(2), 0, dp(4), 0)
+            },
+        )
         candidateBar.addView(voiceButton, LinearLayout.LayoutParams(dp(46), candidateHeightPx))
         candidateBar.addView(emojiButton, LinearLayout.LayoutParams(dp(46), candidateHeightPx))
         this.candidateBar = candidateBar
@@ -542,6 +553,18 @@ class FidelInputMethodService : InputMethodService() {
             if (function) palette.functionKeyPressed else palette.keyPressed,
         )
         setPadding(0, 0, 0, 0)
+        iconFor(label)?.let { icon ->
+            text = ""
+            setIcon(this, icon, palette.keyText)
+        }
+        if (label == " ") {
+            // The rubric mark: the active mode, in red, on the space bar.
+            val mode = modeLabel()
+            text = mode
+            textSize = 13f
+            setTextColor(palette.rubric)
+            contentDescription = if (mode.isEmpty()) "Space" else "Space, $mode"
+        }
     }
 
     private fun keyParams(weight: Float): LinearLayout.LayoutParams =
@@ -549,20 +572,58 @@ class FidelInputMethodService : InputMethodService() {
             setMargins(dp(2), dp(2), dp(2), dp(2))
         }
 
-    private fun makeActionButton(label: String, description: String, onClick: () -> Unit): TextView =
+    private fun makeActionButton(
+        label: String?,
+        iconRes: Int?,
+        description: String,
+        onClick: () -> Unit,
+    ): TextView =
         TextView(this).apply {
-            text = label
-            textSize = 20f
             gravity = Gravity.CENTER
-            setTextColor(palette.accent)
             contentDescription = description
             isClickable = true
-            background = pressableBackground(palette.candidateBackground, palette.keyPressed)
+            if (iconRes != null) {
+                text = ""
+                setIcon(this, iconRes, palette.keyText)
+                background = pressableBackground(palette.candidateBackground, palette.keyPressed)
+            } else {
+                // Text actions (the abc / ፊደል switch) read as a small pill.
+                text = label
+                textSize = 14f
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                setTextColor(palette.keyText)
+                setPadding(dp(12), 0, dp(12), 0)
+                background = pressableBackground(palette.functionKey, palette.functionKeyPressed)
+            }
             setOnClickListener {
                 feedback()
                 onClick()
             }
         }
+
+    /** Draws a vector icon centred on a key or bar button, tinted to [color]. */
+    private fun setIcon(view: TextView, iconRes: Int, color: Int) {
+        view.foreground = ContextCompat.getDrawable(this, iconRes)?.mutate()?.apply { setTint(color) }
+        view.foregroundGravity = Gravity.CENTER
+    }
+
+    private fun iconFor(label: String): Int? = when (label) {
+        "⇧" -> if (shift) R.drawable.ic_key_shift_on else R.drawable.ic_key_shift
+        "⌫" -> R.drawable.ic_key_backspace
+        "🌐" -> R.drawable.ic_key_globe
+        "⏎" -> R.drawable.ic_key_enter
+        else -> null
+    }
+
+    /** The active typing mode, shown on the space bar. */
+    private fun modeLabel(): String = when (if (currentMode == Mode.SYMBOLS) returnMode else currentMode) {
+        Mode.AMHARIC -> if (isRaw) "abc" else "አማርኛ"
+        Mode.TIGRINYA -> if (isRaw) "abc" else "ትግርኛ"
+        Mode.FIDEL -> "ፊደል"
+        Mode.OROMO -> "Oromoo"
+        Mode.ENGLISH -> "English"
+        Mode.SYMBOLS -> ""
+    }
 
     private fun updateRawButton() {
         val raw = rawButton ?: return
@@ -750,10 +811,19 @@ class FidelInputMethodService : InputMethodService() {
     private fun updateVoiceButton() {
         val button = voiceButton ?: return
         button.visibility = if (sensitiveField) View.GONE else View.VISIBLE
-        button.text = when {
-            voiceBusy -> "…"
-            voiceRecording -> "⏹"
-            else -> "🎤"
+        when {
+            voiceBusy -> {
+                button.foreground = null
+                button.text = "…"
+            }
+            voiceRecording -> {
+                button.text = ""
+                setIcon(button, R.drawable.ic_key_stop, palette.rubric)
+            }
+            else -> {
+                button.text = ""
+                setIcon(button, R.drawable.ic_key_mic, palette.keyText)
+            }
         }
         button.contentDescription = when {
             voiceBusy -> "Transcribing"
@@ -778,14 +848,18 @@ class FidelInputMethodService : InputMethodService() {
             })
             return
         }
-        items.forEach { candidate ->
+        items.forEachIndexed { index, candidate ->
             val chip = TextView(this).apply {
                 text = candidate
-                textSize = 16f
+                textSize = 17f
+                // The first candidate is what the space bar will commit.
+                if (index == 0 && latinBuffer.isNotEmpty()) {
+                    typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                }
                 gravity = Gravity.CENTER
                 setTextColor(palette.candidateText)
                 includeFontPadding = false
-                setPadding(dp(8), dp(3), dp(8), dp(3))
+                setPadding(dp(10), dp(3), dp(10), dp(3))
                 background = pressableBackground(palette.candidateBackground, palette.keyPressed)
                 contentDescription = "Candidate $candidate"
                 setOnClickListener {

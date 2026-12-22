@@ -1,84 +1,105 @@
-import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import { useMemo } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { KeyboardDemo } from '@/components/KeyboardDemo';
-import { Button, Card, Divider, PageHeader, Screen, SectionTitle } from '@/components/ui';
+import { SetupSteps } from '@/components/SetupSteps';
+import { Button, Divider, Icon, PageHeader, Screen } from '@/components/ui';
 import { useKeyboardStatus } from '@/hooks/useKeyboardStatus';
 import { useI18n } from '@/i18n';
 import { CoreEngine } from '@/lib/core';
+import { ethiopianMonthName, gregorianDayMonth, toGeez, WEEKDAYS_EN } from '@/lib/ethiopic';
+import { spacing, type } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
 
-function StatusRow({ ready, label }: { ready: boolean; label: string }) {
+/** Today as a rubric: the day in red Ge'ez numerals, the way scribes mark a feast. */
+function TodayRubric() {
   const theme = useAppTheme();
+  const router = useRouter();
+  const { language } = useI18n();
+  const today = useMemo(() => CoreEngine.today(), []);
+  const { ethiopian, gregorian } = today;
+  const month = ethiopianMonthName(ethiopian.month, ethiopian.monthName, language);
+  const weekday = language === 'am' ? ethiopian.weekdayName : WEEKDAYS_EN[ethiopian.weekday % 7];
+  const feast = today.holidays[0];
+
   return (
-    <View style={styles.statusRow}>
-      <Ionicons
-        name={ready ? 'checkmark-circle' : 'ellipse-outline'}
-        size={20}
-        color={ready ? theme.accent : theme.muted}
-      />
-      <Text style={[styles.statusLabel, { color: theme.text }]}>{label}</Text>
-    </View>
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel={`${weekday}, ${month} ${ethiopian.day}, ${ethiopian.year}`}
+      onPress={() => router.navigate('/calendar')}
+      style={({ pressed }) => [styles.today, pressed && { opacity: 0.7 }]}
+    >
+      <Text style={[type.numeral, { color: theme.rubric }]}>{toGeez(ethiopian.day)}</Text>
+      <View style={styles.todayText}>
+        <Text style={[type.bodyStrong, { color: theme.text }]}>
+          {month} {toGeez(ethiopian.year)}
+        </Text>
+        <Text numberOfLines={1} style={[type.secondary, { color: feast ? theme.rubric : theme.muted }]}>
+          {feast
+            ? language === 'am'
+              ? feast.nameAm
+              : feast.nameEn
+            : `${weekday} · ${gregorianDayMonth(gregorian.iso, language)}`}
+        </Text>
+      </View>
+    </Pressable>
   );
 }
 
 export default function HomeScreen() {
   const { t } = useI18n();
   const theme = useAppTheme();
-  const router = useRouter();
   const { status, refresh } = useKeyboardStatus();
+  const ready = status.enabled && status.selected;
+
+  const choose = () => {
+    CoreEngine.showKeyboardPicker();
+    refresh();
+  };
 
   return (
     <Screen>
-      <PageHeader title={t('home.title')} compact />
+      <PageHeader title={t('home.title')} />
+      <TodayRubric />
+      <Divider />
 
-      <Card>
-        <SectionTitle>{t('home.status')}</SectionTitle>
-        <StatusRow ready={status.enabled} label={status.enabled ? t('home.enabled') : t('home.disabled')} />
-        <StatusRow
-          ready={status.selected}
-          label={status.selected ? t('home.selected') : t('home.notSelected')}
-        />
-        <Button
-          label={t('home.openSettings')}
-          icon={<Ionicons name="keypad-outline" size={18} color={theme.accentText} />}
-          onPress={() => {
-            CoreEngine.openKeyboardSettings();
-            refresh();
-          }}
-          style={styles.buttonTop}
-        />
-        <Button
-          label={t('home.chooseKeyboard')}
-          kind="secondary"
-          icon={<Ionicons name="swap-horizontal-outline" size={18} color={theme.text} />}
-          onPress={() => {
-            CoreEngine.showKeyboardPicker();
-            refresh();
-          }}
-        />
-      </Card>
+      {ready ? (
+        <View style={styles.ready}>
+          <Icon name="check-circle" size={22} color={theme.accent} />
+          <Text style={[type.bodyStrong, styles.readyText, { color: theme.text }]}>{t('home.ready')}</Text>
+          <Button label={t('home.change')} kind="text" onPress={choose} />
+        </View>
+      ) : (
+        <View style={styles.setup}>
+          <SetupSteps status={status} onAction={refresh} />
+        </View>
+      )}
 
-      <Card>
-        <SectionTitle>{t('home.tryTitle')}</SectionTitle>
+      <Divider />
+      <View style={styles.try}>
         <KeyboardDemo />
-      </Card>
-
-      <View style={styles.footer}>
-        <Divider />
-        <Button
-          label={t('settings.privacy')}
-          kind="quiet"
-          onPress={() => router.push('/privacy')}
-        />
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  statusRow: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 7 },
-  statusLabel: { fontSize: 15, fontWeight: '600' },
-  buttonTop: { marginTop: 10 },
-  footer: { marginTop: 2 },
+  today: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingTop: spacing.xs,
+    paddingBottom: spacing.md,
+  },
+  todayText: { flex: 1 },
+  ready: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    minHeight: 64,
+    marginRight: -spacing.sm,
+  },
+  readyText: { flex: 1 },
+  setup: { paddingVertical: spacing.md },
+  try: { paddingTop: spacing.md },
 });

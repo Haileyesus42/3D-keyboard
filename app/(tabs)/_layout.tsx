@@ -1,26 +1,22 @@
-import type { ComponentProps } from 'react';
-import { Ionicons } from '@expo/vector-icons';
+import { StyleSheet, View } from 'react-native';
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Icon, type IconName } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { useAppTheme } from '@/lib/useAppTheme';
 
-type IconName = ComponentProps<typeof Ionicons>['name'];
-
-function TabIcon({
-  name,
-  focused,
-  color,
-}: {
-  name: IconName;
-  focused: boolean;
-  color: string;
-}) {
-  return <Ionicons name={focused ? name : `${name}-outline` as IconName} size={23} color={color as string} />;
+/** Material 3 navigation bar item: the active icon sits on a tinted pill. */
+function TabIcon({ name, activeName, focused }: { name: IconName; activeName: IconName; focused: boolean }) {
+  const theme = useAppTheme();
+  return (
+    <View style={[styles.indicator, focused && { backgroundColor: theme.accentSoft }]}>
+      <Icon name={focused ? activeName : name} size={24} color={focused ? theme.accent : theme.tabInactive} />
+    </View>
+  );
 }
 
 export default function TabsLayout() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const theme = useAppTheme();
   const insets = useSafeAreaInsets();
 
@@ -28,17 +24,19 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.accent,
+        tabBarActiveTintColor: theme.text,
         tabBarInactiveTintColor: theme.tabInactive,
         tabBarHideOnKeyboard: true,
-        tabBarLabelStyle: { fontSize: 11.5, fontWeight: '600', letterSpacing: 0.1 },
+        tabBarLabelStyle: [styles.label, language === 'am' && styles.labelAm],
+        tabBarItemStyle: styles.item,
         tabBarStyle: {
           backgroundColor: theme.tabBar,
-          borderTopColor: theme.border,
-          borderTopWidth: 1,
-          height: 66 + insets.bottom,
-          paddingBottom: insets.bottom + 4,
-          paddingTop: 6,
+          borderTopColor: theme.hairline,
+          borderTopWidth: StyleSheet.hairlineWidth,
+          height: 72 + insets.bottom,
+          paddingBottom: insets.bottom + 8,
+          paddingTop: 10,
+          elevation: 0,
         },
       }}
     >
@@ -46,17 +44,15 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: t('tabs.home'),
-          tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="home" focused={focused} color={color as string} />
-          ),
+          tabBarIcon: ({ focused }) => <TabIcon name="home-outline" activeName="home" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="calendar"
         options={{
           title: t('tabs.calendar'),
-          tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="calendar" focused={focused} color={color as string} />
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name="calendar-blank-outline" activeName="calendar-blank" focused={focused} />
           ),
         }}
       />
@@ -64,8 +60,8 @@ export default function TabsLayout() {
         name="scan"
         options={{
           title: t('tabs.scan'),
-          tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="scan" focused={focused} color={color as string} />
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name="file-document-outline" activeName="file-document" focused={focused} />
           ),
         }}
       />
@@ -73,11 +69,22 @@ export default function TabsLayout() {
         name="settings"
         options={{
           title: t('tabs.settings'),
-          tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="settings" focused={focused} color={color as string} />
-          ),
+          tabBarIcon: ({ focused }) => <TabIcon name="cog-outline" activeName="cog" focused={focused} />,
         }}
       />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  indicator: {
+    width: 56,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  item: { gap: 4 },
+  label: { fontSize: 12, lineHeight: 16, fontWeight: '600', marginTop: 4 },
+  labelAm: { fontSize: 14, lineHeight: 18 },
+});

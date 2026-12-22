@@ -1,34 +1,37 @@
-import { useCallback, useState } from 'react';
-import { Ionicons } from '@expo/vector-icons';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import { Alert, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
   Button,
-  Card,
   EmptyState,
   IconButton,
-  LabeledInput,
   PageHeader,
-  Pill,
+  Row,
   Screen,
-  SectionTitle,
+  Section,
   Segmented,
+  Tag,
+  TextField,
 } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { CoreEngine, type MemoryLanguage, type MemoryRecord } from '@/lib/core';
+import { radii, spacing, type } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
 
 export default function MemoryScreen() {
   const { t } = useI18n();
   const theme = useAppTheme();
   const router = useRouter();
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [records, setRecords] = useState<MemoryRecord[]>([]);
+  const [formOpen, setFormOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [latin, setLatin] = useState('');
   const [fidel, setFidel] = useState('');
   const [count, setCount] = useState('1');
   const [language, setLanguage] = useState<MemoryLanguage>('am');
   const [busy, setBusy] = useState(false);
+  const [query, setQuery] = useState('');
 
   const reload = useCallback(async () => {
     try {
@@ -45,12 +48,23 @@ export default function MemoryScreen() {
     }, [reload]),
   );
 
-  const resetForm = () => {
+  const closeForm = () => {
+    setFormOpen(false);
     setEditingId(null);
     setLatin('');
     setFidel('');
     setCount('1');
     setLanguage('am');
+  };
+
+  const openForm = (record?: MemoryRecord) => {
+    setEditingId(record?.id ?? null);
+    setLatin(record?.latin ?? '');
+    setFidel(record?.fidel ?? '');
+    setCount(String(record?.count ?? 1));
+    setLanguage(record?.language ?? 'am');
+    setFormOpen(true);
+    scrollRef.current?.scrollTo({ y: 0, animated: true });
   };
 
   const save = async () => {
@@ -66,9 +80,8 @@ export default function MemoryScreen() {
       } else {
         await CoreEngine.updateMemory(editingId, latin.trim(), fidel.trim(), parsedCount, language);
       }
-      resetForm();
+      closeForm();
       await reload();
-      Alert.alert(t('memory.saved'));
     } catch (error) {
       Alert.alert(t('common.error'), error instanceof Error ? error.message : String(error));
     } finally {
@@ -76,7 +89,9 @@ export default function MemoryScreen() {
     }
   };
 
-  const remove = (record: MemoryRecord) => {
+  const remove = () => {
+    const record = records.find((item) => item.id === editingId);
+    if (!record) return;
     Alert.alert(t('common.delete'), `${record.latin} → ${record.fidel}`, [
       { text: t('common.cancel'), style: 'cancel' },
       {
@@ -85,8 +100,8 @@ export default function MemoryScreen() {
         onPress: async () => {
           try {
             await CoreEngine.deleteMemory(record.id);
+            closeForm();
             await reload();
-            if (editingId === record.id) resetForm();
           } catch (error) {
             Alert.alert(t('common.error'), error instanceof Error ? error.message : String(error));
           }
@@ -104,9 +119,8 @@ export default function MemoryScreen() {
         onPress: async () => {
           try {
             await CoreEngine.clearMemory();
-            resetForm();
+            closeForm();
             await reload();
-            Alert.alert(t('memory.clearDone'));
           } catch (error) {
             Alert.alert(t('common.error'), error instanceof Error ? error.message : String(error));
           }
@@ -124,7 +138,6 @@ export default function MemoryScreen() {
     try {
       const exported = await CoreEngine.exportMemory();
       if (exported) Alert.alert(t('memory.exported'));
-      else Alert.alert(t('common.cancel'));
     } catch (error) {
       Alert.alert(t('memory.exportFailed'), error instanceof Error ? error.message : String(error));
     } finally {
@@ -132,166 +145,134 @@ export default function MemoryScreen() {
     }
   };
 
+  const languageLabel = (value: MemoryLanguage) =>
+    value === 'ti' ? t('language.tigrinya') : t('language.amharic');
+
+  const needle = query.trim().toLowerCase();
+  const visible = needle
+    ? records.filter((record) => record.latin.toLowerCase().includes(needle) || record.fidel.includes(query.trim()))
+    : records;
+
   return (
-    <Screen edges={['top', 'bottom']}>
-      <View style={styles.topBar}>
-        <IconButton name="arrow-back" label={t('common.back')} onPress={() => router.back()} />
-      </View>
-      <PageHeader title={t('memory.title')} />
-      <Text style={[styles.meta, { color: theme.muted }]}>
+    <Screen ref={scrollRef} edges={['top', 'bottom']}>
+      <PageHeader
+        title={t('memory.title')}
+        onBack={() => router.back()}
+        backLabel={t('common.back')}
+        action={
+          !formOpen ? <IconButton name="plus" tone="accent" label={t('memory.add')} onPress={() => openForm()} /> : null
+        }
+      />
+      <Text style={[type.secondary, styles.meta, { color: theme.muted }]}>
         {t('memory.encrypted')} · {records.length} {records.length === 1 ? t('memory.word') : t('memory.words')}
       </Text>
 
-      <View style={styles.actionRow}>
-        <Button
-          label={t('memory.export')}
-          kind="secondary"
-          icon={<Ionicons name="download-outline" size={18} color={theme.text} />}
-          onPress={exportBackup}
-          style={styles.action}
-        />
-        <Button
-          label={t('memory.clear')}
-          kind="secondary"
-          icon={<Ionicons name="trash-outline" size={18} color={theme.text} />}
-          onPress={clearAll}
-          style={styles.action}
-        />
-      </View>
-
-      <Card>
-        <SectionTitle>{editingId == null ? t('memory.add') : t('memory.edit')}</SectionTitle>
-        <LabeledInput
-          label={t('memory.latin')}
-          value={latin}
-          onChangeText={setLatin}
-          placeholder="selam"
-        />
-        <LabeledInput
-          label={t('memory.fidel')}
-          value={fidel}
-          onChangeText={setFidel}
-          placeholder="ሰላም"
-          style={styles.fieldSpacing}
-        />
-        <Text style={[styles.formLabel, { color: theme.muted }]}>{t('memory.language')}</Text>
-        <Segmented
-          value={language}
-          onChange={setLanguage}
-          options={[
-            { label: t('settings.amharic'), value: 'am' },
-            { label: t('language.tigrinya'), value: 'ti' },
-          ]}
-        />
-        <LabeledInput
-          label={t('memory.count')}
-          value={count}
-          onChangeText={setCount}
-          keyboardType="number-pad"
-          style={styles.fieldSpacing}
-        />
-        <View style={styles.formButtons}>
-          <Button
-            label={t('common.save')}
-            onPress={() => void save()}
-            disabled={busy}
-            loading={busy}
-            style={styles.formButton}
+      {formOpen ? (
+        <View style={[styles.form, { backgroundColor: theme.fill }]}>
+          <Text style={[type.heading, { color: theme.text }]}>
+            {editingId == null ? t('memory.add') : t('memory.edit')}
+          </Text>
+          <TextField
+            label={t('memory.latin')}
+            value={latin}
+            onChangeText={setLatin}
+            placeholder="selam"
+            autoFocus={editingId == null}
+            inputStyle={{ backgroundColor: theme.background }}
+          />
+          <TextField
+            label={t('memory.fidel')}
+            value={fidel}
+            onChangeText={setFidel}
+            placeholder="ሰላም"
+            inputStyle={{ backgroundColor: theme.background }}
+          />
+          <Segmented
+            accessibilityLabel={t('memory.language')}
+            value={language}
+            onChange={setLanguage}
+            options={[
+              { label: languageLabel('am'), value: 'am' },
+              { label: languageLabel('ti'), value: 'ti' },
+            ]}
           />
           {editingId != null ? (
-            <Button
-              label={t('common.cancel')}
-              kind="secondary"
-              onPress={resetForm}
-              style={styles.formButton}
+            <TextField
+              label={t('memory.count')}
+              value={count}
+              onChangeText={setCount}
+              keyboardType="number-pad"
+              inputStyle={{ backgroundColor: theme.background }}
             />
           ) : null}
+          <View style={styles.formActions}>
+            {editingId != null ? (
+              <Button label={t('common.delete')} kind="danger" onPress={remove} style={styles.deleteAction} />
+            ) : null}
+            <Button label={t('common.cancel')} kind="text" onPress={closeForm} />
+            <Button label={t('common.save')} onPress={() => void save()} disabled={busy} loading={busy} />
+          </View>
         </View>
-      </Card>
+      ) : null}
 
-      <SectionTitle>{t('memory.listTitle')}</SectionTitle>
       {records.length === 0 ? (
-        <Card>
-          <EmptyState
-            icon="lock-closed-outline"
-            title={t('memory.emptyTitle')}
-            body={t('memory.empty')}
-          />
-        </Card>
+        <EmptyState
+          title={t('memory.emptyTitle')}
+          body={t('memory.empty')}
+          action={!formOpen ? <Button label={t('memory.add')} kind="tonal" icon="plus" onPress={() => openForm()} /> : null}
+        />
       ) : (
-        <Card style={styles.listCard}>
-          {records.map((record, index) => (
-            <View key={record.id}>
-              <View style={styles.record}>
-                <View style={styles.recordTop}>
-                  <Text style={[styles.latin, { color: theme.muted }]}>{record.latin}</Text>
-                  <Pill
-                    label={
-                      record.language === 'ti'
-                        ? t('language.tigrinya')
-                        : t('settings.amharic')
-                    }
-                    tone="muted"
-                  />
-                </View>
-                <View style={styles.fidelRow}>
-                  <Text style={[styles.fidel, { color: theme.text }]}>{record.fidel}</Text>
-                  <Text style={[styles.count, { color: theme.muted }]}>{record.count}×</Text>
-                </View>
-                <View style={styles.recordActions}>
-                  <Button
-                    label={t('common.edit')}
-                    kind="quiet"
-                    onPress={() => {
-                      setEditingId(record.id);
-                      setLatin(record.latin);
-                      setFidel(record.fidel);
-                      setCount(String(record.count));
-                      setLanguage(record.language);
-                    }}
-                    style={styles.recordButton}
-                  />
-                  <Button
-                    label={t('common.delete')}
-                    kind="quiet"
-                    onPress={() => remove(record)}
-                    style={styles.recordButton}
-                  />
-                </View>
-              </View>
-              {index < records.length - 1 ? <View style={[styles.rowDivider, { backgroundColor: theme.border }]} /> : null}
-            </View>
-          ))}
-        </Card>
+        <>
+          {records.length > 6 ? (
+            <TextField value={query} onChangeText={setQuery} placeholder={t('memory.search')} style={styles.search} />
+          ) : null}
+          <Section style={styles.list}>
+            {visible.length === 0 ? (
+              <Text style={[type.secondary, styles.noMatches, { color: theme.muted }]}>{t('memory.noMatches')}</Text>
+            ) : null}
+            {visible.map((record) => (
+              <Row
+                key={record.id}
+                accessibilityLabel={`${record.fidel}, ${record.latin}`}
+                title={<Text style={[styles.fidel, { color: theme.text }]}>{record.fidel}</Text>}
+                subtitle={record.latin}
+                trailing={
+                  <View style={styles.trailing}>
+                    {record.language === 'ti' ? <Tag label={languageLabel('ti')} /> : null}
+                    <Text style={[type.secondary, { color: theme.muted }]}>{record.count}×</Text>
+                  </View>
+                }
+                onPress={() => openForm(record)}
+              />
+            ))}
+          </Section>
+        </>
       )}
+
+      {records.length > 0 ? (
+        <Section label={t('memory.more')}>
+          <Row icon="download-outline" title={t('memory.export')} onPress={() => void exportBackup()} disabled={busy} />
+          <Row
+            icon="delete-sweep-outline"
+            iconColor={theme.danger}
+            title={t('memory.clear')}
+            titleStyle={{ color: theme.danger }}
+            onPress={clearAll}
+          />
+        </Section>
+      ) : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  topBar: { alignItems: 'flex-start', marginBottom: 4 },
-  meta: { fontSize: 12.5, fontWeight: '600', marginTop: -10, marginBottom: 16 },
-  actionRow: { flexDirection: 'row', gap: 8, marginBottom: 8 },
-  action: { flex: 1 },
-  fieldSpacing: { marginTop: 10 },
-  formLabel: {
-    fontSize: 11.5,
-    fontWeight: '800',
-    marginTop: 14,
-    marginBottom: 6,
-    letterSpacing: 0.6,
-    textTransform: 'uppercase',
-  },
-  formButtons: { flexDirection: 'row', gap: 8, marginTop: 8 },
-  formButton: { flex: 1 },
-  listCard: { paddingVertical: 4 },
-  record: { paddingVertical: 12 },
-  recordTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  latin: { fontSize: 13, fontWeight: '600' },
-  fidelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 4 },
-  fidel: { fontSize: 27, fontWeight: '700' },
-  count: { fontSize: 12, fontWeight: '600' },
-  recordActions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 4 },
-  recordButton: { minHeight: 44, paddingHorizontal: 10 },
-  rowDivider: { height: StyleSheet.hairlineWidth },
+  meta: { marginTop: -spacing.xs },
+  form: { borderRadius: radii.md, padding: spacing.md, gap: spacing.sm, marginTop: spacing.md },
+  formActions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: spacing.xxs },
+  deleteAction: { marginRight: 'auto', marginLeft: -spacing.sm },
+  search: { marginTop: spacing.md },
+  list: { marginTop: spacing.xs },
+  noMatches: { paddingVertical: spacing.sm },
+  fidel: { fontSize: 20, lineHeight: 28, fontWeight: '600' },
+  trailing: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
 });

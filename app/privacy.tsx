@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { BodyText, Divider, IconButton, Screen, Segmented } from '@/components/ui';
+import { Button, PageHeader, Screen } from '@/components/ui';
 import { useI18n, type AppLanguage } from '@/i18n';
 import { am, en, type TranslationKey } from '@/i18n/strings';
-import { fonts } from '@/lib/theme';
+import { spacing, type } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
 
 const sections: [TranslationKey, TranslationKey][] = [
@@ -25,62 +25,35 @@ export default function PrivacyScreen() {
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <View style={styles.topRow}>
-        <IconButton name="arrow-back" label={dictionary['common.back']} onPress={() => router.back()} />
-        <View style={styles.languageSwitch}>
-          <Segmented
-            value={pageLanguage}
-            onChange={setPageLanguage}
-            options={[
-              { label: 'አማርኛ', value: 'am' },
-              { label: 'English', value: 'en' },
-            ]}
+      <PageHeader
+        title={dictionary['privacy.title']}
+        onBack={() => router.back()}
+        backLabel={dictionary['common.back']}
+        action={
+          <Button
+            kind="text"
+            label={pageLanguage === 'am' ? 'English' : 'አማርኛ'}
+            onPress={() => setPageLanguage(pageLanguage === 'am' ? 'en' : 'am')}
           />
-        </View>
-      </View>
+        }
+      />
+      <Text style={[type.caption, { color: theme.muted }]}>{dictionary['privacy.updated']}</Text>
+      <Text style={[styles.prose, styles.intro, { color: theme.text }]}>{dictionary['privacy.intro']}</Text>
 
-      <Text style={[styles.title, { color: theme.text }]}>{dictionary['privacy.title']}</Text>
-      <Text style={[styles.updated, { color: theme.accent }]}>
-        {dictionary['privacy.updated']}
-      </Text>
-      <BodyText muted style={styles.intro}>
-        {dictionary['privacy.intro']}
-      </BodyText>
-
-      {sections.map(([title, body], index) => (
-        <View key={title}>
-          {index > 0 ? <Divider /> : null}
-          <Text style={[styles.sectionTitle, { color: theme.text }]}>{dictionary[title]}</Text>
-          <BodyText muted>{dictionary[body]}</BodyText>
+      {sections.map(([title, body]) => (
+        <View key={title} style={styles.section}>
+          <Text accessibilityRole="header" style={[type.heading, { color: theme.text }]}>
+            {dictionary[title]}
+          </Text>
+          <Text style={[styles.prose, { color: theme.text }]}>{dictionary[body]}</Text>
         </View>
       ))}
-
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 18,
-  },
-  languageSwitch: { width: 190 },
-  title: {
-    fontFamily: fonts.display,
-    fontSize: 26,
-    fontWeight: '700',
-    letterSpacing: -0.4,
-    marginBottom: 4,
-  },
-  updated: {
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 0.9,
-    textTransform: 'uppercase',
-    marginBottom: 12,
-  },
-  intro: { marginBottom: 18, fontSize: 15.5, lineHeight: 24 },
-  sectionTitle: { fontSize: 16, fontWeight: '700', marginBottom: 4 },
+  prose: { fontSize: 16, lineHeight: 25 },
+  intro: { marginTop: spacing.md },
+  section: { marginTop: spacing.lg, gap: spacing.xs },
 });

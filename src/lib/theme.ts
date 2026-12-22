@@ -1,27 +1,37 @@
-import { Platform } from 'react-native';
-
+/**
+ * Fidel design tokens: "Manuscript ink".
+ *
+ * A white page (ink-black at night), black type, Fidel green for primary
+ * actions and switches, and one rubric red reserved for what matters now:
+ * today, feast days, the next setup step. See DESIGN.md.
+ */
 export type ThemeColors = {
   dark: boolean;
+  /** Page ground. */
   background: string;
-  card: string;
-  cardAlt: string;
+  /** Second neutral layer: input fills, segmented tracks, pressed rows. */
+  fill: string;
+  /** Primary text. */
   text: string;
+  /** Secondary text, icons. */
   muted: string;
+  /** Hairline rules between rows. */
+  hairline: string;
+  /** Outlines on inputs and secondary controls. */
   border: string;
+  /** Fidel green: primary buttons, switches, links, selection. */
   accent: string;
   accentSoft: string;
   accentText: string;
+  /** Rubric red: today, feast days, the next step. Never decoration. */
+  rubric: string;
+  rubricSoft: string;
+  /** Destructive actions in their confirmation step. */
   danger: string;
-  dangerText: string;
-  dangerSoft: string;
-  warning: string;
-  warningSoft: string;
-  warningText: string;
   tabBar: string;
   tabInactive: string;
-  input: string;
-  focus: string;
   switchThumb: string;
+  switchTrackOff: string;
 };
 
 export const spacing = {
@@ -29,69 +39,70 @@ export const spacing = {
   xs: 8,
   sm: 12,
   md: 16,
-  lg: 20,
-  xl: 24,
-  xxl: 32,
-  xxxl: 40,
+  lg: 24,
+  xl: 32,
+  xxl: 48,
 } as const;
 
 export const radii = {
   sm: 8,
   md: 12,
-  lg: 16,
   pill: 999,
 } as const;
 
-export const fonts = {
-  display: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }),
+/**
+ * One type scale for the whole app. Android's Roboto and Noto Sans Ethiopic
+ * carry everything; no display face. Fidel never drops below 14.
+ */
+export const type = {
+  numeral: { fontSize: 40, lineHeight: 46, fontWeight: '700' },
+  title: { fontSize: 22, lineHeight: 28, fontWeight: '700', letterSpacing: -0.2 },
+  heading: { fontSize: 18, lineHeight: 24, fontWeight: '700' },
+  body: { fontSize: 16, lineHeight: 22, fontWeight: '400' },
+  bodyStrong: { fontSize: 16, lineHeight: 22, fontWeight: '600' },
+  label: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
+  secondary: { fontSize: 14, lineHeight: 20, fontWeight: '400' },
+  caption: { fontSize: 12, lineHeight: 16, fontWeight: '500' },
 } as const;
 
 const light: ThemeColors = {
   dark: false,
-  background: '#F5F1E7',
-  card: '#FCFAF5',
-  cardAlt: '#ECE6D8',
-  text: '#17221C',
-  muted: '#5F6C63',
-  border: '#D7CEBC',
-  accent: '#155B3D',
-  accentSoft: '#DDEBE2',
-  accentText: '#FFFDF7',
-  danger: '#A3382B',
-  dangerText: '#FFFDF7',
-  dangerSoft: '#F6E1DC',
-  warning: '#A66A00',
-  warningSoft: '#F6E8C8',
-  warningText: '#5E3C00',
-  tabBar: '#FCFAF5',
-  tabInactive: '#5F6C63',
-  input: '#FFFDF8',
-  focus: '#155B3D',
-  switchThumb: '#FFFDF7',
+  background: '#FFFFFF',
+  fill: '#F2F3F1',
+  text: '#121513',
+  muted: '#5A605C',
+  hairline: '#E4E6E3',
+  border: '#C6CBC7',
+  accent: '#0B6B3A',
+  accentSoft: '#E2F0E7',
+  accentText: '#FFFFFF',
+  rubric: '#BE3226',
+  rubricSoft: '#FBEAE7',
+  danger: '#B3261E',
+  tabBar: '#FFFFFF',
+  tabInactive: '#5A605C',
+  switchThumb: '#FFFFFF',
+  switchTrackOff: '#C6CBC7',
 };
 
 const dark: ThemeColors = {
   dark: true,
-  background: '#0D1410',
-  card: '#151E18',
-  cardAlt: '#1E2A22',
-  text: '#F1EEE4',
-  muted: '#A0ACA3',
-  border: '#304035',
-  accent: '#7BCBA0',
-  accentSoft: '#1C3829',
-  accentText: '#071C11',
-  danger: '#DE8A7D',
-  dangerText: '#270B06',
-  dangerSoft: '#3A201D',
-  warning: '#D9AF5A',
-  warningSoft: '#3B3020',
-  warningText: '#F1D9A6',
-  tabBar: '#0F1712',
-  tabInactive: '#A0ACA3',
-  input: '#1B251F',
-  focus: '#7BCBA0',
-  switchThumb: '#F1EEE4',
+  background: '#0D0F0E',
+  fill: '#1A1D1B',
+  text: '#F1F2EF',
+  muted: '#A3A9A5',
+  hairline: '#242826',
+  border: '#3B403D',
+  accent: '#5EC18C',
+  accentSoft: '#14291D',
+  accentText: '#04170C',
+  rubric: '#F2735F',
+  rubricSoft: '#311815',
+  danger: '#F2B8B5',
+  tabBar: '#0D0F0E',
+  tabInactive: '#A3A9A5',
+  switchThumb: '#F1F2EF',
+  switchTrackOff: '#3B403D',
 };
 
 export function resolveTheme(

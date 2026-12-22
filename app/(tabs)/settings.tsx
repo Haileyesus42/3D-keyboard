@@ -1,20 +1,43 @@
 import { useCallback, useState } from 'react';
-import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
+import Constants from 'expo-constants';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
-  Button,
-  Card,
+  Icon,
+  IconButton,
   PageHeader,
+  Row,
   Screen,
-  SectionTitle,
+  Section,
   Segmented,
   ToggleRow,
 } from '@/components/ui';
 import { useI18n } from '@/i18n';
+import type { TranslationKey } from '@/i18n/strings';
 import { CoreEngine } from '@/lib/core';
 import { useSettings } from '@/lib/settings';
+import { spacing, type } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
+
+const MIN_HEIGHT = 40;
+const MAX_HEIGHT = 64;
+
+function sizeName(heightDp: number): TranslationKey {
+  if (heightDp <= 44) return 'settings.sizeSmall';
+  if (heightDp <= 48) return 'settings.sizeMedium';
+  if (heightDp <= 56) return 'settings.sizeLarge';
+  return 'settings.sizeXLarge';
+}
+
+function ChoiceField({ label, children }: { label: string; children: React.ReactNode }) {
+  const theme = useAppTheme();
+  return (
+    <View style={styles.choice}>
+      <Text style={[type.body, { color: theme.text }]}>{label}</Text>
+      {children}
+    </View>
+  );
+}
 
 export default function SettingsScreen() {
   const { t } = useI18n();
@@ -38,68 +61,63 @@ export default function SettingsScreen() {
   );
 
   const setHeight = (delta: number) => {
-    updateSetting(
-      'keyHeightDp',
-      Math.min(64, Math.max(40, settings.keyHeightDp + delta)),
-    );
+    updateSetting('keyHeightDp', Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, settings.keyHeightDp + delta)));
   };
+
+  const version = Constants.expoConfig?.version;
 
   return (
     <Screen>
       <PageHeader title={t('settings.title')} />
 
-      <Card>
-        <SectionTitle>{t('settings.appearance')}</SectionTitle>
-        <Text style={[styles.fieldLabel, { color: theme.muted }]}>{t('settings.theme')}</Text>
-        <Segmented
-          value={settings.theme}
-          onChange={(value) => updateSetting('theme', value)}
-          options={[
-            { label: t('settings.system'), value: 'system' },
-            { label: t('settings.light'), value: 'light' },
-            { label: t('settings.dark'), value: 'dark' },
-          ]}
+      <Section label={t('settings.keyboard')} style={styles.first}>
+        <Row
+          title={t('settings.keyHeight')}
+          subtitle={t(sizeName(settings.keyHeightDp))}
+          trailing={
+            <View style={[styles.stepper, { borderColor: theme.border }]}>
+              <IconButton
+                name="minus"
+                tone="text"
+                label={t('settings.decrease')}
+                onPress={() => setHeight(-4)}
+                disabled={settings.keyHeightDp <= MIN_HEIGHT}
+              />
+              <View style={[styles.stepperRule, { backgroundColor: theme.border }]} />
+              <IconButton
+                name="plus"
+                tone="text"
+                label={t('settings.increase')}
+                onPress={() => setHeight(4)}
+                disabled={settings.keyHeightDp >= MAX_HEIGHT}
+              />
+            </View>
+          }
         />
-        <Text style={[styles.fieldLabel, styles.spaced, { color: theme.muted }]}>
-          {t('settings.language')}
-        </Text>
-        <Segmented
-          value={settings.appLanguage}
-          onChange={(value) => updateSetting('appLanguage', value)}
-          options={[
-            { label: t('settings.systemLanguage'), value: 'system' },
-            { label: t('settings.amharic'), value: 'am' },
-            { label: t('settings.english'), value: 'en' },
-          ]}
+        <ToggleRow
+          label={t('settings.suggestions')}
+          description={t('settings.suggestionsHint')}
+          value={settings.suggestions}
+          onValueChange={(value) => updateSetting('suggestions', value)}
         />
-      </Card>
-
-      <Card>
-        <SectionTitle>{t('settings.keyboard')}</SectionTitle>
-        <View style={styles.heightRow}>
-          <View style={styles.heightText}>
-            <Text style={[styles.rowLabel, { color: theme.text }]}>{t('settings.keyHeight')}</Text>
-            <Text style={[styles.rowDescription, { color: theme.muted }]}>
-              {settings.keyHeightDp} {t('settings.keyHeightUnit')}
-            </Text>
-          </View>
-          <Button
-            label="−"
-            kind="secondary"
-            accessibilityLabel={t('settings.decrease')}
-            onPress={() => setHeight(-4)}
-            disabled={settings.keyHeightDp <= 40}
-            style={styles.stepButton}
-          />
-          <Button
-            label="+"
-            kind="secondary"
-            accessibilityLabel={t('settings.increase')}
-            onPress={() => setHeight(4)}
-            disabled={settings.keyHeightDp >= 64}
-            style={styles.stepButton}
-          />
-        </View>
+        <ToggleRow
+          label={t('settings.learning')}
+          description={t('settings.learningHint')}
+          value={settings.learning}
+          onValueChange={(value) => updateSetting('learning', value)}
+        />
+        <ToggleRow
+          label={t('settings.comma')}
+          description={t('settings.commaHint')}
+          value={settings.commaToFidel}
+          onValueChange={(value) => updateSetting('commaToFidel', value)}
+        />
+        <ToggleRow
+          label={t('settings.autocorrect')}
+          description={t('settings.autocorrectHint')}
+          value={settings.autocorrect}
+          onValueChange={(value) => updateSetting('autocorrect', value)}
+        />
         <ToggleRow
           label={t('settings.keySound')}
           value={settings.sound}
@@ -110,64 +128,77 @@ export default function SettingsScreen() {
           value={settings.vibration}
           onValueChange={(value) => updateSetting('vibration', value)}
         />
-        <ToggleRow
-          label={t('settings.learning')}
-          description={t('settings.learningHint')}
-          value={settings.learning}
-          onValueChange={(value) => updateSetting('learning', value)}
-        />
-        <ToggleRow
-          label={t('settings.suggestions')}
-          value={settings.suggestions}
-          onValueChange={(value) => updateSetting('suggestions', value)}
-        />
-        <ToggleRow
-          label={t('settings.autocorrect')}
-          value={settings.autocorrect}
-          onValueChange={(value) => updateSetting('autocorrect', value)}
-        />
-        <ToggleRow
-          label={t('settings.comma')}
-          value={settings.commaToFidel}
-          onValueChange={(value) => updateSetting('commaToFidel', value)}
-        />
-      </Card>
+      </Section>
 
-      <Card>
-        <SectionTitle>{t('settings.data')}</SectionTitle>
-        <Button
-          label={`${t('settings.memory')}${memoryCount == null ? '' : ` · ${memoryCount} ${memoryCount === 1 ? t('memory.word') : t('memory.words')}`}`}
-          kind="secondary"
-          icon={<Ionicons name="lock-closed-outline" size={18} color={theme.text} />}
+      <Section label={t('settings.appearance')}>
+        <ChoiceField label={t('settings.theme')}>
+          <Segmented
+            accessibilityLabel={t('settings.theme')}
+            value={settings.theme}
+            onChange={(value) => updateSetting('theme', value)}
+            options={[
+              { label: t('settings.system'), value: 'system' },
+              { label: t('settings.light'), value: 'light' },
+              { label: t('settings.dark'), value: 'dark' },
+            ]}
+          />
+        </ChoiceField>
+        <ChoiceField label={t('settings.language')}>
+          <Segmented
+            accessibilityLabel={t('settings.language')}
+            value={settings.appLanguage}
+            onChange={(value) => updateSetting('appLanguage', value)}
+            options={[
+              { label: t('settings.systemLanguage'), value: 'system' },
+              { label: 'አማርኛ', value: 'am' },
+              { label: 'English', value: 'en' },
+            ]}
+          />
+        </ChoiceField>
+      </Section>
+
+      <Section label={t('settings.data')}>
+        <Row
+          icon="lock-outline"
+          title={t('settings.memory')}
+          value={memoryCount == null ? undefined : String(memoryCount)}
+          chevron
           onPress={() => router.push('/memory')}
         />
-        <Button
-          label={t('settings.keyboardSettings')}
-          kind="secondary"
-          icon={<Ionicons name="keypad-outline" size={18} color={theme.text} />}
+        <Row
+          icon="keyboard-settings-outline"
+          title={t('settings.keyboardSettings')}
+          trailing={<Icon name="open-in-new" size={20} color={theme.muted} />}
           onPress={() => CoreEngine.openKeyboardSettings()}
         />
-        <Button
-          label={t('settings.privacy')}
-          kind="secondary"
-          icon={<Ionicons name="shield-checkmark-outline" size={18} color={theme.text} />}
+        <Row
+          icon="shield-check-outline"
+          title={t('settings.privacy')}
+          chevron
           onPress={() => router.push('/privacy')}
         />
-        <Text style={[styles.version, { color: theme.muted }]}>
-          {t('settings.version')} 1.3.0
+      </Section>
+
+      {version ? (
+        <Text style={[type.caption, styles.version, { color: theme.muted }]}>
+          Fidel {version}
         </Text>
-      </Card>
+      ) : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  fieldLabel: { fontSize: 11.5, fontWeight: '700', marginBottom: 5, letterSpacing: 0.3 },
-  spaced: { marginTop: 12 },
-  heightRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
-  heightText: { flex: 1 },
-  rowLabel: { fontSize: 14.5, fontWeight: '600' },
-  rowDescription: { fontSize: 12, marginTop: 2 },
-  stepButton: { minWidth: 50, paddingHorizontal: 10 },
-  version: { fontSize: 12, marginTop: 10, textAlign: 'center' },
+  first: { marginTop: spacing.xs },
+  choice: { paddingVertical: spacing.sm, gap: spacing.xs },
+  stepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: 24,
+    height: 44,
+    overflow: 'hidden',
+  },
+  stepperRule: { width: 1, height: 24 },
+  version: { marginTop: spacing.lg },
 });

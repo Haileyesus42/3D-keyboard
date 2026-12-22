@@ -1,20 +1,18 @@
-import { useCallback, useState } from 'react';
-import { Ionicons } from '@expo/vector-icons';
-import { Alert, Image, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Fragment, useCallback, useState } from 'react';
+import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import * as ImagePicker from 'expo-image-picker';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import * as Sharing from 'expo-sharing';
 import { useFocusEffect } from 'expo-router';
 import {
-  BodyText,
   Button,
-  Card,
+  Divider,
   EmptyState,
-  LabeledInput,
+  IconButton,
   PageHeader,
-  Pill,
   Screen,
+  TextField,
 } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { CoreEngine } from '@/lib/core';
@@ -26,6 +24,7 @@ import {
   saveScans,
   type ScanPage,
 } from '@/lib/scans';
+import { radii, spacing, type } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
 
 export default function ScanScreen() {
@@ -203,154 +202,115 @@ export default function ScanScreen() {
 
   return (
     <Screen>
-      <PageHeader title={t('scan.title')} />
+      <PageHeader
+        title={t('scan.title')}
+        action={
+          pages.length > 0 ? (
+            <IconButton
+              name="share-variant-outline"
+              tone="text"
+              label={t('scan.sharePdf')}
+              onPress={() => void sharePdf()}
+              disabled={pdfBusy}
+            />
+          ) : null
+        }
+      />
 
-      <Card>
-        <BodyText muted style={styles.cloudDetail}>
-          {t('scan.cloudServiceNote')}
-        </BodyText>
-        <Button
-          label={capturing ? t('scan.capturing') : t('scan.capture')}
-          icon={<Ionicons name="camera-outline" size={19} color={theme.accentText} />}
-          loading={capturing}
-          onPress={() => void capture()}
-          disabled={pdfBusy}
-        />
-        <View style={styles.actionRow}>
-          <Button
-            label={t('scan.sharePdf')}
-            kind="secondary"
-            onPress={() => void sharePdf()}
-            disabled={pages.length === 0 || pdfBusy}
-            style={styles.flexButton}
-          />
-          <Button
-            label={t('scan.clear')}
-            kind="danger"
-            onPress={clearAll}
-            disabled={pages.length === 0 || pdfBusy}
-            style={styles.flexButton}
-          />
-        </View>
-      </Card>
+      <Button
+        label={capturing ? t('scan.capturing') : t('scan.capture')}
+        icon="camera-outline"
+        loading={capturing}
+        onPress={() => void capture()}
+        disabled={pdfBusy}
+      />
+      <Text style={[type.caption, styles.note, { color: theme.muted }]}>{t('scan.cloudServiceNote')}</Text>
 
-      {pages.length > 0 ? (
-        <LabeledInput
-          label={t('scan.search')}
-          value={search}
-          onChangeText={setSearch}
-          placeholder={t('scan.searchPlaceholder')}
-          style={styles.search}
-        />
+      {pages.length === 0 ? <EmptyState title={t('scan.emptyTitle')} body={t('scan.emptyBody')} /> : null}
+
+      {pages.length > 1 ? (
+        <TextField value={search} onChangeText={setSearch} placeholder={t('scan.searchPlaceholder')} style={styles.search} />
       ) : null}
 
-      {message ? (
-        <Text style={[styles.message, { color: theme.accent }]}>{message}</Text>
-      ) : null}
-
-      {pages.length === 0 ? (
-        <Card>
-          <EmptyState
-            icon="document-text-outline"
-            title={t('scan.emptyTitle')}
-            body={t('scan.emptyBody')}
-          />
-        </Card>
-      ) : null}
+      {message ? <Text style={[type.label, styles.message, { color: theme.accent }]}>{message}</Text> : null}
 
       {pages.length > 0 && visiblePages.length === 0 ? (
-        <BodyText muted style={styles.noMatches}>
-          {t('scan.noMatches')}
-        </BodyText>
+        <Text style={[type.secondary, styles.message, { color: theme.muted }]}>{t('scan.noMatches')}</Text>
       ) : null}
 
-      {visiblePages.map((page) => {
-        const position = pages.findIndex((item) => item.id === page.id) + 1;
-        return (
-          <Card key={page.id}>
-            <View style={styles.pageHeader}>
-              <Text style={[styles.pageTitle, { color: theme.text }]}>
-                {t('scan.page')} {position}
-              </Text>
-              <Pill
-                label={page.text ? t('scan.hasText') : t('scan.noText')}
-                tone={page.text ? 'accent' : 'muted'}
-              />
-            </View>
-            <Image
-              source={{ uri: page.uri }}
-              style={[
-                styles.pageImage,
-                { backgroundColor: theme.cardAlt },
-              ]}
-              resizeMode="cover"
-            />
-            <Button
-              label={busyId === page.id ? t('scan.extracting') : page.text ? t('scan.extractAgain') : t('scan.extract')}
-              loading={busyId === page.id}
-              onPress={() => extractText(page)}
-              disabled={busyId != null && busyId !== page.id}
-            />
-            <TextInput
-              value={page.text}
-              onChangeText={(text) => updateText(page.id, text)}
-              onBlur={persistEdits}
-              editable={busyId !== page.id}
-              multiline
-              placeholder={t('scan.textPlaceholder')}
-              placeholderTextColor={theme.muted}
-              style={[
-                styles.ocrText,
-                {
-                  color: theme.text,
-                  backgroundColor: theme.input,
-                  borderColor: theme.border,
-                },
-              ]}
-            />
-            <View style={styles.actionRow}>
-              <Button
-                label={t('scan.copy')}
-                kind="secondary"
-                onPress={() => void copyText(page)}
-                disabled={!page.text.trim()}
-                style={styles.flexButton}
-              />
-              <Button
-                label={t('scan.delete')}
-                kind="quiet"
-                onPress={() => deletePage(page)}
-                style={styles.flexButton}
-              />
-            </View>
-          </Card>
-        );
-      })}
+      <View style={styles.pages}>
+        {visiblePages.map((page, index) => {
+          const position = pages.findIndex((item) => item.id === page.id) + 1;
+          const busy = busyId === page.id;
+          return (
+            <Fragment key={page.id}>
+              {index > 0 ? <Divider /> : null}
+              <View style={styles.page}>
+                <View style={styles.pageHeader}>
+                  <Image
+                    source={{ uri: page.uri }}
+                    style={[styles.thumb, { backgroundColor: theme.fill, borderColor: theme.hairline }]}
+                    resizeMode="cover"
+                    accessibilityIgnoresInvertColors
+                  />
+                  <View style={styles.pageTitle}>
+                    <Text style={[type.bodyStrong, { color: theme.text }]}>
+                      {t('scan.page')} {position}
+                    </Text>
+                    <Text style={[type.secondary, { color: page.text ? theme.accent : theme.muted }]}>
+                      {busy ? t('scan.extracting') : page.text ? t('scan.hasText') : t('scan.noText')}
+                    </Text>
+                  </View>
+                  <IconButton name="trash-can-outline" label={t('scan.delete')} onPress={() => deletePage(page)} />
+                </View>
+                {page.text ? (
+                  <TextField
+                    value={page.text}
+                    onChangeText={(text) => updateText(page.id, text)}
+                    onBlur={persistEdits}
+                    editable={!busy}
+                    multiline
+                    inputStyle={styles.ocrText}
+                  />
+                ) : null}
+                <View style={styles.pageActions}>
+                  <Button
+                    label={page.text ? t('scan.extractAgain') : t('scan.extract')}
+                    kind="text"
+                    icon="text-recognition"
+                    loading={busy}
+                    onPress={() => extractText(page)}
+                    disabled={busyId != null && !busy}
+                  />
+                  {page.text.trim() ? (
+                    <Button label={t('scan.copy')} kind="text" icon="content-copy" onPress={() => void copyText(page)} />
+                  ) : null}
+                </View>
+              </View>
+            </Fragment>
+          );
+        })}
+      </View>
+
+      {pages.length > 0 ? (
+        <View style={styles.clear}>
+          <Button label={t('scan.clear')} kind="danger" onPress={clearAll} disabled={pdfBusy} />
+        </View>
+      ) : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  cloudDetail: { fontSize: 12.5, lineHeight: 19, marginBottom: 14 },
-  actionRow: { flexDirection: 'row', gap: 8, alignItems: 'stretch' },
-  flexButton: { flex: 1 },
-  search: { marginTop: 2 },
-  message: { fontSize: 12.5, fontWeight: '600', marginBottom: 8 },
-  noMatches: { textAlign: 'center', marginVertical: 16 },
-  pageHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
-  pageTitle: { fontSize: 19, fontWeight: '700' },
-  pageImage: { width: '100%', height: 200, borderRadius: 10, marginBottom: 12 },
-  ocrText: {
-    minHeight: 110,
-    maxHeight: 260,
-    borderWidth: 1,
-    borderRadius: 14,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 15,
-    lineHeight: 22,
-    marginTop: 10,
-    marginBottom: 8,
-    textAlignVertical: 'top',
-  },
+  note: { marginTop: spacing.xs },
+  search: { marginTop: spacing.lg },
+  message: { marginTop: spacing.sm },
+  pages: { marginTop: spacing.md },
+  page: { paddingVertical: spacing.md, gap: spacing.sm },
+  pageHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  thumb: { width: 56, height: 72, borderRadius: radii.sm, borderWidth: StyleSheet.hairlineWidth },
+  pageTitle: { flex: 1, gap: 2 },
+  ocrText: { maxHeight: 240, fontSize: 17, lineHeight: 26 },
+  pageActions: { flexDirection: 'row', flexWrap: 'wrap', marginLeft: -spacing.sm, gap: spacing.xxs },
+  clear: { alignItems: 'flex-start', marginLeft: -spacing.sm, marginTop: spacing.sm },
 });

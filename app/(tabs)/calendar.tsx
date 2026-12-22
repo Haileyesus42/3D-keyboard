@@ -1,17 +1,17 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Ionicons } from '@expo/vector-icons';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import {
-  BodyText,
   Button,
-  Card,
   Divider,
+  Icon,
   IconButton,
-  LabeledInput,
   PageHeader,
-  Pill,
+  Row,
   Screen,
+  Section,
+  Tag,
+  TextField,
   ToggleRow,
 } from '@/components/ui';
 import { useI18n } from '@/i18n';
@@ -22,46 +22,26 @@ import {
   type EthiopianDate,
   type GregorianDate,
 } from '@/lib/core';
+import {
+  ethiopianMonthName,
+  gregorianDayMonth,
+  gregorianShort,
+  WEEKDAYS_EN,
+  WEEKDAYS_SHORT_AM,
+  WEEKDAYS_SHORT_EN,
+} from '@/lib/ethiopic';
 import { deleteEventReminder, scheduleEventReminder } from '@/lib/reminders';
-import { fonts } from '@/lib/theme';
+import { radii, spacing, type } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
-
-const WEEKDAYS_AM = ['እሑ', 'ሰኞ', 'ማክ', 'ረቡ', 'ሐሙ', 'ዓር', 'ቅዳ'];
-const WEEKDAYS_EN = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-const WEEKDAYS_FULL_EN = [
-  'Sunday',
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-];
-const ETHIOPIAN_MONTHS_EN = [
-  'Meskerem',
-  'Tikimt',
-  'Hidar',
-  'Tahsas',
-  'Tir',
-  'Yekatit',
-  'Megabit',
-  'Miazia',
-  'Ginbot',
-  'Sene',
-  'Hamle',
-  'Nehase',
-  'Pagume',
-];
-
-function gregorianShort(iso: string): string {
-  const [, month, day] = iso.split('-').map(Number);
-  const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return `${shortMonths[(month - 1) % 12]} ${day}`;
-}
 
 function numeric(value: string): number | null {
   const parsed = Number.parseInt(value, 10);
   return Number.isFinite(parsed) ? parsed : null;
+}
+
+function gregorianDay(iso: string): { day: number; month: number } {
+  const [, month, day] = iso.split('-').map(Number);
+  return { day, month };
 }
 
 export default function CalendarScreen() {
@@ -93,21 +73,23 @@ export default function CalendarScreen() {
 
   const calendar = useMemo(() => CoreEngine.month(cursor.year, cursor.month), [cursor]);
   const selected: CalendarDay = calendar.days.find((day) => day.day === selectedDay) ?? calendar.days[0];
-  const selectedEvents = events.filter(
-    (event) =>
-      event.month === cursor.month &&
-      event.day === selected.day &&
-      (event.repeatYearly || event.year === cursor.year),
-  );
+  const eventsOn = (day: number) =>
+    events.filter(
+      (event) =>
+        event.month === cursor.month &&
+        event.day === day &&
+        (event.repeatYearly || event.year === cursor.year),
+    );
+  const selectedEvents = eventsOn(selected.day);
 
   const isAmharic = language === 'am';
-  const weekdays = isAmharic ? WEEKDAYS_AM : WEEKDAYS_EN;
-  const monthName = isAmharic
-    ? calendar.monthName
-    : ETHIOPIAN_MONTHS_EN[(cursor.month - 1) % 13];
+  const weekdays = isAmharic ? WEEKDAYS_SHORT_AM : WEEKDAYS_SHORT_EN;
+  const monthName = ethiopianMonthName(cursor.month, calendar.monthName, language);
+  const isCurrentMonth = cursor.year === todayEth.year && cursor.month === todayEth.month;
   const selectedTitle = isAmharic
     ? CoreEngine.formatDate(cursor.year, cursor.month, selected.day, 'geez', true)
-    : `${WEEKDAYS_FULL_EN[selected.weekday % 7]}, ${monthName} ${selected.day}, ${cursor.year}`;
+    : `${WEEKDAYS_EN[selected.weekday % 7]}, ${monthName} ${selected.day}`;
+  const selectedGregorian = `${gregorianDayMonth(selected.gregorian, language)} ${selected.gregorian.slice(0, 4)}`;
 
   const reloadEvents = useCallback(async () => {
     try {
@@ -173,7 +155,6 @@ export default function CalendarScreen() {
       if (reminderResult === 'denied') Alert.alert(t('calendar.reminderDenied'));
       else if (reminderResult === 'past') Alert.alert(t('calendar.reminderPast'));
       else if (reminderResult === 'scheduled') Alert.alert(t('calendar.eventSaved'), t('calendar.reminderSet'));
-      else Alert.alert(t('calendar.eventSaved'));
     } catch (error) {
       Alert.alert(t('common.error'), error instanceof Error ? error.message : String(error));
     } finally {
@@ -245,172 +226,131 @@ export default function CalendarScreen() {
 
   return (
     <Screen>
-      <PageHeader title={t('calendar.title')} />
+      <PageHeader
+        title={`${monthName} ${calendar.year}`}
+        action={
+          <>
+            {!isCurrentMonth ? (
+              <IconButton
+                name="calendar-today"
+                label={t('calendar.today')}
+                tone="accent"
+                onPress={() => {
+                  setCursor({ year: todayEth.year, month: todayEth.month });
+                  setSelectedDay(todayEth.day);
+                }}
+              />
+            ) : null}
+            <IconButton name="chevron-left" label={t('calendar.previous')} tone="text" onPress={() => shiftMonth(-1)} />
+            <IconButton name="chevron-right" label={t('calendar.next')} tone="text" onPress={() => shiftMonth(1)} />
+          </>
+        }
+      />
 
-      <Card>
-        <View style={styles.monthBar}>
-          <IconButton
-            name="chevron-back"
-            label={t('calendar.previous')}
-            kind="secondary"
-            onPress={() => shiftMonth(-1)}
-          />
-          <Text style={[styles.monthTitle, { color: theme.text }]}>
-            {monthName} {calendar.year}
+      <View style={styles.weekHeader}>
+        {weekdays.map((weekday) => (
+          <Text key={weekday} style={[isAmharic ? type.secondary : type.caption, styles.weekHeaderText, { color: theme.muted }]}>
+            {weekday}
           </Text>
-          <IconButton
-            name="chevron-forward"
-            label={t('calendar.next')}
-            kind="secondary"
-            onPress={() => shiftMonth(1)}
-          />
-          <IconButton
-            name="today-outline"
-            label={t('calendar.today')}
-            onPress={() => {
-              setCursor({ year: todayEth.year, month: todayEth.month });
-              setSelectedDay(todayEth.day);
-            }}
-          />
-        </View>
+        ))}
+      </View>
 
-        <View style={styles.weekHeader}>
-          {weekdays.map((weekday) => (
-            <Text key={weekday} style={[styles.weekHeaderText, { color: theme.muted }]}>
-              {weekday}
-            </Text>
-          ))}
-        </View>
-
-        {weeks.map((week, weekIndex) => (
-          <View key={weekIndex} style={styles.week}>
-            {week.map((day, dayIndex) => {
-              if (!day) return <View key={`blank-${dayIndex}`} style={styles.dayCell} />;
-              const isSelected = day.day === selected.day;
-              const isToday =
-                cursor.year === todayEth.year &&
-                cursor.month === todayEth.month &&
-                day.day === todayEth.day;
-              const holiday = day.holidays.length > 0;
-              const weekdayLabel = isAmharic
-                ? day.weekdayName
-                : WEEKDAYS_FULL_EN[day.weekday % 7];
-              return (
-                <Pressable
-                  key={day.day}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${weekdayLabel} ${day.day}`}
-                  accessibilityState={{ selected: isSelected }}
-                  onPress={() => setSelectedDay(day.day)}
+      {weeks.map((week, weekIndex) => (
+        <View key={weekIndex} style={styles.week}>
+          {week.map((day, dayIndex) => {
+            if (!day) return <View key={`blank-${dayIndex}`} style={styles.dayCell} />;
+            const isSelected = day.day === selected.day;
+            const isToday = isCurrentMonth && day.day === todayEth.day;
+            const feast = day.holidays.length > 0;
+            const hasEvents = eventsOn(day.day).length > 0;
+            const greg = gregorianDay(day.gregorian);
+            const weekdayLabel = isAmharic ? day.weekdayName : WEEKDAYS_EN[day.weekday % 7];
+            const numberColor = isSelected ? theme.background : feast ? theme.rubric : theme.text;
+            return (
+              <Pressable
+                key={day.day}
+                accessibilityRole="button"
+                accessibilityLabel={`${weekdayLabel} ${day.day}${feast ? `, ${day.holidays[0].nameEn}` : ''}`}
+                accessibilityState={{ selected: isSelected }}
+                onPress={() => setSelectedDay(day.day)}
+                style={styles.dayCell}
+              >
+                <View
                   style={[
-                    styles.dayCell,
-                    styles.dayPressable,
-                    isSelected && {
-                      backgroundColor: theme.accentSoft,
-                      borderColor: theme.accent,
-                    },
-                    isToday && !isSelected && { borderColor: theme.accent },
+                    styles.dayMark,
+                    isToday && !isSelected && { borderColor: theme.text },
+                    isSelected && { backgroundColor: theme.text, borderColor: theme.text },
                   ]}
                 >
-                  <Text
-                    style={[
-                      styles.dayNumber,
-                      { color: isSelected ? theme.accent : theme.text },
-                    ]}
-                  >
-                    {day.day}
+                  <Text style={[styles.dayNumber, { color: numberColor }]}>{day.day}</Text>
+                  <Text style={[styles.gregDate, { color: isSelected ? theme.background : theme.muted }]}>
+                    {greg.day === 1 && !isAmharic ? gregorianShort(day.gregorian).split(' ')[0] : greg.day}
                   </Text>
-                  <Text style={[styles.gregDate, { color: theme.muted }]}>
-                    {gregorianShort(day.gregorian)}
-                  </Text>
-                  {holiday ? <View style={[styles.holidayDot, { backgroundColor: theme.warning }]} /> : null}
-                </Pressable>
-              );
-            })}
+                </View>
+                <View style={[styles.eventDot, hasEvents && { backgroundColor: theme.accent }]} />
+              </Pressable>
+            );
+          })}
+        </View>
+      ))}
+
+      <Divider />
+
+      <View style={styles.dayHeader}>
+        <Text style={[type.heading, { color: theme.text }]}>{selectedTitle}</Text>
+        <Text style={[type.secondary, { color: theme.muted }]}>{selectedGregorian}</Text>
+      </View>
+
+      {selected.holidays.map((holiday) => (
+        <View key={`${holiday.nameEn}-${holiday.date.day}`} style={styles.feast}>
+          <View style={styles.feastText}>
+            <Text style={[type.bodyStrong, { color: theme.rubric }]}>{isAmharic ? holiday.nameAm : holiday.nameEn}</Text>
+            <Text style={[type.secondary, { color: theme.muted }]}>
+              {isAmharic ? holiday.nameEn : holiday.nameAm}
+              {holiday.note ? ` · ${holiday.note}` : ''}
+            </Text>
           </View>
-        ))}
+          {holiday.approximate ? <Tag label={t('calendar.approximate')} /> : null}
+        </View>
+      ))}
 
-      </Card>
-
-      <Card>
-        <Text style={[styles.selectedTitle, { color: theme.text }]}>{selectedTitle}</Text>
-        <BodyText muted>{selected.gregorian}</BodyText>
-
-        {selected.holidays.length > 0 ? (
-          <>
-            <Divider />
-            <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.holidays')}</Text>
-            {selected.holidays.map((holiday) => (
-              <View key={`${holiday.nameEn}-${holiday.date.day}`} style={styles.holidayRow}>
-                <View style={[styles.holidayDot, { backgroundColor: theme.warning }]} />
-                <View style={styles.holidayText}>
-                  <Text style={[styles.holidayName, { color: theme.text }]}>{holiday.nameAm}</Text>
-                  <Text style={[styles.holidayEn, { color: theme.muted }]}>{holiday.nameEn}</Text>
-                  {holiday.note ? (
-                    <Text style={[styles.holidayNote, { color: theme.muted }]}>{holiday.note}</Text>
-                  ) : null}
-                </View>
-                {holiday.approximate ? <Pill label={t('calendar.approximate')} tone="warning" /> : null}
-              </View>
-            ))}
-          </>
+      <Section label={t('calendar.events')} style={styles.events}>
+        {selectedEvents.length === 0 && !showEventForm ? (
+          <Text style={[type.secondary, styles.noEvents, { color: theme.muted }]}>{t('calendar.noEvents')}</Text>
         ) : null}
-
-        <Divider />
-        <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.events')}</Text>
-        {selectedEvents.length === 0 ? (
-          <BodyText muted>{t('calendar.noEvents')}</BodyText>
-        ) : (
-          selectedEvents.map((event) => {
-            const meta: string[] = [];
-            if (event.repeatYearly) meta.push(t('calendar.repeats'));
+        {selectedEvents.map((event) => {
+          const meta: string[] = [];
+          if (event.repeatYearly) meta.push(t('calendar.repeats'));
+          if (event.reminderHour != null) {
             meta.push(
-              event.reminderHour != null
-                ? `${t('calendar.reminder')} ${event.reminderHour
-                    .toString()
-                    .padStart(2, '0')}:${(event.reminderMinute ?? 0).toString().padStart(2, '0')}`
-                : t('calendar.noReminder'),
+              `${t('calendar.reminder')} ${String(event.reminderHour).padStart(2, '0')}:${String(
+                event.reminderMinute ?? 0,
+              ).padStart(2, '0')}`,
             );
-            return (
-              <View key={event.id} style={[styles.eventRow, { borderColor: theme.border }]}>
-                <View style={styles.eventText}>
-                  <Text style={[styles.eventTitle, { color: theme.text }]}>{event.title}</Text>
-                  <Text style={[styles.eventMeta, { color: theme.muted }]}>
-                    {meta.join(' · ')}
-                  </Text>
-                </View>
-                <Button
-                  label={t('common.delete')}
-                  kind="quiet"
-                  onPress={() => removeEvent(event)}
-                  style={styles.eventDelete}
-                />
-              </View>
-            );
-          })
-        )}
-
-        <Divider />
-        <Button
-          label={showEventForm ? t('common.cancel') : t('calendar.addEvent')}
-          kind="secondary"
-          icon={
-            <Ionicons
-              name={showEventForm ? 'close-outline' : 'add-outline'}
-              size={18}
-              color={theme.text}
-            />
           }
-          onPress={() => setShowEventForm((value) => !value)}
-        />
-        {showEventForm ? (
-          <View style={styles.eventForm}>
-            <LabeledInput
-              label={t('calendar.eventTitle')}
-              value={eventTitle}
-              onChangeText={setEventTitle}
-              placeholder={t('calendar.eventTitlePlaceholder')}
+          return (
+            <Row
+              key={event.id}
+              title={event.title}
+              subtitle={meta.join(' · ') || undefined}
+              trailing={
+                <IconButton name="trash-can-outline" label={t('calendar.deleteEvent')} onPress={() => removeEvent(event)} />
+              }
             />
+          );
+        })}
+      </Section>
+
+      {showEventForm ? (
+        <View style={styles.form}>
+          <TextField
+            label={t('calendar.eventTitle')}
+            value={eventTitle}
+            onChangeText={setEventTitle}
+            placeholder={t('calendar.eventTitlePlaceholder')}
+            autoFocus
+          />
+          <View>
             <ToggleRow
               label={t('calendar.repeat')}
               description={t('calendar.repeatHint')}
@@ -423,24 +363,27 @@ export default function CalendarScreen() {
               value={remindMe}
               onValueChange={setRemindMe}
             />
-            {remindMe ? (
-              <View style={styles.timeRow}>
-                <LabeledInput
-                  label={t('calendar.hour')}
-                  value={reminderHour}
-                  onChangeText={setReminderHour}
-                  keyboardType="number-pad"
-                  style={styles.timeField}
-                />
-                <LabeledInput
-                  label={t('calendar.minute')}
-                  value={reminderMinute}
-                  onChangeText={setReminderMinute}
-                  keyboardType="number-pad"
-                  style={styles.timeField}
-                />
-              </View>
-            ) : null}
+          </View>
+          {remindMe ? (
+            <View style={styles.fieldRow}>
+              <TextField
+                label={t('calendar.hour')}
+                value={reminderHour}
+                onChangeText={setReminderHour}
+                keyboardType="number-pad"
+                style={styles.flex}
+              />
+              <TextField
+                label={t('calendar.minute')}
+                value={reminderMinute}
+                onChangeText={setReminderMinute}
+                keyboardType="number-pad"
+                style={styles.flex}
+              />
+            </View>
+          ) : null}
+          <View style={styles.formActions}>
+            <Button label={t('common.cancel')} kind="text" onPress={() => setShowEventForm(false)} />
             <Button
               label={t('calendar.saveEvent')}
               onPress={() => void saveEvent()}
@@ -448,169 +391,94 @@ export default function CalendarScreen() {
               loading={saving}
             />
           </View>
-        ) : null}
-      </Card>
+        </View>
+      ) : (
+        <View style={styles.addEvent}>
+          <Button label={t('calendar.addEvent')} kind="text" icon="plus" onPress={() => setShowEventForm(true)} />
+        </View>
+      )}
 
-      <Button
-        label={showConverter ? t('common.close') : t('calendar.converter')}
-        kind="secondary"
-        icon={
-          <Ionicons
-            name={showConverter ? 'close-outline' : 'swap-horizontal-outline'}
-            size={18}
-            color={theme.text}
-          />
-        }
-        onPress={() => setShowConverter((value) => !value)}
-      />
+      <Section style={styles.converterSection}>
+        <Row
+          title={t('calendar.converter')}
+          icon="swap-horizontal"
+          trailing={<Icon name={showConverter ? 'chevron-up' : 'chevron-down'} color={theme.muted} />}
+          onPress={() => setShowConverter((value) => !value)}
+        />
+      </Section>
       {showConverter ? (
-        <Card>
-          <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.toGregorian')}</Text>
-        <View style={styles.convertRow}>
-          <LabeledInput
-            label={t('calendar.year')}
-            value={etYear}
-            onChangeText={setEtYear}
-            keyboardType="number-pad"
-            style={styles.convertField}
-          />
-          <LabeledInput
-            label={t('calendar.month')}
-            value={etMonth}
-            onChangeText={setEtMonth}
-            keyboardType="number-pad"
-            style={styles.convertField}
-          />
-          <LabeledInput
-            label={t('calendar.day')}
-            value={etDay}
-            onChangeText={setEtDay}
-            keyboardType="number-pad"
-            style={styles.convertField}
-          />
-        </View>
-        <Button label={t('calendar.toGregorian')} kind="secondary" onPress={convertToGregorian} />
-        {gregResult ? (
-          <BodyText style={[styles.convertResult, { color: theme.accent }]}>
-            {gregResult.iso}
-          </BodyText>
-        ) : null}
-
-        <Divider />
-
-        <Text style={[styles.subLabel, { color: theme.muted }]}>{t('calendar.toEthiopian')}</Text>
-        <View style={styles.convertRow}>
-          <LabeledInput
-            label={t('calendar.year')}
-            value={gregYear}
-            onChangeText={setGregYear}
-            keyboardType="number-pad"
-            style={styles.convertField}
-          />
-          <LabeledInput
-            label={t('calendar.month')}
-            value={gregMonth}
-            onChangeText={setGregMonth}
-            keyboardType="number-pad"
-            style={styles.convertField}
-          />
-          <LabeledInput
-            label={t('calendar.day')}
-            value={gregDay}
-            onChangeText={setGregDay}
-            keyboardType="number-pad"
-            style={styles.convertField}
-          />
-        </View>
-        <Button label={t('calendar.toEthiopian')} kind="secondary" onPress={convertToEthiopian} />
-        {ethResult ? (
-          <View style={styles.ethResult}>
-            <BodyText style={{ color: theme.accent }}>
-              {CoreEngine.formatDate(ethResult.year, ethResult.month, ethResult.day, 'arabic', true)}
-            </BodyText>
-            <BodyText muted>
-              {CoreEngine.formatDate(ethResult.year, ethResult.month, ethResult.day, 'geez', false)}
-            </BodyText>
-            <BodyText muted>
-              {CoreEngine.formatDate(ethResult.year, ethResult.month, ethResult.day, 'words', false)}
-            </BodyText>
+        <View style={styles.converter}>
+          <Text style={[type.label, { color: theme.muted }]}>{t('calendar.toGregorian')}</Text>
+          <View style={styles.fieldRow}>
+            <TextField label={t('calendar.year')} value={etYear} onChangeText={setEtYear} keyboardType="number-pad" style={styles.flex} />
+            <TextField label={t('calendar.month')} value={etMonth} onChangeText={setEtMonth} keyboardType="number-pad" style={styles.flex} />
+            <TextField label={t('calendar.day')} value={etDay} onChangeText={setEtDay} keyboardType="number-pad" style={styles.flex} />
           </View>
-        ) : null}
-        </Card>
+          <View style={styles.convertResult}>
+            <Text style={[type.bodyStrong, styles.flex, { color: theme.text }]}>
+              {gregResult ? `${gregorianDayMonth(gregResult.iso, language)} ${gregResult.year}` : ''}
+            </Text>
+            <Button label={t('calendar.toGregorian')} kind="tonal" onPress={convertToGregorian} />
+          </View>
+
+          <Divider />
+
+          <Text style={[type.label, styles.convertLabel, { color: theme.muted }]}>{t('calendar.toEthiopian')}</Text>
+          <View style={styles.fieldRow}>
+            <TextField label={t('calendar.year')} value={gregYear} onChangeText={setGregYear} keyboardType="number-pad" style={styles.flex} />
+            <TextField label={t('calendar.month')} value={gregMonth} onChangeText={setGregMonth} keyboardType="number-pad" style={styles.flex} />
+            <TextField label={t('calendar.day')} value={gregDay} onChangeText={setGregDay} keyboardType="number-pad" style={styles.flex} />
+          </View>
+          <View style={styles.convertResult}>
+            <View style={styles.flex}>
+              {ethResult ? (
+                <>
+                  <Text style={[type.bodyStrong, { color: theme.text }]}>
+                    {CoreEngine.formatDate(ethResult.year, ethResult.month, ethResult.day, 'arabic', true)}
+                  </Text>
+                  <Text style={[type.secondary, { color: theme.muted }]}>
+                    {CoreEngine.formatDate(ethResult.year, ethResult.month, ethResult.day, 'geez', false)}
+                  </Text>
+                </>
+              ) : null}
+            </View>
+            <Button label={t('calendar.toEthiopian')} kind="tonal" onPress={convertToEthiopian} />
+          </View>
+        </View>
       ) : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  monthBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 2,
-    marginBottom: 10,
-  },
-  monthTitle: {
-    fontFamily: fonts.display,
-    fontSize: 19,
-    fontWeight: '700',
-    textAlign: 'center',
-    flex: 1,
-  },
-  weekHeader: { flexDirection: 'row', marginBottom: 2 },
-  weekHeaderText: { flex: 1, textAlign: 'center', fontSize: 10, fontWeight: '800', letterSpacing: 0.2 },
+  flex: { flex: 1 },
+  weekHeader: { flexDirection: 'row', marginBottom: spacing.xxs },
+  weekHeaderText: { flex: 1, textAlign: 'center' },
   week: { flexDirection: 'row' },
-  dayCell: {
-    flex: 1,
-    height: 46,
-    margin: 2,
-    borderRadius: 9,
+  dayCell: { flex: 1, alignItems: 'center', paddingVertical: 2 },
+  dayMark: {
+    width: 44,
+    height: 44,
+    borderRadius: radii.md,
+    borderWidth: 1.5,
+    borderColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'transparent',
   },
-  dayPressable: { borderWidth: 1, borderColor: 'transparent' },
-  dayNumber: { fontSize: 15.5, fontWeight: '700' },
-  gregDate: { fontSize: 10, marginTop: 1 },
-  holidayDot: { width: 5, height: 5, borderRadius: 3 },
-  selectedTitle: {
-    fontFamily: fonts.display,
-    fontSize: 18,
-    fontWeight: '700',
-    marginBottom: 2,
-    lineHeight: 24,
-  },
-  subLabel: {
-    fontSize: 10.5,
-    fontWeight: '800',
-    letterSpacing: 0.6,
-    marginBottom: 6,
-    textTransform: 'uppercase',
-  },
-  holidayRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 4 },
-  holidayText: { flex: 1 },
-  holidayName: { fontSize: 14, fontWeight: '600' },
-  holidayEn: { fontSize: 12, marginTop: 1 },
-  holidayNote: { fontSize: 11, marginTop: 1, lineHeight: 15 },
-  eventRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    borderLeftWidth: 3,
-    paddingLeft: 9,
-    paddingVertical: 4,
-    marginBottom: 4,
-  },
-  eventText: { flex: 1 },
-  eventTitle: { fontSize: 14, fontWeight: '600' },
-  eventMeta: { fontSize: 11.5, marginTop: 2 },
-  eventDelete: { minHeight: 44, paddingHorizontal: 4 },
-  eventForm: { marginTop: 4 },
-  timeRow: { flexDirection: 'row', gap: 8 },
-  timeField: { flex: 1 },
-  convertRow: { flexDirection: 'row', gap: 6, marginBottom: 4 },
-  convertField: { flex: 1 },
-  convertResult: { fontSize: 16, fontWeight: '700', marginTop: 6, marginBottom: 4 },
-  ethResult: { marginTop: 6 },
+  dayNumber: { fontSize: 16, lineHeight: 20, fontWeight: '700' },
+  gregDate: { fontSize: 11, lineHeight: 13, fontWeight: '500' },
+  eventDot: { width: 4, height: 4, borderRadius: 2, marginTop: 2 },
+  dayHeader: { paddingTop: spacing.md, gap: 2 },
+  feast: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.sm },
+  feastText: { flex: 1 },
+  events: { marginTop: spacing.md },
+  noEvents: { paddingVertical: spacing.xs },
+  addEvent: { alignItems: 'flex-start', marginLeft: -spacing.sm },
+  form: { gap: spacing.sm, marginTop: spacing.sm },
+  fieldRow: { flexDirection: 'row', gap: spacing.xs },
+  formActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: spacing.xs },
+  converterSection: { marginTop: spacing.md },
+  converter: { gap: spacing.sm, paddingBottom: spacing.md },
+  convertLabel: { marginTop: spacing.xs },
+  convertResult: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 });

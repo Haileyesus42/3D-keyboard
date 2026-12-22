@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T00:00:00Z",
+  "title": "Design System: Fidel",
+  "extensions": {
+    "colorMeta": {
+      "fidel-green": {
+        "role": "primary",
+        "displayName": "Fidel green"
+      },
+      "rubric": {
+        "role": "secondary",
+        "displayName": "Rubric red"
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Page"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink"
+      }
+    },
+    "typographyMeta": {
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "The red Ge'ez day mark on Home."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "One heading per screen."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "max-content",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a screen.",
+      "html": "<button class=\"ds-btn-primary\">Turn on</button>",
+      "css": ".ds-btn-primary{background:#0B6B3A;color:#fff;border:0;border-radius:12px;height:48px;padding:0 24px;font:600 14px Roboto,sans-serif}.ds-btn-primary:hover{background:#095a31}.ds-btn-primary:focus-visible{outline:2px solid #121513;outline-offset:2px}.ds-btn-primary:active{background:#084d2a}"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Secondary actions.",
+      "html": "<button class=\"ds-btn-text\">Change</button>",
+      "css": ".ds-btn-text{background:none;border:0;color:#0B6B3A;height:48px;padding:0 12px;font:600 14px Roboto,sans-serif;border-radius:12px}.ds-btn-text:hover{background:#E2F0E7}.ds-btn-text:focus-visible{outline:2px solid #0B6B3A}.ds-btn-text:active{background:#d2e7da}"
+    },
+    {
+      "name": "Row",
+      "kind": "custom",
+      "refersTo": "row",
+      "description": "Hairline-ruled list row.",
+      "html": "<div class=\"ds-row\"><span>Suggestions</span><small>Words above the keys</small></div>",
+      "css": ".ds-row{display:flex;flex-direction:column;justify-content:center;min-height:56px;border-bottom:1px solid #E4E6E3;font:400 16px Roboto,sans-serif;color:#121513}.ds-row small{font-size:14px;color:#5A605C}.ds-row:hover{background:#F2F3F1}.ds-row:focus-visible{outline:2px solid #0B6B3A}.ds-row:active{background:#E4E6E3}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Filled field with label above.",
+      "html": "<input class=\"ds-field\" placeholder=\"Search words\">",
+      "css": ".ds-field{background:#F2F3F1;border:2px solid transparent;border-radius:12px;height:52px;padding:0 14px;font:400 16px Roboto,sans-serif;color:#121513}.ds-field:hover{border-color:#E4E6E3}.ds-field:focus-visible{outline:none;border-color:#0B6B3A}.ds-field:active{border-color:#0B6B3A}"
+    },
+    {
+      "name": "Today Mark",
+      "kind": "custom",
+      "refersTo": "numeral",
+      "description": "Rubricated Ge'ez day numeral.",
+      "html": "<span class=\"ds-today\">፲፫</span>",
+      "css": ".ds-today{color:#BE3226;font:700 40px/46px Roboto,'Noto Sans Ethiopic',sans-serif}.ds-today:hover{opacity:.9}.ds-today:focus-visible{outline:2px solid #0B6B3A}.ds-today:active{opacity:.8}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Manuscript ink",
+    "overview": "Fidel is set like a page of a Ge'ez manuscript: black letters on a white page, ruled with fine lines, and one red ink kept for what matters today. The app is a tool people pass through on the way to typing, so it shows state and actions and very little prose.\n\nRubrication is the house device. Scribes wrote feast days and the opening word in red. Fidel uses red the same way and nowhere else: today's numeral, feast days, the next setup step and the active keyboard mode. Fidel green is the action colour, on primary buttons, switches and the selected tab.\n\nRejected looks: warm cream paper with a serif display face (the earlier, generic look, and the serif cannot render Fidel), cards around every block, uppercase eyebrow labels, emoji used as icons.",
+    "keyCharacteristics": [
+      "White page by day, ink-black page by night.",
+      "One sans family pairing (Roboto with Noto Sans Ethiopic) for every level.",
+      "Hairline-ruled rows instead of cards.",
+      "Red marks only today, feasts, the next step and the active mode.",
+      "Dates in Ge'ez numerals where the date is the subject."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "Red marks a single kind of thing: what is special about now. If a red element is not today, a feast, the next step or the active mode, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Acts Rule",
+        "body": "Green appears only on things that act. Never use it for decoration or for headings.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do group settings and lists as hairline-ruled rows on the page.",
+      "Do write dates in Ge'ez numerals where the date is the subject.",
+      "Do keep one primary green button per screen."
+    ],
+    "donts": [
+      "Don't wrap sections in cards or put a card inside a card.",
+      "Don't use uppercase eyebrow labels or decorative side stripes.",
+      "Don't use emoji as icons; use Material Design Icons.",
+      "Don't set Ethiopic text below 14sp or use a serif face for it."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "10c8745beb725e3fc3c188ac9743ac47f2c5dbeab847287a8be7ba9645968633"
+  }
+}
