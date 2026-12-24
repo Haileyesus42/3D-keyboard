@@ -55,6 +55,26 @@ class TypingOnKeysTest {
     }
 
     @Test
+    fun `the holiday greeting comes out right the way people type it`() = with(keyboard) {
+        type("enkuan aderesachihu ")
+        assertEquals("እንኳን አደረሳችሁ ", text)
+    }
+
+    @Test
+    fun `one backspace takes one letter, whether wa is part of it or not`() = with(keyboard) {
+        type("enkua")
+        assertEquals("እንኳ", text)
+        tap("Backspace")
+        assertEquals("እን", text)
+        tap("Backspace")
+        tap("Backspace")
+        type("adwa")
+        assertEquals("አድዋ", text)
+        tap("Backspace")
+        assertEquals("አድ", text)
+    }
+
+    @Test
     fun `holding backspace clears everything`() = with(keyboard) {
         editor.setText("ሰላም እንዴት ነህ ደህና ነኝ እግዚአብሔር ይመስገን ዛሬ ምን ትሰራለህ ነገ እንገናኛለን")
         editor.setSelection(editor.length())

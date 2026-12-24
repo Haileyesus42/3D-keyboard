@@ -40,6 +40,9 @@ object FidelAlphabet {
         0x1308 to 0x1313, // ገ -> ጓ
     )
 
+    /** Whether a consonant has a wa letter. ወ and የ have none that anyone writes. */
+    fun hasWa(firstCodePoint: Int): Boolean = firstCodePoint != 0x12C8 && firstCodePoint != 0x12E8
+
     /** Returns the eight forms of a consonant row, in order 1..7 then wa. */
     fun row(firstCodePoint: Int): List<String> =
         (0 until 8).map { order -> syllable(firstCodePoint, order) }

@@ -46,8 +46,11 @@ class Transliterator(
     /** Every way to read a position. [reach] is how far ahead the letters were looked at. */
     private class Steps(val list: List<Step>, val reach: Int)
 
-    /** Part of a reading: the Fidel so far, its score, and the words of the list it can still become. */
-    private class State(val text: String, val score: Double, val range: Long)
+    /**
+     * Part of a reading: the Fidel so far, its score, the words of the list it
+     * can still become, and where the Latin letters of its last letter begin.
+     */
+    private class State(val text: String, val score: Double, val range: Long, val lastStart: Int)
 
     private data class Scored(val text: String, val score: Double)
     private data class SegmentState(
@@ -208,8 +211,14 @@ class Transliterator(
      * letter: a consonant (doubled or not) with its vowel or wa, or a lone
      * vowel. Backspace removes them together, so one press deletes one Fidel
      * letter instead of its vowel first and its consonant next.
+     *
+     * [shown] is the word on the screen. Its reading remembers where its last
+     * letter began: wa is a letter of its own in አድዋ, but part of ኳ in ኳስ.
      */
-    fun lastSyllableLength(latin: String): Int {
+    fun lastSyllableLength(latin: String, shown: String? = null): Int {
+        if (!shown.isNullOrEmpty() && latin.isNotEmpty() && latin.none { it.isWhitespace() }) {
+            readingsOf(latin, wordList()).firstOrNull { it.text == shown }?.let { return latin.length - it.lastStart }
+        }
         var position = 0
         var lastStart = 0
         while (position < latin.length) {
@@ -230,6 +239,10 @@ class Transliterator(
             var end = position + consonant.token.length
             while (word.startsWith(consonant.token, end)) end += consonant.token.length
             if (word.startsWith("wa", end)) return end + 2
+            if (consonant.specs.any { FidelAlphabet.hasWa(it.base) }) {
+                if (word.startsWith("ua", end)) return end + 2
+                if (word.startsWith("uwa", end)) return end + 3
+            }
             val vowel = vowelRules.filter { word.startsWith(it.token, end) }.maxByOrNull { it.token.length }
             return end + (vowel?.token?.length ?: 0)
         }
@@ -337,9 +350,18 @@ class Transliterator(
                         }
                     }
                 } else {
-                    if (words.isEmpty(reading.range)) continue
+                    if (words.isEmpty(reading.range) && last != 'u') continue
                     bases++
                     words.forMostCommon(reading.range, 3, typed + 1) { word, weight ->
+                        offer(word, reading.score + completionScore(word, weight, typed, previousWord))
+                    }
+                }
+                // A u may be on its way to ua: enku to እንኳን, qu to ቋንቋ.
+                val row = text.last().code - FidelAlphabet.ORDER_U
+                if (last == 'u' && row in 0x1200..0x1350 && row % 8 == 0 && FidelAlphabet.hasWa(row)) {
+                    val wa = FidelAlphabet.syllable(row, FidelAlphabet.ORDER_WA)[0]
+                    val range = words.narrow(words.rangeOf(text.substring(0, typed - 1)), typed - 1, wa)
+                    words.forMostCommon(range, 2, typed) { word, weight ->
                         offer(word, reading.score + completionScore(word, weight, typed, previousWord))
                     }
                 }
@@ -467,7 +489,7 @@ class Transliterator(
             }
         }
 
-        val start = listOf(State("", 0.0, words?.everything ?: 0L))
+        val start = listOf(State("", 0.0, words?.everything ?: 0L, 0))
         val states = Array(length + 1) { position ->
             when {
                 position == 0 -> start
@@ -487,12 +509,13 @@ class Transliterator(
                 val there = arriving[step.next] ?: ArrayList<State>().also { arriving[step.next] = it }
                 for (state in here) {
                     there += if (step.letter == NO_LETTER) {
-                        State(state.text, state.score + step.score, state.range)
+                        State(state.text, state.score + step.score, state.range, state.lastStart)
                     } else {
                         State(
                             state.text + step.letter,
                             state.score + step.score,
                             words?.narrow(state.range, state.text.length, step.letter) ?: 0L,
+                            position,
                         )
                     }
                 }
@@ -553,10 +576,29 @@ class Transliterator(
                 continue
             }
 
+            // Most people write the wa letters with a u: enkuan is እንኳን, guadegna
+            // ጓደኛ, bilual ብሏል. Some add the w as well: enkuwan.
+            val wa = when {
+                rule.specs.none { FidelAlphabet.hasWa(it.base) } || !at("u", end) -> 0
+                at("ua", end) -> 2
+                at("uwa", end) -> 3
+                else -> 0
+            }
+            if (wa > 0) {
+                val penalty = if (wa == 3) UWA_PENALTY else 0.0
+                for (spec in rule.specs) {
+                    if (FidelAlphabet.hasWa(spec.base)) {
+                        steps += Step(end + wa, letter(spec, FidelAlphabet.ORDER_WA), spec.penalty + penalty)
+                    }
+                }
+            }
+
             var vowelTyped = false
             for (vowel in vowelRules) {
                 if (!at(vowel.token, end)) continue
                 vowelTyped = true
+                // Two letters after all, as in ሉአላዊ; the word list knows which words.
+                val apart = if (wa > 0) TWO_LETTERS_PENALTY else 0.0
                 val next = end + vowel.token.length
                 if (next + 1 > reach) reach = next + 1
                 for ((order, vowelPenalty) in vowel.choices) {
@@ -568,7 +610,7 @@ class Transliterator(
                         0.0
                     }
                     for (spec in rule.specs) {
-                        steps += Step(next, letter(spec, order), spec.penalty + vowelPenalty + dropped)
+                        steps += Step(next, letter(spec, order), spec.penalty + vowelPenalty + dropped + apart)
                     }
                 }
             }
@@ -672,6 +714,8 @@ class Transliterator(
         private const val COMPLETION_WEIGHT = 3.0
         private const val DOUBLE_SPLIT_PENALTY = -0.6
         private const val TRAILING_VOWEL_DROP_PENALTY = -1.0
+        private const val UWA_PENALTY = -0.1
+        private const val TWO_LETTERS_PENALTY = -0.3
         private const val PREFIX_KEEP = 2.0
         private const val COMPLETION_PENALTY = 1.0
         private const val AHEAD_PENALTY = 0.15

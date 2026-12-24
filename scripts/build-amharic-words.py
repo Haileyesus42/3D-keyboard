@@ -34,11 +34,13 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORDS_PATH = os.path.join(ROOT, "native/engine/src/main/resources/amharic-words.tsv")
 EVAL_PATH = os.path.join(ROOT, "native/engine/src/test/resources/amharic-eval.tsv")
+WA_EVAL_PATH = os.path.join(ROOT, "native/engine/src/test/resources/amharic-wa-eval.tsv")
 LEXICON_PATH = os.path.join(ROOT, "native/engine/src/main/resources/lexicon.tsv")
 
 MIN_COUNT = 3
 MAX_WORDS = 60_000
 EVAL_WORDS = 1_000
+WA_EVAL_WORDS = 300
 
 ORDER_WA = 7
 GLOTTAL = 0x12A0
@@ -97,20 +99,21 @@ def fold(word):
     return "".join(out)
 
 
-def romanize(word):
+def romanize(word, wa="wa"):
     """The everyday way to type a word: 'e' for the fifth order, no vowel for
-    the sixth, 't' for both ተ and ጠ, 'k' for ቀ, 'ch' for ቸ and ጨ."""
+    the sixth, 't' for both ተ and ጠ, 'k' for ቀ, 'ch' for ቸ and ጨ. The wa
+    letters (ኳ, ጓ, ቷ) are typed [wa]: some people write kwas, most kuas."""
     out = []
     for index, ch in enumerate(word):
         if ch in WA_TO_BASE:
-            out.append(ROWS[WA_TO_BASE[ch]] + "wa")
+            out.append(ROWS[WA_TO_BASE[ch]] + wa)
             continue
         cp = ord(ch)
         base, order = cp - (cp - 0x1200) % 8, (cp - 0x1200) % 8
         if base == GLOTTAL:
             out.append(INITIAL_VOWELS[order])
         elif order == ORDER_WA:
-            out.append(ROWS[base] + "wa")
+            out.append(ROWS[base] + wa)
         else:
             out.append(ROWS[base] + VOWELS[order])
     return "".join(out)
@@ -176,6 +179,16 @@ def lexicon_words():
     return words
 
 
+def write_wa_evaluation(words):
+    """The most common words with a wa letter, typed with ua."""
+    chosen = [word for word in words if len(word) > 1 and any(ch in WA_TO_BASE for ch in word)][:WA_EVAL_WORDS]
+    with open(WA_EVAL_PATH, "w", encoding="utf-8", newline="\n") as out:
+        out.write(f"# The {len(chosen)} most common words of amharic-words.tsv with a wa letter, typed with ua.\n")
+        for word in chosen:
+            out.write(f"{romanize(word, wa='ua')}\t{word}\n")
+    print(f"{len(chosen)} words with a wa letter -> {WA_EVAL_PATH}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("dump", help="amwiki-YYYYMMDD-pages-articles.xml.bz2")
@@ -222,6 +235,8 @@ def main():
         out.write("# typed loosely: e for the fifth order, no vowel for the sixth, t for ተ and ጠ.\n")
         for latin, word in evaluation:
             out.write(f"{latin}\t{word}\n")
+
+    write_wa_evaluation([word for word, _ in kept])
 
     size = os.path.getsize(WORDS_PATH)
     print(f"{pages} articles, {tokens} words, {len(counts)} distinct")

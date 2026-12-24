@@ -10,14 +10,16 @@ import org.junit.Test
  * word list should get most of them right.
  */
 class AmharicWordsAccuracyTest {
-    private val cases: List<Pair<String, String>> =
-        javaClass.getResourceAsStream("/amharic-eval.tsv")!!
+    private val cases = read("/amharic-eval.tsv")
+
+    private fun read(name: String): List<Pair<String, String>> =
+        javaClass.getResourceAsStream(name)!!
             .bufferedReader(Charsets.UTF_8)
             .readLines()
             .filter { it.isNotBlank() && !it.startsWith("#") }
             .map { it.split('\t').let { (latin, fidel) -> latin to fidel } }
 
-    private fun measure(engine: Transliterator): Pair<Int, Int> {
+    private fun measure(engine: Transliterator, cases: List<Pair<String, String>> = this.cases): Pair<Int, Int> {
         var first = 0
         var topThree = 0
         for ((latin, fidel) in cases) {
@@ -54,6 +56,34 @@ class AmharicWordsAccuracyTest {
         assertTrue(engine.candidates("kwas").contains("ኳስ"))
         assertTrue(engine.candidates("qwanqwa").contains("ቋንቋ"))
         assertTrue(Transliterator.default().candidates("kwas").contains("ኳስ"))
+    }
+
+    @Test
+    fun `most people type the wa letters with ua`() {
+        val engine = Transliterator.withAmharicWords()
+        val wa = read("/amharic-wa-eval.tsv")
+        val (first, topThree) = measure(engine, wa)
+        println("Words with a wa letter typed with ua (${wa.size}): first $first, top-3 $topThree")
+        println(wa.filter { (latin, fidel) -> engine.candidates(latin, limit = 1).first() != fidel }.take(40).joinToString("\n") { (latin, fidel) ->
+            "$latin -> ${engine.candidates(latin, limit = 3)} (want $fidel)"
+        })
+        assertTrue("first choice $first/${wa.size}", first >= wa.size * 0.85)
+        assertTrue("top three $topThree/${wa.size}", topThree >= wa.size * 0.93)
+
+        val everyday = listOf(
+            "enkuan" to "እንኳን", "enkuwan" to "እንኳን", "guadegna" to "ጓደኛ", "guwadegna" to "ጓደኛ", "quanqua" to "ቋንቋ",
+            "kuas" to "ኳስ", "huala" to "ኋላ", "behuala" to "በኋላ", "esua" to "እሷ", "tesertual" to "ተሰርቷል",
+            "hedual" to "ሄዷል", "honual" to "ሆኗል", "bilual" to "ብሏል", "adergual" to "አድርጓል", "enatua" to "እናቷ",
+        )
+        val wrong = everyday.filter { (latin, fidel) -> engine.candidates(latin, limit = 1).first() != fidel }
+        assertTrue("${wrong.map { (latin, fidel) -> "$latin: ${engine.candidates(latin, limit = 4)}, want $fidel" }}", wrong.isEmpty())
+        // Two letters where the word really has two.
+        for ((latin, fidel) in listOf("lualawi" to "ሉአላዊ", "dua" to "ዱአ", "ruwanda" to "ሩዋንዳ", "mettual" to "መጥቷል")) {
+            assertTrue("$latin -> ${engine.candidates(latin, limit = 3)}", fidel in engine.candidates(latin, limit = 3))
+        }
+        // The letters lead there before the a is typed.
+        assertTrue("enku -> ${engine.candidates("enku", limit = 4)}", "እንኳን" in engine.candidates("enku", limit = 4))
+        assertTrue("qu -> ${engine.candidates("qu", limit = 4)}", "ቋንቋ" in engine.candidates("qu", limit = 4))
     }
 
     @Test
