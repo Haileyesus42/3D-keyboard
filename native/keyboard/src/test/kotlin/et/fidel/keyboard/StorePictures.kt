@@ -62,13 +62,42 @@ class StorePictures {
             pause(600)
             up(0)
         }
-        scene("calendar", language) { tap("Ethiopian calendar") }
+        scene("calendar", language) {
+            tap("Ethiopian calendar")
+            // Genna.
+            tapCell(names().first { it.contains("ታኅሣሥ 29 ቀን 2019") })
+        }
         scene("night", language, style = "genna") { type("melkam gena") }
         scene("private", language, style = "default", theme = "dark") { }
     }
 
     @Test fun english() = all("en")
     @Test fun amharic() = all("am")
+
+    /** The keys of "selam" by themselves, for the wide banner. */
+    @Test
+    fun keys() {
+        KeyboardSettings(app).run { setKeyboardStyle("raised"); setTheme("light") }
+        with(KeyboardHarness()) {
+            val px = { dp: Int -> (dp * app.resources.displayMetrics.density).toInt() }
+            for (letter in "selam") {
+                val key = ReflectionHelpers.callInstanceMethod<View>(
+                    service, "makeKey",
+                    ReflectionHelpers.ClassParameter.from(String::class.java, letter.toString()),
+                    ReflectionHelpers.ClassParameter.from(Boolean::class.java, false),
+                )
+                key.measure(
+                    View.MeasureSpec.makeMeasureSpec(px(50), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(px(58), View.MeasureSpec.EXACTLY),
+                )
+                key.layout(0, 0, key.measuredWidth, key.measuredHeight)
+                val bitmap = Bitmap.createBitmap(key.width, key.height, Bitmap.Config.ARGB_8888)
+                key.draw(Canvas(bitmap))
+                File("build/store-pictures").mkdirs()
+                File("build/store-pictures/key-$letter.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }
+        }
+    }
 
     @Test
     fun looks() {

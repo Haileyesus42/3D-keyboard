@@ -162,6 +162,14 @@ the keystore and a `signing.properties` with `storeFile`, `storePassword`,
 build must uninstall it before installing Fidel from Play, because the keys differ;
 export Personal memory first.
 
+The store page is built from the real keyboard and the texts in `docs/store`:
+
+```bash
+cd native && ./gradlew :fidel-keyboard:testDebugUnitTest --tests '*StorePictures*'
+pip install Pillow && python3 scripts/store/build.py   # needs Google Chrome
+# build/store: pictures in English and Amharic, icon, banner, and a page to copy from
+```
+
 The generated data can be rebuilt with `npm run generate`: the lexicon, the emoji
 catalog (`scripts/build-emoji.py`) and the stickers (`scripts/stickers/build.py`,
 with `pip install -r scripts/stickers/requirements.txt`).
