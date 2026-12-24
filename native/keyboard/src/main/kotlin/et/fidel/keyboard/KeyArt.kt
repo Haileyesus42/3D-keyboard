@@ -226,7 +226,19 @@ object Grain {
 }
 
 /** Draws the grain tile inside a rounded rectangle, over a key face. */
-class GrainDrawable(tile: Bitmap, private val radiusPx: Float) : Drawable() {
+class GrainDrawable(private val tile: Bitmap, private val radiusPx: Float) : Drawable() {
+    /**
+     * Lets Android copy the drawable when it puts a key's layers together.
+     * Without it, every key logged an error with its whole call stack, and
+     * showing the keys took 100 to 200 ms on the reference phone.
+     */
+    private val state = object : ConstantState() {
+        override fun newDrawable(): Drawable = GrainDrawable(tile, radiusPx)
+        override fun getChangingConfigurations(): Int = 0
+    }
+
+    override fun getConstantState(): ConstantState = state
+
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         shader = BitmapShader(tile, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
     }

@@ -197,6 +197,8 @@ class FidelInputMethodService : InputMethodService() {
     /** While true, the bar lists every language instead of suggestions (the globe key was held). */
     private var languagePicker = false
     private val letterKeys = ArrayList<Pair<TextView, String>>()
+    private val keyLooks = HashMap<Boolean, Drawable>()
+    private var keyLookPalette: KeyboardPalette? = null
     private var shiftKey: TextView? = null
 
     /** The editor's cursor or selection, from onUpdateSelection; -1 when unknown. */
@@ -545,6 +547,8 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun buildRoot(): View {
+        // The theme or the screen's scale may have changed.
+        keyLooks.clear()
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = groundDrawable()
@@ -705,6 +709,7 @@ class FidelInputMethodService : InputMethodService() {
         letterKeys.clear()
         shiftKey = null
         renderedBody = bodyState()
+        val started = SystemClock.elapsedRealtime()
         val panel = panel
         if (panel != null) {
             body.addView(panel.view)
@@ -724,6 +729,7 @@ class FidelInputMethodService : InputMethodService() {
                 Mode.SYMBOLS -> buildSymbols()
             },
         )
+        Log.i(TAG, "Keys built in ${SystemClock.elapsedRealtime() - started} ms")
     }
 
     private fun buildQwerty(modernEthiopic: Boolean): View {
@@ -900,18 +906,7 @@ class FidelInputMethodService : InputMethodService() {
             includeFontPadding = false
             contentDescription = keyDescription(label)
             background = if (raised) {
-                KeyArt.raisedKey(
-                    face = if (function) palette.functionKey else palette.key,
-                    highlight = if (function) palette.functionKeyHighlight else palette.keyHighlight,
-                    pressedFace = if (function) palette.functionKeyPressed else palette.keyPressed,
-                    edge = if (function) palette.functionKeyEdge else palette.keyEdge,
-                    radiusPx = dp(9).toFloat(),
-                    depthPx = keyDepthPx(),
-                    onePx = dp(1),
-                    // A bright rim outlines keys at night; keep it faint there.
-                    rimAlpha = if (palette.dark) 26 else 90,
-                    grain = Grain.tile(resources.displayMetrics.density, palette.dark),
-                )
+                raisedKey(function)
             } else {
                 pressableBackground(
                     if (function) palette.functionKey else palette.key,
@@ -939,6 +934,29 @@ class FidelInputMethodService : InputMethodService() {
                 contentDescription = if (mode.isEmpty()) "Space" else "Space, $mode"
             }
         }
+    }
+
+    /** Keys of one kind share their looks: drawn up once for a theme, then copied for each key. */
+    private fun raisedKey(function: Boolean): Drawable {
+        if (keyLookPalette !== palette) {
+            keyLookPalette = palette
+            keyLooks.clear()
+        }
+        val look = keyLooks.getOrPut(function) {
+            KeyArt.raisedKey(
+                face = if (function) palette.functionKey else palette.key,
+                highlight = if (function) palette.functionKeyHighlight else palette.keyHighlight,
+                pressedFace = if (function) palette.functionKeyPressed else palette.keyPressed,
+                edge = if (function) palette.functionKeyEdge else palette.keyEdge,
+                radiusPx = dp(9).toFloat(),
+                depthPx = keyDepthPx(),
+                onePx = dp(1),
+                // A bright rim outlines keys at night; keep it faint there.
+                rimAlpha = if (palette.dark) 26 else 90,
+                grain = Grain.tile(resources.displayMetrics.density, palette.dark),
+            )
+        }
+        return look.constantState?.newDrawable(resources) ?: look
     }
 
     /** A key that types the moment it is pressed. Screen readers click the view instead of touching it. */

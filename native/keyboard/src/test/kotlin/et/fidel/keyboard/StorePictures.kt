@@ -1,0 +1,79 @@
+package et.fidel.keyboard
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.view.View
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.util.ReflectionHelpers
+import java.io.File
+
+/**
+ * The keyboard as it appears in the store pictures, at 1.3 times their size.
+ * scripts/store/build.py puts a headline and a chat above each one.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [29], qualifiers = "w411dp-h869dp-560dpi")
+class StorePictures {
+    private val app = RuntimeEnvironment.getApplication()
+
+    private fun scene(name: String, language: String, style: String = "raised", theme: String = "light", play: KeyboardHarness.(am: Boolean) -> Unit) {
+        val settings = KeyboardSettings(app)
+        settings.setKeyboardStyle(style)
+        settings.setTheme(theme)
+        settings.setAppLanguage(language)
+        with(KeyboardHarness()) {
+            finishEmojiWork()
+            play(language == "am")
+            finishEmojiWork()
+            val root = ReflectionHelpers.getField<View>(this, "root")
+            val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+            root.draw(Canvas(bitmap))
+            val folder = File("build/store-pictures").apply { mkdirs() }
+            File(folder, "$name-$language.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    private fun all(language: String) {
+        scene("typing", language) { type("betam amesegnalehu") }
+        RecentItems(app).apply {
+            for (file in listOf(
+                "animal_gelada", "place_lalibela", "food_dorowot", "people_eskista_pair",
+                "holiday_genna", "place_taxi", "people_ceremony", "buni_love",
+            )) useSticker("$file.webp")
+        }
+        scene("stickers", language) { am ->
+            tapCell("Emoji and stickers")
+            tapCell(if (am) "ስቲከሮች" else "Stickers")
+        }
+        RecentItems(app).stickersOpen = false
+        scene("search", language) { am ->
+            tapCell("Emoji and stickers")
+            tapCell(if (am) "ፈልግ" else "Search")
+            type("ldet")
+        }
+        scene("languages", language) {
+            down(0, "Switch language")
+            pause(600)
+            up(0)
+        }
+        scene("calendar", language) { tap("Ethiopian calendar") }
+        scene("night", language, style = "genna") { type("melkam gena") }
+        scene("private", language, style = "default", theme = "dark") { }
+    }
+
+    @Test fun english() = all("en")
+    @Test fun amharic() = all("am")
+
+    @Test
+    fun looks() {
+        for ((style, theme) in listOf("raised" to "light", "default" to "light", "raised" to "dark", "genna" to "light")) {
+            scene("look-$style-$theme", "am", style, theme) { type("selam") }
+        }
+    }
+}

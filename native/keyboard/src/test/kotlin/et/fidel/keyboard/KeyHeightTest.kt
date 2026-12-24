@@ -9,6 +9,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLog
 import org.robolectric.util.ReflectionHelpers
 
 @RunWith(RobolectricTestRunner::class)
@@ -55,6 +56,30 @@ class KeyHeightTest {
             tap("Numbers and symbols")
             val symbols = ReflectionHelpers.getField<View>(this, "root").height
             assertTrue("symbols grow the keyboard by ${(symbols - letters) / density} dp", (symbols - letters) / density <= 17f)
+        }
+    }
+
+    @Test
+    fun `putting the keys up is quick, and complains about nothing`() {
+        // Android used to log an error with its call stack for every raised key,
+        // which made ?123 and the first tap on a field take up to 200 ms.
+        for (style in listOf("raised", "genna", "default")) {
+            settings.setKeyboardStyle(style)
+            with(KeyboardHarness()) {
+                ShadowLog.clear()
+                tap("Numbers and symbols")
+                tap("Letters")
+                tapCell("Emoji and stickers")
+                tapCell("Back to keys")
+                val complaints = ShadowLog.getLogs().filter { it.type >= android.util.Log.WARN }
+                assertTrue("$style: ${complaints.take(2)}", complaints.isEmpty())
+                // Every key still has a look of its own, so pressing one does not press them all.
+                val a = view("a").background
+                val s = view("s").background
+                assertTrue(a !== s)
+                a.state = intArrayOf(android.R.attr.state_pressed)
+                assertTrue(android.R.attr.state_pressed !in s.state)
+            }
         }
     }
 
