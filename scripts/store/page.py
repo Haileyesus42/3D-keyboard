@@ -6,7 +6,7 @@ import os
 
 from PIL import Image
 
-POLICY = "https://github.com/Haileyesus42/3D-keyboard/blob/claude/play-store-release/PRIVACY.md"
+POLICY = "https://github.com/Haileyesus42/3D-keyboard/blob/main/PRIVACY.md"
 
 CSS = """
 :root { color-scheme: light dark; --page:#fff; --fill:#F2F3F1; --ink:#121513; --soft:#5A605C; --line:#DDE1DD; --green:#0B6B3A; --on:#fff }
