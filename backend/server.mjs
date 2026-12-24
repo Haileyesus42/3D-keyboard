@@ -1,18 +1,29 @@
 import http from 'node:http';
+import { createHash } from 'node:crypto';
+import { readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
 import { Readable } from 'node:stream';
+import { fileURLToPath } from 'node:url';
 
 const PORT = Number(process.env.PORT || 8787);
 const API_KEY = process.env.OPENAI_API_KEY;
 const PROVIDER_BASE = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
 const SPEECH_MODEL = process.env.SPEECH_MODEL || 'whisper-1';
-const VISION_MODEL = process.env.VISION_MODEL || 'gpt-4o-mini';
 const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_MINUTE || 30);
 const MAX_AUDIO = Number(process.env.MAX_AUDIO_BYTES || 12 * 1024 * 1024);
-const MAX_IMAGE = Number(process.env.MAX_IMAGE_BYTES || 8 * 1024 * 1024);
+// Sticker packs the keyboard downloads in the background. Publishing a sticker
+// is: copy the file into this folder and add a line to its catalog.tsv.
+const STICKERS_DIR = path.resolve(
+  process.env.STICKERS_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), 'stickers'),
+);
+const STICKER_RATE_LIMIT = Number(process.env.STICKER_RATE_LIMIT_PER_MINUTE || 600);
+const MAX_STICKER = Number(process.env.MAX_STICKER_BYTES || 1024 * 1024);
+const STICKER_FILE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,95}\.(webp|png)$/;
 
 if (!API_KEY) {
-  console.error('OPENAI_API_KEY is required. It must only be set on the server.');
-  process.exit(1);
+  // The key must only ever be set on the server. Without it the server still
+  // serves sticker updates; voice answers 503.
+  console.warn('OPENAI_API_KEY is not set: voice is disabled, stickers still work.');
 }
 
 class HttpError extends Error {
@@ -43,26 +54,6 @@ function providerError(body, status) {
   return new HttpError(status, String(message || 'Provider request failed').slice(0, 300));
 }
 
-async function readLimited(req, limit) {
-  const chunks = [];
-  let total = 0;
-  for await (const chunk of req) {
-    total += chunk.length;
-    if (total > limit) throw new HttpError(413, 'Request body is too large');
-    chunks.push(chunk);
-  }
-  return Buffer.concat(chunks);
-}
-
-async function readJson(req, limit) {
-  const raw = await readLimited(req, limit);
-  try {
-    return JSON.parse(raw.toString('utf8'));
-  } catch {
-    throw new HttpError(400, 'Invalid JSON');
-  }
-}
-
 async function formRequest(req) {
   const request = new Request(`http://localhost${req.url}`, {
     method: 'POST',
@@ -77,7 +68,12 @@ async function formRequest(req) {
   }
 }
 
+function requireProvider() {
+  if (!API_KEY) throw new HttpError(503, 'Voice is not configured on this server');
+}
+
 async function transcribe(req) {
+  requireProvider();
   const form = await formRequest(req);
   const file = form.get('file');
   if (!(file instanceof File)) throw new HttpError(400, 'Missing audio file');
@@ -115,75 +111,136 @@ async function transcribe(req) {
   return { text: transcript };
 }
 
-function contentText(content) {
-  if (typeof content === 'string') return content;
-  if (!Array.isArray(content)) return '';
-  return content
-    .map((part) => (typeof part?.text === 'string' ? part.text : ''))
-    .join('');
+function sha256(bytes) {
+  return createHash('sha256').update(bytes).digest('hex');
 }
 
-async function ocr(req) {
-  const body = await readJson(req, MAX_IMAGE * 2);
-  const { imageBase64, mimeType } = body ?? {};
-  if (typeof imageBase64 !== 'string' || !imageBase64) {
-    throw new HttpError(400, 'Missing imageBase64');
-  }
-  if (typeof mimeType !== 'string' || !mimeType.startsWith('image/')) {
-    throw new HttpError(400, 'Invalid mimeType');
-  }
-  const imageBytes = Buffer.from(imageBase64, 'base64');
-  if (imageBytes.length > MAX_IMAGE) throw new HttpError(413, 'Image is too large');
+let stickerCache = null;
 
-  const response = await fetch(`${PROVIDER_BASE}/chat/completions`, {
-    method: 'POST',
-    headers: {
-      authorization: `Bearer ${API_KEY}`,
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: VISION_MODEL,
-      messages: [
-        {
-          role: 'system',
-          content:
-            'You are a document OCR engine. Transcribe every visible character exactly, ' +
-            'preserving line breaks and reading order. Return only the transcribed text, ' +
-            'with no commentary, translation or Markdown fences.',
-        },
-        {
-          role: 'user',
-          content: [
-            { type: 'text', text: 'Extract all text from this document page.' },
-            {
-              type: 'image_url',
-              image_url: { url: `data:${mimeType};base64,${imageBase64}` },
-            },
-          ],
-        },
-      ],
-    }),
-  });
-  const text = await response.text();
-  if (!response.ok) throw providerError(text, response.status);
-  let parsed;
+/**
+ * Reads catalog.tsv (the app's bundled catalog columns: file, Amharic name,
+ * English name, holiday set, comma-separated keywords) and hashes every listed
+ * file. The result is reused until the catalog or a listed file changes.
+ */
+function stickerCatalog() {
+  const catalogPath = path.join(STICKERS_DIR, 'catalog.tsv');
+  let catalogStat;
   try {
-    parsed = JSON.parse(text);
+    catalogStat = statSync(catalogPath);
   } catch {
-    throw new HttpError(502, 'OCR provider returned invalid JSON');
+    throw new HttpError(404, 'No sticker catalog on this server');
   }
-  const result = contentText(parsed?.choices?.[0]?.message?.content).trim();
-  if (!result) throw new HttpError(502, 'OCR provider returned no text');
-  return { text: result };
+
+  const rows = [];
+  const seen = new Set();
+  for (const line of readFileSync(catalogPath, 'utf8').split(/\r?\n/)) {
+    if (!line.trim() || line.startsWith('#')) continue;
+    const [file = '', nameAm = '', nameEn = '', group = '', keywords = ''] = line
+      .split('\t')
+      .map((column) => column.trim());
+    if (!STICKER_FILE.test(file) || seen.has(file)) {
+      console.warn(`Skipping sticker catalog line: ${line.slice(0, 80)}`);
+      continue;
+    }
+    let fileStat;
+    try {
+      fileStat = statSync(path.join(STICKERS_DIR, file));
+    } catch {
+      console.warn(`Skipping sticker without a file: ${file}`);
+      continue;
+    }
+    if (!fileStat.isFile() || fileStat.size === 0 || fileStat.size > MAX_STICKER) {
+      console.warn(`Skipping sticker with a bad size: ${file}`);
+      continue;
+    }
+    seen.add(file);
+    rows.push({ file, nameAm, nameEn, group, keywords, fileStat });
+  }
+
+  const key = [
+    `${catalogStat.mtimeMs}:${catalogStat.size}`,
+    ...rows.map((row) => `${row.file}:${row.fileStat.mtimeMs}:${row.fileStat.size}`),
+  ].join('|');
+  if (stickerCache?.key === key) return stickerCache;
+
+  const files = new Map();
+  const stickers = rows.map((row) => {
+    const bytes = readFileSync(path.join(STICKERS_DIR, row.file));
+    const hash = sha256(bytes);
+    files.set(row.file, {
+      bytes,
+      sha256: hash,
+      type: row.file.endsWith('.png') ? 'image/png' : 'image/webp',
+    });
+    return {
+      file: row.file,
+      nameAm: row.nameAm,
+      nameEn: row.nameEn,
+      group: row.group,
+      keywords: row.keywords
+        .split(',')
+        .map((keyword) => keyword.trim())
+        .filter(Boolean),
+      size: bytes.length,
+      sha256: hash,
+      url: `/v1/stickers/files/${row.file}`,
+    };
+  });
+  const version = sha256(JSON.stringify(stickers)).slice(0, 32);
+  stickerCache = {
+    key,
+    etag: `"${version}"`,
+    body: JSON.stringify({ version, stickers }),
+    files,
+  };
+  return stickerCache;
 }
 
-const windows = new Map();
+function isNotModified(req, etag) {
+  const header = req.headers['if-none-match'];
+  return typeof header === 'string' && header.split(',').some((value) => value.trim() === etag);
+}
 
-function allowRequest(ip) {
+function sendStickerManifest(req, res) {
+  const catalog = stickerCatalog();
+  // no-cache: clients revalidate every time, which costs one 304 when nothing changed.
+  const headers = { etag: catalog.etag, 'cache-control': 'no-cache' };
+  if (isNotModified(req, catalog.etag)) {
+    res.writeHead(304, headers);
+    res.end();
+    return;
+  }
+  res.writeHead(200, {
+    ...headers,
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': Buffer.byteLength(catalog.body),
+  });
+  res.end(catalog.body);
+}
+
+function sendStickerFile(req, res, name) {
+  // Only files listed in the catalog are served, so no path can escape the folder.
+  const entry = STICKER_FILE.test(name) ? stickerCatalog().files.get(name) : undefined;
+  if (!entry) throw new HttpError(404, 'Not found');
+  const etag = `"${entry.sha256}"`;
+  const headers = { etag, 'cache-control': 'public, max-age=86400' };
+  if (isNotModified(req, etag)) {
+    res.writeHead(304, headers);
+    res.end();
+    return;
+  }
+  res.writeHead(200, { ...headers, 'content-type': entry.type, 'content-length': entry.bytes.length });
+  res.end(entry.bytes);
+}
+
+const providerWindows = new Map();
+const stickerWindows = new Map();
+
+function allowRequest(windows, ip, limit) {
   const now = Date.now();
   const windowStart = now - 60_000;
   const entries = (windows.get(ip) || []).filter((time) => time > windowStart);
-  if (entries.length >= RATE_LIMIT) {
+  if (entries.length >= limit) {
     windows.set(ip, entries);
     return false;
   }
@@ -195,17 +252,28 @@ function allowRequest(ip) {
 const server = http.createServer(async (req, res) => {
   try {
     const ip = req.socket.remoteAddress || 'unknown';
-    if (req.method === 'GET' && req.url === '/health') {
+    const pathname = new URL(req.url || '/', 'http://localhost').pathname;
+    if (req.method === 'GET' && pathname === '/health') {
       json(res, 200, { ok: true });
       return;
     }
-    if (!allowRequest(ip)) throw new HttpError(429, 'Too many requests');
-    if (req.method === 'POST' && req.url === '/v1/voice/transcribe') {
-      json(res, 200, await transcribe(req));
-      return;
+    if (req.method === 'GET' && pathname.startsWith('/v1/stickers/')) {
+      if (!allowRequest(stickerWindows, ip, STICKER_RATE_LIMIT)) {
+        throw new HttpError(429, 'Too many requests');
+      }
+      if (pathname === '/v1/stickers/manifest') {
+        sendStickerManifest(req, res);
+        return;
+      }
+      if (pathname.startsWith('/v1/stickers/files/')) {
+        sendStickerFile(req, res, pathname.slice('/v1/stickers/files/'.length));
+        return;
+      }
+      throw new HttpError(404, 'Not found');
     }
-    if (req.method === 'POST' && req.url === '/v1/ocr') {
-      json(res, 200, await ocr(req));
+    if (!allowRequest(providerWindows, ip, RATE_LIMIT)) throw new HttpError(429, 'Too many requests');
+    if (req.method === 'POST' && pathname === '/v1/voice/transcribe') {
+      json(res, 200, await transcribe(req));
       return;
     }
     throw new HttpError(404, 'Not found');

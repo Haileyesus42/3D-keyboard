@@ -8,7 +8,7 @@ enum class KeyStyle { FLAT, RAISED }
 /**
  * Keyboard colours. The default look matches the app's "Manuscript ink"
  * tokens in src/lib/theme.ts. "Raised" keeps those colours on 3D keys, and
- * "Genna" is the seasonal theme: cream keys, red function keys, a woven
+ * "Genna" is the seasonal theme: cocoa keys, wine-red function keys, a woven
  * tibeb band and a gold star.
  */
 data class KeyboardPalette(
@@ -121,30 +121,34 @@ object KeyboardTheme {
         functionKeyHighlight = Color.parseColor("#323733"),
     )
 
-    /** One look for day and night, like a holiday dress. */
+    /**
+     * One look for day and night: a room lit by candles on Christmas Eve. Warm
+     * cocoa keys, cream letters and wine-red function keys, all dim, so there
+     * is no bright surface to tire the eyes in a long chat.
+     */
     private val genna = KeyboardPalette(
-        dark = false,
-        background = Color.parseColor("#F3E6D3"),
-        keyboardBackground = Color.parseColor("#F3E6D3"),
-        key = Color.parseColor("#FBF1E2"),
-        keyPressed = Color.parseColor("#F1E2CB"),
-        functionKey = Color.parseColor("#B4231C"),
-        functionKeyPressed = Color.parseColor("#9C1C16"),
-        keyText = Color.parseColor("#3B1D12"),
-        accent = Color.parseColor("#0B6B3A"),
-        rubric = Color.parseColor("#B4231C"),
-        candidateBackground = Color.parseColor("#F3E6D3"),
-        candidateText = Color.parseColor("#3B1D12"),
-        hint = Color.parseColor("#7A5B48"),
-        divider = Color.parseColor("#D9C2A3"),
-        panelBackground = Color.parseColor("#F3E6D3"),
-        panelCard = Color.parseColor("#FBF1E2"),
+        dark = true,
+        background = Color.parseColor("#2C1E18"),
+        keyboardBackground = Color.parseColor("#2C1E18"),
+        key = Color.parseColor("#4C382D"),
+        keyPressed = Color.parseColor("#66503F"),
+        functionKey = Color.parseColor("#782B23"),
+        functionKeyPressed = Color.parseColor("#64211A"),
+        keyText = Color.parseColor("#F3E3CB"),
+        accent = Color.parseColor("#8CCB9B"),
+        rubric = Color.parseColor("#EBC06D"),
+        candidateBackground = Color.parseColor("#2C1E18"),
+        candidateText = Color.parseColor("#F3E3CB"),
+        hint = Color.parseColor("#C7AD94"),
+        divider = Color.parseColor("#523E32"),
+        panelBackground = Color.parseColor("#2C1E18"),
+        panelCard = Color.parseColor("#3D2B22"),
         style = KeyStyle.RAISED,
-        keyEdge = Color.parseColor("#D4B48C"),
-        keyHighlight = Color.parseColor("#FFFBF4"),
-        functionKeyEdge = Color.parseColor("#6E0F0B"),
-        functionKeyHighlight = Color.parseColor("#D6463A"),
-        functionKeyText = Color.parseColor("#FFF6E8"),
+        keyEdge = Color.parseColor("#1A110D"),
+        keyHighlight = Color.parseColor("#5A4436"),
+        functionKeyEdge = Color.parseColor("#35100C"),
+        functionKeyHighlight = Color.parseColor("#8A372D"),
+        functionKeyText = Color.parseColor("#FAE7CF"),
         festive = true,
     )
 

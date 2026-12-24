@@ -56,6 +56,9 @@ export type MemoryLanguage = 'am' | 'ti';
 
 export type KeyboardStyle = 'default' | 'raised' | 'genna';
 
+/** Typing languages, in the order the globe key steps through them. */
+export type KeyboardLanguage = 'am' | 'ti' | 'fidel' | 'om' | 'en';
+
 export type KeyboardSettings = {
   theme: 'system' | 'light' | 'dark';
   keyHeightDp: number;
@@ -68,6 +71,10 @@ export type KeyboardSettings = {
   appLanguage: 'system' | 'am' | 'en';
   onboardingDone: boolean;
   keyboardStyle: KeyboardStyle;
+  /** The languages the globe key switches between. */
+  languages: KeyboardLanguage[];
+  /** Keep copied text for an hour in the keyboard's clipboard panel. */
+  clipboard: boolean;
 };
 
 export type MemoryRecord = {
@@ -156,7 +163,8 @@ type NativeCoreEngine = {
   ): Promise<boolean>;
   cancelReminder(eventId: string): Promise<boolean>;
   areNotificationsEnabled(): boolean;
-  ocrImage(imagePath: string): Promise<string>;
+  /** True only in builds with a Fidel server, for voice typing and sticker updates. */
+  readonly hasServer: boolean;
   nextOccurrence(
     year: number,
     month: number,

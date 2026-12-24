@@ -16,6 +16,8 @@ native/engine/build/
 native/keyboard/build/
 native/.gradle/
 *.jks
+*.keystore
+signing.properties
 *.p8
 *.p12
 *.key
@@ -29,3 +31,7 @@ native/.gradle/
 **/.cxx/
 
 backend/.env
+
+# Fonts for drawing the stickers, downloaded by scripts/stickers/build.py
+scripts/stickers/fonts/
+__pycache__/

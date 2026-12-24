@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Design Icons (Apache 2.0), "flag-outline", same set as the app UI. Tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M12.38 6 12.75 8.02H18V14.02H14.62L14.25 12H6.98V6ZM14.02 3.98H5.02V21H6.98V14.02H12.61L12.98 15.98H20.02V6H14.39Z" />
+</vector>

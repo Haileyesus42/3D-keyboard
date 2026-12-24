@@ -9,7 +9,7 @@ type Option = { value: KeyboardStyle; label: string };
 /** Colours of the mini keyboard drawn in each tile; mirrors KeyboardPalette.kt. */
 function previewColors(style: KeyboardStyle, dark: boolean) {
   if (style === 'genna') {
-    return { ground: '#F3E6D3', key: '#FBF1E2', edge: '#D4B48C', fn: '#B4231C', fnEdge: '#6E0F0B', ink: '#3B1D12', fnInk: '#FFF6E8' };
+    return { ground: '#2C1E18', key: '#4C382D', edge: '#1A110D', fn: '#782B23', fnEdge: '#35100C', ink: '#F3E3CB', fnInk: '#FAE7CF' };
   }
   if (dark) {
     return style === 'raised'
@@ -108,16 +108,16 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 8,
-    backgroundColor: '#F7E7C4',
+    backgroundColor: '#3A2A20',
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#0B6B3A',
+    borderColor: '#3E7F57',
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
     overflow: 'hidden',
   },
-  diamond: { width: 4, height: 4, backgroundColor: '#B4231C', transform: [{ rotate: '45deg' }] },
+  diamond: { width: 4, height: 4, backgroundColor: '#B9503F', transform: [{ rotate: '45deg' }] },
   keys: { flexDirection: 'row', gap: 3, paddingHorizontal: 6, paddingTop: 6 },
   key: { flex: 1, height: 30, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
   keyLabel: { fontSize: 15, lineHeight: 20 },

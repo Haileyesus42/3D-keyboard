@@ -1,105 +1,1925 @@
-# emoji<TAB>keywords (Amharic and English searched as substrings)
-❤️	ፍቅር,love,heart
-😍	ፍቅር,love,beauty
-😘	ፍቅር,love,kiss
-🥰	ፍቅር,love,affection
-💕	ፍቅር,love
-💔	ሐዘን,heartbreak,love
-😂	ሳቅ,laugh,joy
-🤣	ሳቅ,laugh
-😆	ሳቅ,laugh
-😅	ሳቅ,laugh,nervous
-😊	ደስታ,ሰላም,happy,greeting
-🙂	ሰላም,greeting
-😉	ሰላም,greeting,wink
-😎	ሰላም,cool
-😢	ሐዘን,sad,cry
-😭	ሐዘን,sad,cry
-😔	ሐዘን,sad
-😡	ቁጥር,angry
-🥺	ልመና,sad,please
-🤔	አሰበ,think
-😴	ድካም,tired,sleep
-🤗	ሰላም,greeting,hug
-🙏	እምነት,አመሰግናለሁ,faith,thanks
-👍	ጥሩ,አመሰግናለሁ,good,thanks
-👏	አመሰግናለሁ,clap,thanks
-💪	ጥንካሬ,ስፖርት,strong,sport
-🙌	ሰላም,celebration
-🎉	በዓል,celebration,party
-🎊	በዓል,celebration
-🎂	ልደት,በዓል,birthday,celebration
-🎁	ስጦታ,gift,celebration
-🌹	ፍቅር,አበባ,flower,love
-🌼	አበባ,flower
-🌟	ኮከብ,star
-✨	ብርሃን,sparkle
-🔥	እሳት,fire
-☕	ቡና,coffee
-🍵	ሻይ,tea
-🍲	ምግብ,food
-🍗	ምግብ,food,chicken
-🍖	ምግብ,food,meat
-🫓	እንጀራ,ምግብ,injera,food
-🥘	ምግብ,food,stew
-🍕	ምግብ,food,pizza
-🍔	ምግብ,food,burger
-🍟	ምግብ,food,fries
-🍩	ምግብ,food,donut
-🍰	ምግብ,food,cake
-🍺	መጠጥ,drink,beer
-🥤	መጠጥ,drink
-💧	ውሃ,water,drink
-🏠	ቤት,family,home
-👨‍👩‍👧‍👦	ቤተሰብ,family
-👩‍❤️‍👨	ፍቅር,ቤተሰብ,love,family
-👶	ልጅ,ቤተሰብ,baby,family
-🎵	ሙዚቃ,music
-🎶	ሙዚቃ,music
-🎤	ሙዚቃ,music,sing
-⚽	ስፖርት,sport,football
-🏃	ስፖርት,sport,run
-🏆	ስፖርት,ድል,sport,win
-🏅	ስፖርት,medal,sport
-📚	ትምህርት,book,education
-📖	ትምህርት,book,read
-✏️	ትምህርት,study,write
-🎓	ትምህርት,education,graduate
-💻	ሥራ,work,computer
-📱	ስልክ,phone
-🚗	ጉዞ,travel,car
-✈️	ጉዞ,travel,plane
-🚌	ጉዞ,travel,bus
-⛪	እምነት,faith,church
-✝️	እምነት,faith,cross
-☦️	እምነት,faith,orthodox
-🕌	እምነት,faith,mosque
-🕋	እምነት,faith,mecca
-🌍	ሀገር,world,country
-🇪🇹	ኢትዮጵያ,ሀገር,ethiopia,flag,country
-☀️	ፀሐይ,weather,sun
-🌧️	ዝናብ,weather,rain
-🌈	ቀስተ ደመና,weather,rainbow
-🌙	ሌሊት,night,moon
-⭐	ኮከብ,night,star
-💡	ሐሳብ,idea
-✅	አዎ,yes
-❌	አይ,no
-👋	ሰላም,greeting,bye
-🤝	ሰላም,አመሰግናለሁ,greeting,thanks
-👌	ጥሩ,good
-💯	ጥሩ,good
-🎯	ግብ,goal
-🏥	ጤና,health,hospital
-💊	ጤና,health,medicine
-🩺	ጤና,health
-💒	ሠርግ,celebration,wedding
-💍	ሠርግ,wedding,ring
-🎬	ፊልም,movie
-🎮	ጨዋታ,game
-📷	ካሜራ,camera
-🎨	ሥነ ጥበብ,art
-🛒	ግዢ,shopping
-💰	ገንዘብ,money
-🕯️	እምነት,faith,candle
-📿	እምነት,faith,prayer
+# Written by scripts/build-emoji.py. emoji<TAB>with ~ for the skin tone<TAB>words from emoji-words.txt<TAB>words from Unicode, best first
+@popular	❤️ 😂 🙏 😍 🥰 😘 👍 🎉 🔥 😊 😭 🤣 🌹 ☕ 🇪🇹 👏 💪 😎 💯 🤲 🌼 😁 🥺 🤗 😉 🎂 🤔 💕 😅 ✨ 💔 🙈 👌 😢 🥳 💐 😋 👋 😱 😴 🙌 💃 🕺 ⚽ 🏆 🎁 ✅ 👀 😡 🤦 🤷 😔 💚 💛 💙 💜 🖤 🤍 😜 🤪 😏 🙄 😇 🌸 🌙 ⭐ ☀️ 🎶 📞 💰 🦁 🐑 ✝️ ☪️ 🕌 ⛪
+@smileys
+😀			ፈገግ ፍሽኽታ grinning ፊት ዝመልኦ face ሳቅ ገጽ cheerful ደስተኛ cheery ደስታ grin ፈገግታ happy laugh nice smile smiling teeth
+😃			አፉ ፍሽኽ grinning የተከፈተ ዝበለ face ሣቂታ ገጽ big ፊት ዓበይቲ eyes ሣቅ ኣዒንቲ awesome ሳቅ ኣፍ grin አሪፍ ክፉት happy አፍ ፍሽኽታ mouth ክፍት open ፈገግታ smile smiling teeth yay
+😄			ከተከፈተ ፍሽኽ grinning አፍ ዝበለ face ሣቂታ ገጽ smiling ፊት ዝበሉ eyes ዓይኖች ኣዒንቲ eye ሣቅ ኣፍ grin አስቂኝ ክፉት happy አይን ዓይኒ laugh ጨፍኖ ፍሽኽታ lol መሳቅ mouth ከፍቶ open ክፍት smile ዓይን ፈገግታ
+😁			ሣቂታ ብርህ beaming ዓይኖች ዝበለ face ያሉት ገጽ smiling ፊት ፍሽኽ eyes መልካም ዝበሉ eye ሣቅ ኣዒንቲ grin ሳቂታ ዓይኒ grinning ሳቅ ዝበርሀ happy ዓይን ዘብሉ nice ደስተኛ ፍሽኽታ smile ጥርስ teeth ፈገግታ
+😆			ከተከፈተ ዝስሕቕን grinning አፍ ዘጨምጨመን squinting ሣቂታ ገጽ face ፊት ሰሓቕ closed የተጨፈኑ ኣፍ eyes ዓይኖች ዝረወረየ haha ሃሃሃ ፍሽኽታ hahaha መሳቅ happy ሣቅ laugh ክፍት lol ደስተኛ mouth open rofl smile smiling
+😅			ከተከፈተ ፍሽኽ grinning አፍ ዝበለ face ሣቂታ ገጽ sweat ፊት ረሃጽ cold ቀዝቃዛ ቁሪ dejected ላብ ክፉት excited ሣቅ ፍሽኽታ mouth ከፍቶ nervous መሳቅ open እስኪያልብ smile ክፍት smiling stress stressed
+🤣			በሳቅ መሬት rolling እንዳተንከባለለን floor መሽከርከር እንዳሰሓቐን laughing ሃሃ ምንክብላል crying መንከባለል ሰሓቕ face መሳቅ ገጽ funny ሳቅ haha አስቂኝ happy እንባ hehe እስኪወርድ hilarious ያስቃል joy ፊት laugh lmao lol rofl roflmao tear
+😂		ሳቅ ሳቄ ሃሃሃ ሃሃሃሃ ሃሃ ሀሀ ሀሀሀ ሀሀሀሀ ቀልድ ቀልዴን አስቂኝ ያስቃል ሳቅኩ ሰሓቕ ዋዛ kolfa haha hahaha hahahaha lol lmao funny joke laugh	የሐሤት ታሕጓስ face እንባ ንብዓት tears ያሉት ገጽ joy ፊት crying ሐሤት feels በሳቅ ማንባት ከባድ happy ሣቅ hehe hilarious rofl roflmao tear
+🙂			በትንሹ ቁሩብ slightly ሣቂታ ፍሽኽ smiling ፊት ዝበለ face ሣቅ ገጽ happy ፍሽኽታ smile
+🙃			የተገለበጠ ዝተገምጠለ upside-down ፊት ገጽ face ሳቅ hehe smile
+🫠			እየቀለጠ እንዳሓቐቐ melting ፊት ዘሎ face ሃሃ ገጽ disappear መሟሟት ምሕቃቕ dissolve መቅለጥ ምጥፋእ embarrassed መጥፋት ፈሳሲ haha ሙቀት heat ማፈር hot ስላቅ liquid በሳቅ lol ወበቅ melt ፀሐይ sarcasm ፈሳሽ sarcastic
+😉			የሚጣቀስ ዝጠቅስ winking ፊት ገጽ face ልብ ምጥቃስ flirt ሰባሪ heartbreaker መጀናጀን sexy መጥቀስ slide ማሾፍ tease ተንሸራታች wink ተወዳጅ winks ጠቀሳ ጠበሳ
+😊		ደስ ደስታ ደስተኛ ደስታዬ ፈገግታ ተደሰትኩ ሓጎስ ሕጉስ ተሓጒሰ gammachuu gammade happy glad smile happiness	ሣቂታ ፍሽኽ smiling ዓይኖች ዝበሉ face ያሉት ኣዒንቲ eyes ፊት ዘለዉዎ blush ሣቅ ዝበለ eye ዓይን ገጽ ዕፍረት ምሕፋር satisfied ፍሽኽታ
+😇			ላዩ ፍሽኽ smiling ክብ ዝበለ face ያለበት ገጽ halo ሣቂታ ዓንኬል angel ፊት ብርሃን angelic መልዓክ ሕልሚ angels መንፈሳዊ መልኣኽ blessed መንፈስ ንጹህ fairy ምናባዊ fairytale ቅዱስ fantasy ታማኝ happy innocent አክሊል peaceful የዋህ smile spirit tale
+🥰		ናፍቆት ናፈቅሽኝ ናፈቅከኝ ናፍቀሽኛል ናፍቀኸኛል ናፈቃችሁኝ ናፊቐኪ ናፊቐካ yaadeera missyou miss	የሚስቅ ፍሽኽታ smiling ፊት ዝመልኦ face ልብ ገጽ hearts ልቦች ልብታት adore መውደድ crush ማፍቀር heart በፍቅር ily መያዝ love አፈቀረ romance እወድሃለሁ smile እወድሻለሁ you ከፍ ክብር ሰጠ ወደደ የሚስቁ የፍቅር ግንኙነት ፈገግ በ3 ፈገግታ ፍቅር
+😍		ቆንጆ ውብ ቆንጂዬ ያምራል ታምሪያለሽ ወደድኩት ጽብቕቲ ጽቡቅቲ bareeda bareedduu beautiful gorgeous pretty handsome	የልብ ፍሽኽታ smiling ቅርጽ ዝመልኦ face ዓይኖች ገጽ heart-eyes ያሉት ኣዒንቲ 143 ሣቂታ ልቢ bae ፊት ዓይኒ eye ሣቅ ፍቕሪ feels ዓይን hearts ፍቅር ily kisses love romance romantic smile xoxo
+🤩			የተዋንያን ኮኾብ star-struck አድናቂ ዓይኒ excited መጓጓት ገጽ eyes በኮከብ ፍሽኽታ face የተሞላ grinning ኮከብ smile ዋው star ዓይኖች starry-eyed ጉጉት wow ፈገግታ ፊት
+😘		መሳም ስሞሽ ሳሚኝ ሳመኝ ስዕመት kiss kisses mwah	የሚስም ሰዓማይ face ፊት ገጽ blowing ልብ ምስዓም ዝስዕም adorbs bae flirt heart ily love lover miss muah romantic smooch xoxo you
+😗			እየሳመ ዝስዕም kissing ፊት ገጽ face መሳም ምስዓም 143 date dating flirt ily kiss love smooch smooches xoxo you
+☺️			ሣቂታ ፍሽኽ smiling ፊት ዝበለ face ሣቅ ገጽ happy የተነደፈ ዓንኬል outlined የተዝናና ዝተዛነየ relaxed ፍሽኽታ smile
+😚			የሚስም ፍሽኽ kissing ፊት ዝበለ face ከተዘጉ ገጽ closed ዓይኖች ዝተኸደኑ eyes መሳም ኣዒንቲ 143 አይን ምስዓም bae ጨፍኖ ዓይኒ blush ዓይን date የተዘጋ dating eye flirt ily kisses smooches xoxo
+😙			የሚስም ዝስዕም kissing ፊት ገጽ face ከሣቂታ ፍሽኽ smiling ዓይኖች ዝበሉ eyes መሳም ኣዒንቲ 143 ሣቅ ምስዓም closed ዓይን ዓይኒ date ፍሽኽታ dating eye flirt ily kiss kisses love night smile
+🥲			ከእንባ ፍሽኽ smiling የሚስቅ ዝበለ face ፊት ገጽ tear ስሜት ንብዓት glad መነካት ሕቡን grateful ስቃይ ኣመስጋኒ happy አመስጋኝ እፎይታ joy እንባ ዝመልኦ pain ኩሩ ዝሓዘነ proud የደስታ relieved ደስተኛ smile ደስታ smiley ፈገግታ touched
+😋		ይጣፍጣል ጣፋጭ ጣዕም ጥዑም mi'aa'aa yummy delicious tasty	በጣፋጭ መግቢ face ምግብ ዘስተማቕር savoring የጎመጀ ገጽ food ፊት ሣቅ ፍሽኽታ eat አስጎምጂ full hungry savor smile smiling um yum
+😛			ምላሱን መልሓስ face ያወጣ ገጽ tongue ፊት awesome ምላስ cool ቆንጆ nice አሪፍ party ግሩም stuck-out ጣፋጭ sweet ፓርቲ
+😜			ምላሱን ዝጠቅስ winking ያወጣ ገጽ face ዓይኑ መልሓስ tongue የሚጣቀስ ምጥቃስ crazy ፊት ቀልዲ epic ማላገጥ ዓይኒ eye ምላስ funny ማውጣት joke ቀልድ loopy አስቂኝ nutty አዝናኝ party ዓይን stuck-out ያበደ wacky ጠቀሳ weirdo ጥቅሻ wink yolo
+🤪			እብድ መስሐቒ zany ፊት ገጽ face ትልቅ ንእሽተይ crazy ትንሽ ዓቢ eye ዓይን ዓንጃል eyes ዓይኖች ዓይኒ goofy የእብድ ዝጠቅስ large መልሓስ small
+😝			ምላሱን ዘጨምጨመ squinting ያወጣ ገጽ face ዓይኑን መልሓስ tongue የጨፈነ ምጥዓም closed ፊት ዓይኒ eye ምላስ ዘሰንብድ eyes ምንም gross ይሁን horrible በፈጣሪ omg ስም stuck-out አሰቃቂ taste አስቀያሚ whatever ዓይን yolo የምትኖረው አንድ ጊዜ ብቻ ነው የምትኖሪው ጣዕም
+🤑			አፉ ገጽ money-mouth ገንዘብ face ያለበት መልሓስ money ፊት ኣፍ mouth አፍ paid
+🤗		እቅፍ ልቀፍሽ ልቀፍህ እንኳንደህና ሕቝፊ hammachuu hug hugs welcome	እያቀፈ ፍሽኽ smiling ፊት ዝበለ face መተቃቀፍ ገጽ open ማቀፍ ክፉት hands አላውቅም ኣእዳው አያገባኝም ምሕቛፍ hugging እጆች ዝሓቁፍ ገንዘብ መልሓስ
+🤭			እጁን ኣፉ face ከንፈሩ ዝሓዘ hand ያደረገ ገጽ over ፊት ውይ mouth መሳቅ giggle መደነቅ giggling ምስጢር oops በሳቅ realization መንከትከት secret አፉ shock sudden ድንገተኛ surprise ግንዛቤ whoops ድንጋጤ
+🫢			ከፈጠጡ ክፉት face ዓይኖች ኣዒንቲን open አፍ ኣፉ eyes እጅ ዝሓዘ hand የጫነ ገጽ over ፊት ሕፍረት mouth መሸማቀቅ ምግራም amazement መደነቅ ኣግራሞት awe መደንገጥ እውይ disbelief መፍራት ዘይምእማን embarrass ትንፋሽ ፍርሓት gasp መያዝ omg አለማመን quiet እኔ scared አላምንም shock ድንጋጤ surprise ጸጥታ ፈራ
+🫣			የሚያጮልቅ ሰሪቑ face አይን ዝርኢ peeking ያለበት ዓይኒ eye ፊት ገጽ captivated መሸማቀቅ ኣፍጢጡ embarrass መደበቅ ዝተመሰጠ hide መፍራት hiding ማየት peek ማጮለቅ peep ማፈር scared ማፍጠጥ shy ተደብቆ stare አይናፋር አጮልቆ የተማረከ
+🤫		ዝም ሚስጥር ምስጢር ምሥጢር iccitii secret quiet shh	የጸጥታ ሹሽ shushing ፊት ዝብል face እሽሽሽ ገጽ ሱቕ በል shush በይ ጸጥታ
+🤔		ምናልባት እያሰብኩ ላስብ ማሰብ ላስብበት ሓሳብ tarii maybe perhaps thinking hmm hmmm	ሃሳቢ ብሓሳብ ፊት ዝተጸመደ face ገጽ chin ማሰላሰል ምሕሳብ consider ማጤን ponder በገረም pondering አሳቢ wondering
+🫡			ሰላምታ saluting የሚሰጥ ዝህብ face ፊት ገጽ good መልካም እሺ luck ዕድል እወ ma’am ታዛዥ ወተሃደራት ok ነኝ ጸሓይ respect አክብሮት ዝመልኦ salute አዎ sir እመቤት troops yes ጌታዬ ወታደራዊ ወታደሮች ፀሐያማ
+🤐			ባለዚፕ ገጽ zipper-mouth አፍ ሻርኔራ face ፊት ኣፍ keep አለመናገር mouth አልናገርም quiet ዚፕ secret ዝምታ shut የተዘጋ zip zipper
+🤨			ቅንድብ ሸፋሽፍቱ face የተነሳ ላዕሊ raised ፊት ዝሰቐለ eyebrow ምን ገጽ disapproval በትንሹ ተጠራጣሪ disbelief መደነቅ ዘይምእማን distrust hmm አለመስማማት mild አለመተማመን skeptic አለማመን skeptical አስገራሚ skepticism እምም surprise ጥርጣሬ what
+😐			ገለልተኛ ዘይሻራዊ neutral ፊት ገጽ face ስሜት ማእዳድ awkward አልባ blank ኮስተር deadpan expressionless fine jealous meh oh shade straight unamused unhappy unimpressed whatever
+😑			ምንም ስምዒት expressionless ስሜት ዘይብሉ face የሌለው ገጽ awkward ፊት ዘይገልጽ dead አልባ fine የለሽ inexpressive የማይገልጽ jealous meh not oh omg straight uh unhappy unimpressed whatever
+😶			አፍ ኣፍ face የሌለው ዘይብሉ without ፊት ገጽ mouth አልባ ሱቕ awkward ዝም ጸጥ blank ጸጥታ ዝበለ expressionless mouthless mute quiet secret silence silent speechless
+🫥			ዙሪያውን ነጠብጣብ dotted ሰረዝ ገጽ line ፊት ምሕባእ face መደበቅ ዘይሕውስ depressed ምንም ዘይረአ disappear ይሁን ዘጠፍአ hidden ምን ዝደበሮ hide አይናፋር introvert ኡፍፍ invisible እንደፈለክ meh እንደፈለግሽ whatever የማይታይ wtv የተደበረ የተደበቀ የተጨነቀ የጠፋ
+😶‍🌫️			ደመናማ ደበና face ገጽ ዘሎ clouds absentminded ርእሲ fog ግመ head ዝንጉዕ
+😏			በምጸት ግይጽ smirking ፈገግ ዝበለ face የሚል ገጽ boss ፊት ምግያጽ dapper ምጸት flirt ሹፈት homie ሽሙጥ kidding leer shade slick sly smirk smug snicker suave suspicious swag
+😒			ያልተገረመ ታሕጓስ unamused ፊት ዘይብሉ face የሰለቸው ገጽ bored የተሰላቸ fine የደበረው jealous ያልተደሰተ jel jelly pissed smh ugh uhh unhappy weird whatever
+🙄		ሰለቸኝ ደበረኝ ድብርት whatever	የሚሽከረከሩ ኣዒንቱ face ዓይኖች ዘንከብልል rolling ያሉት ገጽ eyes ፊት ምንክብላል eyeroll አዪ ኣዒንቲ shade ugh
+😬			ታሞ ጽዉግ grimacing የተጨማደደ ገጽ face ፊት ምጽዋግ awk ሐፍረት awkward የውሸት dentist ሳቅ grimace የድንጋጤ grinning smile smiling
+😮‍💨			ውጭ ዘስተንፍስ face የሚተነፍስ ገጽ exhaling ምሕሽዂሻኽ blow መተንፈስ ምስትንፋስ blowing መንፋት ምፍያጽ exhale ማጨስ ኡፍ exhausted ድካም ምባል gasp ጭስ እሕ groan ፊት እፎይታ relief sigh smiley smoke whisper whistle
+🤥			የሚዋሽ ዝሕሱ lying ፊት ገጽ face ሐሰት ሓሶት liar ቅጥፈት ፒኖኪዮ lie ውሸት pinocchio
+🫨			የሚንቀጠቀጥ ዘንቀጥቅጥ shaking ፊት ገጽ face መሸበር ምንቅጥቃጥ crazy መንቀጥቀጥ መሬታ daze መደነቅ earthquake መደንገጥ omg መፍዘዝ panic እብድ shock ዋው surprise የመሬት vibrate ድንጋጤ whoa wow
+🙂‍↔️			ራስ ጎዲኒ head መንቀጥቀጥ ኣንፈት shaking አግድሞሽ ዘንቀጥቅጥ horizontally አይ፤ ገጽ no ዘይ shake ምንቅጥቃጥ
+🙂‍↕️			ራስ ላዕሊን head መንቀጥቀጥ ታሕቲን shaking አቀባዊ ዘንቀጥቅጥ vertically መነቅነቅ፤ ገጽ nod አዎ እወ yes ኢሉ ርእሱ
+😌			እፎይ እፎይታ relieved ፊት ዝተሰመዖ face ሐሳብ ገጽ calm እረፍት peace relief zen
+😔		ይቅርታ ይቅርታህን ይቅርታሽን ይቕሬታ dhiifama sorry apologies	እያሰበ ዝተከዘ pensive ፊት ገጽ face ሐሳብ ዝሓዘነ awful የገባው bored እንቅልፍ dejected እያንቀላፋ died ገለል disappointed losing lost sad sucks
+😪			እንቅልፉ ዝታኸስ sleepy የመጣ ገጽ face ፊት ደሓን crying አልቃሽ ሕደሩ good እንቅልፍ ድቃስ night sad sleep sleeping tired
+🤤		ራበኝ ርሃብ ረሃብ ርቦኛል ጠምየ beela hungry starving	የለሀጭ ዘለዚ drooling ፊት ገጽ face ለሀጭ ምልዛይ ለሃጫም
+😴		እንቅልፍ እንቅልፌ ልተኛ ተኛሁ ተኛ ተኚ መተኛት ተኝቻለሁ ድቃስ ክድቅስ hirriba sleep sleepy asleep sleeping	የሚያንቀላፋ ዝድቅስ ፊት ገጽ face ደሓን bed ደህና ሕደሩ bedtime ደሩ good goodnight nap night tired whatever yawn zzz
+🫩			ከዓይኖች ትሕቲ face በታች ዓይኒ bags ከረጢቶች ቦርሳ under ፊት ገጽ eyes ረፍዷል ረፋድ bored ቦርሳዎች ቦርሳታት exhausted አሰልቺ ኣሰልቺዩዎ fatigued አይኖች ደኺሙ late እንቅልፋም ድቃስ sleepy ደክሞ ዝኸልእ tired ደክሞኛል weary
+😷		ማስክ mask	የሕክምና face ጭንብል ገጽ medical ያደረገ ሓኪም ፊት ቁሪ cold ቀዝቃዛ ዝተሓመመ dentist ኮቪድ dermatologist የታመመ doctor ዶክተር dr germs medicine sick
+🤒		አመመኝ ታመምኩ ህመም ሕመም በሽታ ታሟል ታማለች ሕማም ሓሚመ dhukkuba dhukkubsate sick ill fever	ቴርሞሜትር face የያዘ ገጽ thermometer ፊት ዝተሓመመ ምርመራ በሽተኛ ትኩሳት የታመመ
+🤕			እራሱ ፋሻ face ገጽ head-bandage የጠቀለለ ቴርሞሜትር bandage ፊት ጉድኣት hurt ቁስል injury ጉዳት ouch
+🤢			ያስታወከ ዕግርግር nauseated ፊት ዝበሎ face ማስታወክ ገጽ gross ማቅለሽለሽ ተምላስ nasty sick vomit
+🤮			የሚያስታውክ ተምላስ face ፊት ዘውጽእ vomiting መታመም ገጽ barf ማስመለስ ዝሓመመ ew ማስታወክ gross ማለት puke ፀያፍ sick spew throw up vomit
+🤧		ጉንፋን ሳል ሰዓል ጉንፋዕ qufaa flu cough	የሚያስነጥስ ዝህንጥስ sneezing ፊት ገጽ face መልካም ምህንጣስ fever ጤና ይምሓርካ ማስነጠስ gesundheit sick sneeze
+🥵		ሙቀት ሞቀኝ ይሞቃል ሙቐት ho'a hot	የቀላ ረስኒ ፊት ገጽ face ርሱን dying ማላብ ውዑይ feverish ምላስ ዝርህጽ heat ማውጣት ዝወዓየ panting ቀይ red-faced በሙቀት stroke መሞት sweating ትኩሳት tongue ወበቅ የሙቀት ግፊት
+🥶		ብርድ በረደኝ ይበርዳል ቅዝቃዜ ቁሪ ቆሪረ qorra cold freezing	የቀዘቀዘ ዝሑል ፊት ገጽ face መንቀጥቀጥ ሰማያዊ blue blue-faced ቀዝቃዛ ዝመልኦ frostbite በረዶ icicles በራዳ subzero በቅዝቃዜ teeth የተጎዳ አፍንጫ ከዜሮ በታች ውርጭ የቀዘቀዙ ጥርሶች የበረዶ ግግር
+🥴			አጥወልዋይ ጽርውርው woozy ፊት ዝበሎ face መፍዘዝ ገጽ dizzy ሞቅታ ቊሩብ drunk የሰከረ ዝሰኸረ eyes የተሸዋረረ እትው intoxicated አይን ውጽእ mouth የተጥመዘመዘ ዝበለ tipsy አፍ ኣፍ uneven ድንዝዝ ዘይምዕሩ wavy ግልብጥ ኣዒንቲ ዝሰከረ
+😵			የደበተው መስቀለኛ face ፊት ዘለዎም crossed-out ሞትኩ ኣዒንቲ eyes የዞረበት ዘለዉዎ dead የደከመው ገጽ dizzy ምዉት feels ውነኡ knocked ዝሰሓተ out sick tired
+😵‍💫			የዞሩ ጥውይዋይ face ዓይኖች ኣዒንቲ spiral ፊት ዘለዉዎ eyes ፈገግ ገጽ confused ማዞር ቧች dizzy omg ዝደንዘዘ hypnotized ዋው ጥውኡዋይ ግራ ጸገም smiley የተጋባ ጽርውርው trouble ዝበሎ whoa woah woozy
+🤯		ጭንቅላቴ mindblown	የፈነዳ ዝፍንጀር exploding ጭንቅላት ርእሲ head መደነገጥ ዝደንገጽ blown በጣም ዝገረሞ explode መደነቅ mind መገረም በፍጹም no አይሆንም shocked ፈነዳ way
+🤠			የከብት ቆቢዕ cowboy ጠባቂ ካውቦይ hat ኮፍያ ገጽ face ፊት ካውገርል cowgirl ሳቅ እረኛ ከብት የሚስቅ የእረኛ ፈገግታ
+🥳			የድግስ ዝጉይል partying ፊት ገጽ face ልደት ቆቢዕ bday መልካም ድግስ birthday መደሰት ጥሩምባ celebrate ቀንድ ጽምብል celebration በዓል excited ማክበር happy ክብረ hat ኮፍያ hooray horn ጡሩምባ party
+🥸			አሳሳች ዝተሓበአ disguised ፊት ገጽ face መነፅር መነጽር disguise ራስን ስቱር eyebrow መደበቅ ሹሙ glasses ሰላይ ኣፍንጫ incognito ቅንድብ moustache ጢም mustache ፂም nose person spy tache tash
+😎		አሪፍ አራዳ ያለቀለት cool chill	የፀሐይ መነጽር smiling ዝገበረን face ያደረገ ፍሽኽ sunglasses ሣቂታ ዝበለን awesome ፊት ገጽ beach ብሩህ ህዱእ bright bro ከምሬ ጸሓይ chilling ነው ፀሐይ rad relaxed shades slay smile style swag win
+🤓			ያገጠጠ ዓንጃል nerd ባለመነጽር ገጽ face ፊት brainy ሊቅ clever መነጽራም expert መነጽሮች geek ሜጋ gifted ሞኝ glasses ቂል intelligent ባለሙያ smart ብልህ ተሰጥኦ አእምሮ የገጠጠ ጎበዝ
+🧐			የዓይን ንጽል face ባጅ መነጽር monocle ያደረገ ዝገበረ classy ፊት ገጽ fancy ሀብታም rich ሐብታም stuffy ባለሐብት wealthy ባለጠጋ የሚያምር የቅንጦት የአንድ ዓይን መነፅር
+😕			ግራ ዝተደናገረ confused የተጋባ ገጽ face ፊት befuddled እህም confusing dunno frown hm meh not sad sorry sure
+🫤			ሰያፍ face አፍ ኣፍ diagonal ፊት ገጽ mouth ሜህ ርግጸኛ confused ምንም ዘይኰነ confusion ይሁን ተጠራጣራይ disappointed ምን ዝሓረቐ doubt ብስጭት doubtful ተጠራጣሪ frustrated ኡፍፍ frustration እርግጠኛ meh አይደለሁም skeptical እንደፈለክ unsure እንደፈለግሽ whatever ክብ wtv የተበሳጨ የተናደደ ግራ መጋባት ጥርጣሬ
+😟			የተጨነቀ ዝተሻቐለ worried ፊት ገጽ face የደነገጠ anxious ድንጋጤ butterflies ፍርሃት nerves nervous sad stress stressed surprised worry
+🙁			በከፊል ቁሩብ slightly የተኮሳተረ ዝተሻቐለ frowning ፊት ገጽ face ምጭምጋግ frown sad
+☹️			የተኮሳተረ ዝተጨምገገ frowning ፊት ገጽ face ኩርፊያ ምጭምጋግ frown ያኮረፈ sad
+😮		ገረመኝ ይገርማል እንዴ ጉድ ድንቅ የሚገርም ይገርም dinqii wow omg amazing surprised	አፍ ኣፉ face የከፈተ ዝኸፈተ open ፊት ገጽ mouth ሐዘኔታ ሓዘን believe መክፈት ኣፍ forgot ክፍት ክፉት ድንጋጤ shocked ግርምት sympathy unbelievable unreal whoa you
+😯			አንሾካሿኪ ዝተገረመ hushed ፊት ገጽ face ተደመመ ኣግራሞት epic ተገረመ ዝመልኦ omg አንሾካሾከ ዝደንገጸ stunned ድንጋጤ surprised whoa woah
+😲			የተገረመ ኣግራሞት astonished ፊት ዝመልኦ face ሙሉ ገጽ cost በሙሉ ብሱሩ no ምንድን ዝደንገጸ omg ነው shocked በምንም totally መንገድ way አይሆንም ወጪ ዞር በል ከዚህ የተደነቀ የደነገጠ የፈጣሪ ያለህ
+😳		አፈርኩ ሀፍረት ሐፍረት embarrassed shy	የደነበረ ብር flushed ፊት ዝበለ face ገጽ amazed ምን ዝተዓንዘዘ awkward አላምንም crazy የተደበረ dazed የደነገጠ dead ያፈረ disbelief geez heat hot impressed jeez what wow
+🫪			የተዛባ ዝተዛብዐ distorted ፊት ገጽ face ተገረመ ስንባደ anxiety ተጋላጭ ተረቢሹ bloated ያበጠ ተቃላዒ panic ደነገጥኩ ዝተነፍሐ shocked ድንጋጤ ገሪሙ surprised ጭንቀት vulnerable
+🥺		እባክህ እባክሽ እባካችሁ እባክዎ እባክዎን በጃኻ በጃኺ በጃኹም maaloo please pls plz	የሙግት ዝልምን pleading ፊት ገጽ face ለምን ምልማን begging አይሆንም ምሕረት big ልመና eyes ማዘን mercy ምህረት not ቆንጆ pretty puppy ትልልቅ sad አይኖች why የሚለምን የትንንሽ ውሾች አይን የውሻ ቡችላ
+🥹			እንባ ንብዓቱ face ያቀረረ ዝቆጻጸር holding ፊት ዘሎ back ሀዘን ገጽ tears መሽኮርመም ሕቡን admiration መቃወም ንብዓት aww መከፋት ዝተበሳጨወ cry ማፈር ዝጻወር embarrassed ምስጋና feelings ስሜት grateful አመስጋኝ gratitude አውይይ joy አድናቆት please እባክህ proud እባክሽ resist ኩራት sad የሚያለቅስ የተቆጣ የደስታ
+😦			አፉ ዝተጨምገገ frowning የተከፈተ ገጽ face የተኮሳተረ ክፉት open ፊት ኣፍ mouth መመሰጥ caught መገረም frown አፍ guard አፍን scared ከፍቶ scary ማዳመጥ surprise ክፍት what የተመሰጠ wow
+😧			ተማሮ ዝጓሀየ anguished የሚያለቅስ ገጽ face ፊት forgot ሐዘን scared በጣም scary ያዘነ stressed ድንጋጤ surprise ጭንቀት unhappy what wow
+😨			ፍርሃት ዝፈርሐ fearful የተሞላ ገጽ face ፊት ዝደንገጸ afraid የፈራ ፍርሒ anxious ፈሪ blame fear scared worried
+😰			አፉ ዝፈርሐ anxious የተከፈተ ገጽ face ቀዝቃዛ ረሃጽ sweat ላብ ሰማያዊ blue ፊት ዝሑል cold መረበሽ eek mouth ችኮላ nervous አፍ open እጭ rushed ፍርሃት scared yikes
+😥			የተከፋ ዝሓዘነ sad ግን but የተጽናና ድማ relieved ፊት እፎይታ face ላብ ዝመልኦ anxious ጠብታ ገጽ call አሰይ ዝሓረቐ close እፎይ complicated disappointed not sweat time whew
+😢		አዘንኩ ሀዘን ሐዘን ያሳዝናል አዝናለሁ ሓዘን gadda sad sadness	የሚያለቅስ ዝነብዕ crying ፊት ገጽ face ለቅሶ awful እንባ ዝመልኦ cry ያዘነ ምንባዕ feels ንብዓት miss tear triste unhappy
+😭		ለቅሶ አለቀስኩ እያለቀስኩ እንባ አልቅሺ ብኽያት ንብዓት boo'icha imimmaan cry crying cried tears	በከባድ ዓው loudly የሚያለቅስ ኢሉ ፊት ዝበኪ face ገጽ bawling ሐዘን ሓዘን መንሰቅሰቅ sad sob ያዘነ tear unhappy
+😱		ደነገጥኩ ድንጋጤ ፈራሁ ፍርሃት ፍርሒ sodaa scared terrified scary	በፍርሃት ብፍርሒ face የሚጮኽ ዝጭድር screaming ፊት ገጽ fear መገረም ምጭዳር epic ዋው ዝደንገጸ fearful የሚያስደንቅ munch የተሳቀቀ scream ጥርስ screamer መንከስ shocked ጩኸት surprised woah
+😖			እንባው ዝተደንጸወ confounded የመጣ ገጽ face ከንፈሩ annoyed የሚንቀጠቀጥ confused ፊት cringe ተስፋ distraught የቆረጠ feels የተሰማው frustrated የተበሳጨ mad ግራ sad የገባው
+😣			ጽናትን ዝተጸመመ persevering አንጸባራቂ ገጽ face ፊት concentrate ሐሳብን concentration መሰብሰብ focus ትኩረት headache እራስ persevere ምታት ጽናት
+😞			የተከፋ ዝሓረቐ disappointed ፊት ገጽ face የተገፋ awful ያዘነ blame dejected fail losing sad unhappy
+😓			ቀዝቃዛ ዝሓዘነ downcast ላብ ገጽ face ፊት ረሓጽ sweat የተከፋ ረሃጽ close ዝሑል cold feels headache nervous sad scared yikes
+😩		ደከመኝ ደክሞኛል ድካም ደክሜያለሁ ደኺመ ደኺሙኒ dadhabe dadhabbii tired exhausted	ምርር ዝደኸመ weary ፊት ገጽ face በጣም ሕጉስ crying ያዘነ ዘይኮነ fail የተሰላቸ አይይ feels የደከመው እናበኸየ hungry ዕቡድ mad ዘሕዝን nooo ይስምዓካ sad ደኺሙ sleepy ድቃስ ዝኸልእ unhappy ጥሜት ፍሽለት
+😫			የደከመው ድኹም tired ፊት ገጽ face ልቅሶ ዝደኸመ cost ሐዘን feels ሸለብታ nap የደከመ sad sneeze
+🥱			የሚያዛጋ ዘምቧህቕ yawning ፊት ገጽ face ለሊት ምቡሃቕ bedtime መሰልቸት ዝሰልከዮ bored መደበር ድኹም goodnight መድከም nap ማንቀላፋት night ማዛጋት sleep ትንሽ sleepy አረፍ tired ማለት whatever እንደፈለክ yawn እንደፈለግሽ zzz የመኝታ ጊዜ ደህና እደሪ እደር ድካም
+😤			ከአፍንጫ ካብ face እንፋሎት ኣፍንጭኡ steam የሚወጣው nose ፊት ዝወጾ anger ማሸነፍ ገጽ angry ድል ምስዓር feels ዕብለላ fume fuming furious fury mad triumph unhappy won
+😡		ንዴት ተናደድኩ ቁጣ ተቆጣሁ ያናድዳል ሕርቃን ተቖጢዐ aarii angry furious mad	የበገነ ዝተናደደ enraged ፊት ገጽ face ቀይ ምሕራቕ anger ምንዳድ የተቆጣ feels የተናደደ maddening pouting rage red shade unhappy upset
+😠			የተናደደ ዝተበሳጨወ angry ፊት ገጽ face እብድ ብስጭት anger እጅግ ዝተናደደ blame የተበሳጨ feels frustrated mad maddening rage shade unhappy upset
+🤬			የአፍ ኣፉ face ያለበት ምልክታት symbols ፊት ዘለዉዎ mouth መራገም ገጽ censor መሳደብ ዝጻረፍ cursing መናደድ cussing ሳንሱር mad በአፍ pissed ምልክቶች swearing ያሉበት እብድ
+😈			ቀንድ ቀሪኒታት smiling ሣቂታ ዘለዎን face ፊት ፍሽኽ horns ማስፈራራት ዝበለን demon ሣቅ ገጽ devil ቀንዶች ሕልሚ evil ተረት ፍሽኽታ fairy የክፋት fairytale ሳቅ fantasy የጭራቅ purple ጭራቅ shade smile tale
+👿			ጋኔን ዝተናደደን angry ምናባዊ ቀርኒታት face ተረት ዝለዉዎን horns ዲያብሎስ ገጽ demon ጭራቅ ሕልሚ devil ፊት ሸይጣን evil fairy fairytale fantasy imp mischievous purple shade tale
+💀			የራስ ሽክና skull ቅል ርእሲ body ዓፅም dead ሞት death ተረት face አደጋ fairy ጥንቆላ fairytale ጭራቅ i’m ፊት lmao monster tale yolo
+☠️			የራስቅል መመሳቕሎ skull ከተጣመረ ኣጽምቲ crossbones ዓፅም ሽክና bone ሞት ርእሲ dead አደጋ death አጽም ገጽ face የራስ ጭራቕ monster ቅል የተጣመረ ጭራቅ ፊት
+💩			የካካ ኲምሪ pile ክምር ኲስሒ poo መጥፎ ገጽ bs ሽታ ጭራቕ comic አስቂኝ doo አዛባ dung እበት face ይገማል fml ግማት monster ጭራቅ poop ፊት smelly smh stink stinks stinky turd
+🤡			የአስቂኝ ገጽ clown ተዋናይ ቐላዲ face ፊት አስቂኝ ክላውን
+👹			ጭራቅ ጭራቕ ogre ተረት ሓሳባዊ creature አስፈሪ ገጽ devil የጃፓን ፍጡር face ፊት fairy fairytale fantasy mask monster scary tale
+👺			ጆሮ ጎብሊን goblin ቆራጭ ሓሳባዊ angry ተረት ገጽ creature የጃፓን ፍጡር face ጭራቅ fairy ፊት fairytale fantasy mask mean monster tale
+👻		ጋኔን መንፈስ ghost	የሙት ሓሳባዊ boo ተረት ገጽ creature ጭራቅ ጭራቕ excited ፊት ፍጡር face fairy fairytale fantasy halloween haunting monster scary silly tale
+👽			የሌላ ኤሊየን alien ዓለም ሓሳባዊ creature ፍጡር ካብ extraterrestrial ምናባዊ face ጭራቅ ወጻኢ fairy ፊት ዩፎ fairytale ገጽ fantasy monster space tale ufo
+👾			የሌላ ኤሊየን alien ዓለም ጨራቕ monster ጭራቅ ካብ creature ፍጡር ዓለመ extraterrestrial ምናባዊ ወጻኢ face ጌም ዩፎ fairy ጨዋታ ገጽ fairytale ፊት ጭራቕ fantasy ፒክሴሌትድ game gamer games pixelated space tale ufo
+🤖		ሮቦት robot	የሮቦት ፊት ጭራቕ face monster ጭራቅ
+😺			አፏን ፍሽኽ grinning የከፈተች ዝበለ cat ሣቂታ ድሙ animal ድመት ኣፍ face ፊት ክፉት mouth ሳቅ ገጽ open አፍ ፍሽኽታ smile ክፍት smiling ፈገግታ
+😸			ዓይኖቿ ፍሽኽ grinning ሣቂታ ዝብልን cat የሆኑ ዝበሉን smiling ፈገግ ኣዒንቲ eyes ያለች ዘለዉዎን animal ድመት ድሙ eye ፊት ዓይኒ face ዓይን ገጽ grin ፈገግታ ፍሽኽታ smile
+😹			የሐሤት ታሕጓስ cat እንባ ንብዓት tears ያላት ዝመልኦ joy ድመት ድሙ animal ፊት ገጽ face ሐሤት laugh በደስታ laughing የምታነባ lol tear
+😻			ልብ ፍሽኽታ smiling ቅርጽ ዝመልኦ cat ዓይኖች ድሙ heart-eyes ያላት ልባዊ animal ሣቂታ ኣዒንቲ eye ድመት ዓይኒ face ሣቅ ገጽ heart ዓይን ፍቕሪ love ያዩትን smile መውደድ ፊት ፍቅር
+😼			የብልጥ ፍሽኽታ cat ሣቅ ዝመልኦ wry የምትሥቅ ድሙ smile ድመት ገጽ animal ፊት ጓዕጻጽ face ምጸት ironic ምጽታዊ
+😽			ዓይኖቿን ዝስዕም kissing የጨፈነች ድሙ cat የምትስም ምስዓም animal ድመት ዓይኒ closed መሳም ገጽ eye ዓይን eyes ፊት face kiss
+🙀			የደከማት ዝደኸሞ weary ድመት ድሙ cat ፊት ዋይ animal የተገረመ ዝገረሞ face የደከመው ገጽ oh surprised
+😿			የምታለቅስ ዝበኪ crying ድመት ድሙ cat ፊት ሓዘን animal ማልቀስ ብኽያት cry እንባ ንብዓት face ያዘነ ገጽ sad tear
+😾			የምታለከልክ ዝተሸንፈወ pouting ድመት ድሙ cat ፊት ምሽንፋው animal ወሲብ ገጽ face የጠማት
+🙈			ምንም ኩፉእ see-no-evil ክፉ ኣይተርእየኒ monkey አላይም ዝብል embarrassed መደበቅ ህበይ evil ማየት ምርኣይ face አልችልም ዝተኸልከለ forbidden ምስጢር ገጽ forgot ጦጣ gesture ተመልከት hide ተመልከች no አይ omg አይሆንም prohibited አይደለም scared secret smh watch
+🙉			ምንም ኩፉእ hear-no-evil ክፉ ኣይተስምዐኒ monkey አልሰማም ዝብል animal ምስጢር ህበይ ears እንስሳ ምስማዕ evil አይሰሜ ዝተኸልከለ face ጦጣ ገጽ forbidden የተከለከለ gesture ጆሮ hear የለኝም listen ጉድ no ፊት not prohibited secret shh tmi
+🙊			ምንም ኩፉእ speak-no-evil ክፉ ኣይተዛርበኒ monkey አልናገርም ዝብል animal መናገር ህበይ evil አለመናገር ምስማዕ face እንስሳ ምዝራብ forbidden አትናገር ዝተኸልከለ gesture ዝም ገጽ no የተከለከለ not ጦጣ oops አፍ prohibited ሸፍኖ quiet secret speak stealth
+💌			የፍቅር ፍቕሪ love ደብዳቤ ደብዳበ letter ልብ ልቢ heart ፍቅር መልእኽቲ mail ፖስታ romance valentine
+💘			ቀስት ቀስቲ heart የሰነጠቀው ልቢ arrow ልብ ቀስትን 143 የተሰነጠቀ ፍላጻን adorbs ፍቅር ዝተወግአ cupid date emotion ily love romance valentine
+💝			በሪባን ናስትሮ heart የታሰረ ልቢ ribbon ልብ ቫለንታይን 143 መሳም anniversary ሪባን emotion ስሜት ily kisses አቅፎ valentine እወድሃለሁ xoxo እወድሻለሁ እዩቤልዩ
+💖			አንጸባራቂ ዘንጸባርቕ sparkling ልብ ልቢ heart የጓጓ ዝተሓጐሰ 143 emotion excited good ily kisses morning night sparkle xoxo
+💗			እያደገ ዝዓቢ growing የሚሄድ ልቢ heart ልብ ትርግታ 143 የልብ ዝተሓጐሰ emotion ምት ዝደንገጸ excited የሚያድግ heartpulse የጓጓ ily የፈራ kisses ፍቅር muah nervous pulse xoxo
+💓			እየመታ ህርመት beating ልብ ልቢ heart መምታት ትርግታ 143 የልብ cardio ምት emotion አመታት heartbeat ily love pulsating pulse
+💞			የሚሽከረከሩ ዝዘሩ revolving ልቦች ልቢታት hearts ልብ 143 እጮኛ adorbs የሚሸከረከር anniversary የተሳሰሩ emotion ፍቅር heart
+💕			ሁለት ክልተ two ልቦች ልብታት hearts ልብ ልቢ 143 ፍቅር ፍቕሪ anniversary date dating emotion heart ily kisses love loving xoxo
+💟			የልብ ስልማት heart ጌጥ ልቢ decoration ልብ 143 ወይን emotion ጠጅ hearth ቅርጽ purple white
+❣️			በልብ ቃለ heart ቅርፅ ኣጋንኖ exclamation የተዘጋጀ ልቢ bang የቃለ ስርዓተ heavy አጋኖ ነጥቢ mark ልብ ቃል punctuation ሥርዓተ ነጥብ
+💔		ተለያየን ተለያዩ ተሰበረ heartbroken heartbreak breakup	የተሰበረ ዝተሰብረ broken ልብ ልቢ heart ሰበረ ስቡር break crushed emotion lonely sad
+❤️‍🔥			በበስጭት ባርዕ heart ልብ ዘሎ fire ልቢ burn ህርፋን love ምቅጻል lust ቅዱስ sacred ፍቕሪ
+❤️‍🩹			የተጠገነ ዝስፈ mending ልብ ልቢ heart ሕውየት healthier ዘሎ improving ይመሓየሽ recovering ጥዑይ recuperating well
+❤️		ፍቅር ፍቅሬ ፍቅርዬ ውዴ ውዷ ውዶቼ ልብ ልቤ አፈቅርሻለሁ አፈቅርሃለሁ እወድሻለሁ እወድሃለሁ እወዳችኋለሁ ፍቕሪ ፍቕረይ ልበይ jaalala jaalalee onnee love lover heart loveyou	ቀይ ቀይሕ red ልቢ emotion
+🩷			ሮዝ pink ልብ ልቢ heart 143 ምፍታው ልዩ ጽቡቕ adorable መውደድ ፍቕሪ cute ስሜት emotion ቆንጆ ily እወድሃለሁ like እወድሻለሁ love የሚወደድ special የሚያምር sweet ጣፋጭ ፍቅር
+🧡			ብርቱካናማ ቡርትካን orange ልብ ልቢ heart ድጋፍ 143
+💛			ቢጫ ብጫ yellow ልብ ልቢ heart 143 ስሜት cardiac emotion የልብ ily ፍቅር love
+💚			አረንጓዴ ቀጠልያ green ልብ ልቢ heart 143 emotion ily love romantic
+💙			ሰማያዊ blue ልብ ልቢ heart ፍቅር 143 emotion ily love romance
+🩵			ፈዛዛ ደብዛዝ light ሰማያዊ blue ልብ ልቢ heart 143 ሓምለዋይ ልዩ ሓምላይ cute መውደድ cyan ሳያን emotion ስሜት ily ሻይ like ቆንጆ love እወድሃለሁ sky እወድሻለሁ special ደማቅ teal ውሃ ደስ የሚል አረንጓዴ-ሰማያዊ ፍቅር
+💜			ወይን ወይናይ purple ጠጅ ልቢ heart ልብ 143 እወድሃለሁ bestest እወድሻለሁ emotion የምርጦች ily ምርጥ love ፍቅር
+🤎			ቡናማ ቡናዊ brown ልብ ልቢ heart ፍቅር 143
+🖤			ጥቁር ጸሊም black ልብ ልቢ heart ሰይጣን evil እርጉም wicked
+🩶			ግራጫ ግራጭ grey ልብ ልቢ heart 143 ብሩር ልዩ ዝመስል emotion ሰሌዳ gray ስሜት ily ሽበት love ብር silver እወድሃለሁ slate እወድሻለሁ special ፍቅር
+🤍			ነጭ ጻዕዳ white ልብ ልቢ heart ድጋፍ 143 ፍቅር
+💋			የመሳም ምስዓም kiss መሳም ከናፍር mark ከንፈሮች dating የተሳመ emotion ወረቀት heart የከንፈር kissing ማህተም lips romance sexy
+💯		መቶ እውነት እውነቴን ሓቂ dhugaa true truth hundred exactly	ሚእቲ ነጥቦች ነጥብታት points 100 ሙሉ ምሉእ a+ ቀጥልበት agree በትክክል clearly ትክክል definitely እስማማለሁ faithful fleek ውጤት full keep perfect point score yup
+💢			የንዴት ሕርቃን anger ንዴት angry አስቂኝ comic እብድ mad upset
+🫯			ደመናን ቃልሲ fight መዋጋት ደበና cloud መታገል ምቅላስ argument ትግል በዓሲይ brawl አለመግባባት ትግሊ debate ክርክር disagreement ፍጥጫ ክትዕ ruckus ዕግርግር wrestle ዘይምርድዳእ
+💥			ግጭት ምግጫው collision ቦንብ ኮሚካዊ bomb አስቂኝ boom ፍንዳታ collide comic explode
+💫			ድብት ጽርውርው dizzy አስቂኝ ኮሚካዊ comic አብሪ ኮኾብ shining ኮከብ shooting star stars
+💦		ጥምቀት timket epiphany	ጣፋጭ ነጠብታ sweat ጠብታዎች ረሃጽ droplets ላብ ምንጻግ comic አስቂኝ ኮሚካዊ drip የላብ droplet የእንባ drops የውሃ splashing መረጨት squirt ጂም water መስራት wet work workout
+💨		ንፋስ ነፋስ bubbee wind windy	እየቦነነ መጒያይ dashing መሄድ ምጒያይ away አለብኝ ኮሚካዊ cloud መፈርጠጥ ጒያ comic ሩጫ dash ሰርዝ fart አስቂኝ fast እንፋሎት go እግሬ gone አውጭኝ gotta ጭስ running ፈስ smoke
+🕳️			ቀዳዳ ነዃል hole ጉድጓድ
+💬		መልእክት መልዕክት ቻት መልእኽቲ ergaa message text chat	የንግግር ፍሕኛ speech አፉፋ ዘረባ balloon ንግግር ኮሚካዊ bubble አረፋ ዓፍራ comic አስቂኝ ዝርርብ dialog ወሬ sms talk typing
+👁️‍🗨️			ዓይን ውሽጢ eye በንግግር ዓፍራ speech አፉፋ ዝርርብ bubble ምስክር ዘሎ balloon ንግግር ዓይኒ witness አይን የንግግር ፍሕኛ የዓይን
+🗨️			የግራ ዓፍራ left ንግግር ጸጋም speech አፉፋ ዝርርብ bubble ወሬ ፍሕኛ balloon dialog
+🗯️			የቀኝ የማናይ right የንዴት ሕርቃን anger አፉፋ ዓፍራ bubble ቁጣ ብስጭት angry ንዴት ጸጋም balloon አረፋ ዝርርብ mad እብድ ፍሕኛ
+💭			ሐሳብ ፍሕኛ thought ገላጭ ሓሳብ balloon አፉፋ ሕሳብ bubble አረፋ ኮሚካዊ cartoon አስቂኝ ዓፍራ cloud ደመና comic daydream decisions dream idea invent invention realize think thoughts wonder
+💤			መተኛት ድቃስ zzz ማንቀላፋት ኮሚካዊ comic አስቂኝ ደሓን good እንቅልፍ ሕደሩ goodnight ድካም night sleep sleeping sleepy tired
+@people
+👋	👋~	ሰላም ቻው ታዲያስ ጤናይስጥልኝ ከመይ akkam nagaa hello hi hey bye goodbye ciao	ተወዛዋዥ ዝወዛወዝ waving እጅ ኢድ hand ሞገድ ሃይ ሄሎ cya ባይ ሄይ g2g greetings አካል gtg ማወዛወዝ ንሕጂ ንራኸብ ኢና ንስኻ later ኹም outtie ምውዝዋዝ ttfn ክኸይድ ttyl አለኒ wave ይወጽእ yo አለኹ you ደሓረ ነውግዕ
+🤚	🤚~		ኋል ድሕሪት raised የተዘረጋ ኢድ back እጅ ዝተልዓለ hand አይበሉባ ተሰአ backhand የተነሳ ንድሕሪት
+🖐️	🖐~		ለሰላምታ ኢድ hand የተዘረጉ ኣጻብዕቲ fingers የእጅ ተዘርጊሑ splayed ጣቶች ኣልዒሉ finger መዘርጋት ደው raised ሰላም በል stop ቁም አምስት አካል እጅ ጣት
+✋	✋~		የተደረገ ዝተልዓለ raised እጅ ኢድ hand ሰላም ላዕሊ five ቁም ሓሙሽተ high አካል ኣልዒሉ stop ማውጣት ደው በል
+🖖	🖖~		ቩልካን ቫልካን vulcan ሰላምታ salute አካል finger እጅ ኢድ hand ጣት ኣእያድ hands ኣጻብዕቲ
+🫱	🫱~		ቀኝ ንየማ rightwards የዞረ ዘመልክት hand እጅ ኢድ handshake መጨባበጥ ምሓዝ hold መድረስ ምብጻሕ reach ያዝ ምጭባጥ right ጣቶች ምጭብባጥ rightward ንየማን shake ገጽ የማን
+🫲	🫲~		ግራ ንጸጋ leftwards የዞረ ዘመልክት hand እጅ ኢድ handshake መጨባበጥ ምሓዝ hold መድረስ ምብጻሕ left ያዝ ምጭባጥ leftward ጣቶች ምጭብባጥ reach ንጸጋም shake ገጽ ጸጋም
+🫳	🫳~		መዳፍ ኢድ palm ወደታች ንታሕቲ down እጅ ላዕሊ hand መውደቅ ምልዓል dismiss መጣል ምሕዳግ drop ማሰናበት ምብራር dropped ማባረር ስየ pick ማንሳት ወዲቑ shoo አንሳ up ጣት
+🫴	🫴~		መዳፍ ኢድ palm ወደላይ ላዕሊ up እጅ ግበር hand ልመና ምልዓል beckon መያዝ ምሓዝ catch ማስረዳት ምቕራብ come ማቅረብ ስየ hold ማበረታታት ንዑ know አላውቅም ንገር lift እጅን ኣነ me መዘርጋት ፍለጥ offer tell
+🫷	🫷~		ወደግራ ጸጋም leftwards የሚገፋ ዝደፍእ pushing እጅ ኢድ hand መከልከል ልዑል block ማገድ ሓሙሽተ five ቆይ ምሓዝ halt አለመቀበል ምድፋእ high አልመቀበል ብሎክ hold አቁም ንጸጋም leftward እምቢ ኣብዮም pause ግባለት ዕረፍቲ push ግፋ ደው refuse ጠብቅ ምባል slap ጽፍዒት stop ፅናሕ wait
+🫸	🫸~		ወደቀኝ የማን rightwards የሚገፋ ዝደፍእ pushing እጅ ኢድ hand ለአፍታ ልዑል block አቁም ሓሙሽተ five መቃወም ምሓዝ halt መግፋት ምድፋእ high ማገድ ብሎክ hold ቆይ ንየማን pause አለመቀበል ሸነኽ push እምቢ ገጹ refuse ግባለት ኣብዮም rightward ግፋ ዕረፍቲ slap ጠብቅ ደው stop ምባል wait ጽፍዒት ፅናሕ
+👌	👌~		እሺ ቅኑዕ ok እጅ ኢድ hand ምርጥ ሓሪፍ awesome በትክክል ሕራይ bet አሪፍ ምጭብባጥ dope አካል ረኺቡ fleek አፌ ራድ fosho ይቆረጥ ርግጸኛ got ጣቶች እየ gotcha ሰለስተ legit አኝየካ okay ኣዝዩ pinch ዘደንቕ rad sure ውርርድ sweet ዶፕ three ጥዑም ጽቡቕ ፎሾ
+🤌	🤌~		የቆነጠጡ ዝተጨበጠ pinched ጣቶች ኣጻብዕቲ fingers ምን ሑሕ gesture በርታ መርመራ hand ኡህ ምሓዝ hold እጅ ተዛነዩ huh ዘና ትዕግስቲ interrogation በል አሽሙር patience በይ አክ relax ዝም ኢድ sarcastic ያዝ እንታይ ugh ዚፕ what ዝብል zip እዩ ዝተቐንጠጠ
+🤏	🤏~		እጅ መቐንጠጢ pinching መቆንጠጥ ኢድ hand ትንሽ መጠን amount ገንዘብ bit እንደሱ ምስራዕ fingers ጣቶች ምጭብባጥ little ጥቂት ንእሽተይ small ንእሽቶ sort ኣጻብዕቲ
+✌️	✌~	ድል ዓወት injifannoo victory peace	የድል ኢድ አድራጊነት hand እጅ ሰላም አካል ጣት
+🤞	🤞~	እድል ዕድል ዕድለኛ ይቅናህ ይቅናሽ carraa luck goodluck	ጣት ዝተቖላለፉ crossed ማጣመር አጻብዕቲ fingers ምኞት መቑላፍ cross ኢድ finger እጅ ኣጻብዕቲ hand ጸሎት ዝተቖላለፈ
+🫰	🫰~		አውራ ኢድ hand ጠቋሚ index ጣት ኣጻብዕትን finger የተጠመሩበት ዓባስ thumb እጅ ዝተቖላለፉ crossed <3 ልብ ልቢ expensive ቀልጣፋ ስናፕ heart ወዲያው ምግባር love ውድ ኢንዴክስ money ገንዘብ ኣጻብዕቲ snap ፍቅር ክቡር ዋጋ ዓብዓባይቶ ዝተቖላለፈ ፍቕሪ
+🤟	🤟~		ምልክትህን ፍቕሪ love-you ወድጀዋለሁ ሰለስተ gesture መውደድን ንስኻ fingers የሚያሳይ አ.የ.ኢ hand የእጅ ኢድ ily ሶስት ኣጻብዕቲ love ጣቶች ፍቕሪ-ንዓኻ three እወድሃለሁ you እወድሻለሁ እጅ ይመችህ ይመችሽ
+🤘	🤘~		የቀንዶች ቀርኒ horns ቀንዶች ኢድ finger አካል ኣጻብዕቲ hand እጅ ከውሒ-ኣብ rock-on ጣት ልዕሊ መመቸት
+🤙	🤙~		ደውልልኝ ደውሉለይ call የእጅ ኢድ me አሪፍ ልሕሉሕ hand እጅ ምዕጻው hang ይመችህ ምድዋል loose ይመችሽ ሻካ shaka ደውል ኣነ ደውይ ግጨው
+👈	👈~		የግራ ጸጋም backhand አይበሉባ ዝሕብር index እጅ መመልከቲ pointing የተቀሰረ ድሕሪት left አመልካች ኢድ finger ጣት ነጥቢ hand ሌባ ኢንዴክስ point መጠቆም ኣጻብዕቲ መጠንቆል እናኣመልከተ ነጥብ ኋላ መገልበጥ ይህ
+👉	👉~		የቀኝ የማን backhand አይበሉባ ዝሕብር index እጅ መመልከቲ pointing የተቀሰረ ንድሕሪት right አመልካች ትኽክል finger ጣት ነጥቢ hand ነጥብ ኢንዴክስ point አንተ ኢድ ኋላ ኣጻብዕቲ መገልበጥ እናኣመልከተ ይህ ድሕሪት ጥቆማ ጥንቆላ
+👆	👆~		የተቀሰረ መመልከቲ backhand አይበሉባ ንድሕሪት index በኩል ላዕሊ pointing አመልካች ሓፍ up ጣት ነጥቢ finger መጠቆም ኢንዴክስ hand በአይበሉባ ኢድ point ነጥብ ኣጻብዕቲ እጅ እናኣመልከተ ኋላ ድሕሪት መገልበጥ
+🖕	🖕~		የመሃል ማእከላይ middle ጣት ኣጻብዕቲ finger አካል ማእኸል hand እጅ ኢድ
+👇	👇~		ታች ንድሕሪት backhand የተቀሰረ ዝጥምት index አይበሉባ ጠቋሚ pointing በኩል ነጥቢ down አመልካች ንታሕቲ finger ጣት ኢንዴክስ hand መረጃ ኢድ point ኣጻብዕቲ መጠቆም እናኣመልከተ ነጥብ ድሕሪት እጅ የሚያመለክት ኋላ መገልበጥ
+☝️	☝~		የተቀሰረ ጠቋሚ index አመልካች ላዕሊ pointing ጣት ዝሕብር up ነጥብ ሓፍ finger አንድ ነጥቢ hand እጅ ኢንዴክስ point ማውጣት ኢድ this ኣጻብዕቲ እናኣመልከተ እዚ
+🫵	🫵~		ተመልካቹ ጠቋሚ index በጣት ተዓዛቢ pointing መጠቆም ዝሕብር viewer አንተ ንስኻ finger አንቺ ኢንዴክስ hand እጅ ኢድ poke ጣት ኣጻብዕቲ you ፖክ እናኣመልከተ
+👍	👍~	እሺ ጥሩ ምርጥ ትክክል ተስማማሁ ሕራይ ጽቡቕ ብሉጽ tole gaarii ok okay good great nice yes yep sure	አውራ ኣጻብዕቲ thumbs ጣት ላዕሊ up መስማማት +1 ማበረታታት ንላዕሊ ብራቮ ኢድ hand አሪፍ እወ like ነው ከም thumb እጅ ፊት
+👎	👎~	መጥፎ አልወደድኩትም ሕማቕ hamaa bad dislike	አውራ ኣጻብዕቲ thumbs ጣት ታሕቲ down ታች ለመውደድ ንታሕቲ እጅ ኢድ good ውድቀት ኣይፋልን hand ዝቅዝቅ ዘይፉቶ no ጥላቻ ጽቡቕ nope ፊት thumb
+✊	✊~		የተያዘ ዝተልዓለ raised ቡጢ ጭቡጥ fist እጅ ኢድ clenched የተጨበጠ ምትሕግጋዝ hand ጡጫ ምጉስቋል punch ምጭብባጥ solidarity ኣልዒሉ ጨቢጡ
+👊	👊~		የተሰነዘረ ዝመጽእ oncoming ጡጫ ምጭብባጥ fist ሰላምታ ሓወይ absolutely ቡጢ ሓው agree እጅ ምጉርፋጥ boom የተጨበጠ ምጉስቋል bro ቁልቁል bruh ዝኣፉ bump ቅኑዕ clenched ቡም correct ኢድ hand ቅድሚት knuckle ከውሒ pound ይሰማማዕ punch እየ rock ደሓረ ttyl ነዋግዕ ጨቢጡ ፍጹም ፓውንድ
+🤛	🤛~		ግራ ንጸጋም left-facing የዞረ ገጹ fist ቡጢ ዝጥምት leftwards ጡጫ ምጭብባጥ
+🤜	🤜~		ቀኝ ንየማን right-facing የዞረ ገጹ fist ቡጢ ዝጥምት rightwards ሰላምታ ምጭብባጥ ስምምነት ጡጫ ጭብጥ
+👏	👏~	ጎበዝ ብራቮ ጭብጨባ ንፉዕ cimaa bravo applause welldone	አጨብጫቢ ኢዶም clapping እጆች እናጣቕዑ hands ማጨብጨብ ምጽዳቕ አካል ስራሕ approval እጅ ተሓጒሱ awesome አርከይ clap ኢድ congrats ኣዝዩ congratulations ዘደንቕ excited እንቋዕ good ሓጎሰካ great ዓቢ hand ደስ homie ዝብል job ጣቕዒት nice ጸለየ prayed ጽቡቕ well yay
+🙌	🙌~		እጆቹን ኢድ raising በቃ ምልዓል hands ብሎ መሐጎሲ celebration ያነሳ ኣልዒሉ gesture ምስጋና ኣእዳው hand እጅ ውዳሴ hooray ከፍ ጽምብል praise ያደረገ raised ክብረ በዓል የእጅ
+🫶	🫶~		የልብ ልቢ heart ቅርፅ ኣእዳው hands የሰሩ <3 እጆች ንስኻ love ፍቕሪ you ልብ እወድሃለሁ እወድሻለሁ እጅ ፍቅር
+👐	👐~		የተከፈቱ ክፉት open ሁለት ኢድ hands እጆች ምሕቋፍ hand ንጹ ምጥዋይ hug ነኝ ኣእዳው jazz አላውቅም ጃዝ swerve አካል እጅ ክፍት
+🤲	🤲~	አላህ ዱዓ ዱአ አልሐምዱሊላህ አልሃምዱሊላህ ኢንሻአላህ ኢንሻላህ ማሻአላህ ማሻላህ አሚን rabbi alhamdulillah inshallah mashallah allah dua	መዳፍ ኣእዳው palms አንድ ብሓባር up ወደላይ ትምኒት together ለጸሎት ንላዕሊ cupped የተዘጋጁ ጽዋእ እጆች ዱኣ hands ምኞት ጨጉሪ pray ርእሲ prayer ጸልዩ ጸሎት wish
+🤝	🤝~	ስምምነት ተስማምተናል ትብብር ስምምዕ waliigaltee deal agreement agreed partnership	እጅ ምጭብባጥ handshake መጨባበጥ ኢድ ምጭባጥ ስብሰባ ስምምዕነት hand ኣኼባ meeting ውዕል shake
+🙏	🙏~	አመሰግናለሁ እናመሰግናለን ምስጋና ተመስገን ይመስገን ጸሎት ፀሎት አሜን እግዚአብሔር ፈጣሪ ጌታ የቐንየለይ የቅንየለይ ኣሜን እግዚኣብሄር galatoomi galatoomaa galata kadhannaa waaqayyo ameen thanks thank thankyou thx pray prayer amen god blessed	የእጅ ኣእዳው folded መዳፎቹን ዓጺፉ hands ያጣበቀ ልመና appreciate መዳፍን ልዑል ask ማጋጨት ሓሙሽተ beg መጠየቅ ሕተቱ መጸለይ ቀስቲ bow በጃኹም cmon ስምምነት ብሩኽ five እጅ ተዓጺፉ gesture የተጣመረ ናዓባ hand ኢድ high ኣድኒቕካ please የመስግን እየ የቐንየልና
+✍️	✍~		እየጻፈ ጽሕፈት writing እጅ ኢድ hand መጻፍ ምጽሓፍ write አካል ጽሓፍ ጽሁፍ
+💅	💅~		የጥፍር ጽፍሪ nail ቀለም ምጽራይ polish እንክብካቤ መመላኽዒ bored ኮስሞቲክስ መመላኽዒታት care የጣት ማንኪዩር cosmetics ውበት ተገይሩ done ጥበቃ ኣሰልቺዩዎ makeup ጥፍር ክንክን manicure ዝኾነ whatever ይኹን ፖሊሽ
+🤳	🤳~		እራስ ሴልፊ selfie ፎቶ ምውሳድ camera ማንሳት ስልኪ phone ሰልፊ ካሜራ ስልክ
+💪	💪~	በርታ በርቺ በርቱ ጠንካራ ጉልበት ብርታት ጥንካሬ ኃይል በርትዕ በርትዒ ሓይሊ jabaadhu jabaadhaa humna strong strength power	ታጥፎ ዝተዓጽፈ flexed የተወጠረ ጡንች biceps የእጅ ሃናጺ arm ጡንቻ ኣካላት beast ማሸነፍ ሓው bench ኃይለኛ ሓያል bodybuilder መንበር bro አስቂኝ መኽሰብ curls አካል ምልዓል flex ክብደት gains ቁርጽራጽ gym ቅልጽም jacked ባይሰፕስ muscle ተቐዲዱ press ኣራዊት ripped ጂምናዝየም ጃክ weightlift ዝገበረ ጭዋዳ ፍሌክስ ፕረስ
+🦾			አውቶማቲክ መካኒካዊ mechanical እጅ ቅልጽም arm ሮቦት ተበጻሕነት accessibility ሰራሽ ሰብነት prosthetic ተደራሽ ኣካላት ተደራሽነት
+🦿			አውቶማቲክ መካኒካዊ mechanical እግር እግሪ leg ሮቦት ተበጻሕነት accessibility ሰራሽ ሰብነት prosthetic ተደራሽ ኣካላት ተደራሽነት
+🦵	🦵~		እግር ሙሉእ leg መምታት እግሪ bent አካላት መሓውር foot የታጠፈ ርግጽ kick ጉልበት ብርኪ knee ተጠውዩ limb
+🦶	🦶~		እግር እግሪ foot የታችኛው ምርጋጽ ankle ክፍል ርግጽ feet መምታት ቁርጭምጭሚት kick መርገጥ stomp የእግር
+👂	👂~	ጆሮ እዝኒ gurra ear listen	ማዳመጥ ምስማዕ body አካል ስምዑ ears ኣካል hear ድምጺ hearing listening sound
+🦻	🦻~		ጆሮ እዝኒ ear መስማት መሳርሒ hearing ከሚራዳ መስምዒ aid መሳሪያ ሓገዝ accessibility መቸገር ምስማዕ hard ተደረሽነት ተሪር ተደራሽ ተበጻሕነት የመስማት ችግር
+👃	👃~		አፍንጫ ኣፍንጫ nose ማሽተት ኣካል body ሽታ ኣፍንጫታት noses አካል ይጨኑ nosey ጨና odor smell smells
+🧠		አእምሮ ኣእምሮ sammuu brain mind	ሓንጎል ብልህ በሊሕ intelligent ብልጥ ንቁሕ smart አንጎል ጎበዝ
+🫀			የልብ ኣናቶሚካዊ anatomical አካል ልቢ heart ልብ ህርመት beat ምት ምህራም cardiology ቀይ ስነ heartbeat እውነተኛ ቀይሕ organ የሰውነት ናህሪ pulse የውስጥ ብሓቂ real ኦርጋን red
+🫁			ሳንባ ሳናቡእ lungs መተንፈስ ምትንፋስ breath ሳንባዎች ሳንቡእ breathe ቀይ ትንፋስ exhalation የሰውነት ምውጻእ inhalation አካል ኦርጋን lung የውስጥ organ respiration
+🦷		ጥርስ ስኒ ilkaan tooth teeth	ነጭ ሓኪም dentist የጥርስ ኩርምቲ pearly ሃኪም ሐኪም white ሕክምና
+🦴			አጥንት ዓጽሚ bone አጥንቶች ኣዕጽምቲ bones ውሻ ከልቢ dog ዐፅም ዳሌ skeleton የምኞት wishbone
+👀		ተመልከት ተመልከቺ እየው አየሁ ርአ ilaali look see watching	ዓይኖች ኣዒንቲ eyes ማትኮር ገጽ body ማፍጠጥ eye አካል face ዓይን googly ፊት looking omg peep seeing
+👁️		ዓይን አይን ዓይኒ ija eye	ዐይን ሓደ body አካል ኣካል one ዕይታ
+👅			ምላስ መልሓስ tongue ማውጣት ምልሓስ body አካል ስሉርፕ lick ኣካል slurp
+👄			አፍ ኣፍ mouth ሊፕስቲክ ልፕስቲክ beauty ቀይ ምስዓም body የከንፈር ስዕመት kiss ቀለም ኣካል kissing አካል ከንፈር lips ከንፈሮች ጽባቐ lipstick ውበት
+🫦			ከንፈር biting መንከስ ዝነክስ lip ሊፕስቲክ ልፕስቲክ anxious መማረክ ምፍልላይ bite መረበሽ ሴክሲ fear መሳም ስንባደ flirt መደናገጥ ዝመልኦ flirting መጨነቅ ስዕመት kiss ማሽኮርመም ተሻቐለ lipstick ቆንጆ ተጨኒቑ nervous ንክሻ ነኸስ sexy ውብ ዘይምቹእ uncomfortable የማይመች ጭንቀት worried የሰጋ ፍርሒ worry የተጨነቀ ፍርሃት
+👶	👶~	ህፃን ሕፃን ህጻን ሕጻን ማሙሽ ልጄ daa'ima baby newborn	ልጆች ሓድሽ babies ሕጻናት ዝተወልደ children ጨቅላ ቆልዑ goo ነፍሰጾር infant ንእሽተይ ዕሸላት pregnant ዕሸል young
+🧒	🧒~		ልጅ ቈልዓ child ህፃን መንእሰይ bright-eyed ወጣት ቆልዓ grandchild የሚስቅ ንእሽቶይ kid የህፃን ወዲ young ፊት ድሙቕ younger ጾታ ዓይኒ የማይለይ
+👦	👦~		ወንድ ወዲ boy ልጅ መንእሰይ bright-eyed ተባዕት ውላድ child ትንሽ grandson ወጣት kid son young younger
+👧	👧~		ልጃገረድ ጓል girl ሴት መንእሰይ bright-eyed ልጅ ውላድ child ቪርጎ ድንግል daughter ተማሪ granddaughter ኮረዳ kid ወጣት virgo ዞድያክ young younger zodiac
+🧑	🧑~		ጎልማሳ ሰብ person የጎልማሳ ዓቢ adult ፊት ጾታ የማይለይ
+👱	👱~		ጎልማሳ ሰብ person ሉጫ ጸሊም blond ጸጉር ጸጉሪ hair ወርቃማ ሰብኣዊ blond-haired ፀጉር ቆርበት human የሰው ዘር ፊት
+👨	👨~		ወንድ ሰብኣይ man ሓው adult ዓቢ bro ሰብ
+🧔	🧔~		ጺማም ሰብ person የፊት ጭሕሚ beard ጸጉር ጸጉሪ bearded ጺም ርእሲ whiskers
+🧔‍♂️	🧔~‍♂️		ጺም ሰብኣይ man ጭሕሚ beard ጸጉሪ bearded ርእሲ whiskers
+🧔‍♀️	🧔~‍♀️		ሴት ሰበይቲ woman ጺም ጭሕሚ beard ጸጉሪ bearded ርእሲ whiskers
+👨‍🦰	👨~‍🦰		ቀይ ሰብኣይ man ጸጉር ቀይሕ red ወንድ ጸጉሪ hair ሓው adult ዓቢ bro ሰብ
+👨‍🦱	👨~‍🦱		የተጠቀለለ ሰብኣይ man ጸጉር ቁርጽራጽ curly ወንድ ጸጉሪ hair ሓው adult ዓቢ bro ሰብ
+👨‍🦳	👨~‍🦳		ነጭ ሰብኣይ man ጸጉር ጻዕዳ white ወንድ ጸጉሪ hair ሓው adult ዓቢ bro ሰብ
+👨‍🦲	👨~‍🦲		መላጣ ሰብኣይ man ወንድ በራሕ bald ሓው adult ዓቢ bro ሰብ
+👩	👩~		ሴት ሰበይቲ woman እመቤት በጽሒት adult እንስት ኣንስተይቲ lady ወርቃማ ጸጉር
+👩‍🦰	👩~‍🦰		ሴት ሰበይቲ woman ቀይ ቀይሕ red ጸጉር ጸጉሪ hair እመቤት በጽሒት adult እንስት ኣንስተይቲ lady ወርቃማ
+🧑‍🦰	🧑~‍🦰		ጎልማሳ ሰብ person ቀይ ቀይሕ red ጸጉር ጸጉሪ hair የጎልማሳ ዓቢ adult ፊት ጾታ የማይለይ
+👩‍🦱	👩~‍🦱		ሴት ሰበይቲ woman የተጠቀለለ ቁርጽራጽ curly ጸጉር ጸጉሪ hair እመቤት በጽሒት adult እንስት ኣንስተይቲ lady ወርቃማ
+🧑‍🦱	🧑~‍🦱		ጎልማሳ ሰብ person የተጠቀለለ ቁርጽራጽ curly ጸጉር ጸጉሪ hair የጎልማሳ ዓቢ adult ፊት ጾታ የማይለይ
+👩‍🦳	👩~‍🦳		ሴት ሰበይቲ woman ነጭ ጻዕዳ white ጸጉር ጸጉሪ hair እመቤት በጽሒት adult እንስት ኣንስተይቲ lady ወርቃማ
+🧑‍🦳	🧑~‍🦳		ጎልማሳ ሰብ person ነጭ ጻዕዳ white ጸጉር ጸጉሪ hair የጎልማሳ ዓቢ adult ፊት ጾታ የማይለይ
+👩‍🦲	👩~‍🦲		ሴት ሰበይቲ woman መላጣ በራሕ bald እመቤት በጽሒት adult እንስት ኣንስተይቲ lady ወርቃማ ጸጉር
+🧑‍🦲	🧑~‍🦲		ጎልማሳ ሰብ person መላጣ በራሕ bald የጎልማሳ ዓቢ adult ፊት ጾታ የማይለይ
+👱‍♀️	👱~‍♀️		ወርቃማ ሰበይቲ woman ጸጉር ጸሊም blond ያላት ጸጉሪ hair ሴት ቆርበት blond-haired blonde
+👱‍♂️	👱~‍♂️		ወርቃማ ሰብኣይ man ጸጉር ጸሊም blond ወንድ ጸጉሪ hair ቆርበት blond-haired
+🧓	🧓~		ያረጀ ብዕድመ older ጎልማሳ ዝደፍአ person ሽማግሌ ሰብ adult ጾታ-የማይለይ ለባም elderly ኣረጊት grandparent ኣረጋውያን old ኣያታትን wise ኣቦሓጎታትን ዓቢ
+👴	👴~	ሽማግሌ ኣቦሓጎ akaakayyuu grandpa grandfather	ኣረጊት old መመለጥ ሰብኣይ man ራሰ ለባም adult በራ ራዛ bald አስተዋይ ኣረጋውያን elderly አያት gramps ወንድ ኣያ ዓቢ ሰብ wise ግራምፕስ
+👵	👵~	አያት አያቴ ዓባየይ akkoo grandma grandmother granny	አሮጊት ኣረጊት old ሴት ሰበይቲ woman ሽማግሌ ለባም adult አስተዋይ ኣረጋውያን elderly እመቤት ወርቃማ ዓቢ ጸጉር ሰብ የተበላሸ lady የጸጉር wise ቁርጥ
+🙍	🙍~		የተኮሳተረ ሰብ person ተስፋ ቅጭ frowning የቆረጠች መጺኡ annoyed የተረበሸች ምቁጣዕ disappointed የተበሳጨች መጺእካ disgruntled የተኮሳተረች disturbed ሴት ቆሪጹ frown የእጅ ተቖጢዑ frustrated ያኮረፈች ዘይዓገበ gesture ዝተረበሸ irritated upset
+🙍‍♂️	🙍~‍♂️		ወንድ ሰብኣይ man ተኮሳትሮ ቅጭ frowning የተበሳጨ መጺኡ annoyed የተኮሳተረ ምቁጣዕ disappointed የእጅ መጺእካ disgruntled ተስፋ disturbed ቆሪጹ frown ተቖጢዑ frustrated ዘይዓገበ gesture ዝተረበሸ irritated upset
+🙍‍♀️	🙍~‍♀️		ሴት ሰበይቲ woman ተኮሳትራ ቅጭ frowning ወንድ መጺኣ annoyed የተኮሳተረ መጺእካ disappointed የእጅ ተረቢሹ disgruntled ተስፋ disturbed ቆሪጹ frown ተቖጢዑ frustrated ዘይዓገበ gesture ዝተረበሸ irritated upset
+🙎	🙎~		ሁኔታው ሰብ person ያልጣመው ፖውት pouting ለንቦጭ ምግባር disappointed መጣል ምብስጫው downtrodden መበሳጨት ምጉርምራም frown መነጫነጭ ምጭብባጥ grimace መናደድ ሰበ scowl ማኩረፍ ሱልክ sulk ሴት ቅጭ upset ነገሩ መጺእካ whine ያልጣማት ተረቢሹ ወሲብ ተስፋ የጠማት ቆሪጹ የእጅ ዝተገፍዐ የፊት ፍሽኽታ ያልተመቸው ምሕንጣጥ ፊት ያልተመቻት
+🙎‍♂️	🙎~‍♂️		ወንድ ሰብኣይ man ማለክለክ ፖውት pouting ለንቦጩን ምግባር disappointed የጣለ ምብስጫው downtrodden ለንቦጭ ምጉርምራም frown መጣል ምጭብባጥ grimace ማኩረፍ ሰበአይ scowl የእጅ ሱልክ sulk ቅጭ upset መጺእካ whine ተረቢሹ ተስፋ ቆሪጹ ዝተገፍዐ ፍሽኽታ ምሕንጣጥ
+🙎‍♀️	🙎~‍♀️		ሴት ሰበይቲ woman ማለክለክ ፖውት pouting የእጅ ትገብር disappointed ምብስጫው downtrodden ምጉርምራም frown ምጭብባጥ grimace ሱልክ scowl ቅጭ sulk መጺእካ upset ተረቢሹ whine ተስፋ ቆሪጹ ዝተገፍዐ ፍሽኽታ ምሕንጣጥ
+🙅	🙅~		የእጅ ሰብ person ለአይሆንም ኣይፋልን gesturing አታስበው ዝብል no አታስቢው ዝገብር forbidden አታካትት ምኽልካል gesture አካላዊ ኢድ hand ቋንቋ ኣይኮነን not አይ ክልኩል prohibit የሚል እዩ የሚሰጥ አይሆንም እጅ ከልክል ክልክል የተከለከለ ያልተፈቀደ
+🙅‍♂️	🙅~‍♂️		የእጅ ሰብኣይ man ለአይሆንም ኣይፋልን gesturing ወንድ ብኢዱ no አይሆንም እናኣመልከተ forbidden የሚል ምኽልካል gesture የሚያሳይ ኢድ hand እጅ ኣይኮነን not የተከለከለ ክልኩል prohibit እዩ
+🙅‍♀️	🙅~‍♀️		የእጅ ጓል woman ለአይሆንም ኣንስተይቲ gesturing ሴት ኣይፋልን no እጅ ኢላ forbidden ክልክል ብምምልካት gesture የተከለከለ ምኽልካል hand ሰበይቲ not ኢድ prohibit ኣይኮነን ክልኩል እዩ
+🙆	🙆~		የእጅ ሰብ person ለእሺ ሕራይ gesturing እሺ ዝብል ok የሚል ዝገብር exercise የሚሰጥ ብምግባር gesture እጅ ምውስዋስ hand አምላኬ ኣካላት omg የአካል ብፈጣሪ ብቃት ኢድ እንቅስቃሴ
+🙆‍♂️	🙆~‍♂️		የእጅ ሰብኣይ man ለእሺ ሕራይ gesturing ወንድ ብኢዱ ok እሺ እናኣመልከተ exercise እኔ ምውስዋስ gesture አላምንም ኣካላት hand እንቅስቃሴ ብምልክት omg እጅ ብፈጣሪ በእጅ ኢድ እያለ
+🙆‍♀️	🙆~‍♀️		የእጅ ሰበይቲ woman ለእሺ ሕራይ gesturing ሴት ኢላ ok እሺ ትገብር exercise እጅ ብምግባር gesture ምውስዋስ hand ኣካላት omg ብፈጣሪ ኢድ
+💁	💁~		መረጃ ሰብ person ሰጪ ኢዱ tipping ግለሰብ ዝጥምዝዝ hand ሐሜት ሕሜታ fetch ሴት ምምጻእ flick ሹፈት ምግልባጥ flip እንጃ ሳርካስቲክ gossip እጅ ሳርካዝም sarcasm እገዛ ሳሲ sarcastic ወሬ ብዕቱብ sassy ጸጉርን ቲፒንግ seriously መነስነስ ኢድ whatever ፌዝ ዝኾነ ይኹን ፍሊክ
+💁‍♂️	💁~‍♂️		ወንድ ሰብኣይ man መረጃ ኢዱ tipping ሰጪ እናጠወየ hand ሐሜት ሕሜታ fetch ማምጣት ምምጻእ flick ምንም ሳርካስቲክ flip ይሁን ሳርካዝም gossip ምን ሳሲ sarcasm ሴት ብዕቱብ sarcastic ስላቅ ቲፒንግ sassy ችላ ኢድ seriously ማለት ዝተገልበጠ whatever አሽሙረኛ ዝኾነ አሽሙር ይኹን እርዳታ ፍሊክ እጁን የሚያወዛውዝ እጅ እገዛ ዲቫ ጠቃሚ ምክር መስጠት ጸጉርን መግለጥ ማወዛወዝ ፍላጎት ማሳየት
+💁‍♀️	💁~‍♀️		ሴት ሰበይቲ woman መረጃ ኢዳ tipping ሰጪ ትጥምዝዝ hand እጅ ሕሜታ fetch እገዛ ምምጻእ flick ምግልባጥ flip ሳርካስቲክ gossip ሳርካዝም sarcasm ሳሲ sarcastic ብዕቱብ sassy ቲፒንግ seriously ኢድ whatever ዝኾነ ይኹን ፍሊክ
+🙋	🙋~		ደስ ኢድ person እጁን ዘልዕል raising የሚያወጣ ሰብ hand ስንብት ሕቶ gesture ቻው ምልዓል here እኔ ኣብዚ know ማገዝ ኣነ me እችላለሁ ፍለጥ pick እኔን question ምረጡኝ raise እዚህ እጅ እጇን ያወጣች ሴት ከፍ ያደረገ የእጅ ደስተኛ
+🙋‍♂️	🙋~‍♂️		የወንድ ኢዱ man እጅ ዘልዕል raising ማውጣት ሰብአይ hand እኔ ሕቶ gesture አውቃለሁ ምልዓል here እጁን ሰብኣይ know ያወጣ ኢድ me ወንድ ኣብዚ pick እጆች ኣነ question ከፍ ፍለጥ raise ያደረገ የተነሳ የእጅ ጥያቄ
+🙋‍♀️	🙋~‍♀️		የሴት ኢዳ woman እጅ ዘልዓለት raising ማውጣት ሰበይቲ hand ሴት ሕቶ gesture ከፍ ምልዓል here ያደረገ ኢድ know የእጅ ኣብዚ me ኣነ pick ፍለጥ question raise
+🧏	🧏~		መስማት ጸማም deaf የተሳነው ሰብ person ማዳመጥ ስምዑ accessibility ምቹ ተበጻሕነት ear ተደራሽ እዝኒ gesture ተደራሽነት ጽሙማን hear ጆሮው የጠቆመ ደንቆሮ ጆሮ
+🧏‍♂️	🧏~‍♂️		ደንቆሮ ጸማም deaf ወንድ ሰብኣይ man ስምዑ accessibility ተበጻሕነት ear እዝኒ gesture ጽሙማን hear
+🧏‍♀️	🧏~‍♀️		ደንቆሮ ጽሙም deaf ሴት ጓል woman ኣንስተይቲ accessibility ሰበይቲ ear ስምዑ gesture ተበጻሕነት hear እዝኒ ጽሙማን
+🙇	🙇~		ከወገቡ ሰብ person ጎንበስ አጎንቢሱ bowing ብሎ ልመና apology ሰላምታ ሕተቱ ask የሚሰጥ ምሕረት beg ሞገስ bow መመሰጥ ቀስቲ favor ማሳዘን ኣስተንትኖ forgive ማጎንበስ እናሰገደ gesture ተመስጦ ይሓዝን meditate የሚያጎነብስ ይቕረ meditation የእጅ በሉ pity ይቅር ይቕሬታ regret ማለት ምሕታት sorry ይቅርታ ጣዕሳ ጸጸት
+🙇‍♂️	🙇~‍♂️		ወንድ ሰብአይ man ማጎንበስ አጎንቢሱ bowing የእጅ ልመና apology ይቅርታ ሕተቱ ask ምሕረት beg ሞገስ bow ሰብኣይ favor ቀስቲ forgive ኣስተንትኖ gesture እናሰገደ meditate ይሓዝን meditation ይቕረ pity በሉ regret ይቕሬታ sorry ምሕታት ጣዕሳ
+🙇‍♀️	🙇~‍♀️		ሴት ዘጎንበሰት woman ማጎንበስ ሰበይቲ bowing መመሰጥ ልመና apology ተመስጦ ሕተቱ ask የእጅ ምሕረት beg ያጎነበሰች ሞገስ bow ይቅርታ ቀስቲ favor መጠየቅ ኣስተንትኖ forgive እናሰገደ gesture ይቕረ meditate በሉ meditation ይቕሬታ pity ምሕታት regret ጣዕሳ sorry
+🤦	🤦~	ተሳሳትኩ ረሳሁ ረስቼዋለሁ ረሲዐ irraanfadhe oops forgot facepalm	ማዘን ሰብ person መደነቅ ኢዱ facepalming መዳፍ አብ again አለማመን ገጹ bewilder አይሆንም ምግባር disbelief እራስን ቁጠዐ exasperation ማነቃነቅ ብፈጣሪ እንደገና አይኮነን no እጅ አይፋልን not አምላኬ ኢድ oh ድንጋጤ ገጽ omg ፊትን ከምዝኾነ shock በመዳፍ ዕንቅፋት smh መሸፈን ዘይምእማን ዳግማይ ድንጋጸ
+🤦‍♂️	🤦~‍♂️		ወንድ ሰብአይ man ፊት ገጹ facepalming መቅላት ሒዙ again መደነቅ ቁጠዐ bewilder መዳፍ ብፈጣሪ disbelief በፍጹም አይኮነን exasperation አይሆንም አይፋልን facepalm ብስጭት ኢድ no አለማመን አብ not አምላኬ ገጽ oh እንደገና ከምዝኾነ omg ድንጋጤ ዕንቅፋት shock ጭንቅላትን ዘይምእማን smh ማወዛወዝ ዳግማይ ፊትን ድንጋጸ በመዳፍ መሸፈን
+🤦‍♀️	🤦~‍♀️		ሴት ጓል woman ፊት ኣንስተይቲ facepalming መቅላት ንገጻ again መደነቅ ሒዛ bewilder መደንገጥ ሰበይቲ disbelief መዳፍ ቁጠዐ exasperation በፍጹም ብፈጣሪ facepalm አይሆንም አይኮነን no ብስጭት አይፋልን not አለማመን ኢድ oh አምላኬ አብ omg እንደገና ገጽ shock ጭንቅላትን ከምዝኾነ smh ማወዛወዝ ዕንቅፋት ፊትን ዘይምእማን በመዳፍ ዳግማይ መሸፈን ድንጋጸ
+🤷	🤷~	አላውቅም እኔንጃ እንጃ ኣይፈልጥን idk dunno	ንቆ ሰብ person መተው እናነቕነቐ shrugging ልዩነት መን doubt መጠራጠር መንኵብ ምናልባት ምጭብባጥ guess ምንም ይሁን አይፈልጥን ignorance አለማወቅ እንድዒ indifference ዘይምግዳስ knows አያገባኝም ዝኾነ maybe አይመለከተኝም ይኹን shrug እኔ ይፈልጥ whatever እዩ who ድንቁርና ግምት ጥርጣረ
+🤷‍♂️	🤷~‍♂️		ወንድ ሰብኣይ man አለማወቅ እናነቕነቐ shrugging ልዩነት መን doubt መሃል መንኵብ dunno መሆን ምጭብባጥ guess መሸማቀቅ ምናልባት idk መጠራጠር አይፈልጥን ignorance ንቆ እንድዒ indifference መተው ዘይምግዳስ knows አላውቅም ዝኾነ maybe አይመለከተኝም ይኹን shrug እኔ ይፈልጥ whatever ያገባኝም እዩ who ድንቁርና ግዴለሽነት ግምት ጥርጣሬ ጥርጣረ
+🤷‍♀️	🤷~‍♀️		ሴት ሰበይቲ woman አለማወቅ እናነቕነቐት shrugging ልዩነት መን doubt መሃል መንኵብ dunno መሆን ምጭብባጥ guess መሸማቀቅ ምናልባት idk መጠራጠር አይፈልጥን ignorance ንቆ እንድዒ indifference መተው ዘይምግዳስ knows አላውቅም ዝኾነ maybe አያገባኝም ይኹን shrug አይመለከተኝም ይፈልጥ whatever እኔ እዩ who ግዴለሽነት ድንቁርና ግድ ግምት የለኝም ጥርጣረ ጥርጣሬ
+🧑‍⚕️	🧑~‍⚕️	ሐኪም ሀኪም ሓኪም ዶክተር ነርስ hakiima doctor nurse	የጤና ሰራሕተኛ health ሰራተኛ ጥዕና worker ቴራፒስት healthcare ክንክን therapist
+👨‍⚕️	👨~‍⚕️		ወንድ ሰብአይ man ነርስ ሰራሕተኛ health ሐኪም ጥዕና worker ተባዕት ሓኪም doctor ቴራፒስት ሰብኣይ healthcare የጤና nurse እንክብካቤ therapist ክንክን
+👩‍⚕️	👩~‍⚕️		ሴት ሰበይቲ woman ነርስ ሰራሕተኛ health ሐኪም ጥዕና worker ቴራፒስት ሓኪም doctor ኪም healthcare የጤና nurse እንክብካቤ ክንክን therapist
+🧑‍🎓	🧑~‍🎓	ተማሪ ተማሪዎች ተምሃራይ barataa student students	ምሩቕ graduate
+👨‍🎓	👨~‍🎓		ወንድ ሰብኣይ man ተመራቂ ተማሃራይ student ተማሪ ምሩቕ graduate ተባዕት ተምሃራይ የተማረ
+👩‍🎓	👩~‍🎓		ሴት ጓል woman ተመራቂ ኣንስተይቲ student ተማሪ ተማሃሪት graduate እንስት ምሩቕ የተማረች ሰበይቲ ተማሃራይ
+🧑‍🏫	🧑~‍🏫	መምህር መምህሬ አስተማሪ አስተማሪዬ barsiisaa teacher	ፕሮፌሰር instructor lecturer professor
+👨‍🏫	👨~‍🏫		ወንድ ሰብአይ man አስተማሪ መምህር teacher ተባዕት ሰብኣይ instructor ፕሮፌሰር lecturer professor
+👩‍🏫	👩~‍🏫		ሴት ጓል woman አስተማሪ ኣንስተይቲ teacher ፕሮፌሰር መምህር instructor ሰበይቲ lecturer professor
+🧑‍⚖️	🧑~‍⚖️		ዳኛ judge ሕጊ justice ሚዛን law ፍትሒ scales
+👨‍⚖️	👨~‍⚖️		ወንድ ሰብአይ man ዳኛ judge ሚዛን ሕጊ justice ተባዕት law ፍትህ ሰብኣይ scales ፍትሒ
+👩‍⚖️	👩~‍⚖️		ሴት ጓል woman ዳኛ ኣንስተይቲ judge ሚዛን justice እንስት ሕጊ law ፍትህ scales ሰበይቲ ፍትሒ
+🧑‍🌾	🧑~‍🌾	ገበሬ አርሶአደር ሓረስታይ qonnaan farmer	ጀርዲነር gardener rancher
+👨‍🌾	👨~‍🌾		ወንድ ሰብኣይ man ገበሬ ሓረስታይ farmer ተክል ጀርዲነር gardener rancher
+👩‍🌾	👩~‍🌾		ሴት ጓል woman ገበሬ ኣንስተይቲ farmer ተክል ሓረስታይ gardener ራንቸር rancher ሰበይቲ ጀርዲነር
+🧑‍🍳	🧑~‍🍳		ማብሰል አብሳሊ cook ምግቢ chef ምብሳል ሼፍ
+👨‍🍳	👨~‍🍳		ወንድ ሰብኣይ man አብሳይ ምግቢ cook ማብሰል አብሳሊ chef ምግብ ምብሳል ዝግጅት ምብሳልሼፍ ሼፍ
+👩‍🍳	👩~‍🍳		ሴት ጓል woman አብሳይ ኣንስተይቲ cook ማብሰል ምግቢ chef ሼፍ አብሳሊት ሰበይቲ አብሳሊ
+🧑‍🔧	🧑~‍🔧		ሜካኒክ መካኒክ mechanic ሰራሕ electrician ቧንቧ plumber ነጋዳይ tradesperson ኤሌክትሪሻን
+👨‍🔧	👨~‍🔧		ወንድ ሰብኣይ man ሜካኒክ መካኒክ mechanic ሰራሕ electrician የቧንቧ ቧንቧ plumber ሰራተኛ ነጋዳይ tradesperson የኤሊክትሪክ ኤሌክትሪሻን
+👩‍🔧	👩~‍🔧		ሴት ጓል woman ሜካኒክ ኣንስተይቲ mechanic የቧንቧ መካኒክ electrician ሰራተኛ ሰራሕ plumber የኤሊክትሪክ ቧንቧ tradesperson ሰበይቲ ነጋዳይ ኤሌክትሪሻን
+🧑‍🏭	🧑~‍🏭		የፋብሪካ ሰራሕተኛ factory ሰራተኛ ፋብሪካ worker ምትእኽኻብ assembly ኢንዱስትርያዊ industrial
+👨‍🏭	👨~‍🏭		ወንድ ሰብኣይ man የፋብሪካ ሰራሕተኛ factory ሰራተኛ ፋብሪካ worker መገጣጠሚያ ምትእኽኻብ assembly ኢንዱስትሪ ኢንዱስትርያዊ industrial
+👩‍🏭	👩~‍🏭		ሴት ጓል woman የፋብሪካ ኣንስተይቲ factory ሰራተኛ ሰራሕተኛ worker መገጣጠሚያ ፋብሪካ assembly ኢንዱስትሪ ምትእኽኻብ industrial ሰበይቲ ኢንዱስትርያዊ
+🧑‍💼	🧑~‍💼		የቤሮ ሰራሕተኛ office ሰራተኛ ቤት worker ጽሕፈት architect ንግዲ business ኣርኪቴክተር manager ኣካያዲ white-collar ስራሕ ጻዕዳ-ኮላር
+👨‍💼	👨~‍💼		ወንድ ሰብኣይ man የቢሮ ሰራሕተኛ office ሰራተኛ ቤት worker መሐንዲስ ጽሕፈት architect ሸሚዝ ንግዲ business ከረባት ኣርኪቴክተር manager በደንብ ኣካያዲ white-collar የለበሰ ስራሕ ንግድ ጻዕዳ-ኮላር አስተዳዳሪ
+👩‍💼	👩~‍💼		ሴት ጓል woman የቢሮ ኣንስተይቲ office ሰራተኛ ሰራሕተኛ worker መሐንዲስ ቤት architect ንግድ ጽሕፈት business አስተዳዳሪ ሰበይቲ manager ንግዲ white-collar ኣርኪቴክተር ኣካያዲ ስራሕ ጻዕዳ-ኮላር
+🧑‍🔬	🧑~‍🔬		ሳይንቲስት scientist መሃንድስ biologist ተመራማሪ chemist ስነ engineer ህይወት mathematician ሒሳብ physicist ክኢላ ኬሚስት ፊዚከኛ
+👨‍🔬	👨~‍🔬		ወንድ ሰብኣይ man ሳይንቲስት scientist ባዮሎጂስት መሃንድስ biologist ኢንጂነር ተመራማሪ chemist ኬሚስት ስነ engineer ህይወት mathematician ሒሳብ physicist ክኢላ ፊዚከኛ
+👩‍🔬	👩~‍🔬		ሴት ጓል woman ሳይንቲስት ኣንስተይቲ scientist ባዮሎጂስት biologist ኢንጂነር መሃንድስ chemist ኬሚስት ሰበይቲ engineer ተመራማሪ mathematician ስነ physicist ህይወት ሒሳብ ክኢላ ፊዚከኛ
+🧑‍💻	🧑~‍💻		ቴክኖሎጂስት ቴክኖሎጂ technologist ክኢላ coder መሃዚ computer ሶፍትዌር developer ኣማዕባሊ inventor ኮምፒተር software ኮደር
+👨‍💻	👨~‍💻		ወንድ ሰብአይ man ቴክኖሎጂ ሞያ technologist አዋቂ coder ሶፍትዌር መሃዚ computer አልሚ ሰብኣይ developer ፈጣሪ inventor ፕሮግራመር ክኢላ software ኣማዕባሊ ኮምፒተር ኮደር
+👩‍💻	👩~‍💻		ሴት ጓል woman ቴክኖሎጂ ኣንስተይቲ technologist አዋቂ ሞያ coder ፕሮግራመር computer ሶፍትዌር መሃዚ developer ፈጣሪ ሰበይቲ inventor software ክኢላ ኣማዕባሊ ኮምፒተር ኮደር
+🧑‍🎤	🧑~‍🎤		ዘፋኝ ደራፋይ singer ሮክስታር actor ተዋሳኣይ entertainer ኣዘናጋዒ rock ከውሒ rockstar ኮኾብ star
+👨‍🎤	👨~‍🎤		ወንድ ሰብኣይ man ዘፋኝ ደራፋይ singer ተዋናይ ሮክስታር actor አዝናኝ ተዋሳኣይ entertainer ኮከብ ኣዘናጋዒ rock ከውሒ rockstar ኮኾብ star
+👩‍🎤	👩~‍🎤		ሴት ጓል woman ዘፋኝ ኣንስተይቲ singer ተዋናይ ደራፊት actor አዝናኝ ሮክስታር entertainer ኮከብ ሰበይቲ rock ተዋሳኣይ rockstar ኣዘናጋዒ star ከውሒ ኮኾብ ደራፋይ
+🧑‍🎨	🧑~‍🎨		አርቲስት ስነ artist ጥበበኛ palette ቤተ ስእሊ
+👨‍🎨	👨~‍🎨		ወንድ ስነጥበባዊ man ሠዓሊ ሰብአይ artist የሥዕል ሰብኣይ palette ቅብ ስነ ሥራ ጥበባዊ ቤተ ስእሊ
+👩‍🎨	👩~‍🎨		ሴት ጓል woman ሠዓሊ ኣንስተይቲ artist የሥዕል ስነጥበበኛ palette ቅብ ሰበይቲ ሥራ ስነ ጥበባዊ ቤተ ስእሊ
+🧑‍✈️	🧑~‍✈️		ፓይለት አብራሪ pilot ነፋሪት plane
+👨‍✈️	👨~‍✈️		ወንድ ሰብአይ man አውሮፕላን አብራሪ pilot ሰብኣይ plane ነፋሪት ፓይለት
+👩‍✈️	👩~‍✈️		ሴት ጓል woman አውሮፕላን ኣንስተይቲ pilot አብራሪ አብራሪት plane ሰበይቲ ነፋሪት
+🧑‍🚀	🧑~‍🚀		የጠፈር ጠፈርተኛ astronaut ተመራማሪ ሮኬት rocket ቦታ space
+👨‍🚀	👨~‍🚀		ወንድ ሰብኣይ man የህዋ ጠፈርተኛ astronaut ተመራማሪ ሮኬት rocket ህዋ ቦታ space መንኮራኩር አስትሮኖት
+👩‍🚀	👩~‍🚀		ሴት ጓል woman የህዋ ኣንስተይቲ astronaut ተመራማሪ ጠፈርተኛ rocket ህዋ ሮኬት space መንኮራኩር ሰበይቲ ቦታ አስትሮኖት ወንድ
+🧑‍🚒	🧑~‍🚒		የእሳት መጥፋእቲ firefighter አደጋ ሓዊ fire ተከላካይ መኪና firetruck
+👨‍🚒	👨~‍🚒		ወንድ ሰብኣይ man የእሳት መጥፋእቲ firefighter አደጋ ሓዊ fire ተከላካይ መኪና firetruck
+👩‍🚒	👩~‍🚒		ሴት ጓል woman የእሳት ኣንስተይቲ firefighter አደጋ መጥፋእቲ fire ተከላካይ ሓዊጓል firetruck መኪና ሓዊ ሰበይቲ
+👮	👮~	ፖሊስ poolisii police cop	ሕግ ሕጊ officer ማጣቀስ መኮነን apprehend መኪና ምሓዝ arrest እንዲያቆሙ ምእሳር citation መደረግ ምጥቃስ መያዝ ስሒቡ law ማሰር ብሕቡእ over በሽፋን መንገዲ pulled የሚሰራ ልዕሊ undercover የፖሊስ መኮንን ሹም
+👮‍♂️	👮~‍♂️		ወንድ ሰብአይ man የፖሊስ ፖሊስ police ሹም ሕጊ officer መኮነን apprehend ምሓዝ arrest ምእሳር citation ምጥቃስ cop ሰብኣይ law ስሒቡ over ብሕቡእ pulled መንገዲ undercover ልዕሊ
+👮‍♀️	👮~‍♀️		ሴት ጓል woman የፖሊስ ኣንስተይቲ police ሹም ፖሊስ officer ሕግ ሕጊ apprehend መጥቀስ መኮነን arrest መኪና ምሓዝ citation ማስቆም ምእሳር cop መኮንን ምጥቃስ law በሽፋን ሰበይቲ over የሚሰራ ስሒቡ pulled ብሕቡእ undercover ልዕሊ
+🕵️	🕵~		መርማሪ detective ፖሊስ ሰላዪ sleuth ሰላይ ስሉጥ spy ትልቅ ክትትል
+🕵️‍♂️	🕵~‍♂️		ወንድ ሰብኣይ man መርማሪ detective ፖሊስ ሰላዪ sleuth ሰላይ ስሉጥ spy ክትትል
+🕵️‍♀️	🕵~‍♀️		ሴት ጓል woman መርማሪ ኣንስተይቲ detective ፖሊስ መርማሪት sleuth ሰላይ spy ክትትል ሰላዪ የክትትል ሰበይቲ ስሉጥ
+💂	💂~		ጠባቂ ሓላዊ guard ለንደን buckingham ቆብ ቁራዕ helmet ቤተመንግስት ርእሲ london ክብር ባኪንግሃም palace ዘብ ቤተ መንግስቲ
+💂‍♂️	💂~‍♂️		ወንድ ሰብ man ጠባቂ ሓላዊ guard ለንደን buckingham ሰብኣይ helmet ቁራዕ london ርእሲ palace ባኪንግሃም ቤተ መንግስቲ
+💂‍♀️	💂~‍♀️		ሴት ጓል woman ጠባቂ ኣንስተይቲ guard ለንደን ሓላዊት buckingham ዘበኛ helmet የራስ ሓላዊ london ቁር ሰበይቲ palace ያደረገች ቁራዕ የበኪንግሃም ርእሲ ቤተ ባኪንግሃም መንግስት መንግስቲ
+🥷	🥷~		ኒንጃ ninja ምስጢር ሕቡእ assassin ሰላይ fight ቅጥር ምቅላስ fighter ነብሰ ሰብ hidden ገዳይ ቀታሊ person ችሎታዎች ብስርቂ secret ክህሎቶች ተንኮለኛ skills ወታደር ተጋዳላይ sly ውጊያ ክእለት soldier ጦርነት ወተሃደር stealth ፀብ ውግእ war
+👷	👷~		የግንባታ ሰራሕተኛ construction ሥራ ህንጻ worker ሠራተኛ ህንጸት build መሐንዲስ ምህናጽ fix እንደ ምእራም hardhat አዲስ ሪሞዴል hat ንደፍ ሰብ man እንደገና ሰብኣይ person ገንባ ስራሕ rebuild ካቦ ቆቢዕ remodel ኮፊያ ዳግማይ repair ወዛደር ጽኑዕ work ግንባታ ጽገና ጠግን
+👷‍♂️	👷~‍♂️		ወንድ ሰብኣይ man የግንባታ ሰራሕተኛ construction ሰራተኛ ህንጻ worker ሠራተኛ ህንጸት build ግንባታ ምህናጽ fix ምእራም hardhat ሪሞዴል hat ስራሕ rebuild ቆቢዕ remodel ዳግማይ repair ጽኑዕ work ጽገና
+👷‍♀️	👷~‍♀️		ሴት ህንጻ woman የግንባታ ሰራሕተኛ construction ሰራተኛ ሰበይቲ worker ሠራተኛ ምህናጽ build ሥራ ምእራም fix ስራ ሪሞዴል hardhat ባርኔጣ ሰብኣይ hat ኮፍያ ስራሕ man ወንድ ቆቢዕ rebuild የደህንነት ዳግማይ remodel ግንባታ ጽኑዕ repair ጠንካራ ጽገና work
+🫅	🫅~		ዘውድ ዘውዲ person ያደረገ ሰብ crown ንጉሣዊ regal monarch ንጉሳዊ noble ቤተሰብ ንጉሳውያን ንጉስ royal ንግሥት ክቡር royalty አገዛዝ የተከበረ
+🤴	🤴~		ልዑል ልኡል prince መስፍን crown ንጉሳዊ fairy ንጉሳውያን fairytale ንጉስ fantasy ዘውዲ king ጽንጽዋይ royal ጽውጽዋይ royalty ፍንጣጣ tale
+👸	👸~	ልዕልት ንግሥት ንግስት princess queen	ልእልቲ ምናባዊ ጽውጽዋይ crown ተረት ፋንታዝያ fairy fairytale fantasy royal royalty tale
+👳	👳~		ጥምጣም ቱርባን person ያደረገ ዝለበሰ wearing ወንድ ሰብ turban ምኽዳን
+👳‍♂️	👳~‍♂️		ጥምጣም ቱርባን man ያደረገ ዝተኸድነ wearing ወንድ ሰብኣይ turban ምኽዳን
+👳‍♀️	👳~‍♀️		ጥምጣም ቱርባን woman ያደረች ዝተኸድነት wearing ሴት ጓል turban ያደረገች ኣንስተይቲ ሰበይቲ ተኸዲኑ
+👲	👲~		የቻይና ርእሲ person ኮፍያ ምትካል skullcap ያደረገ ሰብ cap ወንድ ማኦ chinese ቺኒዝያኛ gua ካፕ guapi ጒዋ hat ጒዋፒ mao pi
+🧕	🧕~		ሴት ጓል woman በስካርፍ ኣንስተይቲ headscarf ሂጃብ ሽፋን bandana ማንቲላ ርእሲ head ባንዳና hijab ቲቸል መሸፈኒ kerchief የራስ መንጸፍ mantilla መሸፈኛ tichel ያደረገች ሰበይቲ የጭንቅላት የሚደረግ ቲቼል መሃረብ
+🤵	🤵~		ሱፍ ቱክሲዶ person ልብስ ዝለበሰ tuxedo የለበሰ ሰብ formal ሙሽራ መርዓ wedding ቶክሲዶ ወግዓዊ ደንበኛ አለባበስ
+🤵‍♂️	🤵~‍♂️		በቶክሲዶ ሰብኣይ man ቶክሲዶ ብቱክሲዶ tuxedo መርዓ formal መርዓዊ groom ቱክሲዶ wedding ወግዓዊ
+🤵‍♀️	🤵~‍♀️		ሴት ጓል woman በቶክሲዶ ኣንስተይቲ tuxedo ቶክሲዶ ቱክሲዶ formal መርዓ wedding ሰበይቲ ወግዓዊ
+👰	👰~	ሙሽራ ሙሽሪት መርዓት misirroo bride	ቬሎ መጋረጃ person ያደረገች ሰብ veil መርዓ wedding ሰርግ
+👰‍♂️	👰~‍♂️		ወንድ መጋረጃ man በዓይነ ሰብአይ veil እርግብ መርዓ wedding ዓይነ ሰብኣይ
+👰‍♀️	👰~‍♀️		ሴት መጋረጃ woman በዓይነ ሰበይቲ veil እርግብ መርዓ bride ዓይነ መርዓት wedding
+🤰	🤰~		እርጉዝ ነፍሰጾር pregnant ሴት ሰበይቲ woman
+🫃	🫃~		እርጉዝ ጥንሲ pregnant ወንድ ሰብኣይ man ሆድ ምሉእ belly ሙሉ ከብዲ bloated ቀፈት ካብ full ያበጠ መጠን overeat ንላዕሊ ምብላዕ ዝተነፍሐ ጥንስቲ
+🫄	🫄~		እርጉዝ ነፍሰጾር pregnant ሆድ ምሉእ person መጥገብ ሰብ belly ሙሉ ከብዲ bloated ሴት ካብ full ከመጠን መጠን overeat በላይ ንላዕሊ stuffed መብላት ምብላዕ ያበጠ ዝተመልአ ዝተነፍሐ
+🤱	🤱~		ጡት ተጥቡ breast-feeding ማጥባት ሓራስ baby ህፃን ህጻን breast ልጅን ማማ feeding ጡት-ማጥባት ምምጋብ mom ምጥባው mother ጡብ nursing ኣደ woman ሰበይቲ ነርሲንግ
+👩‍🍼	👩~‍🍼		ሴት ህጻን woman እትምግብ feeding ስትመግብ ሰበይቲ baby መመገብ ሓድሽ feed ምገባ ዝተወልደ mom ሞግዚት መግቢ mother ሲመግብ ማማ nanny ነርስ ምምጋብ newborn አራስ ነርሲንግ nursing እማማ ናኒ እናት ኣደ ፍቅር
+👨‍🍼	👨~‍🍼		ወንድ ወዲ man ህጻን ተባዕታይ feeding ሲመግብ ንህጻን baby መመገብ ይምግብ dad ምገባ father ሞግዚት ሓድሽ feed ሲያጠባ ዝተወልደ nanny ነርስ መግቢ newborn አራስ ምምጋብ nursing አባት ሰብኣይ ፍቅር ነርሲንግ ናኒ ኣቦ ኣቦይ
+🧑‍🍼	🧑~‍🍼		ህጻን person ሲመግብ ዝምግብ feeding መመገብ ሰብ baby ምገባ ሓድሽ feed ሞግዚት ዝተወልደ nanny ሲያጠባ መግቢ newborn ሴት ምምጋብ nursing ነርስ ነርሲንግ parent አራስ ናኒ አባት ወላዲ እናት ወንድ
+👼	👼~		ሕፃኑ ህጻን baby መልዓክ መልኣኽ angel ሕጻን ቤተ church ሕፃን ክርስቲያን face ምናባዊ ገጽ fairy ተረት ጽንጽዋይ fairytale ኪሩብ ጽውጽዋይ fantasy ፊት ፍንጣጣ tale
+🎅	🎅~		አባባ santa ገና claus አባት ርሑስ celebration ክብረ ሳንታ christmas በዓል fairy የገና ልደት fantasy ኣቦ father ዓንቀጽ holiday ጽምብል merry ጽንጽዋይ tale ጽውጽዋይ xmas ፍንጣጣ
+🤶	🤶~		የገና ወይዘሮ mrs እናት ገና claus ከላውስ ርሑስ celebration ሳንታ christmas በዓል fairy ልደት fantasy ኣደ holiday ዓንቀጽ merry ጽምብል mother ጽንጽዋይ santa ጽውጽዋይ tale ፍንጣጣ xmas
+🧑‍🎄	🧑~‍🎄		ሚክስ አቶ mx ክላውስ claus ሳንታ ርሑስ celebration በዓል christmas ኮፍያ fairy የገና ልደት fantasy አባት አቶx holiday ገና ዓንቀጽ merry santa ጽምብል tale ጽንጽዋይ xmas ጽውጽዋይ ፍንጣጣ
+🦸	🦸~	ጀግና ጀግናዬ ጅግና goota hero	ልዕለ superhero good ኃያል ሓይሊ ልዩ ሱፐር superpower ኃይል ሂሮ መልካም ጽቡቕ ሱፐርማን ባትማን ሴት ጥሩ
+🦸‍♂️	🦸~‍♂️		የወንድ ሰብኣይ man ጀግና ሱፐር superhero ወንድ ሂሮ good ጥሩ ልዕለ hero ሓይሊ superpower ጅግና ጽቡቕ
+🦸‍♀️	🦸~‍♀️		የሴት ጓል woman ጀግና ኣንስተይቲ superhero ሴት ሱፐር good ጥሩ ሂሮ hero ልዕለ heroine ሓያል superpower ሓይሊ ሰበይቲ ዋዕሮ ጅግና ጽቡቕ
+🦹	🦹~		የጀግና ሱፐርቪላን supervillain ምስል ልዕለ bad ሃያል ሓያል criminal ሓይሊ evil ኃያል ሕማቕ superpower መጥፎ ክፍኣት villain በጣም ገበነኛ ተንኮለኛ ክፉ ወንጀለኛ ወንጀል
+🦹‍♂️	🦹~‍♂️		የወንድ ሰብኣይ man ጀግና ሱፐርቪላን supervillain ምስል ልዕለ bad ሃያል ሓያል criminal ተንኮለኛ ሓይሊ evil ክፉ ሕማቕ superpower ወንጀለኛ ክፍኣት villain ገበነኛ
+🦹‍♀️	🦹~‍♀️		የሴት ጓል woman ጀግና ኣንስተይቲ supervillain ምስል ሱፐርቪላን bad ሃያል ልዕለ criminal ተንኮለኛ ሓያል evil ክፉ ሓይሊ superpower ወንጀል ሕማቕ villain ሰበይቲ ክፍኣት ዕሱብ ገበነኛ
+🧙	🧙~		አስማት አስማተኛ mage መንፈስ ማጂክ fantasy መጥራት ዋዛ magic ሚና ጠንቋሊ play መጫወት ጠንቋሊት sorcerer ምትሃተኛ ጥንቆላ sorceress ጸዋታ sorcery የሕልም ጻውዒት spell ዓለም ፊደል summon ድግምት ፍንጣጣ witch ጠንቋይ wizard
+🧙‍♂️	🧙~‍♂️		አስማተኛ man ወንድ ስብአይ mage ማጂክ fantasy ሰብኣይ magic ዋዛ play ጠንቋሊ sorcerer ጠንቋሊት sorceress ጥንቆላ sorcery ጸዋታ spell ጻውዒት summon ፊደል witch ፍንጣጣ wizard
+🧙‍♀️	🧙~‍♀️		አስማተኛ ጓል woman ሴት ኣንስተይቲ mage fantasy ማጂክ magic ሰበይቲ play ዊዛርድ sorcerer ጠንቋሊ sorceress ጠንቋሊት sorcery ጥንቆላ spell ጸዋታ summon ጻውዒት witch ፊደል wizard ፍንጣጣ
+🧚	🧚~		ጠንቋይ ፅውፅዋይ fairy ተረት ሰብ fairytale አፈ ክንፊ fantasy ታሪክ ጽንጽዋይ myth ክንፎች ጽውጽዋይ person የሰው ፍንጣጣ pixie ፌሪ ፒክሲ tale የቢሆን wings ዓለም
+🧚‍♂️	🧚~‍♂️		ጠንቋይ ሰብኣይ man ወንድ ጽንጽዋይ fairy ሰብ fairytale ኦቤሮን fantasy ክንፊ myth ጽውጽዋይ oberon ፍንጣጣ person ፑክ pixie ፒክሲ puck tale wings
+🧚‍♀️	🧚~‍♀️		ጠንቋይ ሰበይቲ woman ሴት ጽንጽዋይ fairy ሰብ fairytale ታይታንያ fantasy ክንፊ myth ጽውጽዋይ person ፍንጣጣ pixie ፒክሲ tale titania wings
+🧛	🧛~		ጥርስ ቫምፓየር vampire ጭራቅ ሃሎዊን blood ልዕለ dracula ባህርያዊ fangs ተፈጥሮ መንካዕ halloween ቅመም ኣስናን scary ዘይሞተ supernatural አልባሳት ዘፍርሕ teeth አስፈሪ ደም undead ያልሞተ ድራኩላ
+🧛‍♂️	🧛~‍♂️		ጥርስ ሰብኣይ man ወንድ ቫምፓየር vampire ጭራቅ ሃሎዊን blood ልዕለ fangs ባህርያዊ halloween መንካዕ scary ኣስናን supernatural ዘይሞተ teeth ዘፍርሕ undead ደም
+🧛‍♀️	🧛~‍♀️		ጥርስ ሰበይቲ woman ያላት ቫምፓየር vampire ሴት ሃሎዊን blood ጭራቅ ልዕለ fangs ባህርያዊ halloween መንካዕ scary ኣስናን supernatural ዘይሞቱ teeth ዘፍርሕ undead ደም
+🧜	🧜~		ግማሽ ሰብ merperson ዓሳ creature ማርሜድ ሳይረን fairytale ባለሶስት ስሉስ folklore ጦር መንኮርኮር ocean ተረት ባሕሪ sea ሴት ውቅያኖስ siren ወንድ ጽውጽዋይ trident ጥሩምባ ፍጡር ፎክሎር
+🧜‍♂️	🧜~‍♂️		ወንድ ሰብኣይ merman ግማሽ ዓሳ creature መርማን fairytale ሳይረን folklore ስሉስ neptune መንኮርኮር ocean ባሕሪ poseidon ትሪቶን sea ኔፕቱነስ siren ውቅያኖስ trident ጽውጽዋይ triton ፍጡር ፎክሎር ፖሰይዶን
+🧜‍♀️	🧜~‍♀️		ሴት ሰብይቲ mermaid ግማሽ ዓሳ creature መርመይድ fairytale ሳይረን folklore ስሉስ merwoman መንኮርኮር ocean ባሕሪ sea ውቅያኖስ siren ጽውጽዋይ trident ፍጡር ፎክሎር
+🧝	🧝~		ኤልፍ elf ምስጢራዊ ማጂክ elves ምትሃታዊ ምድንጋር enchantment አፈታሪካዊ ስሕበት fantasy አፈታሪክ ኤልፋት folklore እልቢስ ፅውፅዋይ magic እልቢሶች ፍንጣጣ magical የሕልም ፎክሎር myth ዓለም ደስታ
+🧝‍♂️	🧝~‍♂️		ወንድ ሰብ man ኤልፍ elf ማጂክ elves ምድንጋር enchantment ሰብኣይ fantasy ስሕበት folklore ኤልፋት magic ፅውፅዋይ magical ፍንጣጣ myth ፎክሎር
+🧝‍♀️	🧝~‍♀️		ሴት ሰበይቲ woman ኤልፍ elf ማጂክ elves ምድንጋር enchantment ስሕበት fantasy ኤልፋት folklore ጽውጽዋይ magic ፍንጣጣ magical ፎክሎር myth
+🧞			ጅኒ ጂኒ genie ምስጢራዊ ላምባ djinn ምኞቶች ምሕኻኽ fantasy አፈታሪካዊ ትምኒቱ jinn የሕልም ድጂን lamp ዓለም ጂን myth የሰው ጽውጽዋይ rub ፍንጣጣ wishes ጋኔን ፋኖሱን መፈግፈግ
+🧞‍♂️			ወንድ ሰብ man ጅኒ ጂን genie ላምባ djinn ምሕኻኽ fantasy ሰብኣይ jinn ትምኒቱ lamp ድጂን myth ጽውጽዋይ rub ፍንጣጣ wishes
+🧞‍♀️			ሴት ሰበይቲ woman ጅኒ ጂን genie ላምባ djinn ምሕኻኽ fantasy ትምኒት jinn ድጂን lamp ጽውጽዋይ myth ፍንጣጣ rub wishes
+🧟			ዞምቢ zombie ሃሎዊን apocalypse አስፈሪ ሞይቱ dead እጅግ ራዕዲ halloween ከሞት ብእግሪ horror የተነሳ ምጉዓዝ scary የሚራመድ ኣፖካሊፕስ undead ሬሳ ዘይሞቱ walking የሰው ዘፍርሕ የአለም ፍጻሜ
+🧟‍♂️			ወንድ ሰብኣይ man ዞምቢ zombie ሃሎዊን apocalypse ሞይቱ dead ራዕዲ halloween ብእግሪ horror ምጉዓዝ scary ኣፖካሊፕስ undead ዘይሞቱ walking ዘፍርሕ
+🧟‍♀️			ሴት ሰበይቲ woman ዞምቢ zombie ሃሎዊን apocalypse ሞይቱ dead ራዕዲ halloween ብእግሪ horror ምጉዓዝ scary ኣፖካሊፕስ undead ዘይሞቱ walking ዘፍርሕ
+🧌			አስቃያሚ ትሮል troll ጭራቅ ትሮሊንግ fairy ቅዠት ምግባር fantasy ተረት ጭራም monster አስቀያሚ ጽንጽዋይ tale አስፈሪ ጽውጽዋይ trolling የሚያስፈራ ፍንጣጣ
+🫈			ፀጉራማ ጸጉሪ hairy ፍጥረት ፍጡር creature ትልቅ ሳስኳች bigfoot እግር ቢግፉት cryptid የፀጉር ክሪፕቲድ forest ውድዎስ giant አረመኔ ዬቲ sasquatch ክሪፕትድ ግዙፍ woodwose ጫካ yeti ጸጉራም
+💆	💆~		የፊት ሰብ person ማሳጅ getting ሕክምና ዝገብር massage መዝናናት ህክምና face ራስ ሕማም headache ምታት ርእሲ relax እየተደረገ ምህዳእ relaxing ሳሎን ምርካብ salon ሴት soothe እየተደረገች ስፓ spa እርጋታ ተዛነዩ tension ውጥረት ወጥሪ therapy ዘና ዘዛንይ treatment ማለት ገጽ የውበት ፍወሳ ፊት
+💆‍♂️	💆~‍♂️		ወንድ ሰብኣይ man የፊት ማሳጅ getting ይገብር massage መዝናናት ህክምና face ራስ ሕማም headache ምታት ርእሲ relax ሳሎን ምህዳእ relaxing ቤተ ምርካብ salon ውበት soothe እየተደረገለት ስፓ spa ውጥረት ተዛነዩ tension ዘና ወጥሪ therapy ማለት ዘዛንይ treatment የውበት ገጽ ፍወሳ
+💆‍♀️	💆~‍♀️		ሴት ሰበይቲ woman የፊት ማሳጅ getting ክትገብር massage ሳሎን ከላ face ሕማም headache ርእሲ relax ሕክምና relaxing ምህዳእ salon ምርካብ soothe spa ስፓ tension ተዛነዩ therapy ወጥሪ treatment ዘዛንይ ገጽ ፍወሳ
+💇	💇~		ጸጉር ሰብ person መቆረጥ ጸጉሪ getting ፀጉር ርእሲ haircut እየተቆተጠ ምቑራጽ barber በመቀስ መርዓዊ beauty መቁረጥ መቑረጺታት chop እንግዳ ስነ-መመላኽዒ cosmetology መቀበያ ቆሪጽካ cut ውበት ኣገባብ groom የውበት ጽባቐ hair ሳሎን ፓርላማ parlor ቆራጭ shears አስተካካይ style
+💇‍♂️	💇~‍♂️		ወንድ ሰብኣይ man ጸጉር ጸጉሪ getting መቆረጥ ምቑራጽ haircut ፀጉሩን መርዓዊ barber እየተቆረጠ መቑረጺታት beauty ውበት ሰብ chop የፀጉር ስነ-መመላኽዒ cosmetology ቁርጥ ቆሪጽካ cut ቆራጭ ኣገባብ groom ፀጉር ርእሲ hair ቤት ጽባቐ parlor አስተካካይ ፓርላማ person shears style
+💇‍♀️	💇~‍♀️		ሴት ጓል woman ጸጉር ኣንስተይቲ getting መቆረጥ ጸጉራ haircut ቆራጭ ትቑረጽ barber መርዓዊ beauty መቑረጺታት chop ምቑራጽ cosmetology ጸጉሪ cut ሰበይቲ groom ሰብ hair ስነ-መመላኽዒ parlor ቅዲ person ቆሪጽካ shears ርእሲ style ጽባቐ ፓርላማ
+🚶	🚶~	እግረኛ ወክ walk walking	ሰብ person መራመድ እናተጓዕዘ በቄንጥ hike amble በእግር ምኻድ gait መሸራሸር ምዝዋር አረማመድ ምጉዓዝ man የእግር ሰብኣይ pace ረዥም ስጉምቲ pedestrian ጉዞ ብእግሪ stride ናህሪ stroll አምብል
+🚶‍♂️	🚶~‍♂️		የወንድ ሰብኣይ man እግር እናተጓዕዘ walking ጉዞ ሃይክ amble መራመድ ምኻድ gait በእግር ምዝዋር hike መሸራሸር ምጉዓዝ pace የእግር ስጉምቲ pedestrian ረዥም ብእግሪ stride ናህሪ stroll አምብለ walk እግረኛ
+🚶‍♀️	🚶~‍♀️		የሴቶች ሰበይቲ woman እግር እናተጓዕዘት walking ጉዞ ሃይክ amble መራመድ ምዝዋር gait መንሸራተት ምጉዓዝ hike ማዝገም ሰብኣይ man ረዥም ስጉምቲ pace የእግር ብእግሪ pedestrian በእግር ምኻድ stride መሸራሸር ናህሪ stroll የምትራመድ አምብል walk ሴት እግረኛ በኩራት ተጀንኖ
+🚶‍➡️	🚶~‍➡️		ሰብ person እናተጓዕዘ walking የማን facing ዝዘረ right hike amble ምኻድ gait ምዝዋር ምጉዓዝ man ሰብኣይ pace ስጉምቲ pedestrian ብእግሪ stride ናህሪ stroll አምብል walk እግረኛ
+🚶‍♀️‍➡️	🚶~‍♀️‍➡️		ሰበይቲ woman እናተጓዕዘት walking የማን facing ዝዘረ right ሃይክ amble ምዝዋር gait ምጉዓዝ hike ሰብኣይ man ስጉምቲ pace ብእግሪ pedestrian ምኻድ stride ናህሪ stroll አምብል walk እግረኛ
+🚶‍♂️‍➡️	🚶~‍♂️‍➡️		ሰብኣይ man እናተጓዕዘ walking የማን facing ዝዘረ right ሃይክ amble ምኻድ gait ምዝዋር hike ምጉዓዝ pace ስጉምቲ pedestrian ብእግሪ stride ናህሪ stroll አምብለ walk እግረኛ
+🧍	🧍~		ቆሞ ጠጠው person መቆም ዝበለ standing ቁም ሰብ stand የቆመ ደው ምባል ኢሉ
+🧍‍♂️	🧍~‍♂️		ወንድ ጠጠው man ቆሞ ዝበለ standing ስብአይ stand ሰብአይ ደው ምባል ኢሉ
+🧍‍♀️	🧍~‍♀️		ሴት ጠጠው woman ቆማ ዝበለት standing መቆም ሰበይቲ stand ደው ምባል ኢሉ
+🧎	🧎~		ተንበርክኮ ሰብ person መንበርከክ ተንበርኪኹ kneeling በመንበርከክ ብርኪ kneel በጉልበቱ knees የተንበረከከ ተንበርከክ ጉልበት
+🧎‍♂️	🧎~‍♂️		ወንድ ሰብኣይ man ተንበርክኮ ተንበርኪኹ kneeling መንበርከክ ብርኪ kneel knees
+🧎‍♀️	🧎~‍♀️		ሴት ሰበይቲ woman ተንበርክካ ተንበርኪኻ kneeling ተንበርከክ ብርኪ kneel ተንበርኪኹ knees
+🧎‍➡️	🧎~‍➡️		ሰብ person ተንበርኪኹ kneeling የማን facing ዝዘረ right ብርኪ kneel knees
+🧎‍♀️‍➡️	🧎~‍♀️‍➡️		ሰበይቲ woman ተንበርኪኻ kneeling የማን facing ዝዘረ right ብርኪ kneel ተንበርኪኹ knees
+🧎‍♂️‍➡️	🧎~‍♂️‍➡️		ሰብኣይ man ተንበርኪኹ kneeling የማን facing ዝዘረ right ብርኪ kneel knees
+🧑‍🦯	🧑~‍🦯		ከመምሪያ ጻዕዳ person አገዳ በትሪ white ሰብ cane መርመራ accessibility ምግባር blind ተበጻሕነት probing ዕዉር ፃዕዳ
+🧑‍🦯‍➡️	🧑~‍🦯‍➡️		ጻዕዳ person በትሪ white ሰብ cane የማን facing ዝዘረ right መርመራ accessibility ምግባር blind ተበጻሕነት probing ዕዉር ፃዕዳ
+👨‍🦯	👨~‍🦯		ወንድ ጻዕዳ man በከዘራ በትሪ white ምቹ ሰብኣይ cane ተደራሽ መርመራ accessibility ተደራሽነት ምግባር blind እውር ተበጻሕነት probing የዓይነ ዕዉር ስውር ፃዕዳ ከዘራ ይዞ ዓይነ
+👨‍🦯‍➡️	👨~‍🦯‍➡️		ጻዕዳ man በትሪ white ሰብኣይ cane የማን facing ዝዘረ right መርመራ accessibility ምግባር blind ተበጻሕነት probing ዕዉር ፃዕዳ
+👩‍🦯	👩~‍🦯		ሴት ጻዕዳ woman በከዘራ በትሪ white ምቹ ሰበይቲ cane የዓይነ መርመራ accessibility ስውር ምግባር blind ከዘራ ተበጻሕነት probing ይዛ ዕዉር ተደራሽ ተደራሽነት እውር ዓይነ
+👩‍🦯‍➡️	👩~‍🦯‍➡️		ጻዕዳ woman በትሪ white ሰበይቲ cane የማን facing ዝዘረ right መርመራ accessibility ምግባር blind ተበጻሕነት probing ዕዉር
+🧑‍🦼	🧑~‍🦼		ከባለሞተር ብሞተር person መቀመጫ ዝሰርሕ motorized ዓረብያ wheelchair ስንኩላን accessibility ዝነብር ሰብ ተበጻሕነት ምኻድ
+🧑‍🦼‍➡️	🧑~‍🦼‍➡️		ብሞተር person ዝሰርሕ motorized ዓረብያ wheelchair ስንኩላን facing ዝነብር right ሰብ accessibility የማን ዝዘረ ተበጻሕነት ምኻድ
+👨‍🦼	👨~‍🦼		ወንድ ብሞተር man በሞተር ዝሰርሕ motorized ተሽከርካሪ ዓረብያ wheelchair ወንበር ስንኩላን accessibility ምቹ ዝኸይድ ተደራሽ ሰብኣይ ተደራሽነት ተበጻሕነት አካል ምኻድ ጉዳተኛ የአካል
+👨‍🦼‍➡️	👨~‍🦼‍➡️		ብሞተር man ዝሰርሕ motorized ዓረብያ wheelchair ስንኩላን facing ዝኸይድ right ሰብኣይ accessibility የማን ዝዘረ ተበጻሕነት ምኻድ
+👩‍🦼	👩~‍🦼		ሴት ጓል woman በሞተር ኣንስተይቲ motorized ተሽከርካሪ ሞተር wheelchair ወንበር ዝሰርሕ accessibility መጓጓዣ ዓረብያ ምቹ ስንኩላን የሚሰራ ሰበይቲ ተደራሽ ብሞተር ተደራሽነት ተበጻሕነት አካል ጉዳተኛ የአካል
+👩‍🦼‍➡️	👩~‍🦼‍➡️		ጓል woman ኣንስተይቲ motorized ሞተር wheelchair ዝሰርሕ facing ዓረብያ right ስንኩላን accessibility የማን ዝዘረ ሰበይቲ ብሞተር ተበጻሕነት
+🧑‍🦽	🧑~‍🦽		በባለእጅ ሰብ person ተሽከርካሪ ማንዋል manual ወንበር ዓረብያ wheelchair ስንኩላን accessibility ተበጻሕነት ምኻድ
+🧑‍🦽‍➡️	🧑~‍🦽‍➡️		ሰብ person ማንዋል manual ዓረብያ wheelchair ስንኩላን facing የማን right ዝዘረ accessibility ተበጻሕነት ምኻድ
+👨‍🦽	👨~‍🦽		ወንድ ሰብኣይ man በእጅ ማንዋል manual ተሽከርካሪ ዓረብያ wheelchair ወንበር ስንኩላን accessibility መጓጓዣ ተበጻሕነት ምቹ ምኻድ ተደራሽ ተደራሽነት አካል ጉዳተኛ የሚገፋ የአካል
+👨‍🦽‍➡️	👨~‍🦽‍➡️		ሰብኣይ man ማንዋል manual ዓረብያ wheelchair ስንኩላን facing የማን right ዝዘረ accessibility ተበጻሕነት ምኻድ
+👩‍🦽	👩~‍🦽		ሴት ጓል woman በእጅ ኣንስተይቲ manual ተሽከርካሪ ማንዋል wheelchair ወንበር ዓረብያ accessibility መጓጓዣ ስንኩላን ምቹ ሰበይቲ የሚገፋ ተበጻሕነት ተደራሽ ተደራሽነት አካል ጉዳተኛ የአካል
+👩‍🦽‍➡️	👩~‍🦽‍➡️		ጓል woman ኣንስተይቲ manual ማንዋል wheelchair ዓረብያ facing ስንኩላን right የማን accessibility ዝዘረ ሰበይቲ ተበጻሕነት
+🏃	🏃~	ሩጫ ሮጥ እሮጣለሁ መጣሁ እየመጣሁ ጉያ fiigicha run running coming	ሯጭ ሰብ person መንቀሳቀስ ዝጎዪ ማራቶን fast ምጉያይ hurry ሲሮጥ ምግዓዝ marathon ችኮላ ቅልጡፍ move እሽቅድድም ተሃወኽ quick ጥድፊያ ውድድር race ዓሌት racing ፍጥነት rush speed
+🏃‍♂️	🏃~‍♂️		የወንድ ሰብኣይ man ሩጫ ይጎዪ running ማራቶን fast ውድድር ምጉያይ hurry ምግዓዝ marathon ቅልጡፍ move ተሃወኽ quick race ዓሌት racing ጉያ run ፍጥነት rush speed
+🏃‍♀️	🏃~‍♀️		የሴት ሰበይቲ woman ሩጫ ትጎዪ running መጣሁ ማራቶን fast ምጉያይ hurry ሯጭ ምግዓዝ marathon ሴት ቅልጡፍ move እየሮጠች ተሃወኽ quick ችኮላ ውድድር race ዓሌት racing ፈጣን ጉያ run ፍጠኝ ፍጥነት rush speed
+🏃‍➡️	🏃~‍➡️		ሰብ person ዝጎዪ running የማን facing ዝዘረ right ማራቶን fast ምጉያይ hurry ምግዓዝ marathon ቅልጡፍ move ተሃወኽ quick ውድድር race ዓሌት racing ጉያ run ፍጥነት rush speed
+🏃‍♀️‍➡️	🏃~‍♀️‍➡️		ሰበይቲ woman ትጎዪ running የማን facing ዝዘረ right ማራቶን fast ምጉያይ hurry ምግዓዝ marathon ቅልጡፍ move ተሃወኽ quick ውድድር race ዓሌት racing ጉያ run ፍጥነት rush speed
+🏃‍♂️‍➡️	🏃~‍♂️‍➡️		ሰብኣይ man ይጎዪ running የማን facing ዝዘረ right ማራቶን fast ምጉያይ hurry ምግዓዝ marathon ቅልጡፍ move ተሃወኽ quick ውድድር race ዓሌት racing ጉያ run ፍጥነት rush speed
+🧑‍🩰	🧑~‍🩰		የባሌት ባሌ ballet ዳንሰኛ ተወዛዋዚ dancer ባሌት
+💃	💃~	ጭፈራ ዳንስ እስክስታ እንጨፍር ሳዕስዒት sirba dance dancing	ሴቶች ሰበይቲ woman ሲደንሱ ትስዕስዕ መደነስ መሳጢ ሳልሳ dancer ሴት ሳዕሳዒት elegant ስትደንስ festive ደናሽ በዓላዊ flair ታንጎ flamenco ፍላሜንኮ ንበል groove ኽእለት let’s ጕድጓድ salsa tango
+🕺	🕺~		ሲደንስ ሰብኣይ man ሳልሳ እናሳዕስዐ dancing ዳንሰኛ መሳጢ dance ዳንስ dancer ፍላሜንኮ ሳዕሳዒት elegant ሳዕስዒት festive ስብአይ flair በዓላዊ flamenco ታንጎ groove ንበል let’s ኽእለት salsa ጕድጓድ tango
+🕴️	🕴~		ሽክ ኮስትሞ person ብሎ ዝለበሰ suit የለበሰ ሰብ levitating የሥራ ምልዓል business መንሳፈፍ ሱፍ ሙሉ ንግዲ ልብስ ቢዝነስ ንግድ ሥራ ወንድ ከፍ ሲንሳፈፍ
+👯	👯~		ሰዎች እዝኒ people ሲጨፍሩ ባኒ bunny ልጃገረድ ዘለዎም ears መንታ ሰባት bestie መንትያ ህዝቢ bff እህትማማቾች መዛኑ counterpart መንትዮች ማንታ dancer ሴት ሳዕሳዒት double ሹራብ ተመሳሳሊ ear ኮፍያ ትዊንሲስ identical አንድ ዝበሃሉ pair አይነት ምዃኖም party አጋር ይፍለጥ partying የልብ ልብ soulmate ጓደኖች ፈላጢ twin የቅርብ ዓርኪ twinsies ጓደኛሞች ውድብ የጥንቸል ዓርከይ ጆሮ ድርብ ዳንሰኛ ድግስ ጥንድ ምግባር ፓርቲ ጽምዲ መሳተፍ
+👯‍♂️	👯~‍♂️		ወንዶች እዝኒ men ሲጨፍሩ ባኒ bunny ሁለት ዘለዎም ears ልጃገረድ ደቂ bestie መንትዮች ተባዕትዮ bff ሴት ህዝቢ counterpart ሹራብ መዛኑ dancer ኮፍያ ማንታ double የሹራብ ሳዕሳዒት ear የጥንቸል ስብአይ identical ጆሮ ተመሳሳሊ pair ያደረግ ትዊንሲስ party ሴቶች ዝበሃሉ partying ዳንሰኛ ምዃኖም people ግብዣ ይፍለጥ soulmate ጓደኛማቾች ልብ twin ፓርቲ ፈላጢ twinsies ዓርኪ ውድብ ዓርከይ ድርብ ድግስ ምግባር ጽምዲ
+👯‍♀️	👯~‍♀️		ሴቶች ደቂ women ሲጨፍሩ ኣንስትዮ bunny ልጃገረድ እዝኒ ears ሴት ባኒ bestie ሹራብ ህዝቢ bff ኮፍያ መዛኑ counterpart ዳንሰኛ ማንታ dancer ሰበይቲ double ሳዕሳዒት ear ተመሳሳሊ identical ትዊንሲስ pair ዝበሃሉ party ምዃኖም partying ይፍለጥ people ልብ soulmate ፈላጢ twin ዓርኪ twinsies ውድብ ዓርከይ ድርብ ድግስ ምግባር ጽምዲ
+🧖	🧖~		በእንፋሎት ሰብ person ክፍል ስቲም steamy መፍታታት ዝመልአ room ሳውና ክፍሊ day ስፓ መዓልቲ luxurious ቅንጦት ምቾት pamper እንፋሎታማ ዝመልኦ relax እንፋሎት ምዝንጋዕ sauna ዘና spa ማለት ስቲምባት steam የቀን steambath ፓምፐር ተዛነዩ unwind ፓምፕ መግበሪ
+🧖‍♂️	🧖~‍♂️		ወንድ ሰብኣይ man በእንፋሎት ስቲም steamy ክፍል ዝመልአ room ክፍሊ day መዓልቲ luxurious ምቾት pamper ዝመልኦ relax ምዝንጋዕ sauna ሰብ spa ሳውና steam ስብአይ steambath ስቲምባት unwind ስፓ ተዛነዩ ፓምፕ መግበሪ
+🧖‍♀️	🧖~‍♀️		ሴት ሰበይቲ woman በእንፋሎት ስቲም steamy ክፍል ዝመልአ room ክፍሊ day መዓልቲ luxurious ምቾት pamper ዝመልኦ relax ምዝንጋዕ sauna ሰብ spa ሳውና steam ስቲምባት steambath ስፓ unwind ተዛነዩ ፓምፕ መግበሪ
+🧗	🧗~		ተራራ ሰብ person ሲወጣ እናደየበ climbing ወደላይ ሓፍ climb በመውጣት ምድያብ climber ወጪ ስኬል mountain አለት እምባ rock መውጣት ከውሒ scale ደረጃ ዓቐብ up ዝድይብ
+🧗‍♂️	🧗~‍♂️		ወንድ ሰብአይ man ተራራ እናደየበ climbing ሲወጣ ሓፍ climb ምድያብ climber ስኬል mountain እምባ rock ከውሒ scale ዓቐብ up ዝድይብ
+🧗‍♀️	🧗~‍♀️		ሴት ሰበይቲ woman ተራራ እናደየበት climbing ስትወጣ ሓፍ climb ምድያብ climber ስኬል mountain እምባ rock ከውሒ scale ዓቐብ up ዝድይብ
+🤺			ሻቦላ ሰብ person ተጫዋች ሓጹር fencing ስፖርት ምግባር fencer ሻሞላ ሴፍ sword መጫወት ፌንሰር ፍልሚያ
+🏇	🏇~		የፈረስ ውድድር horse እሽቅድምድም ፈረስ racing የእሽቅድምድም ምዝዋር jockey ስፖርት racehorse ጆክሎክ ጆኪ riding ግልቢያ sport
+⛷️			ስኪ ስኪዒ skier ተጫዋች ገባሪ ski ስፖርት snow ሸርተቴ በረድ በረዶ ተቐዳዳማይ ክረምት ስኪዒት የበረዶ ጨዋታ
+🏂	🏂~		በረዶ ተቐዳዳማይ snowboarder ሸርተቴ ስኖቦርደር ski ተጫዋች ስኖቦርድ snow ስኪ snowboard የበረዶ ስፖርት sport መንሸራተቻ በረድ
+🏌️	🏌~		ጎልፍ ሰብ person ተጫዋች golfing አረንጓዴ ዝጻወት ball ኳስ ምዝዋር birdie ጨዋታ መኪና caddy ሬንጅ driving ቀጠልያ golf በርዲ green ኩዕሶ pga ካዲ putt ጸወታ range ፑት tee ፒጂኤ
+🏌️‍♂️	🏌~‍♂️		ወንድ ሰብኣይ man ጎልፍ golfing ተጫዋች ይጻወት ball ምዝዋር birdie መኪና caddy ሬንጅ driving ሰብአይ golf ቀጠልያ green በርዲ pga ኩዕሶ putt ካዲ range ጸወታ tee ፑት ፒጂኤ
+🏌️‍♀️	🏌~‍♀️		ሴት ጓል woman ጎልፍ ኣንስተይቲ golfing ተጫዋች ball ኳስ ትጻወት birdie የጎልፍ ምዝዋር caddy የምትመታ መኪና driving ልጅ ሬንጅ golf ሰበይቲ green ቀጠልያ pga በርዲ putt ኩዕሶ range ካዲ tee ጸወታ ፑት ፒጂኤ
+🏄	🏄~		የውሃ ሰብ person ሸርተቴ ሰርፊንግ surfing ተጫዋች ምግባር beach መንሸራተት ሕበጥ ocean ማዕበሎች ማዕበላት sport ስፖርት ሰርፍ surf በውሃ ዝገብር surfer የሚንሸራተት swell ከፍ ውቅያኖስ waves ማለት ዳርቻ ባሕሪ የባህር ተንሸራታች
+🏄‍♂️	🏄~‍♂️		ወንድ ሰብኣይ man የውሃ ሰርፍ surfing ሸርተቴ ገባሪ beach ተጫዋች ሕበጥ ocean ማዕበላት sport ምግባር surf ዝገብር surfer ሰብአይ swell ስፖርት waves ውቅያኖስ ዳርቻ ባሕሪ
+🏄‍♀️	🏄~‍♀️		ሴት ሰበይቲ woman የውሃ ሰርፍ surfing ሸርተቴ ትገብር beach ተጫዋች ሕበጥ ocean ሞገዶች ማዕበላት person ውሃ ምግባር sport እየተንሸራተተ ዝገብር surf እየተንሸራተተች ሰብ surfer ስፖርት swell መንሸራተት ውቅያኖስ waves ዳርቻ የባህር ባሕሪ
+🚣	🚣~		የታንኳ ሰብ person ቀዘፋ ጃልባ rowing መቅዘፊያ ምቕዛፍ boat መጓጓዣ መስርዕ canoe ተሽከርካሪ ማእድን cruise ካያኪንግ ምግፋፍ fishing ውሃ ዓሳ lake ዘንግ ሩባ oar የቀዘፋ ራፍት paddle ጀልባ ቀላይ raft የሚቀዝፍ ታንኳ river ክሩዝ row ቅዝፈት rowboat ፓድል
+🚣‍♂️	🚣~‍♂️		የወንድ ሰብኣይ man ጀልባ ጃልባ rowing ቀዛፊ ምቕዛፍ boat ተሽከርካሪ መስርዕ canoe ወንድ ማእድን cruise ምግፋፍ fishing ዓሳ lake ሩባ oar ራፍት paddle ሰብ raft ሰብአይ river ቀላይ row ታንኳ rowboat ክሩዝ ቅዝፈት ፓድል
+🚣‍♀️	🚣~‍♀️		የሴት ጓል woman ጀልባ ኣንስተይቲ rowing ቀዛፊ ጃልባ boat ሐይቅ ትቕዝፍ canoe መርከብ መስርዕ cruise መቅዘፍ ማእድን fishing ሴት ምቕዛፍ lake እየቀዘፈች ምግፋፍ oar ተሽከርካሪ ዓሳ paddle ወንዝ ሩባ raft ራፍት river ማጥመድ ሰበይቲ row የጀልባ ሰብ rowboat መቅዘፊያ ቀላይ ታንኳ ክሩዝ ቅዝፈት ፓድል
+🏊	🏊~		ዋናተኛ ሰብ person ሲዋኝ ምሕንባስ swimming ስፖርት ሓምባሳይ freestyle ትሪያትሎን sport ነጻ ትራያትሎን swim ዋና ዝበሃል swimmer ውሃ ውድድር triathlon ናጻ ቅዲ
+🏊‍♂️	🏊~‍♂️		የወንድ ሰብኣይ man ዋናተኛ ክሕንብስ swimming ወንድ ከሎ freestyle ዋና ሓምባሳይ sport ምሕንባስ swim ስፖርት swimmer ትራያትሎን triathlon ዝበሃል ውድድር ናጻ ቅዲ
+🏊‍♀️	🏊~‍♀️		የሴት ሰበይቲ woman ዋናተኛ ክትሕንብስ swimming መዋኘት ከላ freestyle ሴት ሓምባሳይ man እየዋኘች ምሕንባስ sport ዋና ሰብኣይ swim ስፖርት swimmer ትራያትሎን triathlon ዝበሃል ውድድር ናጻ ቅዲ
+⛹️	⛹~		ኳስ ሰብ person የያዘ ኩዕሶ bouncing መረብ ዝብንጭር ball ብቻ ምብስባስ athletic ማንጠር ሻምፕዮንነት basketball ሲያነጥር ተጻዋታይ championship ስፖርት ኣትሌቲክስ dribble ሻምፒዮና ሰኪዔት net ቅርጫት ደርቢ player ተጫዋች ድሪብል throw ነጻ ጽሩይ ውርወራ አትሌቲክ
+⛹️‍♂️	⛹~‍♂️		ኳስ ሰብኣይ man የያዘ ኩዕሶ bouncing ወንድ እናተበገሰ ball ምብስባስ athletic ሻምፕዮንነት basketball ተጻዋታይ championship ኣትሌቲክ dribble ሰኪዔት net ደርቢ player ድሪብል throw ጽሩይ
+⛹️‍♀️	⛹~‍♀️		ኳስ ጓል woman የያዘች ኣንስተይቲ bouncing ሴት ኩዕሶ ball የምታነጥር እናተበገሰት athletic የቅርጫት ምብስባስ basketball ምድርባይ championship ሰበይቲ dribble ሻምፕዮንነት net ተጻዋታይ player ኣትሌቲክ throw ሰኪዔት ድሪብል ጽሩይ
+🏋️	🏋~	ጂም gym workout exercise	ክብደት ሰብ person አንሺ lifting ሰውነት ምልዓል weights ገንቢ ሃናጺ barbell ከባድ ኣካላት bodybuilder ማንሳት ሚዛናት deadlift ደምቤል ምንቅስቓስ lifter ዴድሊፍት ምዉት powerlifting ባርቤል weight ኣልዓልቲ weightlifter ፓወርሊፍቲንግ
+🏋️‍♂️	🏋~‍♂️		ወንድ ሰብኣይ man ክብደት lifting አንሺ ምልዓል weights ሃናጺ barbell ኣካላት bodybuilder ሚዛናት deadlift ምንቅስቓስ lifter ምዉት powerlifting ባርቤል weight ኣልዓልቲ weightlifter ፓወርሊፍቲንግ workout
+🏋️‍♀️	🏋~‍♀️		ሴት ሰበይቲ woman ክብደት ሚዛን lifting አንሺ ምልዓል weights እያነሳች ሃናጺ barbell ኣካላት bodybuilder ሚዛናት deadlift ምንቅስቓስ lifter ምዉት powerlifting ባርቤል weight ኣልዓልቲ weightlifter workout ፓወርሊፍቲንግ
+🚴	🚴~		ብስክሌት ሰብ person ጋላቢ ብሽክለታ biking ሳይክል ምዝዋር bicycle ስፖርት bicyclist በመጋለብ ተቐዳዳማይ bike ባይክ ዑደት cycle የሚጋልብ cyclist riding sport
+🚴‍♂️	🚴~‍♂️		ወንድ ሰብኣይ man ብስክሌት ብሽክለታ biking ጋላቢ ምዝዋር bicycle ስፖርት bicyclist ተቐዳዳማይ bike ዑደት cycle cyclist riding sport
+🚴‍♀️	🚴~‍♀️		ሴት ጓል woman ብስክሌት ኣንስተይቲ biking ጋላቢ ብሽክለታ bicycle መንዳት ትዝውር bicyclist እየነዳች ምዝዋር bike ስፖርት ሰበይቲ cycle cyclist ተቐዳዳማይ riding ዑደት sport
+🚵	🚵~		የተራራ ሰብ person ብስክሌት ተራራ mountain ጋላቢ ብሽክለታ biking ማውንቴን ምዝዋር bicycle ስፖርት bicyclist አትሌቲክ ተቐዳዳማይ bike እምባ cycle ዑደት cyclist riding sport
+🚵‍♂️	🚵~‍♂️		ወንድ ሰብኣይ man የተራራ ተራራ mountain ብስክሌት ብሽክለታ biking ጋላቢ ምዝዋር bicycle ስፖርት bicyclist ተቐዳዳማይ bike እምባ cycle ዑደት cyclist riding sport
+🚵‍♀️	🚵~‍♀️		ሴት ጓል woman የተራራ ኣንስተይቲ mountain ብስክሌት ተራራ biking ጋላቢ ብሽክለታ bicycle መንዳት ምዝዋር bicyclist እየነዳች ሰበይቲ bike ስፖርት cycle ተቐዳዳማይ cyclist የብስክሌት እምባ riding ተወዳዳሪ ዑደት sport
+🤸	🤸~		አክሮባት ሰብ person ስፖርት ዓረብያ cartwheeling ንቁ ምዝዋር active ደስተኛ ሕጉስ cartwheel ጅምናስቲክ መንኰርኰር excited ጉጉ ምግልባጥ flip ሶመርሶልት gymnastics ዝበሃል happy ምዃኑ somersault ይፍለጥ ተሓጒሱ ንጡፍ ጂምናስቲክ
+🤸‍♂️	🤸~‍♂️		የወንድ ሰብኣይ man አክሮባት እንዳተገልበጠ cartwheeling ስፖርት ሕጉስ active ንቁ መንኰርኰር cartwheel ወንድ ዓረብያ excited ደስተኛ ምግልባጥ flip ጂምናስቲክ ሰብአይ gymnastics ጅምናስቲክ ሶመርሶልት happy ጉጉ ዝበሃል somersault ምዃኑ ይፍለጥ ተሓጒሱ ምዝዋር ንጡፍ
+🤸‍♀️	🤸~‍♀️		የሴት ሰበይቲ woman አክሮባት እንዳተገልበጠት cartwheeling ሴት ሕጉስ active ስፖርት መንኰርኰር cartwheel በጎን ዓረብያ excited መገልበጥ ምግልባጥ flip ንቁ ሶመርሶልት gymnastics ጅምናስቲክ ዝበሃል happy ጉጉ ምዃኑ somersault ይፍለጥ ተሓጒሱ ምዝዋር ንጡፍ ጂምናስቲክ
+🤼	🤼~		ነጻ ሰባት people ትግል እናተቓለሱ wrestling ሁለት ህዝቢ combat ተፋላሚዎች ምግጣም duel ሰዎች ቀለቤት grapple ስፖርት ቅልስ ring በቀለበት ውድድር tournament የትግል ውግእ wrestle ድውል ፍልሚያ
+🤼‍♂️	🤼~‍♂️		የወንድ ደቂ men ነጻ ተባዕትዮ wrestling ትግል ቅልስ combat መታገል ምግጣም duel ስፖርት ቀለቤት grapple በቀለበት ውድድር ring ወንድ ውግእ tournament የትግል ድውል wrestle
+🤼‍♀️	🤼~‍♀️		የሴት ደቂ women ነጻ ኣንስትዮ wrestling ትግል ቅልስ combat መታገል ምግጣም duel ሴት ቀለቤት grapple ስፖርት ውድድር ring ቀለበት ውግእ tournament ድውል wrestle
+🤽	🤽~		የውሃ ዋተር person ገና ፖሎ playing ጨዋታ ዝጻወት water ማርኮ ሰብ polo ስፖርት ማይ sport ውሃ ምሕንባስ swimming ዋና ምጽዋት waterpolo የገና ዋተርፖሎ
+🤽‍♂️	🤽~‍♂️		የወንድ ሰብኣይ man የውሃ ዋተር playing ገና ፖሎ water ጨዋታ እናተጻወተ polo ማርኮ ማይ sport ስፖርት ምሕንባስ swimming ኳስ ምጽዋት waterpolo የሚወረውር ወንድ ዋተርፖሎ ውሃ የገና
+🤽‍♀️	🤽~‍♀️		የሴት ጓል woman የውሃ ኣንስተይቲ playing ገና ዋተር water ጨዋታ ፖሎ polo ማርኮ ትጻወት sport ሴት ማይ swimming ስፖርት ምሕንባስ waterpolo ውሃ ምጽዋት ዋና ሰበይቲ የገና ዋተርፖሎ
+🤾	🤾~		የእጅ ኩዕሶ person ኳስ ኢድ playing መወርወር ዝጻወት handball መያዝ ሰብ athletics መጣል ምሓዝ ball ማሽቀንጠር ምስራብ catch ማጓን ምድርባይ chuck ስፖርት ምጽዋት hurl ሰረብ lob pitch ቶስ sport ምግባር throw ቻክ toss ኣትሌቲክስ ፒች
+🤾‍♂️	🤾~‍♂️		የወንድ ሰብኣይ man የእጅ ኩዕሶ playing ኳስ ኢድ handball ጨዋታ ክጻወት athletics ስፖርት ከሎ ball ወንድ ምሓዝ catch ምስራብ chuck ምድርባይ hurl ምጽዋት lob ሰረብ pitch ሰብአይ sport throw ቶስ toss ምግባር ቻክ ኣትሌቲክስ ፒች
+🤾‍♀️	🤾~‍♀️		የሴት ጓል woman የእጅ ኣንስተይቲ playing ኳስ ኩዕሶ handball ጨዋታ ኢድ athletics መያዝ ትጻወት ball መጣል ምሓዝ catch ማሻማት ምስራብ chuck ማጓን ምድርባይ hurl ምወርወር ምጽዋት lob ሴት ሰረብ pitch ስፖርት ሰበይቲ sport throw ቶስ toss ምግባር ቻክ ኣትሌቲክስ ፒች
+🤹	🤹~		ቅልልቦሽ ሰብ person ሚዛን ጃግሊንግ juggling መጠበቅ ምግባር act ማቀላለብ መትሓዚ balance ሥራ balancing ብዙ ምሃብ handle ስራብዙ ምምሕዳር juggle ችሎታ ብዙሕ manage አያያዝ ዕማማት multitask ተግባር skill ክእለት ጀግል
+🤹‍♂️	🤹~‍♂️		የወንድ ሰብኣይ man ቅብብሎሽ ጃግሊንግ juggling መቋቋም ምግባር act ማስተዳደር መትሓዚ balance ስራብዙ ሚዛን balancing ቅልልቦሽ ምሃብ handle የሚጫወት ምምሕዳር juggle ወንድ ሰብአይ manage ባለብዙ ብዙሕ multitask ተግባር ዕማማት skill ችሎታ አያያዝ ክእለት ጀግል
+🤹‍♀️	🤹~‍♀️		የሴት ጓል woman ቅብብሎሽ ኣንስተይቲ juggling ሴት ጃግሊንግ act እየተጫወተች ምግባር balance ስራብዙ መትሓዚ balancing ቅልልቦሽ ሚዛን handle ባለ ምሃብ juggle ብዙ ምምሕዳር manage ተግባር ሰበይቲ multitask ብዙሕ skill ዕማማት ክእለት ጀግል
+🧘	🧘~		በሎታስ ሰብ person ኣቀማመጥ ሎተስ lotus ሜዲቴሽን መርገጺ position ሰላም መስቀል cross በሎተስ legged አቀማመጥ ቅሳነት legs የተቀመጠ ተዛነዩ meditation ተመስጦ ኣስተንትኖ peace እግርን እግሪ relax ማቆላለፍ ዜን serenity ከጭንቀት ዮጊ yoga ነጻ ዮጋ yogi ዘና zen ማለት የተቆላለፈ እግር
+🧘‍♂️	🧘~‍♂️		በሎታስ ሰብኣይ man ኣቀማመጥ ሎተስ lotus ወንድ መርገጺ position መስቀል cross ሰላም legged ቅሳነት legs ተዛነዩ meditation ኣስተንትኖ peace እግሪ relax ዜን serenity ዮጊ yoga ዮጋ yogi zen
+🧘‍♀️	🧘~‍♀️		በሎታስ ሰበይቲ woman ኣቀማመጥ ሎተስ lotus ሴት ቅዋም position መርገጺ cross ሰላም legged ፖዚሽን legs መስቀል meditation ቅሳነት peace ተዛነዩ relax ኣስተንትኖ serenity እግሪ yoga ዜን yogi ዮጊ zen ዮጋ
+🛀	🛀~		ገላውን ሰብ person የሚታጠብ ክሕጸብ taking የገላ ከሎ bath መታጠቢያ መሕጸቢ bathtub ገንዳ ምውሳድ tub ገላን ባኞ መታጠብ ቱቦ
+🛌	🛌~		አልጋ ሰብ person የተኛ ዓራት bed ሆቴል bedtime እንቅልፍ ለይቲ good ሰናይ goodnight ቅድሚ hotel ድቃስ nap ዝዝዝ night ደኺሙ sleep ምድቃስ tired ጽቡቕ zzz
+🧑‍🤝‍🧑	🧑~‍🤝‍🧑~	ጓደኛ ጓደኛዬ ጓደኞቼ ጓደኞች ወዳጄ ዓርከይ ዓርኪ መሓዛ መሓዛይ hiriyaa hiriyaakoo friend friends bestie bff	ሰዎች ሰባት people እጅ ኢድ holding ለእጅ ንኢድ hands ተያይዘው ተተሓሒዞም bae መያዝ ህዝቢ ባልና መጻምድቲ ሚስት ማንታ couple መያያዝ ቆልዑ dating ጥንዶች ምሓዝ flirt ምፍልላይ ናትይ hand hold ኣዕሩኽ twins ዕርክነት
+👭	👭~	እህት እህቴ እህቶቼ ሓፍተይ ሓፍቲ obboleettii sister sisters sis	እጅ ደቂ women ለእጅ ኣንስትዮ holding የተያያዙ ኢድ hands ሴቶች ንኢድ bae መያዝ ተተሓሒዘን bestie ሴት ህዝቢ bff መጻምድቲ couple ማንታ dating ቆልዑ flirt ምሓዝ friends ምፍልላይ girls ሰበይቲ hand ናትይ hold ዓርከይ ኣዕሩኽ twins ዓርኪ ዕርክነት
+👫	👫~		እጅ ሰበይትን woman ለእጅ ሰብኣይን man የተያያዙ ኢድ holding ወንድ ንኢድ hands ሴት ተተሓሒዞም bae ጥንዶች ህዝቢ bestie መጻምድቲ bff ማንታ couple ቆልዑ dating ምሓዝ flirt ምፍልላይ friends ሰበይቲ hand ናትይ hold ዓርከይ twins ኣዕሩኽ ዓርኪ ዕርክነት
+👬	👬~	ወንድም ወንድሜ ወንድሞቼ ሓወይ ሓው obboleessa brother brothers bro	እጅ ደቂ men ለእጅ ተባዕትዮ holding የተያያዙ ኢድ hands ወንዶች ንኢድ bae ሆሮስኮፕ ተተሓሒዞም bestie መንትዮች መጻምድቲ bff መያዝ ማንታ boys ኤልጂቢቲኪው ቆልዑ ሰዎች ምሓዝ couple ዞድያክ ምፍልላይ dating ጄምኒ ናተይ flirt ጥንዶች ዓርከይ friends ፍካሬ ኣሕዋት hand ከዋክብት ኣወዳት hold ኣዕሩኽ twins ዓርኪ ዕርክነት
+💏	💏~		መሳም ምስዓም kiss መሳሳም ስዕመት anniversary ጥንዶች babe ፍቅር bae couple date dating heart love mwah person romance together xoxo
+👩‍❤️‍💋‍👨	👩~‍❤️‍💋‍👨~		መሳም ምስዓም kiss ሴት ሰበይቲ woman መሳሳም ሰብኣይ man ጥንዶች ስዕመት anniversary ፍቅር babe bae couple date dating heart love mwah person romance together xoxo
+👨‍❤️‍💋‍👨	👨~‍❤️‍💋‍👨~		መሳም ምስዓም kiss መሳሳም ሰብኣይ man ጥንዶች ስዕመት anniversary ፍቅር babe bae couple date dating heart love mwah person romance together xoxo
+👩‍❤️‍💋‍👩	👩~‍❤️‍💋‍👩~		መሳም ምስዓም kiss ሴት ሰበይቲ woman መሳሳም ስዕመት anniversary ጥንዶች babe ፍቅር bae couple date dating heart love mwah person romance together xoxo
+💑	💑~		ልብ መጻምድቲ couple በመሃላቸው ልቢ heart ያሉ ሰብ anniversary ጥንዶች ስዕመት babe ፍቅር ቆልዓ bae ብሓባር dating ናተይ kiss ዓርከይ love ንስኻ person ዕርክነት relationship ዝምድና romance ዝኽሪ together ፍቕሪ you ፍቕራዊ ርክብ
+👩‍❤️‍👨	👩~‍❤️‍👨~		ልብ መጻምድቲ couple በመሃላቸው ልቢ heart ያሉ ሰበይቲ woman ጥንዶች ሰብኣይ man ሴት ሰብ anniversary ፍቅር ስዕመት babe ቆልዓ bae ብሓባር dating ናተይ kiss ዓርከይ love ንስኻ person ዕርክነት relationship ዝምድና romance ዝኽሪ together ፍቕሪ you ፍቕራዊ ርክብ
+👨‍❤️‍👨	👨~‍❤️‍👨~		ልብ መጻምድቲ couple በመሃላቸው ልቢ heart ያሉ ሰብኣይ man ጥንዶች ሰብ anniversary ፍቅር ስዕመት babe ቆልዓ bae ብሓባር dating ናተይ kiss ዓርከይ love ንስኻ person ዕርክነት relationship ዝምድና romance ዝኽሪ together ፍቕሪ you ፍቕራዊ ርክብ
+👩‍❤️‍👩	👩~‍❤️‍👩~		ልብ መጻምድቲ couple በመሃላቸው ልቢ heart ያሉ ሰበይቲ woman ጥንዶች ሰብ anniversary ሴት ስዕመት babe ፍቅር ቆልዓ bae ብሓባር dating ናተይ kiss ዓርከይ love ንስኻ person ዕርክነት relationship ዝምድና romance ዝኽሪ together ፍቕሪ you ፍቕራዊ ርክብ
+👨‍👩‍👦			ቤተሰብ ስድራ family ሴት ሰብኣይ man ወንድ ሰበይቲ woman ልጅ ወዲ boy አባት ቆልዓ child እናት አባትና
+👨‍👩‍👧			ቤተሰብ ስድራ family ሴት ሰብኣይ man ልጃገረድ ሰበይቲ woman ልጅ ጓል girl አባት ቆልዓ child እናት አባትና
+👨‍👩‍👧‍👦		ቤተሰብ ቤተሰቤ ቤተሰቦቼ ቤተሰባችን ስድራቤት ስድራ maatii family	ሴት ሰብኣይ man ልጃገረድ ሰበይቲ woman ወንድ ጓል girl ልጅ ወዲ boy አባት ቆልዓ child እናት አባትና
+👨‍👩‍👦‍👦			ቤተሰብ ስድራ family ሴት ሰብኣይ man ወንድ ሰበይቲ woman ልጅ ወዲ boy አባት ቆልዓ child እናት አባትና
+👨‍👩‍👧‍👧			ቤተሰብ ስድራ family ሴት ሰብኣይ man ልጃገረድ ሰበይቲ woman ልጅ ጓል girl አባት ቆልዓ child እናት አባትና
+👨‍👨‍👦			ቤተሰብ ስድራ family ወንድ ሰብኣይ man ልጅ ወዲ boy አባት ቆልዓ child እናት አባትና
+👨‍👨‍👧			ቤተሰብ ስድራ family ልጃገረድ ሰብኣይ man ልጅ ጓል girl አባት ቆልዓ child እናት አባትና
+👨‍👨‍👧‍👦			ቤተሰብ ስድራ family ልጃገረድ ሰብኣይ man ወንድ ጓል girl ልጅ ወዲ boy አባት ቆልዓ child እናት አባትና
+👨‍👨‍👦‍👦			ቤተሰብ ስድራ family ወንድ ሰብኣይ man ልጅ ወዲ boy አባት ቆልዓ child እናት አባትና
+👨‍👨‍👧‍👧			ቤተሰብ ስድራ family ልጃገረድ ሰብኣይ man ልጅ ጓል girl አባት ቆልዓ child እናት አባትና
+👩‍👩‍👦			ቤተሰብ ስድራ family ሴት ሰበይቲ woman ወንድ ወዲ boy ልጅ ቆልዓ child አባት እናት አባትና
+👩‍👩‍👧			ቤተሰብ ስድራ family ሴት ሰበይቲ woman ልጃገረድ ጓል girl ልጅ ቆልዓ child አባት እናት አባትና
+👩‍👩‍👧‍👦			ቤተሰብ ስድራ family ሴት ሰበይቲ woman ልጃገረድ ጓል girl ወንድ ወዲ boy ልጅ ቆልዓ child አባት እናት አባትና
+👩‍👩‍👦‍👦			ቤተሰብ ስድራ family ሴት ሰበይቲ woman ወንድ ወዲ boy ልጅ ቆልዓ child አባት እናት አባትና
+👩‍👩‍👧‍👧			ቤተሰብ ስድራ family ሴት ሰበይቲ woman ልጃገረድ ጓል girl ልጅ ቆልዓ child አባት እናት አባትና
+👨‍👦			ቤተሰብ ስድራ family ወንድ ሰብኣይ man ልጅ ወዲ boy አባት ቆልዓ child እናት አባትና
+👨‍👦‍👦			ቤተሰብ ስድራ family ወንድ ሰብኣይ man ልጅ ወዲ boy አባት ቆልዓ child እናት አባትና
+👨‍👧		አባት አባቴ አባዬ አባባ ኣቦ ኣቦይ abbaa abbaakoo dad father daddy papa	ቤተሰብ ስድራ family ልጃገረድ ሰብኣይ man ልጅ ጓል girl ቆልዓ child እናት አባትና
+👨‍👧‍👦			ቤተሰብ ስድራ family ልጃገረድ ሰብኣይ man ወንድ ጓል girl ልጅ ወዲ boy አባት ቆልዓ child እናት አባትና
+👨‍👧‍👧			ቤተሰብ ስድራ family ልጃገረድ ሰብኣይ man ልጅ ጓል girl አባት ቆልዓ child እናት አባትና
+👩‍👦			ቤተሰብ ስድራ family ሴት ሰበይቲ woman ወንድ ወዲ boy ልጅ ቆልዓ child አባት እናት አባትና
+👩‍👦‍👦			ቤተሰብ ስድራ family ሴት ሰበይቲ woman ወንድ ወዲ boy ልጅ ቆልዓ child አባት እናት አባትና
+👩‍👧		እናት እናቴ እማዬ እማ እማማ ኣደ ኣደይ haadha haadhakoo mom mother mum mama	ቤተሰብ ስድራ family ሴት ሰበይቲ woman ልጃገረድ ጓል girl ልጅ ቆልዓ child አባት አባትና
+👩‍👧‍👦			ቤተሰብ ስድራ family ሴት ሰበይቲ woman ልጃገረድ ጓል girl ወንድ ወዲ boy ልጅ ቆልዓ child አባት እናት አባትና
+👩‍👧‍👧			ቤተሰብ ስድራ family ሴት ሰበይቲ woman ልጃገረድ ጓል girl ልጅ ቆልዓ child አባት እናት አባትና
+🗣️			እየተናገረ ዝዛረብ speaking ራስ ርእሲ head መናገር ምዝራብ face ባለ ሲልሆት silhouette አንድ ገጽ speak ቀለም ምስል ፊት
+👤			የሰው ቡስት bust ጥላ ሲልሆውት silhouette ሐውልት ምስጢራዊ mysterious በስት shadow ሲሉዌት ምግባር ጽላሎት
+👥			የሰው ቡስትስ busts ጥላዎች ሲልሆውት silhouette ሐውልት ህዝቢ bff ሲሉዌት በስት bust ጥላ ኣዕሩኽ everyone የሰዎች ኩሉ friend ሰብ friends ዓርኪ people
+🫂			ሰዎች ሰባት people ሲተቃቀፉ እናተሓቛቖፉ hugging መተቃቀፍ ህዝቢ comfort ማቀፍ ምሕቋፍ embrace ማፅናናት ምቾት farewell ስንብት ሰላም friendship ሽኝት ሰሰናዩ goodbye ቻው ስንብታ hello ደህና ዕርክነት hug ሁን የቅንየለይ love ሁኚ ፍቕሪ thanks ጓደኝነት ፍቅር
+👪			ቤተሰብ ስድራ family ልጅ ቆልዓ child አባት እናት አባትና
+🧑‍🧑‍🧒			ቤተሰብ ስድራቤት family አዋቂ ዓቢ adult ልጅ ቆልዓ child ስድራ ሰብ
+🧑‍🧑‍🧒‍🧒			ቤተሰብ ስድራቤት family አዋቂ ዓቢ adult ልጅ ቆልዓ child ስድራ ሰብ
+🧑‍🧒			ቤተሰብ ስድራቤት family አዋቂ ዓቢ adult ልጅ ሰብ child ቆልዓ ስድራ
+🧑‍🧒‍🧒			ቤተሰብ ስድራቤት family አዋቂ ዓቢ adult ልጅ ሰብ child ቆልዓ ስድራ
+👣			የእግር ኣሰር footprints ዱካ እግሪ barefoot አልባሳት ሕትመት clothing አሻራ ተእጓዓዝ footprint አካል ክዳውንቲ omw እግር ጥራሕ print ጥራይ walk እግሩ
+🫆			የጣት ኣሰር fingerprint አሻራ ኣጻብዕቲ clue መርማሪ ሕትመት crime ማተም detective ማንነት መንነት forensics ምስጢር identity ወንጀል ድሕነት mystery ደህንነት ገበን print ፈለግ ፍንጪ safety ፍንጭ ፎረንሲክስ trace
+@nature
+🐵			የጦጣ ገጽ monkey ፊት ህበይ face ሙዝ animal እንስሳ banana የማወቅ ጉጉት ጆርጅ ጦጣ
+🐒		ዝንጀሮ ጦጣ ህበይ jaldeessa monkey	ሙዝ animal እንስሳ banana
+🦍			ጉሬዛ ጎሪላ gorilla እንስሳ animal ጉሬላ
+🦧			ኦራንጉታን orangutan ዝንጀሮ ህበይ animal መንጠላጠል ape እንስሳ monkey ጦጣ
+🐶		ውሻ ውሻዬ ቡችላ ከልቢ saree dog puppy	የውሻ ገጽ ፊት face እንስሳ adorbs ቡችላዎች animal pet puppies የሚያምር የቤት
+🐕			ውሻ ከልቢ dog እንስሳ animal እንስሳት animals ውሻዎች dogs የቤት pet
+🦮			የሚመራ መምርሒ guide ውሻ ከልቢ dog መመሪያ ሓጋዚ accessibility መሪ ተበጻሕነት animal መንገድ እንስሳ blind ተደራሽነት ዕዉር እውር ዓይነ ስውር የቤት
+🐕‍🦺			አገልግሎት ኣገልግሎት service ሰጪ ከልቢ dog ውሻ ሓገዝ accessibility ተደራሽ ተበጻሕነት animal ተደራሽነት እንስሳ assistance እርዳታ ግልጋሎት የቤት
+🐩			ጸጉራም ፑድል poodle ባርቦንቺኖ animal ውሻ ከልቢ dog ለስላሳ fluffy ፀጉር እንስሳ ጥቅጥቅ
+🐺		ጅብ ቀበሮ ዝብኢ waraabessa wolf hyena	የተኩላ ተኹላ ፊት ተዅላ animal ተኩላ ገጽ face እንስሳ
+🦊			የቀበሮ ወኻርያ fox ፊት እንስሳ animal ቀበሮ ገጽ face
+🦝			ራኩን raccoon ተንኮለኛ animal እንስሳ curious ጉጉ sly
+🐱		ድመት ድመቴ ድሙ adurree cat kitten	የድመት ገጽ ፊት face ሙጭሊት እንስሳ animal ውሮ kitty የቤት pet ግልገል
+🐈			ድመት ድሙ cat ሙጭሊት animal እንስሳ animals እንስሳት cats የቤት kitten የድመት pet ግልገል ድመቶች
+🐈‍⬛			ጥቁር ጸሊም black ድመት ድሙ cat ሃሎዊን ሕማቕ animal ሚያው ዕድል feline እንስሳ halloween እድለ meow ቢስ unlucky የድመት ዝርያ
+🦁		አንበሳ አንበሶች ኣንበሳ leenca lion	የአንበሳ ፊት alpha ሊዮ animal ሮር face ሳፋሪ leo አልፋ mane order እንስሳ rawr እንደ roar ማግሳት safari ዞዲያክ strong ትዕዛዝ zodiac ጋማ ጠንካራ
+🐯			የነብር ገጽ tiger ፊት ነብሪ face መከነ እንስሳ animal አራዊት big ትልቅ cat ድመት predator ነብር አዳኝ
+🐅			ነብር ነብሪ tiger መከነ animal አራዊት big ትልቅ cat ድመት predator አዳኝ zoo እንስሳ እንስሳት
+🐆			አነር ልዮፓርድ leopard መካነ ነብሪ animal አራዊት big ትልቅ cat ድመት predator አዳኝ zoo እንስሳ እንስሳት
+🐴		ፈረስ ፈረሶች farda horse	የፈረስ ገጽ ፊት face እርሻ እንስሳ animal dressage ኮርቻ equine farm መግራት horses
+🫎			ሙስ moose ቀንድ መጥበዊ alces አውጣዎች ቀርኒ animal ትልቅ ኣልሰስ antlers አጋዘን ኤልክ elk እንስሳ mammal እጥቢ
+🫏		አህያ ኣድጊ harree donkey	አድጊ መራገጥ ሂኒ animal መቀመጫ መጥበዊ ass በቅሎ በቕሊ burro አጥቢ ቡሮ hinny እንስሳ mammal የሚራገጥ mule ግትር ዕቡይ stubborn
+🐎			ፈረስ horse ቅድመ ሕርሻ animal ዝግጅት ውድድር equestrian ባለሶስት እንስሳ farm ዘውድ ፈረሰኛ racehorse እርሻ racing እሽቅድምድም የቤልሞንት ካስማዎች የእሽቅድምድም የኬንቱኪ ደርቢ የግልቢያ ግልቢያ ጋላቢ
+🦄			ባለ ዩኒኮርን unicorn አንድ ገጽ face ቀንድ ፈረስ ፊት
+🦓			የሜዳ ኣድጊ zebra አህያ በረኻ animal እንስሳ ዘብራ stripe ጥቁር ዜብራ ነጭ ጭረት
+🦌			አጋዘን ዓጋዘን deer እንስሳ animal ዓገዘን
+🦬			የሰሜን ብዕራይ bison አሜሪካ በረኻ animal ጎሽ ጎባይ buffalo እንስሳ herd wisent
+🐮			የላም ገጽ cow ፊት ላም face ላሕሚ animal እርሻ እንስሳ farm እንስሳት milk ወተት moo
+🐂		በሬ ብዕራይ sangaa ox bull	ታውረስ animal እርሻ animals እንስሳ እንስሳት farm ዞዲያክ taurus zodiac
+🐃			የውሃ ጎባይ water አውራሪስ ማይ buffalo መካነ animal አራዊት zoo እንስሳ እንስሳት ውሃ ጎሽ
+🐄		ላም ላሞች sa'a cow	እርሻ ላሕሚ animal እንስሳ animals እንስሳት farm ወተት milk moo
+🐷			የዓሣማ ገጽ pig ፊት ሓሰማ face እርሻ animal ዓሣማ bacon የአሣማ farm ስጋ pork ፖርክ
+🐖			ዓሣማ ሓሰማ pig ቤከን animal አርያ bacon እርሻ farm እንስሳ pork እንስሳት sow ወፍራም የዓሣማ ስጋ
+🐗			የጫካ መፍለስ boar ዓሣማ ሓሰማ animal እንስሳ pig ጌም ኦፍ ትሮን
+🐽			የዓሣማ ኣፍንጫ pig አፍንጫ ሓሰማ nose ማሽተት ገጽ animal እርሻ face ዓሣማ farm የእንስሳ smell ፊት snout
+🐏			ሙክት ዓብዪ ram በግ በጊዕ animal መካነ aries አራዊት እንስሳታት horns ቀንዶች ቀርኒ male ኤሪስ ተባዕታይ sheep እንስሳ ኣሪስ zodiac እንስሳት ኣባጊዕ zoo ዞዲያክ ዞድያክ
+🐑		በግ በጎች አረፋ በጊዕ hoolaa sheep	ሽበን ewe ለስላሳ animal ፀጉር ኣንስተይቲ baa ሱፍ farm ሴት female በእአ fluffy እርባታ lamb እንስሳ wool
+🐐		ፍየል ጤል re'ee goat	እርሻ animal እንስሳ capricorn እንስሳት farm ካፕሪኮርን milk ወተት zodiac ዞዲያክ
+🐪			ግመል ገመል camel ሻኛ animal በርሃ desert ባለ dromedary አንድ hump እንስሳ one
+🐫		ግመል ግመሎች ገመል gaala camel	ባለሁለት ክልተ two-hump ሻኛ ሑቆ ገመልክልተ animal በረሃ ሑምባሻ bactrian ባክትሬን desert እንስሳ በረኻታት hump ባክትሪያን two ክልተ-ሑቆ
+🦙			ላማ llama ሱፍ alpaca ቪኩና animal አልፓካ guanaco እንስሳ vicuña ደቡብ wool አሜሪካ ግመል ጓናኮ
+🦒			ቀጭኔ ዘራፍ giraffe ነጠብጣብ ዝዖታ animal እንስሳ spots
+🐘		ዝሆን ሓርማዝ arba elephant	እንስሳ animal
+🦣			የዝሆን ማሞዝ mammoth ዝርያ ምጥፋእ animal ሱፍ extinction እንስሳ ዝመስል large ፀጉራም ቱስክ tusk wooly ዓቢ
+🦏			አውራሪስ ሓርሽ rhinoceros እንስሳ ሓሪሽ animal
+🦛			ጉማሬ ጉማረ hippopotamus እንስሳ animal ጎማሬ hippo
+🐭			የአይጥ ገጽ mouse ፊት ኣንጭዋ face አይጥ እንስሳ animal
+🐁			አይጥ ንእሽቶ mouse እንስሳ ኣንጭዋ animal እንስሳት animals
+🐀			አይጠሞጎጥ ራት rat አይጥ አንጭዋ animal እንስሳ
+🐹			ሚጢጢ ክሪቸቶ hamster አይጥ ሃምስተር animal ፊት እንስሳ face ገጽ pet የቤት
+🐰			የጥንቸል ገጽ rabbit ፊት ማንቲለ face ባኒ እንስሳ animal bunny የቤት pet ጥንቸል
+🐇			ጥንቸል ማንቲለ rabbit ባኒ animal እንስሳ bunny እንስሳት pet የቤት
+🐿️			ቺፕመንክ ምጹጽላይ chipmunk ሽካኮ ምጹጹላይ animal እንስሳ squirrel
+🦫			የአይጥ ቢቨር beaver ዝርያ ካስቶሮ animal እንስሳ dam ጥርስ teeth
+🦔			አጥቢ ቅንፍዝ hedgehog እንስሳ ኣሻዅ animal እሾህ እሾኽ spiny ጃርት
+🦇			የሌሊት መንካዕ bat ወፍ animal ቫምፓየር vampire አስፈሪ እንስሳ
+🐻			የድብ ድቢ bear ፊት እንስሳ animal ማር ገጽ face ማጉረምረም grizzly growl ዮሰማይት honey ድብ ግራጫ
+🐻‍❄️			የዋልታ ዋልታዊ polar ድብ ድቢ bear ነጭ ኣርክቲክ animal አርክቲክ ጻዕዳ arctic white
+🐨			ካኦላ ኮዋላ koala አውስትራሊያ animal እንስሳ australia ከታችኛው bear አህጉር down ድብ face marsupial under
+🐼			የፓንዳ ፓንዳ panda ፊት እንስሳ animal ባምቦ ድቢ bamboo ገጽ face
+🦥			ስንፍና ስሎዝ sloth ሰነፍ lazy ቀስ slow ብሎ የሚራመድ እንስሳ ዘገምተኛ
+🦦			ትንሽ ጣቑስታ otter አውሬ ምግፋፍ animal ተጫዋች ዓሳ fishing ኦተር ተጻዋታይ playful ዓሣ ጣቝስታ ማጥመድ አዳኝ እንስሳ ጨዋታ
+🦨			ሸለምጥማጥ ቱሕቱሓ skunk መጥፎ ሕማቕ animal ሽታ ጨና stink ስካንክ ተድጊ እንስሳ ነቲሕ ግማት
+🦘			ካንጋሮ ካንጋሩ kangaroo መዝለል ሕሽኩለኛ animal አውስትራሊያ ንጥራ joey እንስሳ ኣውስትራልያ jump ኪሴ marsupial ደስታ ዝላ
+🦡			ውሻ ባድጀር badger የሚመስል መዓር animal እንሰሳ ባጀር honey ባጃር እንስሳ pester ፔስተር የማር ባጃጅ ጥርኝ ጨቅጫቃ
+🐾			የእንሳሳ ሕትመት paw መዳፍ መንኮርኮር prints ዱካዎች ይገብር feet አሻራ እግሪ paws እግር ፓው print የእንስሳ
+🦃			ቆቅ ታኪን turkey እንስሳ bird ወፍ ዑፍ gobble የምስጋና thanksgiving ቀን
+🐔		ዶሮ ደርሆ lukkuu chicken	ሴት ዑፍ animal እንስሳ bird ornithology
+🐓			አውራ ኣርሓ rooster ዶሮ ደርሆ animal እንስሳ ኩኩናይ bird እንስሳት ዑፍ ornithology ወፍ ዓንዳፍ
+🐣			ከእንቁላል ዝፍልፈል hatching ተፈልፍላ ጩጩት chick የምትወጣ ህጻን animal ጫጩት ምፍጣጥ baby ሕፃን እንስሳ bird መፈልፈል እንቋቑሖ egg ዑፍ እንቁላል
+🐤			ሚጢጢ ህጻን baby ጫጩት ጩጩት chick ሕፃን ስነ-ኣዕዋፍ animal ወፍ እንስሳ bird የዶሮ ዑፍ ornithology
+🐥			ፊት ንቕድሚት front-facing ለፊት ዝጥምት baby የምትታይ ህጻን chick ሚጢጢ ጫጩት animal ሓድሽ bird ሕፃን ዝተወልደ newborn አዲስ ስነ-ኣዕዋፍ ornithology የተወለደ እንስሳ ዑፍ የዶሮ
+🐦		ወፍ ወፎች ዑፍ simbirroo bird	ስነ ስነ-ኣዕዋፍ animal አዕዋፍ እንስሳ ornithology
+🐧			ፔንግዊን ፐንጒን penguin አንታርክቲካ ስነ-ኣዕዋፍ animal እንስሳ ኣንታርክቲካ antarctica bird ዑፍ ornithology ፔንጊን
+🕊️		ርግብ እርግብ dove	ርግቢት ሰላም bird ብረር እንስሳ fly ነጭ ዑፍ ornithology ወፍ peace የምትበር
+🦅			ንስር ንስሪ eagle አሞራ ዑፍ animal እንስሳ bird ወፍ ornithology
+🦆			ዳክዬ ደርሆ duck እንስሳት ማይ animal ወፍ ዑፍ bird ornithology
+🦢			የውሀ ስዋን swan ዶሮ መፅልኢ animal ትንሽ ሳይግኔት bird ዝዬ ስነ-ኣዕዋፍ cygnet አስቀያሚ ቆልዓ duckling ዳክዬ ኣንጭዋ ornithology ወፍ እንስሳ ugly ዝይ ዑፍ
+🦉			ጉጉት ጉንጓ owl አዋቂ ለባም animal እንስሳ ስነ-ኣዕዋፍ bird ወፍ ornithology ዑፍ wise ጉንጉን
+🦤			ትልቅ ዶዶ dodo ወፍ ምጥፋእ animal እንስሳ ስነ-ኣዕዋፍ bird extinction ዑፍ large ዓቢ ornithology
+🪶			ላባ ላሒም feather ወፍ ላሕሚ bird የወፍ በረራ flight ብርሃን light ዑፍ plumage
+🦩			ፍላሚንጎ flamingo ሞቃታማ ስነ-ኣዕዋፍ animal ብልጭልጭ ትሮፒካዊ bird ትሮፒካል ከባቢታት flamboyant ወፍ እንስሳ ornithology ዑፍ tropical ፍላምቦያንት
+🦚			ፒኮክ peacock ቆንጆ ሕብራዊ animal ወፍ ስነ-ኣዕዋፍ bird በቀለም ንዓይኒ colorful ያሸበረቀ ዝስሕብ ornithology እንስሳ ostentatious ኩሩ ኩሩዕ peahen ኩራት ዑፍ pretty የሚመካ ጽብቕቲ proud ፒሄን
+🦜			በቀቀን ፓፓጋሎ parrot ቀፍ ስነ-ኣዕዋፍ animal ተናጋሪ ሸፋቱ bird ወፍ ባሕሪ ornithology ንግግር ተዛረብ pirate እንስሳ talk ጠላፊ ዑፍ
+🪽			ክንፍ ክንፊ wing መላዕክት መላእኽቲ angelic መልአካዊ ምድያብ ascend መምጠቅ ሰማያዊ aviation መብረር ንላዕሊ bird ምኻድ fly አቪዬሽን ኣቬሽን flying አፈ ዑፍ heavenly ታሪክ ዝነፍር mythology መውጣት ጽንጽያ soar ወፍ ጽውጽዋይ
+🐦‍⬛			ጥቁር ጸላም black ወፍ ዑፍ bird ምንቃር መንቋሕቋሕታ animal ሮክ ሩክ beak ቁራ ስነ-ኣዕዋፍ caw ቅራ ቁርዲድ corvid መሰል እንስሳ crow አሞራ ካው ornithology ኮርቪድ raven እንደ ኳኽ rook መጮህ ጸሊም
+🪿			ዝይ ይብራ goose ሆንክ animal መንጋ መጓሰ bird ሞኝ ስነ-ኣዕዋፍ duck ቂል ኣንጭዋ flock እንስሳ ኣዕዋፍ fowl ወንድ ኣዛብእ gaggle ወፍ gander የአእዋፍ ዑፍ geese ወገን ዕንሹሽ honk የወፍ ዕንቅርቢት ornithology አይነት ጋንደር silly ዳክዬ ጋግል ጫጫታ
+🐦‍🔥			ፊኒክስ phoenix መለወጥ ሓዊ ascend መነሳት ዑፍ ascension ማረግ ምልዓል emerge ምናባዊ ምሕዳስ fantasy የእሳት ምድያብ firebird ወፍ ተሃድሶ glory ዳግም ተቐልቂሎም immortal መወለድ ትራንስፎርም rebirth ሪኢንካርኔሽን ምግባር reincarnation ተሐድሶ ክብሪ reinvent ተነስ ዕርገት renewal ትንሳኤ ዘይመውት revival አረገ ዳግማይ revive እንደገና ልደት rise መፈጠር ምህዞ transform የሕልም ምትንሳእ ዓለም ምውላድ የማይሞት ፍንጣጣ ውልደት ገድል
+🐸			የእንቁራሪት እንቁርዖብ frog ፊት እንስሳ animal ንግስት እንቍርዖብ face ገጽ እንቁራሪት
+🐊			አዞ ሓርገጽ crocodile መከነ animal አራዊት zoo እንስሳ እንስሳት ኮሮኮዳይል ዳንዲ ፍሎሪዳ
+🐢			ኤሊ ጎብየ turtle ኤሊዎች ማይ animal እንስሳ ጐብየ terrapin የባህር tortoise
+🦎			እንሽላሊት ጠበቕ lizard በደረታቸው animal የሚሳቡ reptile እንስሳት እንስሳ ገበሎ አስተኔ
+🐍		እባብ ተመን bofa snake	ተሸካሚ animal እንስሳ bearer ኦፊዩከስ ophiuchus ዞዲያክ serpent zodiac
+🐲			የድራጎን ገጽ dragon ፊት ድራጎን face ተረት ጽውጽዋይ animal እንስሳ fairy ዘንዶ fairytale tale
+🐉			ድራጎን dragon ተረት እንስሳ animal ተዋጊ ጽውጽዋይ fairy fairytale የቻይና knights ጌም tale ኦፍ ትሮን
+🦕			ዳይኖሰር ሳውሮፖድ sauropod ሳሮፖድ ብራኪዮሳውረስ brachiosaurus ብራቺዮሳውረስ ብሮንቶሳውረስ brontosaurus ዲፕሎዶከስ dinosaur ዲፕሎማዶከስ diplodocus
+🦖			ታይኖሳረስ ቲ-ሬክስ t-rex ዳይኖሰር ሬክስ dinosaur ቲራኖሳውረስ rex tyrannosaurus
+🐳			ውሃ ስፍሕ spouting የሚያንቦጫርቅ ዝበለ whale ዓሣ ዓሳ animal ነባሪ beach እንስሳ ምፍሳስ face ውቅያኖስ ደም ocean የባህር ዳርቻ ፊት ገማግም ባሕሪ ገጽ
+🐋			አሣ ዓሳ whale ነባሪ animal እንስሳ beach ውቅያኖስ ocean የባህር ዳርቻ
+🐬			ዶልፊን ኣቡ dolphin እንስሳ ሰላማ animal ውቅያኖስ ኣባ beach የባህር flipper ዳርቻ ocean ፍሊፐር
+🫍			ኦርካ orca ባህር ባሕሪ marine ውቅያኖስ ocean ዓሣ ዓሳ whale ነባሪ
+🦭			እንስሳ ፎካ seal ውቅያኖስ animal የባህር lion አንበሳ ocean sea
+🐟		ዓሣ ዓሳ አሳ qurxummii fish	እራት animal እንስሳ dinner ዓሣዎች fishes fishing ማጥመድ pisces ዞዲያክ zodiac ፖይሲስ
+🐠			የምድር ትሮፒካዊ tropical ወገብ ዓሳ fish አካባቢ animal ዓሣ fishes ሞቃታማ ትሮፒካል እንስሳ የሞቃታማ
+🐡			ብሎውፊሽ ብሎፊሽ blowfish እንስሳ animal ዓሣ ዓሳ fish
+🦈			ሻርክ ከልቢ shark አሣ ዓሳ animal እንስሳ fish
+🐙			ኦክቶፐስ ኦክቶፑስ octopus እንስሳ ኦክተፐስ animal ውቅያኖስ creature ፍጥረት ocean
+🐚			ሽብልል ዛዕጎል spiral የቀንድ ባሕሪ shell አውጣ እንስሳ animal ሼል ዛዕጐል beach ሺል ድርዒ conch ቅርፊት sea ኮንች የባህር ዛጎል ዳርቻ ጠመዝማዛ ጥቅልል
+🪸			ቋጥኝ መርጀን coral ሪፍ change ውቅኖስ climate ውቅያኖስ ocean reef sea
+🪼			ጄሊፊሽ ጀሊፊሽ jellyfish መራእይ ህይወት animal ገንዳ ምንዳድ aquarium መቃጠል ምጥባስ burn መንደፍ ስጣባስ invertebrate መዳህሰስ ባሕሪ jelly ስቴስተር ቴንታክላት life ስፍፍ አይይ marine ባህር ኣኳርየም ocean ንክሻ እንስሳ ouch አጥንት ውቅያኖስ plankton የሌላቸው ዓንዲ sea ሕቖ sting ኦው ዘይብሉ stinger ጀሊ tentacles ዝልግልግ ፕላንክተን የባህር ሕይወት ጄሊ
+🦀			ሸርጣን ሻርጣን crab ካንሰር ሰረጣን cancer ዞዲያክ እንስሳ zodiac ዕንቅርቢት ባሕሪ
+🦞			ሎብስተር lobster ማጉርጥ ኣራጎስታ animal ቀይ ዛዕጎላዊ bisque ቢስክ ዓሳ claws እንስሳ ድርዓዊ seafood የባህር ምግቦች ጥፍሮች
+🦐			ትንሽ ጋምበሪ shrimp አሣ መግቢ food ምግብ ዛዕጎላዊ shellfish ጠንካራ ዓሳ small ሽፋን ድርዓዊ ጋምበሬቶ ጋምቤሪ
+🦑			ስክዊድ ኣቡ squid ምግብ ቐለም animal ሞሉስክ መግቢ food እንስሳ ሞሉስኮ mollusk ጮቅ ኣቡቐለም ድርዓውያን
+🦪			ሼል ኦይስተር oyster ሉል diving መጥለቅ መጥለቒ pearl ኦስትሪካ ዕንቁ ጥልቃ
+🐌			ቀንድ ኣረነ snail አውጣ animal ተፈጥሮ escargot አስካርጎት garden እንስሳ nature የቅጠል slug ትል የአትክልት ቦታ
+🦋		ቢራቢሮ billaacha butterfly	ጽምብላሊዕ ቆንጆ ሓሰኻ insect ነፍሳት ሓሸራ pretty
+🐛			ትኋን ትዃን bug ነፍሳት ሓሰኻ animal እንስሳ ሓሸራ garden የአትክልት insect ቦታ
+🐜			ጉንዳን ጻጸ ant ነፍሳት ሓሰኻ animal እንስሳ ሓሸራ garden የአትክልት insect ቦታ
+🐝		ንብ ንህቢ kanniisa bee	honeybee ማር animal ተፈጥሮ ትንኝ bumblebee ነፍሳት honey እንስሳ insect የማር nature የንብ spring መንጋ ጸደይ
+🪲			ጥንዚዛ ሕንዚዝ beetle ትኋን animal ነፍሳት bug እንስሳ insect
+🐞			ሴት እመቤት lady ጢንዚዛ ዕንቅርቢት beetle ሌዲበርድ ላዲበርድ animal ሌዲባግ ላዲባግ garden ተፈጥሮ insect ነፍሳት እንስሳ ladybird ጀርዲን ladybug ጣንጡ nature
+🦗			ክሪኬት ዕንጭራር cricket ተባይ animal ነፍሳት bug ኦርቶፕቴራ grasshopper ዋዝንቢት insect ፌንጣ orthoptera
+🪳			በረሮ ድዱዕ cockroach ነፍሳት animal እንስሳ insect ዘግናኝ pest roach
+🕷️			እንሸረሪት ሳሬት spider ሸረሪት animal ነፍሳት insect
+🕸️			የእንሸረሪት ዓለባ spider ድር ሳሬት web ሸረሪት ነብሳት እንሸረሪት የሸረሪት
+🦂			ጊንጥ ዕንቅርቢት scorpion ስኮርፒየስ scorpio ስኮርፒዮ scorpius ዞዲያክ zodiac
+🦟			ወባ ጣንጡ mosquito በሽታ bite ቫይረስ disease ትንኝ fever ትኩሳት insect ነፍሳት malaria የወባ pest ንክሻ virus
+🪰			ዝንብ ሃመማ fly ሰማያዊ animal ጠርሙስ disease ነፍሳት insect እንስሳ maggot pest rotting
+🪱			ትል ሓሰኻ worm ተሳቢ animal እንስሳ annelid የምድር earthworm parasite
+🦠			ተህዋሳት ማይክሮብ microbe ሳይንስ amoeba ባክቴሪያ bacteria ቫይረስ science ተህዋስ virus አሜባ ደቂቅ
+💐			እቅፍ ሕቋፍ bouquet አበባ ዕምባባ anniversary ልደት ሕቑፊ birthday ተክል ዕንባባ date ክብረ ፍቕሪ flower በዓል ፍዮሪ love የፍቅር plant ቀጠሮ romance ፍቅር
+🌸		አበባ አበቦች አበባዬ ዕምባባ abaaboo flower flowers	የሚፈካ cherry ቼሪ ቸሪ blossom ተኽሊ ተክል እዋን plant የፀደይ ጽድያ spring ወቅት springtime ፀደይ
+💮			ነጭ ጻዕዳ white አበባ ዕምባባ flower ዕንባባ ፍዮሪ
+🪷			ሎተስ ሹሻን lotus ሂንዱይዝም beauty ህንድ buddhism መረጋጋት calm ሰላም flower ቅድስና hinduism ቡዲዝም peace ቬትናም purity አበባ serenity እርጋታ ውበት
+🏵️			ሮዜት ሮዘት rosette ተክል ተኽሊ plant
+🌹		ጽጌረዳ ፅጌረዳ rose roses	ጽጌሬዳ ጽገሬዳ ሮዝ ዕምባባ beauty ቀይ ዕንባባ elegant ቫለንታይን flower ተክል ፍዮሪ love አበባ plant ውበት red የሚያምር valentine የፍቅረኞች ቀን የፍቅር
+🥀			የጠወለገ ዝነቐጸ wilted አበባ ዕምባባ flower መጠውለግ ሞይቱ dying ዘሎ ነቒጹ
+🌺			ሂቢስከስ ሂቢስኩስ hibiscus አበባ ተኽሊ flower ተክል ዕምባባ plant
+🌻			የሱፍ ሱፍ sunflower አበባ ዕምባባ flower ተክል ዕንባባ outdoors ከቤት ዘርኢታት plant ውጪ ጸሓይ sun ፀሐይ ፍዮሪ
+🌼		እንቁጣጣሽ አደይ መስከረም ዓዲአበባ birraa enkutatash	የአበባ ዕምባባ blossom ፍካት ተኽሊ buttercup ተክል ዕንባባ dandelion አበባ ግራት flower የፈካ ጎልጎል plant ዳንዴሊዮን ጽድያ ፍዮሪ
+🌷			ቱሊፕ tulip አበባ blossom ተክል flower እድገት growth የፈካ plant
+🪻			ሀያሲንት ሃያሲንት hyacinth ሉፒን ሂያሲንት bloom ላቬንደር bluebonnet ሐምራዊ ሊላክ flower ቁጥቋጦ ላቫንደር indigo ብሉቦኔት ሐምላይ lavender ተክል ስናፕድራጎን lilac ነጣ ቁጥቋጥ lupine ወይን plant ጠጅ ቫዮሌት purple አበባ ዝሕብሩ shrub የፈካ ተኽሊ snapdragon ያበበ ኢንዲጎ spring ዕምባባ violet ጽድያ
+🌱		አረንጓዴ ተክል ችግኝ ችግኞች plant seedling green	ፈልሲ ለጋ ብቋል ተኽሊ sapling ማፍላት ንእሽቶ sprout አፍላ young
+🪴			በሸክላ ድስቲ potted የተተከለ ዝተቐመጠ plant አትክልት ተኽሊ decor ተክል ምሕብሓብ grow ጌጣጌጥ ምዕባይ house ጎድጓዳ ዲኮር nurturing ሸክላ ገዛ pot
+🌲			ሁሌም ወትሩ evergreen አረንጓዴ ሓምላይ tree ተክል ዝኾነ christmas ዛፍ ገረብ forest የገና ልደት pine ገና ኦም ጫካ ጽሕዲ
+🌳		ዛፍ ዛፎች ጫካ ገረብ muka tree forest	ባለጥላ ቆጽሊ deciduous ዝወድቕ መካነ ሕይወት መነባብሮ green ቅጠል ምፍሳስ habitat አርጋፊ ቀጠልያ shedding ባለ ኦም ጥላ ተክል አረንጓዴ የሚረግፍ
+🌴			ዘንባባ ስየ palm ሞቃታማ ኦም tree ተክል beach ዛፍ plant የባህር tropical ዳርቻ የዘንባባ
+🌵			ቁልቋል cactus በለስ ቈልቋል desert በረሃ drought ተክል ተኽሊ nature ተፈጥሮ plant ድርቅ
+🌾		ጤፍ ስንዴ ገብስ ጣፍ xaafii qamadii teff wheat barley	የሩዝ ዕስለ sheaf ተክል ሩዝ rice ዞላ ሸፋሽፍቲ ear ተኽሊ grain እህል እኽሊ grains ነዶ እዝኒ plant ጆሮ ጥራጥሬ
+🌿			ቅጠል ሓጸብቲ herb ተክል ዕጸዋት leaf ዕፅዋት ቆጽሊ plant ተኽሊ
+☘️			ሻምሮክ shamrock ቅጠል ዝበሃል irish ተክል ምዃኑ’ዩ plant አይሪሽ ተኽሊ ኣየርላንዳዊ
+🍀			ድንብላል ኣርባዕተ four ቅጠል ቆጽሊ leaf ባላ ጽሕዲ clover አራት ተኽሊ four-leaf ተክል ኣየርላንዳዊ irish እድለኛ ክሎቨር lucky ዕድለኛ plant
+🍁			ማፕል ቆጽሊ maple ቅጠል ሜፕል leaf መርገፍ falling ተክል ዝበሃል የሚወድቅ ምዃኑ የሜፕል ይፍለጥ ምውዳቕ
+🍂			የረገፈ ዝወደቐ fallen ቅጠል ቆጽሊ leaf መኸር ምውዳቕ autumn ተክል ቀውዒ fall የሚወድቅ ወዲቑ falling ውድቀት
+🍃			በአየር ቆጽሊ leaf የሚንሳፈፉ ንፋስ fluttering ቅጠሎች ዝነፍሕ wind መንፈስ ምፍንጫል blow ቅጠል ጽፍዒት flutter ተንሳፋፊ ፍሉተር ተክል ነፋስ
+🪹			ባዶ empty የወፍ ሰፈር nest ጎጆ ምግባር branch ቅርንጫፍ ገዛ home ቤት ጨንፈር nesting
+🪺			እንቁላል እንቋቑሖ nest የያዘ ሰፈር eggs ጎጆ ምግባር bird ቅንርጫፍ ዑፍ branch እንቁላሎች ጨንፈር egg ወፍ nesting የወፍ
+🍄			እንጉዳይ ቃንጥሻ mushroom ማሪዮ fungus ተክል toadstool የጅብ ጥላ ፈንገስ
+🪾			ቅጠል ቆጽሊ leafless የሌለው ዘይብሉ tree ዛፍ ገረብ bare መካን መኻን barren ቅርንጫፎች ሞይቱ branches ባዶ ክረምቲ dead እንጨት ዕርቃኑ drought ክረምት ዝወጸ trunk የሞተ ዕንጨይቲ winter ድርቅ ድርቂ wood ግንድ ጉንዲ ጨናፍር
+@food
+🍇			የወይን ወይኒ grapes ዛላዎች dionysus ተክል fruit ወይን grape ዛለላዎች ዳዮኒስስ ፍራፍሬ
+🍈			ሆምጣጤ melon ሐብሐብ ሓርጭ cantaloupe ተክል ካንታሎፕ fruit ፍረታት ፍራፍሬ
+🍉			ሐብሐብ ብርጭቕ watermelon ተክል ፍረታት fruit ፍራፍሬ
+🍊		ብርቱካን ኣራንሺ burtukaana orange	መንደሪን ታንጀሪን tangerine ብርቱካናማ ሲትረስ citrus ብርትኳናማ ቪታሚን fruit ቫይታሚን ዝበሃሉ nectarine ተክል ምዃኖም ኔክታሪን ይፍለጥ vitamin ፍራፍሬ ፍረታት
+🍋		ሎሚ ለሚን loomii lemon	ተክል citrus ፍራ fruit ፍሬ sour ፍራፍሬ
+🍋‍🟩			ኖራ lime ሎሚ መንፈስካ acidity መንደሪን ዘሐድስ citrus ፍሬ መፍትሕ cocktail ትሮፒካል ማርጋሪታ fruit ምልባስ garnish ሞዪቶ ምቁር key ሲትረስ ሞጂቶ margarita ሳልሳ mojito ቁልፍ refreshing የሎሚ ታንጂ salsa አምባሻ ቴኪላ sour በትሮፒክ ትሮፒካዊ tangy አረንጓዴ ኣሲድነት tequila አሲድነት ኮክቴል tropical አዳሽ ዜስት zest ካቲካላ ፍረታት ኾምጣጣ ጋሚሽ ጭማቂ ፍራፍሬ
+🍌		ሙዝ ባናና muuzii banana	ተክል fruit ፍራፍሬ ፍረ potassium
+🍍			አናናስ ኣናናስ pineapple ተክል colada ፍራፍሬ fruit pina tropical
+🥭		ማንጎ maangoo mango	ማንጉስ ምግብ food ሞቃታማ fruit ትሮፒካል tropical ወይናደጋ ፍራፍሬ
+🍎		ፖም አፕል apple	ቀይ ቀይሕ red ኣፕል ተክል መግቢ diet ቱፋሕ ብሱል food ፍራ ኣመጋግባ fruit ፍሬ ጥዕና health ፍራፍሬ ፍረታት ripe
+🍏			አረንጓዴ ቀጠልያ green አፕል ኣፕል apple ተክል ቆፅለዋይ fruit ቱፋሕ ፍረታት ፍራፍሬ ፖም
+🍐			ፖም ፒር pear ተክል ፍረታት fruit ፍራፍሬ
+🍑			ኮክ ኩኽ peach ተክል fruit ፍራፍሬ
+🍒			ቼሪ cherries ፍሬ ቀይሕ berries ተክል ቸሪ cherry የቼሪ ቸሪስ fruit ፍሬዎች ፍረታት red ፍራፍሬ በርበረ
+🍓			እንጆሪ ፍራውለ strawberry ተክል berry ፍራፍሬ fruit
+🫐			ብሉቤሪስ ብሉቤሪ blueberries ምግብ መግቢ berries ቤሪ ሰማያዊ berry በርበረ bilberry ብሉቤሪዎች ቢልቤሪ blue እንጆሪ ፍረ blueberry ፍራፍሬ ፍረታት food fruit
+🥝			ኪዊ kiwi ፍራፍሬ መግቢ fruit ምግብ ፍረ food
+🍅		ቲማቲም ኮሚደረ timaatima tomato	ተክል ሓምሊ food አታክልት ፍረ fruit አትክልት vegetable ፍራፍሬ
+🫒			የወይራ ኣውሊዕ olive ዘይት መግቢ food ምግብ ተክል ፍሬ
+🥥			ኮኮናት coconut ዘንባባ ስየ colada ፒና ዶማ palm ኮላዳ ፒኛ piña
+🥑		አቮካዶ avokaadoo avocado	አቦካዶ ኣቮካዶ ምግብ መግቢ food ፍራፍሬ ፍረ fruit
+🍆			ኤግፕላንት መለንዛና eggplant ፍሬ ሓምሊ aubergine ተክል መለንዛኒ vegetable አታክልት አትክልት ኡበርጂን
+🥔		ድንች dinnicha potato	ድንሽ ምግብ ሓምሊ food ሥራስር መግቢ vegetable አትክልት በጣጥሽ
+🥕			ካሮት ካሮቲ carrot ምግብ ሓምሊ food አትክልት መግቢ vegetable
+🌽		በቆሎ ዕፉን boqqolloo corn maize	የበቆሎ ጉንቦ ear ዛላ crops እሸት farm ተክል ጆሮ maze
+🌶️		በርበሬ ቃሪያ ሚጥሚጣ በርበረ barbaree spicy pepper chili	የሚጥሚጣ ውዑይ hot ቅሙም ተኽሊ ተክል የሚያቃጥል
+🫑			የፈረንጅ ጉዕ bell ቃሪያ በርበረ pepper ምግብ ሓምሊ capsicum በርበሬ ጉፍሮ food ጕዕ vegetable ጕፍሮ
+🥒			ዱባ ኩኩምበር cucumber ምግብ ሓምሊ food አትክልት መግቢ pickle ኩከምበር ቺትርዮለ vegetable ዝኩኒ ፒክል
+🥬		ጎመን ሓምሊ raafuu cabbage	ሰላጣ ቆጽሊ leafy ቅጠላ ቀጠልያ green ቅጠል መሸላ bok በርገር burgers አሜሳ በርገርስ አረንጓዴ ቦክ choy የቻይና ቾይ kale ካሌ lettuce ጥቅል salad
+🥦			ብሮኮሊ broccoli የአበባ ካውሎ cabbage ጎመን wild የዱር
+🧄			ነጭ ጻዕዳ garlic ሽንኩርት ሽጉርቲ flavoring ማጣፈጫ ምግብ
+🧅		ሽንኩርት ሽጉርቲ qullubbii onion	ማጣፈጫ flavoring ምግብ
+🥜			ኦቾሎኒ ፉል peanuts ለውዝ food ምግብ nut ነት peanut አትክልት vegetable
+🫘			ባቄላዎች ዓልቋይ beans ምግብ መግቢ food ባቄላ ንኡስ kidney ትንሽ ኩሊት legume አባዝርት ፋጁል small ኩላሊት ፍረታት ጥራጥሬ
+🌰			የለውዝ ቸስትነት chestnut ፍሬ ተኽሊ almond ለውዝ ኣልሞንድ plant ተክል
+🫚			የዝንጅብል ሱር ginger ሥር ጅንጅብል root ቅመም ሓጸብቲ beer ቢራ ዕጸዋት health ተፈጥሯዊ ቀመም herb ዕፅዋት natural ዝንጅብል ተፈጥሮኣዊ spice ጤና ጥዕና
+🫛			የአተር ቆጽሊ pea ፖድ ኣተር pod ባቄላ ሶያ beans አተር ፋቱላ beanstalk አትክልት ቬጂ edamame አኩሪ ኣሕምልቲ legume ዝንብጥ ኤዳማመ soybean ጥራጥሬ ፋጁል vegetable ጥራጥሬዎች ፍረታት veggie
+🍄‍🟫			ቡናማ ቡናዊ brown እንጉዳይ mushroom ማጣፈጫዎች መግቢ food ምግብ ምብቋል fungi ምግብ፤ ስፖር fungus ፈንገስ፤ ሽሩም nature ተፈጥሮ፤ ሽይታከ pizza አትክልት ሽጉርቲ portobello ቅጠል ቬጀቴሪያን shiitake በል ቬጂ shroom ቡኒ ተፈጥሮ spore የጅብ ትሩፍል sprout ጥላ ቶፒንግስ toppings ኣሕምልቲ truffle አታክልት ፋንጋስ vegetable እምቡጥ ፒዛ vegetarian የፒዛ ፖርቶቤሎ veggie ተጨማሪዎች ፈንገስ ፈንገሶች
+🫜			ሥር ሱር root አትክልቶች ኣሕምልቲ vegetable ምግብ መግቢ beet ራዲሽ food ሰላጣ garden ስር ቢትሮ radish ሽንብራ ቬጀቴሪያን salad ቢት ዝበሃሉ turnip ምዃኖም vegetarian አትክልት ይፍለጥ የአትክልት ተርኒፕ ስፍራ ጀርዲን
+🍞		ዳቦ ድፎ ሕብስቲ ባኒ daabboo bread	ምግብ carbs ቤት food ስንዴ grain እህል loaf ካርቦሃይድሬትስ restaurant የዳቦ toast ቁራሽ wheat ጥብስ
+🥐			ክሬሰንት ክሮሳንት croissant ሙልሙል bread ምግብ breakfast የፈረንሳይ crescent ዳቦ food french roll
+🥖			የፈረንሳይ ባጌት baguette ዳቦ ባኒ bread ምግብ መግቢ food ባክዌት እንጀራ french ፈረንሳይ ፈረንሳዊ ቋንቋ
+🫓		እንጀራ እንጀራዬ በያይነቱ ጣይታ buddeena injera	ሽልጦ ጸፍሒ flatbread ምግብ ባኒ arepa አሬፓ ላቫሽ bread ዳቦ መግቢ food ጎርዲታ ናኣን gordita ኣረፓ lavash naan pita ፍላትብሬድ ፒታ
+🥨			ደረቅ ፕሬትዘል pretzel ብስኩት ዝተሓላለኸ convoluted የተጠማዘዘ ዝተጠዋወየ twisted ጥልፍልፍ
+🥯			ጣፋጭ ባጌል bagel ዳቦ ሽሚር bakery መጋገሪያ ቁርሲ bread ምግብ እንዳ breakfast ቁርስ schmear የሚገፋፋ እንጀራ ቤት
+🥞			ፓንኬክ pancakes ምግብ ሆትኬክ breakfast ትኩስ መግቢ crêpe ኬክ ቁርሲ food ክሬፕ hotcake ዝበሃል pancake ምግቢ
+🧇			ኬክ ዋፍል waffle ምግብ ዎፍል breakfast ቁርስ ዶልሺ indecisive ብረት iron የማያጠግብ
+🧀			የቺዝ በርበረ cheese ቁራጭ ዌጅ wedge የወተት ሸንኮለል ተዋጽኦ ዝብል ፒዝ ምዃኑ ይፍለጥ
+🍖			ሥጋ ስጋ meat አጥንት ልዕሊ bone ምግብ ዓጽሚ የለው
+🍗		ዶሮወጥ ጥብስ ጥብሲ	የዶሮ እግሪ poultry እግር ደርሆ leg ሥጋ ቱርኪ bone የለው ከበሮ chicken አጥንት በትሪ drumstick ረሃብ ዓጽሚ hungry ሴት ጥሜት turkey ዶሮ ታፋ እርባታ
+🥩		ሥጋ ስጋ ክትፎ ቁርጥ foon meat steak	ቁራጭ ዝተቖርጸ cut መክተፍ ላምብቾፕ chop ስቲክ lambchop ስቴክ ሓሰማ porkchop ቀይ ቀይሕ red በስሱ ቆሪጽካ ተቆርጦ ምቑራጽ የበሰለ የተከተፈ የበግ የአሳማ
+🥓			ቤከን ቤኮን bacon ምግብ መግቢ breakfast ስጋ food የአሳማ ቁርሲ meat
+🍔		በርገር burger hamburger	ሃምበርገር መመገብ መብላት eat ምግብ fast ረሃብ food hungry ፈጣን
+🍟			ፍሬንች ቅልዋ french ፍራይስ ድንሽ fries ቺብስ fast የፈረንሳይ food ፈጣን ምግብ
+🍕		ፒዛ ፒሳ piizzaa pizza	ምግብ cheese ረሃብ food ቁራሽ hungry ቺዝ pepperoni የፒዛ slice ፔፐሮኒ
+🌭			ሃት ሆት hot ዶግ dog ሃትዶግ frankfurter hotdog በዳቦ sausage ምግብ ቋሊማ ፋራንክፉተር
+🥪			ሳንድዊች እምቦቲቶ sandwich ምግብ bread ዳቦ ባኒ እምበቲቶ ፓኒኖ
+🌮			ታኮ taco ምግብ መክሲካዊ mexican የሜክሲኮ ሜክሲካዊ
+🌯			ቡሪቶ burrito ምግብ መክሲካዊ mexican የሜክሲኮ መግቢ wrap የተጠቀለለ ሜክሲካዊ
+🫔			ታማሌ ታማል tamale ምግብ መግቢ food ፓሞንሃ ሜክሲካዊ mexican ተጠቕሊሉ pamonha ታማለ wrapped
+🥙			በምግብ ዝተመልአ stuffed የተሞላ ሰፋሕ flatbread ዳቦ ባኒ falafel ምግብ መግቢ food ከባብ gyro ጅይሮ ጂሮ kebab ፈላፍል ፋላፈል ፍላትብሬድ
+🧆			ብስኩት ፋላፈል falafel ምግብ chickpea ሽምብራ meatball የስጋ ኳስ ፋላፍል
+🥚		እንቁላል እንቋቍሖ hanqaaquu egg eggs	እንቋቑሖ ምግብ መግቢ breakfast ሞላላ እንቋቁሖ food ነጭ እንቋቝሖ
+🍳			ምግብ ምብሳል cooking ማብሰል ምግቢ breakfast መጥበስ ሓፍ easy መጥበሻ ምጥባስ egg ቤት ቀሊል fry ሬስቶራንት ቁርሲ frying ቁርስ over በጣም መግቢ pan ቀላል ልዕሊ restaurant እንቁላል እንቋቑሖ side ፀሐያማው ወገን sunny ጎን ጸሓያዊ up ፍራይ ፓን
+🥘			ጎድጓዳ ዓሚቝ shallow ሳህን ዘይኮነ pan ለምግብ ጣውላ food ምግብ መግቢ casserole የምግብ ምግቢ paella ማቅረቢያ ድስት ጥልቕ ዝበለ ፓን ፓኤላ
+🍲		ወጥ ሽሮ ምስር ጸብሒ ittoo stew soup	የምግብ ካሴሮል pot ሳሕን መግቢ food ምንቸት ሾርባ ምግብ ድስቲ የያዘ ቅቅል
+🫕			ፎንዴ ፎንዱ fondue ምግብ cheese ስኪ chocolate ስዊዘርላንድ food ስዊዝ melted ቺዝ pot ski
+🥣			ሳህን ሳእኒ bowl ሙሉ ማንካ spoon ማንኪያ ሽሮ breakfast ምግብ ቁርሲ cereal ቁርስ እኽሊ congee አጃ ኦትሚል oatmeal እህል ኮንጂ porridge ኮንጊ ገንፎ ጎድጓዳ ከማንኪያ
+🥗			አረንጓዴ ሰላጣ green ሓምላይ salad ምግብ መግቢ food ሳላጣ ቀጠልያ
+🍿		ፈንዲሻ popcorn	ፈንድሻ እንበባ ምግብ ዕፉን corn ፊልም movie ፖፕ pop
+🧈			ቅቤ ጠስሚ butter ምግብ እንዳ dairy የወተት ጸባ ምርት ጽዕዲት ተዋጽዖ ጽዕዲታዊ
+🧂			ጨው salt መበሳጨት መነስነሲ condiment መናደድ ቀመም flavor መወዝወዣ mad ማጣፈጫ salty ቅመም shaker ጣዕም taste ጨዋማ upset መነስነስ ማስቀመጫ
+🥫			የታሸገ ቆርቆሮ canned ምግብ መግቢ food ምግቢ can ጣሳ ዝተአሸገ
+🍱			ቤንቶ bento ቦክስ ሳንዱቕ box ምግብ ምግቢ food ሣጥን የቤንቶ ሳጥን
+🍘			የሩዝ ሩዝ rice ብስኩት ቅራፍ cracker ምግብ መግቢ food
+🍙			የሩዝ ኩዕሶ rice ኳስ ሩዝ ball ምግብ ኵዕሶ food ጃፓናዊ japanese የጃፓን
+🍚		ሩዝ ruuza rice	የተቀቀለ ዝበሰለ cooked ምግብ food የበሰለ
+🍛			ከሪ ሩዝ curry ካሪ rice ምግብ መግቢ food
+🍜			ማጥለያ ብሓዊ steaming ጎድጓዳ ዝሕንበብ bowl ሳሕን ሳእኒ chopsticks መመገቢያ መግቢ food እንጨቶች ምሕንባስ noodle ማጥለል ራመን pho ምግብ ሾርባ ramen በትሪ soup ሼፕዊን ምግቢ ኖድል ትኩስ ፕሆ የያዘ ቾፕስቲክ ኑድል የቬትናም
+🍝		ፓስታ ማካሮኒ paastaa pasta spaghetti	ስፓጌቲ ምግብ ስፓገቲ food ቤት meatballs የስጋ ኳስ restaurant የጣልያን ፖስታ
+🍠			የተጠበሰ ዝተጠበሰ roasted ስኳር ሽኮር sweet ድንች ድንሽ potato ጣፋጭ መግቢ food ጥዑም
+🍢			ኦዴን ኦደን oden ሬስቶራንት መግቢ food ስቲክ ምግቢ kebab ስኬወር ባሕሪ restaurant ባርቢኪው ስኩዌር seafood ክባብ ቤት skewer የባሕር ከባብ stick ምግብ ዕንጨይቲ ጥብስ
+🍣			ሱሺ sushi food
+🍤			የተጠበሰ ዝተጠብሰ fried ሽሪምፕ ጋምበሪ shrimp ዓሣ prawn ቴምፑራ tempura ፕራውን
+🍥			የዓሣ ዓሳ fish ኬክ cake ከተሸረካከፈ ስዊርል swirl ክፈፍ መግቢ food አበባ ዝበሃል pastry ቅርጽ ምዃኑ restaurant ኬክና ይፍለጥ ብስኩት ቤት ዓሣ ፓስተር የተሸረካከፈ
+🥮			የጨረቃ ወርሒ moon ኬክ cake መከር ቀውዒ autumn በዓል festival ዩቤንግ yuèbǐng
+🍡			ዳንጎ dango ስቲክ dessert ስኬወር japanese የጃፓን skewer ጣፋጭ stick sweet
+🥟			ፍራፍሬ ዱምፕሊንግ dumpling በፍራፍሬ ምግባር empanada የተሰራ ኤምፓናዳ gyōza ኬክ ድስቲ jiaozi ኢምፓናዳ ስቲከር pierogi ዱፕሊንግ ጂኦዚ potsticker ጂያኦዚ ግዮዛ ጂዮዛ ፒዮሮጊ ፒዬሮጊ ፖትስቲከር
+🥠			ፎርቹን ብሽኮቲ fortune ኩኪ ዕድል cookie ትንቢት prophecy
+🥡			ምግብ ቴክኣውት takeout መውሰጃ መውሰዲ box እቃ መግቢ chopsticks መመገቢያ ምብጻሕ delivery እንጨት ሳንዱቕ food ማድረስ በትሪ oyster ቾፕስቲክ ምግቢ pail ኦይስተር ቴካአውት መያዣ ካርቶን ፓይል
+🍦		አይስክሬም icecream	ቀላል ልስሉስ soft ኣይስክሪም ice ለስላሳ መግቢ cream ምግብ ምቁር dessert ቤት በረድ food በረዶ በትንሹ ኣገልግሉ restaurant ማቅረብ ክሬም serve ጥዑም sweet ጣፋጭ
+🍧			የተሸለተ ዝተላጽየ shaved አይስክሬም በረድ ice ምግብ ምቁር dessert ቤት መግቢ restaurant በረዶ sweet አይስ ጥዑም ጣፋጭ
+🍨			አይስክሬም ጀላቶ ice ምግብ መመቀር cream ቤት ኣፍ dessert በረዶ መጠዓዓሚ food አይስ ምቁር restaurant ክሬም በረድ sweet ጣፋጭ ኣይስክሬም
+🍩			ዶናት doughnut ምግብ breakfast ጣፋጭ dessert donut food sweet
+🍪			ኩኪስ ብሽኮቲ cookie ብስኩት መመቀር chip ጣፋጭ ኣፍ chocolate ምግብ መጠዓዓሚ dessert ምቁር sweet
+🎂		ልደት ልደቴ ልደትህ ልደትሽ ልደቱ ልደቷ ኬክ ዕለተልደት birthday bday cake	የልደት መልካም ማዓልቲ ሕጉስ celebration መጋገሪያ ምቁር dessert ብስኩት መግቢ happy ክብረ ዕለተ pastry በዓል ጥዑም sweet ቀን ጽምብል ጣፋጭ ፓስተር ምግብ
+🍰		ጣፋጭምግብ dessert	የልደት ንእሽተይ shortcake ኬክ cake ቁራሽ ምቁር ኬክና መግቢ pastry ብስኩት ስላይስ slice ጣፋጭ ሾርትኬክ sweet ምግብ ጥዑም ፓስተር
+🧁			የኩባያ ካፕኬክ cupcake ኬክ ምቁር bakery መጋገሪያ መግቢ dessert ስኳር ሽኮር sprinkles ቤት አታሕዛ sugar የዋና እንዳ sweet ምግብ ዳቦ treat ተከታይ ይነጽግ ጣፋጭ ጥዑም
+🥧			ፓይ pie መሙላት ምምላእ apple ሥጋ ስጋ filling ኬክ ቁርፅራፅ fruit የዱባ ኣፕል meat የፓይ ዱባ pastry ቁራጭ ፍረታት pumpkin የፖም ፓስተር slice
+🍫		ቸኮላት chocolate	ቸኮላታ ቸኮሌት ሃሎዊን ባር bar candy አሞሌ ምቁር dessert የቸኮሌት መግቢ halloween ጣፋጭ ስኒ sweet ምግብ ካራሜላ tooth ጥርስ ጥዑም
+🍬			ከረሜላ ካራሜላ candy ሃሎዊን ሓለዋት cavities መጠቅለያ ካራመላ dessert ምግብ halloween ቤት restaurant የጥርስ sweet መቦርቦር tooth ጣፋጭ wrapper ጥርስ
+🍭			ሎሊፖፕ ሌካሌካ lollipop ከረሜላ ለካሌካ candy ምግብ dessert ቤት ሓለዋት food ዊሊ ካራመላ restaurant ዎንካ ካራሜላ sweet ጣፋጭ
+🍮			ካስታርድ custard ኬክ መመቀር dessert ጣፋጭ ኣፍ pudding ምግብ መጠዓዓሚ sweet ፑዲንግ ምቁር
+🍯		ማር ማሬ ጠጅ መዓር ሜስ damma daadhii honey	የማር ድስቲ ማሰሮ pot መግቢ barrel ምግብ በርሚል bear በርሜል ድቢ food ብልቃጥ ጀርካን honeypot ዊኒ ጥዑም jar ድብ sweet ጣፋጭ
+🍼			የህጻን ህጻን baby ጡጦ ጥርሙዝ bottle ሕፃናት ልደት babies ሕፃን ሓድሽ birth መወለድ ዝተወልደ born አዲስ መስተ drink የተወለደ ተወሊዱ infant ዕሸላት milk ወተት ዕሸል newborn የሚጠጣ ጸባ ጠርሙስ ጠጣ ጨቅላ
+🥛		ወተት እርጎ ጸባ aannan milk	የወተት ብርጭቆ glass መጠጣት ምውሳድ drink መስተ በብርጭቆ
+☕		ቡና ቡናዬ ቡናችን ማኪያቶ ጀበና ቡን buna coffee macchiato	የሚጠጣ ውዑይ hot ትኩስ መስተ beverage መጠጥ ምሕንባስ cafe ማጥለል ሻሂ caffeine ስታርባክስ chai ሻይ ቻይ ንግሆ drink አነቃቂ ካፈይን morning እንፋሎት ካፌ steaming tea ካፌይን ጥዋት
+🫖			የሻይ በራድ teapot ስኒ ሻሂ brew ምግብ መስተ drink ሻይ መግቢ food ትኩስ ቢራ pot መጠጥ ድስቲ tea ጠመቃ
+🍵		ሻይ ሻሂ shaayii tea	ማንጠልጠያ teacup የሌለው ብዘይ without የሻይ መትሓዚ handle ስኒ መስተ beverage ኡሎንግ cup ትኩስ ኩባያ drink መጠጥ ጽዋእ oolong ኦሎንግ የሚጠጣ
+🍶			ማሰሮ ሳኬ sake ስኒ መስተ bar አሞሌ ባር beverage የሚጠጣ ቤት bottle ጠርሙስ መግቢ cup ጥርሙዝ drink ጽዋእ restaurant
+🍾			ጠርሙስ ጥርሙዝ bottle ከነመክፈቻው ፖፒንግ popping መክፈት ኮርክ cork መጠጥ መስተ bar ቤት ቆርቆሮ drink ባር አሞሌ ፖፕ ኮርኪ ምግባር ጠጣ
+🍷		ወይን ነቢት wayinii wine	የወይን ብርጭቆ ወይኒ glass መነጽር መስተ alcohol መጠጥ መስተታት bar ሬስቶራንት ምስታይ beverage ባር ቡዝ booze club ዋንጫ ቤት drink የሚጠጣ መግቢ drinking ጠጣ ኣልኮላዊ drinks ክለብ restaurant
+🍸			የኮክቴል ኮክቴል cocktail ብርጭቆ glass መነጽር መስተ alcohol መጠጥ መስተታት bar ቤት ማርቲኒ booze ቡና ምስታይ club ባር ቡዝ drink አልኮል drinking አሞሌ ኣልኮላዊ drinks ክለብ mad ጠጣ ዕቡድ martini ደቂ men ተባዕትዮ
+🍹			ትሮፒካል ትሮፒካዊ tropical መጠጥ መስተ drink ባህር መስተታት alcohol ዳርቻ ማይ bar አልኮል ምስታይ booze አሞሌ ሰኺሩ club ኮክቴል ቡዝ cocktail ጠጣ ባር drinking ጭማቂ ታይ drinks ፍራፍሬ ከባቢታት drunk ኣልኮላዊ mai ክለብ party tai ውድብ tropics
+🍺		ቢራ ጠላ ስዋ biiraa farsoo beer	የድራፍት ብርጭቆ mug መጠጥ ale alcohol ቤት መስተ ቡና መስተታት bar ማንካ booze አሞሌ ምስታይ drink ኩባያ ስቴን drinking ድራፍት ቡዝ drinks ጠጣ ባር octoberfest ኣልኮላዊ oktoberfest ኦችቶበርፌስት pint ኦክቶበርፌስት stein ክረምቲ summer ፓይንት
+🍻		ጤናችን ቺርስ cheers	የሚጋጩ ጭርጭር clinking የድራፍት ዝብሉ beer ብርጭቆዎች ቢራ mugs ለጤናችን ማንካታት alcohol መጠጥ መስተታት bar ቤት ምስታይ booze ምጭብባጥ bottoms ባር ቡዝ ብርጭቆ clink ማጋጨት ታሕተዋይ drinking ክፋል drinks አልኮል ኣልኮላዊ አሞሌ መስተ ኩባያ ክሊንክ ዕልልታ
+🥂			የብርጭቆ ብርጭቆ clinking ማንቃጨል ጭርጭር glasses መጠጣት ምባል celebrate ማክበር መስተ clink መስታወታት drink ምጭብባጥ glass ምጽንባል ክሊንክ
+🥃			የመጠጥ ቱምብለር tumbler ብርጭቆ glass መለኪያ መስተ liquor መጠጥ ስኮትሽ scotch አልኮል ተኲሱ shot ውስኪ ዊስኪ whiskey whisky
+🫗			ፈሳሽ ፈሳሲ pouring መድፋት ምፍሳስ liquid መጠጥ ሓደጋ accident ባዶ መስተ drink ብርጭቆ ማይ empty አደጋ glass ውሃ oops ውይ ኡፍ pour ጠብታ spill water
+🥤		ጁስ ጭማቂ ስፕሪስ ለስላሳ juice soda	ብርጭቆ ጽዋእ cup ከመጠጫ ሓሰር straw ልስሉስ drink መጠጥ መስተ ብቅል ማልት malt ኩባያ ማይ ውሃ ሶዳ soft ጽማቝ water
+🧋			የአረፋ ሻሂ bubble ሻይ ቡምባ tea ምግብ ሉል boba ቦባ መግቢ food ታይዋን milk ዕንፍሩር pearl ጸባ
+🧃			የመጠጥ ሳንዱቕ beverage ሳጥን መስተ box ለስላሳ ሓሰር juice መጠጥ ጥዑም straw መምጠጫ ጽማቝ sweet የጭማቂ ጣፋጭ ጭማቂ
+🧉			ግጣም መሓዛ mate መጠጥ መስተ drink
+🧊			በረዶ በረድ ice ቀዝቃዛ ኩብ cold አልኮል ዝሑል cube መጠጥ iceberg የበረዶ ክምር ግግር
+🥢			ቾፕስቲክ በትሪ chopsticks ሃሺ ምግቢ hashi መመገቢያ ምብላዕ jeotgarak እንጨቶች kuaizi ኩአይዚ ኳይዚ ጄኦትጋራክ ጂዮትጋራክ
+🍽️		ምግብ ምሳ እራት ቁርስ እንብላ ብላ ብዪ ብሉ በላሁ መብላት መሶብ ምሳሕ ድራር ቁርሲ ንብላዕ nyaata laaqana irbaata ciree food lunch dinner breakfast eat eating	ማንኪያ ፋርኬታን fork ሹካ ካራን knife ከሳሕን ጻሕሊ plate ምብላዕ cooking ማብሰል ምብሳል ቤት ምግቢ ሬስቶራንት ሸሓነ ሳሕን ካራ ቢላዋ ፋርኬታ
+🍴			ሹካና ፋርኬታን fork ቢለዋ ካራን knife መመገብ breakfast መራብ breaky መብላት cooking ምሳ cutlery ምግብ delicious ማብሰል dinner ሹካ eat ቤት feed ረሃብ food ቢላዋ hungry ቁርስ lunch እራት restaurant ጣፋጭ yum yummy
+🥄			ማንኪያ ማንካ spoon መመገብ eat መብላት tableware የቤት ዕቃዎች
+🔪			የወጥ ክሽነ kitchen ቤት ካራ knife ቢላዋ ሆቾ chef መሳርሒ cooking ምግብ ምብሳል hocho ማብሰል ምግቢ tool ሼፍ weapon ጦር ኣጽዋር መሣሪያ
+🫙			ብልቃጥ ኩባያ jar መያዣ መቐመጢ condiment መደብር መትሓዚ container ማሰሮ መኽዝን empty ማጣፈጫ ሶስ nothing ምንም ባዶ sauce ስልስ ዋላ store ሓንቲ የለን ጀርካን
+🏺			አምፎራ ኣምፎራ amphora ማሰሮ መሳርሒ aquarius መጠጣት መስተ cooking ምግብ ምብሳል drink ማብሰል ምግቢ jug አኳይረስ ኣኳርየስ tool ጆግ ዕጥቂ weapon ዞድያክ zodiac ዝበሃል ምዃኑ ይፍለጥ ጀርካን
+@travel
+🌍		ዓለም አለም አፍሪካ መሬት ኣፍሪቃ addunyaa afrikaa world africa earth	አውሮፓና ኤውሮጳ-ኣፍሪቃ globe ዘርኢ showing የሚያሳይ ሉል europe-africa ምድሪ አውሮጳ ኤውሮጳ europe ግሎብ
+🌎			ሰሜንና ንኣሜሪካታት globe ደቡብ ዘርኢ showing አሜሪካ ግሎብ americas የሚያሳይ ምድሪ earth ሉል ኣሜሪካ world መሬት ዓለም
+🌏			እስያና ኤስያ-ኣውስትራልያ globe አውስትራሊያ ዘርኢ showing የሚያሳይ ግሎብ asia-australia ሉል ምድሪ asia መሬት ኣውስትራልያ australia እስያ ኤስያ earth ዓለም world
+🌐			ሜሪዲያኖች ግሎብ globe ያሉበት ሜሪድያን meridians ሉል መርበብ earth መሬት ሓበሬታ internet ኬክሮስ ምድሪ web ኬንትሮስ ኢንተርነት world ዓለም መላእ worldwide
+🗺️			የዓለም ካርታ world ዓለም map ዓለማዊ
+🗾			የጃፓን ካርታ map ጃፓን japan ጂኦግራፊ
+🧭			ኮምፓስ compass ማሰስ ማግኔታዊ direction ማቅጠጥ ምጉዓዝ magnetic ማግኔቲክ መንገዲ navigation አቅጣጫ ኣንፈት orienteering የባህር ምምራሕ ጉዞ
+🏔️			ጫፉ ብበረድ snow-capped በረዶ ዝተሸፈነ mountain ያለበት እምባ cold ተራራ በረድ snow ቀዝቃዛ ዝሑል ቅዝቃዜ አመዳይ
+⛰️		ተራራ ተራሮች ጎቦ እምባ gaara tulluu mountain mountains hiking	ከረን
+🛘			የመሬት ምሽርታት landslide መንሸራተት መሬት avalanche ተራራ ሓደጋ danger አለቶች ምንቅጥቃጥ disaster አቫላንቸ ምድሪ earthquake አደጋ ቀውሲ mountain መንቀጥቀጥ እምባ mudslide ጭቃ እምኒ rocks ውሕጅ ምውራድ
+🌋			እሳተ volcano ጎመራ eruption ተራራ ጎመራዊ mountain ተፈጥሮ ግንፋለ nature ገሞራ ጎሞራ የአየር ጐመራ ሁኔታ ንብረት ፍንዳታ
+🗻			የፉጂ እምባ mount ተራራ ፉጂ fuji ጃፓን mountain ተፈጥሮ nature
+🏕️			ሰፈራ ካምፒንግ camping ሽርሽር ምግባር ዱር ድንኳን
+🏖️			የባሕር ገማግም beach ዳርቻ ባሕሪ umbrella ከዣንጥላ ጽላል ዣንጥላ የባህር
+🏜️			በርሃ ምድረ desert ሃሩር በዳ ምድረበዳ ሑጻ ቃጠሎ በረሃ
+🏝️			የበርሃ ምድረ desert ደሴት በዳዊ island በረሃ በርሃ ምድረበዳዊ ዘንባባ በዳ ዳርቻ
+🏞️			ብሔራዊ ሃገራዊ national ፖርክ መናፈሻ park ሕዛእቲ ፓርክ
+🏟️			ስታዲየም ስታድዩም stadium ስታድዮም
+🏛️			ጥንታዊ ክላሲካል classical ሕንጻ ህንጻ building ባንክ ግሪክ
+🏗️			የሕንጻ ህንጸት building ግንባታ ህንጻ construction ሕንጻ ክሬን crane እቃ ማንሻ
+🧱			ሸክላ ሕጡብ brick ሞርታር bricks ብሎኬት clay ግድግዳ mortar ጡብ wall ጡቦች
+🪨			አለት ከውሒ rock ቋጥኝ boulder ድንጋይ heavy ጠንካራ solid stone tough
+🪵			እንጨት ዕንጨይቲ wood ግንድ log ፍላጭ lumber timber
+🛖			ጎጆ ኣጉዶ hut መኖሪያ ኣጕዶ home ቤት ገዛ house መጠለያ roundhouse shelter yurt
+🏘️			የመኖሪያ ገዛውቲ houses ቤቶች ህንጻ house ግንባታ ምኽታም ሕንጻ ክትምና ቤት
+🏚️			የተተወ ዝተደርበየ derelict የቤት ገዛ house ግንባታ home ሕንጻ ቤት ደርሊክት ጭርንቁስ
+🏠		ቤት ቤቴ ቤቱ ቤታችን ገዛ ገዛና mana manakoo home house	የቤት ግንባታ building ሕንጻ country መኖሪያ heart ቀላል ranch የከተማ settle ዳርቻ simple suburban suburbia where
+🏡			መናፈሻ ገዛ house ቦታ ጀርዲን garden ቤት ህንጻ building ሕንጻ country መኖሪያ heart ዛፍ home ranch settle simple suburban suburbia where
+🏢		ከተማ ህንፃ ሕንፃ magaalaa city town building	የቢሮ ህንጻ office ሕንጻ ቤት መስሪያ ጽሕፈት ስራሕ cubical ሥራ ቤት-ፅሕፈት job ኪዩቢክ
+🏣			የጃፓን ጃፓናዊ japanese ፖስታ post ቤት office ሕንጻ ህንጻ building ለጥፍ ጽሕፈት
+🏤			ፖስታ post ቤት office ሕንጻ ህንጻ building የአውሮጳ ለጥፍ european ጽሕፈት ኤውሮጳዊ
+🏥		ሆስፒታል ክሊኒክ ጤናጣቢያ hospitaala hospital clinic	ሕንጻ ህንጻ building ሕክምና ሓኪም doctor ዶክተር medicine
+🏦		ባንክ baankii bank	ሕንጻ ህንጻ building ባንኪ
+🏨		ሆቴል hoteela hotel	ሕንጻ ህንጻ building ሆተል መዕረፍ ኣጋይሽ
+🏩			የፍቅር ሆቴል love ፍቕሪ hotel ሕንጻ ህንጻ building ፍቅር ሆተል
+🏪			24 ዓቢ convenience ሰዓት ድኳን store የሚሰራ ህንጻ ገበያ ሱፐርማርኬት building አዳራሽ ዕዳጋ hours ሕንጻ መደብር
+🏫		ትምህርትቤት ትምህርት ትምህርቴ ቤትትምህርቲ ትምህርቲ mana barumsaa barnoota school class	ቤት building ሕንጻ ህንጻ የመንግስት ኣስኳላ መሥሪያ እስኳላ
+🏬			መኖሪያ ዓቢ department አፓርታማ መኽዘን store ሕንጻ ንግዲ building መደብር ድኳን ዲፓርትመንት
+🏭			ፋብሪካ factory ሕንጻ ህንጻ building ኢንዱስትሪ
+🏯			የጃፓን ጃፓናዊ japanese ቤተመንግሥት ካስትል castle ሕንጻ ህንጻ building የቤተ መንግሥት
+🏰			የቤተመንግሥት ግምቢ castle ሕንጻ ኤውሮጳዊ building ቤተ ግንቢ european መንግስት የአውሮጳ የአውሮፓ
+💒		ሰርግ ሰርጉ ሠርግ ጋብቻ መርዓ cidha wedding marriage	ሻፔል ቤተ chapel ክርስትያን hitched መቅደስ ጸሎት nuptials ቻፔል ፍቕሪ romance ፍቅር
+🗼			የቶክዮ ግምቢ tokyo ማማ ቶክዮ tower ጃፓን
+🗽			የነጻነት ሓወልቲ statue ሐውልት ሓርነት liberty ነጻነት ናጽነት new ኒው ny ዮርክ nyc የአሜሪካ york ሕልም
+⛪		ቤተክርስቲያን ቤተክርስትያን ቤተስኪያን bataskaana church	ቤተ ሕንጻ ክርስትያን bless መስቀል ሃይማኖት chapel ቅዱስ ህንጻ christian cross መቅደስ religion ክርስቲያን ክርስትና ኃይማኖት
+🕌		መስጊድ መስጂድ ጁምዓ ጁምአ masjiida mosque jumma jummah	islam ሙስሊም masjid ኃይማኖት muslim እስላም religion
+🛕			የሂንዱ ቤተ hindu ምኩራብ መቕደስ temple ሂንዱ ቤተመቅደስ
+🕍			ቤተ ምኩራብ synagogue መቅደስ ሃይማኖት jew ኃይማኖት jewish አይሁዳዊ መቕደስ judaism አይሁድ ኣይሁዳዊ religion የዳዊት ኣይሁድነት temple ኮከብ
+⛩️			የሺንቶ ሺንቶ shinto መካነ ዝበሃል shrine መቃብር መቕደስ religion ሃይማኖት ቤተመቅደስ ቡድሂዝም ኃይማኖት የተቀደሰ
+🕋			የሙስሊም ካባ kaaba ሃይማኖት hajj ሙስሊም ሓጅ islam ኃይማኖት ኡምራ muslim ኡመራ ኣስላማይ religion እስላም እስልምና umrah
+⛲			ፏፏቴ ፈልፋሊ fountain ማይ
+⛺			ድንኳን ድኳን tent ሽርሽር ካምፒንግ camping በድንኳን መስፈር
+🌁			ጭጋጋማ ጉም foggy የአየር ዝመልኦ fog ንብረት ዕንበባ ድልድይ ግመ ጭጋግ ዝመለኦ
+🌃		ሌሊት ለሊት ማታ ለይቲ halkan night tonight	ከዋክብት ያሉበት ከዋኽብቲ stars ኮኾብ star ከተማ በሌሊት ኮከብ የአየር ንብረት
+🏙️			የከተማ መልክዕ cityscape መልክዓ ከተማ city ምድር ሕንጻ
+🌄			በተራሮች ጸሓይ sunrise አናት ልዕሊ over የምትወጣ ኣኽራን mountains ፀሐይ ምብራቓ morning ተራራ ምብራቕ sun የአየር ንግሆ ንብረት ኣኽራናት ጠዋት
+🌅		ጠዋት ንጋት ጥዋት ማለዳ ንግሆ ganama morning sunrise	የፀሐይ ምብራቕ ውጣት ጸሓይ የአየር ተፈጥሮ nature ንብረት sun ፀሐይ
+🌆		ምሽት ምሸት galgala evening sunset	የከተማ መልክዕ cityscape መልክዓ ከተማ dusk ምድር እዋን building በምሽት ምድረበዳ city ህንጻ አመሻሽ landscape ምድሪ sun የፀሐይ ግባት ጸሓይ ዕራርቦ
+🌇			የፀሐይ ጸሓይ sunset ግባት ዕራርቦ building ሕንጻ ህንጻ dusk አመሻሽ ምድረበዳ sun የአየር ንብረት ጨለማ ፀሐይ
+🌉			ድልድይ ድልድል bridge በለሊት ብለይቲ night ሌሊት ምሸት የአየር ንብረት
+♨️			ትኩስ ውዑይ hot ፍልውሃ ምንጪ springs ምንጭ ማይ hotsprings ምንጮች ምሕንባስ steaming ቃጠሎ ምንጪታት እንፋሎት ፍል ውሃ
+🎠			ካሮሴል ካሮሰል carousel ፈረስ horse መዝናኛ መዘናግዒ entertainment
+🛝			መጫወቻ መጻወቲ playground ሸርተቴ ቦታ slide መጫወት ስላይድ amusement የልጆች መዘናግዒ park የመዝናኛ ምጽዋት play ፓርክ ጭብጢ playing ጸዋታ sliding theme
+🎡			ፌሪስ ፈሪስ ferris ዊል መንኰርኰር wheel እሽክርክሮሽ መንኮርኮር amusement መዘውር መዘናግዒ park መዝናኛ ቴማ theme ፖርክ ትልክ ፓርክ መርከብ
+🎢			ሮለር roller ኮስተር coaster እሽክርክሮሽ መዘናግዒ amusement መዝናኛ ጭብጢ park ፖርክ ፓርክ theme መጫወቻ
+💈			የጸጉር ዓንዲ barber አስተካካይ ጸጉሪ pole ስልክ ርእሲ cut እንጨት ምልጻይ fresh ማዳወሪያ ምቑራጽ haircut ክር ቆሪጽካ shave ጸጉር ፍረሽ መቆረጥ ቆራጭ
+🎪			የሰርከስ ዳስ circus ድንኳን ሰርከስ tent
+🚂			የባቡር ሎኮሞቲቭ locomotive ፉርጎ መንገዲ caboose ጎታች ባቡር engine ሞተር ምጉዓዝ railway steam ተሽከርካሪ ስቲም train እንፋሎት ባቡራት trains መንገድ ካቡስ travel
+🚃			ፉርጎ ባቡር railway ሃዲድ መኪና car መንገዲ electric ቀላል ትራም train ትሮሊባስ tram ባለ ዝበሃል travel አውቶቡስ ትካል trolleybus ተጎታች ኤሌክትሪክ ጉዕዞ የባቡር መንገድ
+🚄			ፈጣን ፍጥነት high-speed ባቡር train ሺንካንሰን ልዑል railway የባቡር መንገዲ shinkansen መንገድ speed ጥይት
+🚅			አፍንጫው ፈጣን bullet ጥይት ባቡር train መሳይ ልዑል high-speed ፍጥነት nose መንገዲ railway ሺንካንሰን ምጉዓዝ shinkansen መንገድ speed የባቡር ኣፍንጫ travel
+🚆		ባቡር baabura train	መድረስ መንገዲ arrived ተሽከርካሪ በጺሑ choo የባቡር railway መንገድ
+🚇			የመሬት ሜትሮ metro ባቡር ምጉዓዝ subway travel ተሽከርካሪ ትሕቲ የዋሻ መሬት መንገድ
+🚈			ቀላል ዜጋ light ባቡር መንገዲ rail መድረስ arrived መንገድ ሞኖረይል monorail ተሽከርካሪ በጺሑ railway ነጠላ ብርሃን ሃዲድ የባቡር
+🚉			ጣቢያ ጣብያ station ባቡር መንገዲ railway መቆሚያ train ተሽከርካሪ የባቡር መንገድ
+🚊			ባቡር ትራም tram መሰል ትሮሊባስ trolleybus አውቶቡስ ሃዲድ ቀላል ተሽከርካሪ
+🚝			የባቡር ሞኖረይል monorail መሄጃ ተሽከርካሪ vehicle ድልድይ
+🚞			የባቡር ከረን mountain ሐዲድ ባቡር railway ተራራ መንገዲ car ሃዲድ መኪና trip እምባ ተሽከርካሪ ጉዕዞ መንገድ ፉርጎ
+🚋			የባቡር ትራም tram መሰል መኪና car አውቶቡስ ትሮሊባስ bus ፉርጎ ዝበሃል trolley ትካል trolleybus ቀላል ኣውቶቡስ ባቡር ዓረብያ ተሽከርካሪ ተጎታች የኤሌክትሪክ
+🚌		አውቶቡስ አውቶብስ ኣውቶቡስ awutoobisii bus	ሎንቺን ቤት school ተሽከርካሪ ትምህርቲ vehicle የትምህርት
+🚍			መጪ ቅድሚት oncoming አውቶቡስ እትመጽእ bus ተሽከርካሪ ኣውቶቡስ cars መካይን ዝመጽእ ዘሎ
+🚎			በኤሌትሪክ ትሮሊባስ trolleybus የሚጎተት ትራም bus አውቶቡስ ዝበሃል tram በኤሌክትሪክ ትካል trolley ተሽከርካሪ ኣውቶቡስ ተጎታች ዓረብያ የኤሌክትሪክ
+🚐		ሚኒባስ minibus	ቫን ዝበሃል bus ተሽከርካሪ ትካል drive አውቶቡስ van vehicle ኣውቶቡስ ዘውር
+🚑			አምቡላንስ ኣምቡላንስ ambulance ሕክምና ህጹጽ emergency ተሽከርካሪ እዋን vehicle አስቸኳይ ድንገተኛ ፈጥኖ ደራሽ
+🚒			የእሳት ሞተር fire አደጋ መጥፋእቲ engine መኪና ሓዊ truck ፅዕነት ተሽከርካሪ አስቸኳይ እሳት የጭነት
+🚓			የፖሊስ ፖሊስ police መኪና ማኪና car ተሽከርካሪ 5–0 ፓትሮል cops patrol
+🚔			መጪ ቅድሚኡ oncoming የፖሊስ ዝነበረት police መኪና ፖሊስ car ተሽከርካሪ ቅድሚት ዝመጽእ
+🚕		ታክሲ taaksii taxi cab	ብጫ መኪና ተሽከርካሪ cabbie ተሽከርካሪት car ካብ drive ዘውር vehicle yellow
+🚖			መጪ ዝመጽእ oncoming ታክሲ ዘሎ taxi ተሽከርካሪ cab መኪና cabbie መሪሑ cars መካይን drove በረድ hail ብጫ yellow ቅድሚት ካብ
+🚗		መኪና መኪናዬ konkolaataa car driving drive	አውቶሞቢል automobile መንዳት መጐዓዝያ መጓዓዝያ መጫወቻ ማኪና vehicle ተሽከርካሪ ኣውቶሞቢል አሻንጉሊት
+🚘			መጪ ቅድሚት oncoming አውቶሞቢል እትመጽእ automobile መኪና car ተሽከርካሪ መሪሑ cars መካይን drove vehicle ዝመጽእ
+🚙			የመዝናኛ ስፖርት sport መኪና ዩቲሊቲ utility መጫወቻ ተሽከርካሪት vehicle ተሽከርካሪ car አሻንጉሊት መዘናግዒ drive ምዝዋር recreational ስፖርትዩቲሊቲ sportutility
+🛻			የመሰብሰቢያ ፒክኣፕ pickup መኪና truck መጓጓዣ መጓዓዝያ automobile ተሽከርካሪ ምልዓል car አውቶሞቢል ፅዕነት flatbed የጭነት ፍላትቤድ pick-up ጠፍጣፋ transportation ፒክአፕ
+🚚			የዕቃ መብጽሒ delivery ማድረሻ መኪና truck ምብጻሕ car ተሽከርካሪ ምዝዋር drive የጭነት vehicle ጽዕነት
+🚛			ሽፍን ኣርቲኩለድ articulated የጭነት ሎጋሪ lorry ማመላለሻ መኪና car ምዝዋር drive መንቀሳቀስ ምግዓዝ move ተሽከርካሪ semi አነስተኛ ጽዕነት truck ከፊል ፍርቂ vehicle
+🚜			ትራክተር tractor ተሽከርካሪ vehicle እርሻ
+🏎️			የውድድር ውድድር racing መኪና car እሽቅድምድም ዙም zoom ምግባር
+🏍️		ሞተር ሞተርሳይክል motorbike motorcycle	እሽቅድምድም ሳይክል racing የእሽቅድምድም ውድድር
+🛵			ቀላል ሞተር motor ስኩተር scooter ሳይክል
+🦽			የእጅ ማንዋል manual ተሽከርካሪ ዓረብያ wheelchair ወንበር ስንኩላን accessibility ምቹ እዩ ተደራሽ ተበጻሕነት ተደራሽነት ምኻድ አካል ጉዳተኛ የአካል
+🦼			ባለሞተር ብሞተር motorized ተሽከርካሪ ዝሰርሕ wheelchair ወንበር ዓረብያ accessibility መጓጓዣ ስንኩላን ምቹ እዩ ተደራሽነት ተበጻሕነት አካል ምኻድ ጉዳተኛ የአካል
+🛺		ባጃጅ bajaajii bajaj	ራስሰር ኣውቶ auto ሪክሻው ሪክሻ rickshaw መኪና ቱክ tuk መጓጓዣ ባለ ሦስት ጎማ ተሽከርካሪ ዶቅዶቄ
+🚲		ብስክሌት ሳይክል ብሽክለታ biskileetii bicycle bike	መሽከርከር ምሽክርካር መንዳት ምህላው class ነጂ ምዝዋር cycle ተሽከርካሪ ስፒን cycling የማሽከርከር ቅድድም cyclist ክፍል ተቐዳዳማይ gang የብስክሌት ክፍሊ ride ቡድን ዑደት spin ጕጅለ spinning
+🛴			የግፊ ርግጽ kick ሳይክል ስኩተር scooter መግፋት
+🛹			ስኬትቦርድ መንሻተቲ skateboard ስኬት ጣውላ board ቦርድ መንኰርኰር skate የስኬትቦርድ ስካይተር skater ነጂ wheels ጎማዎች
+🛼			ተሽከርካሪ ሮለር roller ስኬት skate መንሸራተቻ ስንቂ blades ምላጭ ስፖርት skates sport ስኬቶች
+🚏			የአውቶቡስ መዕረፊ bus ማቆሚያ ኣውቶቡስ stop አቁም መዕረፍ busstop አውቶቡስ ፌርማታ
+🛣️		መንገድ መንገዴ ጎደና karaa road	የመኪና ጽርግያ motorway መንገዲ highway አውራ ሞተር ጎዳና ዌይ የመንገድ
+🛤️			የባቡር መስመር railway ሐዲድ ባቡር track መንገድ መንገዲ train ትራክ
+🛢️			የዘይት ዘይቲ oil ከበሮ drum ነዳጅ ዘይት በርሜል
+⛽			የነዳጅ ነዳዲ fuel መቅጃ ፓምፕ pump መቅዳት በንዚን diesel ቤንዚን ናፍታ fuelpump ነዳጅ ጋዝ gas ማደያ ጣብያ gasoline ጣቢያ station
+🛞			ጎማ መንኮርኮር wheel መታጠፊያ መኪና car መጠወሪ circle ተሽከርካሪ ተሽከርካሪት tire ክብ ዓንኬል turn ኮኮብ vehicle ኮከብ የማሽከርከር
+🚨			የፖሊስ ፖሊስ police መኪና car መብራት መብራህቲ light ቢከን ህጹጽ alarm ቤከን እዋን alert ብልጭ መጠንቀቕታ beacon ድግርም ሳይረን emergency አምቡላንስ ብርሃን revolving አስቸኳይ ኣላርም siren አደጋ ዝዘውር የሚሽከረከር ፋኑስ
+🚥			አግድማዊ ልኡል horizontal የትራፊክ መብራህቲ traffic መብራት ትራፊክ light ሲግናል መስቀላዊ intersection መንገዲ signal ስቶፕላይት stop ብርሃን stoplight ደው ምባል
+🚦		ትራፊክ traffic	ተቆልቋይ አግድም vertical የትራፊክ መብራህቲ መብራት light ሲግናል መስቀላዊ drove ቀይ መንገዲ intersection ብጫ መኪና signal አረንጓዴ መሪሑ stop ስቶፕላይት stoplight ብርሃን ንትኹል ደው ምባል
+🛑			የቁም ደው stop ስምንት ምባል octagonal ማዕዘን ዝብል ቁም ሸውዓተ መኣዝን ጠጠው በል
+🚧			ግንባታ ህንፃ construction መሰናክል ስራሕ barrier ማገጃ መከላኸሊ
+⚓			መልህቅ መልሕቕ anchor መሣሪያ መልህቕ ship መርከብ tool ወደብ
+🛟			አንሳፋፊ ቀለቤት ring ቀለበት ቦይ buoy ህይወት float ጠባቂ ዘድሕን life ሕይወት መዕቆቢ lifesaver አድን ምሕማስ preserver መታደግ ምድሓን rescue ብይ ተንሳፋፊ safety ዕቋር save ነብስ ድሕነት saver ከውሃ swim መስመጥ ማትረፍ ክብ ዋና ደህንነት
+⛵			ጀልባ ጃልባ sailboat ባሕር ምዝዋር boat ተሽከርካሪ መርከብ resort ታንኳ ሪዞርት sailing እንግዳ ባሕሪ sea ማረፊያ ሸራፋት yacht የነፋስ የውሃ መጓጓዣ
+🛶			ታንኳ canoe ካያክ ጃልባ boat ጀልባ
+🚤			ፈጣን ፍጥነት speedboat ጀልባ ጃልባ billionaire መጓጓዣ ሓጋይ boat ተሽከርካሪ ሚልዮነር lake የሞተር ምጉዓዝ luxury ቀላይ millionaire ቅንጦት summer ቢልዮነር travel
+🛳️			የመንገደኞች ተሳፈርቲ passenger መርከብ ship መንገደኛ ተሳፋሪ ተሽከርካሪ
+⛴️			ከባድ ጃልባ ferry የመንገደኞች ተሳፋራይ boat መርከብ passenger መጓጓዣ ባህር ትልቅ የባህር ጀልባ
+🛥️			ባለሞተር ሞተር motor ጀልባ ጃልባ boat motorboat ተሽከርካሪ ፈጣን
+🚢			መርከብ ship ተሽከርካሪ መጐዓዝያ boat ታይታኒክ መጓዓዝያ passenger የመንገደኛ travel ጀልባ
+✈️		አውሮፕላን በረራ ጉዞ ነፋሪት መገሻ xiyyaara imala plane airplane flight travel trip	አይሮፕላን መጓጓዣ ምጉዓዝ aeroplane ዝነፍር fly ተሽከርካሪ ጀት flying ጽንጽያ jet ጄት
+🛩️			ትንሽ ንእሽቶ small አይሮፕላን ነፋሪት airplane ተሽከርካሪ ንኡስ aeroplane አውሮፕላን plane
+🛫			የአይሮፕላን ነፋሪት airplane አነሳስ ምብጋስ departure መነሳት ምእታው aeroplane መነሻ ሰጥ check-in መጓጓዣ ዝበለ departures ተመዝግቦ plane መግባት ተሽከርካሪ አውሮፕላን ጣቢያ አይሮፕላን
+🛬			የአይሮፕላን ነፋሪት airplane አስተራረፍ ምምጻእ arrival በማረፍ መምጽኢታት aeroplane ተሽከርካሪ ምዕላብ arrivals አይሮፕላን ሰጥ arriving እየደረሰ ዝበለ landing ነው ዝበጽሕ plane ማረፊያ ዘሎ
+🪂			ጃንጥላ ጋንጽላ parachute መስቀያ ሃንግ-ግላይድ hang-glide ዝላይ ስካይዳይቭ parasail የሰማይ ፓራሳይል skydive ፓራሹት
+💺			ወንበር መንበር seat መቀመጫ ሰድያ chair
+🚁			ሄሊኮፕተር helicopter ሄልኮፕተር ሮፍልኮፕተር copter መብረር ተሽከርካሪ roflcopter መጓጓዣ ኮፕተር travel ጉዕዞ vehicle ግዞ
+🚟			በአየር ተንጠልጣሊ suspension የሚጎተት ባቡር railway መንገዲ ተሽከርካሪ ካብ ተንጠልጣይ ጸወታ ሃዲድ ምእጋድ ተጎታች የባቡር ሐዲድ
+🚠			የተራራ ከረን mountain የባቡር ገመድ cableway መሳቢያ መንገዲ cable ምልዓል gondola ሽርሽር ስኪ lift ተራራ እምባ ski ተሽከርካሪ ጎንዶላ የገመድ መኪና መጓጓዣ ጉብኝት ጎንዳላ
+🚡			በአየር ካብ aerial የሚጎተት ኣየር tramway ባቡር ዝኸይድ cable መሰል መንገዲ car አውቶቡስ ትራም gondola መኪና ropeway ተንሸራታች ትራምዌይ ተንጠልጣይ ገመድ የአየር ጎንዶላ የገመድ ሃዲድ መንገድ መጓጓዣ ጉብኝት ጎንዳላ
+🛰️			ሳተላይት satellite ህዋ ጠፈር space ተሽከርካሪ
+🚀		ሮኬት rocket	ህዋ ምጅማር launch መንኮራኩር ምጉዓዝ rockets ማምጠቅ ሮኬታት space ተሽከርካሪ ቦታ travel
+🛸			በራሪ ዝነፍር flying ዲስክ ሳእኒ saucer ተጨማሪ ምድራዊ aliens ተወሳኺ extra የብሳዊ ወጻእተኛታት terrestrial ትርፍ ዩፎ ufo የሌላ ዓለም ፍጡር
+🛎️			የሆቴል ቤልሆፕ bellhop ሻንጣ ደወል bell ተቀባይ ሆቴል hotel መጥሪያ
+🧳		ሻንጣ shaanxaa luggage suitcase	ባልጃ መሸከፍ ምዕሻግ bag መጓዝ ምጉዓዝ packing ባላጎማ ሮለር roller ቦርሳ ጉዞ travel
+⌛			የሰዓት ሰዓት hourglass ቆጣሪ ተገይሩ done ብርጭቆ ሑጻ sand ታይመር time አሸዋ ግዜ timer ጊዜ መቁጠሪያ
+⏳		ቆይ ጠብቅ ጠብቂ ጠብቁ ቆዪ ጊዜ ጸንሕ eegi yeroo wait waiting time	የሰዓት ሰዓት hourglass ቆጣሪ ዘይተገብረ not ብርጭቆ ሑጻ done ከፈሳሽ ምጽባይ flowing አሸዋ ሰዓታት hours ተገይሩ sand መነጽር ታይመር timer መቁጠሪያ ኣይኮነን ዝውሕዝ yolo ዮሎ
+⌚			የእጅ ሰዓት watch ኢድ clock ጊዜ ዓባይ time
+⏰		ሰዓት ሰአት ሰዓቱ sa'aatii clock alarm	ማንቂያ ደወል ምጽባይ hours ሰዓታት hrs ኣላርም late ደንጉዩ time ግዜ waiting
+⏱️			የሩጫ ሰዓት stopwatch መትሓዚ clock መቆጣጠሪያ ግዜ time የሚቆም
+⏲️			ጊዜ ታይመር timer ቆጣሪ ሰዓት clock
+🕰️			የብፌ ማንቴልፒስ mantelpiece ሰዓት clock ጊዜ መንጠልጠሊ time መንኮርኮር ግዜ
+🕛			አስራ ሰዓት twelve ሁለት ዓሰርተ o’clock ክልተ 12 00 clock ጊዜ ግዜ time
+🕧			አስራ ዓሰርተ twelve-thirty ሁለት ክልተን 12 ተኩል ፈረቓን 30 clock thirty ሰዓት ሰላሳ time twelve ክልተ ግዜ
+🕐			አንድ ሰዓት one ሓደ o’clock 00 ግዜ clock time
+🕜			አንድ ሕደን one-thirty ሰዓት ፈረቓን 30 ተኩል clock ሓደ one ጊዜ ሓደን thirty ሰላሳ time ግዜ
+🕑			ሁለት ሰዓት two ክልተ o’clock 00 ግዜ clock time
+🕝			ሁለት ክልተን two-thirty ሰዓት ፈረቓን 30 ተኩል clock ሰላሳ thirty ጊዜ time ክልተ two ግዜ
+🕒			ሶስት ሰዓት three ሰለስተ o’clock 00 ግዜ clock time
+🕞			ሶስት ሰለስተን three-thirty ሰዓት ፈረቓን 30 ተኩል clock ሰለስተ thirty ሰላሳ three time ግዜ
+🕓			አራት ሰዓት four ኣርባዕተ o’clock 00 ግዜ clock time
+🕟			አራት ኣርባዕተን four-thirty ሰዓት ፈረቓን 30 ተኩል clock ሰላሳ four አስር thirty የግድግዳ ኣርባዕተ time ግዜ
+🕔			አምስት ሰዓት five ሓሙሽተ o’clock 00 ግዜ clock time
+🕠			አምስት ሓሙሽተን five-thirty ሰዓት ፈረቓን 30 ተኩል clock ሓሙሽተ five ሰላሳ thirty time ግዜ
+🕕			ስድስት ሰዓት six ሽዱሽተ o’clock 00 ግዜ clock time
+🕡			ስድስት ሽዱሽተን six-thirty ሰዓት ፈረቓን 30 ተኩል clock ሰላሳ six ሰባት thirty ሽዱሽተ
+🕖			ሰባት ሰዓት seven ሸውዓተ o’clock 00 clock
+🕢			ሰባት ሸውዓተን seven-thirty ሰዓት ፈረቓን 30 ተኩል clock ሰላሳ seven thirty ሸውዓተ
+🕗			ስምንት ሰዓት eight ሸሞንተ o’clock 00 ግዜ clock time
+🕣			ስምንት ሸሞንተን eight-thirty ሰዓት ፈረቓን 30 ተኩል clock ሰላሳ eight thirty ሸሞንተ time ግዜ
+🕘			ዘጠኝ ሰዓት nine ትሽዓተ o’clock 00 ግዜ clock time
+🕤			ዘጠኝ ትሸዓተን nine-thirty ሰዓት ፈረቓን 30 ተኩል clock ሰላሳ nine thirty ትሽዓተ time ግዜ
+🕙			አስር ሰዓት ten ዓሰርተ o’clock 00 10 clock
+🕥			አስር ዓሰርተን ten-thirty ሰዓት ፈረቓን 10 ተኩል 30 clock ten ሰላሳ thirty ዓሰርተ time ግዜ
+🕚			አስራ ሰዓት eleven አንድ ዓሰርተ o’clock ሓደ 11 00 clock ግዜ time
+🕦			አስራ ዓሰርተ eleven-thirty አንድ ሓደን 11 ሰዓት ፈረቓን 30 ተኩል clock eleven ሰላሳ thirty time ሓደ ግዜ
+🌑			አዲስ ሓዳስ new ጨረቃ ወርሒ moon ህዋ ሓድሽ dark የአየር ቦታ space ንብረት ጸልማት ጨለማ
+🌒			ትንሽ ዋክሲንግ waxing የበራች ወርሓዊ crescent ግማሽ ወርሒ moon ጨረቃ ሕልሚ dreams ህዋ ቦታ space አዲስ ፍርቂ የአየር ምግባር ንብረት
+🌓			የመጀመሪያ ቀዳማይ first ሩብ ርብዒ quarter ጨረቃ ወርሒ moon ህዋ መጀመርታ space የአየር ዓመት ንብረት ቦታ ግማሽ
+🌔			ትንሽ ዋክሲንግ waxing የጠቆረች ጊቦስ gibbous ግማሽ ወርሒ moon ጨረቃ ቦታ space ህዋ ምግባር የተቀባ ጂቦስ የጠቆረ እየሞላ ጎዶሎ
+🌕			ሙሉ ምልእቲ full ጨረቃ ወርሒ moon ህዋ ምሉእ space የአየር ቦታ ንብረት
+🌖			በቀኝ እናነከየት waning በኩል ትኸይድ gibbous ትንሽ ዘላ moon የጠቆረች ጊቦስ space ግማሽ ወርሒ ጨረቃ ቦታ ህዋ እናነከየ የጠቆረ ዝኸይድ እየጠፋች ዘሎ ያለች ጂቦስ የአየር ንብረት ጎዶሎ
+🌗			የመጨረሻ መወዳእታ last ሩብ ርብዒ quarter ጨረቃ ወርሒ moon ህዋ ዓመት space የአየር ቦታ ንብረት ግማሽ
+🌘			በግራ እናነከየት waning በኩል ትኸይድ crescent ትንሽ ዘላ moon የበራች ወርሒ space ግማሽ ቦታ ጨረቃ እናነከየ ህዋ ዝኸይድ እየጠፋ ዘሎ የአየር ፍርቂ ንብረት የደበዘዘ ገሚስ
+🌙		ረመዳን ኢድ ዒድ ሙባረክ ጨረቃ ወርሒ ramadaanaa ramadan eid mubarak moon	ግማሽ crescent ፍርቂ ህዋ ሮማዳን የአየር ቦታ space ንብረት ገሚስ
+🌚			አዲስ ገጽ new ጨረቃ ሓዳስ moon ፊት ወርሒ face ህዋ ሓድሽ space የአየር ቦታ ንብረት
+🌛			የመጀመሪያ ቀዳማይ first ሩብ ርብዒ quarter ጨረቃ ወርሒ moon ከፊት ገጽ face ህዋ መጀመርታ space የአየር ዓመት ንብረት ቦታ ፊት
+🌜			የመጨረሻ መወዳእታ last ሩብ ርብዒ quarter ጨረቃ ወርሒ moon ከፊት ገጽ face ህዋ ሕልሚ dreams የአየር ንብረት ግማሽ ፊት
+🌡️			ቴርሞሜትር ተርሞሜተር thermometer የአየር ሙቐት weather ሁኔታ ንብረት
+☀️		ቀን መዓልቲ guyyaa day ፀሐይ ፀሀይ ጸሐይ ጸሀይ ጸሓይ aduu biiftuu sun sunny sunshine	ሀሩር ቦታ bright ህዋ አየር rays ሙቀት ድሙቕ space ቃጠሎ ጩራታት በረሃ ጸሓያዊ weather ብሩህ የአየር ሁኔታ ንብረት ጨረሮች ጸሐያማ ፀሐያማ
+🌝			ሙሉ ምሉእ full ጨረቃ ወርሒ moon ከፊት ገጽ face ህዋ ድሙቕ bright ብሩህ የአየር ንብረት ፈገግታ ፊት ያላት
+🌞			ፀሐይ ጸሓይ sun ከፊት ገጽ face ህዋ መዓልቲ beach ሙቀት ሙቐት bright ቀን ብርሃን day ብሩህ አየር heat ድሙቕ shine የባህር ገማግም sunny ዳርቻ ባሕሪ sunshine የአየር ጸሓያዊ weather ንብረት ፀሐያማ ፊት
+🪐			ባለቀለበት ቀለበት ringed ፕላኔት planet ህዋ ሳተርኒን saturn ሳይንስ ዝበሃል saturnine ሳተርን ፍረ እዩ የጨለመ ቀለቤት ዝገበረ
+⭐		ኮከብ ኮከቤ ኮኾብ urjii star	ነጭ መካከለኛ ማእከላይ astronomy ስነ-ፍልጠት medium ብጫ ስነ-ከዋኽብቲ stars መካከለና ከዋኽብቲ white ፃዕዳ
+🌟			ብልጭ ዝበርህ glowing ድርግም ኮኾብ star የሚል ለይቲ glittery ኮከብ glow ማሸነፍ ዝብል night ማብራት ብልጭታ shining ማንጸባረቅ ብርሃን sparkle ምሽት ዝህብ win አብለጭለጭ ዓወት የሚያበራ ዝደምቕ የሚያብረቀርቅ
+🌠			ተወርዋሪ ተወንጫፊ shooting ኮከብ ኮኾብ star ህዋ ለይቲ falling መወርወር ምትኳስ night መውደቅ ምውዳቕ space ኮሜት ቦታ
+🌌			ፍኖተ ሚልኪዌይ milky ሐሊብ መገዲ way ህዋ ሚልኪ space ሚልኪዌ ጠፈር የአየር ንብረት
+☁️		ደመና ደበና duumessa cloud cloudy	የአየር ኩነታት weather ንብረት ኣየር
+⛅			ከደመና ጸሓይ sun ጀርባ ብድሕሪ behind ያለች ደበና cloud ፀሐይ አየር cloudy የአየር ዝመልኦ weather ንብረት ደመና
+⛈️		ነጎድጓድ መብረቅ ማዕበል storm thunder	ከመብረቅ ደበና cloud ዝናብ በርቅን lightning ደመና ዝናብን rain በርቂ የአየር ነጎዳ thunderstorm ንብረት ዝዘንብ
+🌤️			ከትንሽ ጸሓይ sun ደመና ብድሕሪ behind ጀርባ ንእሽቶ small ያለች ደበና cloud ፀሐይ አየር weather ከፊል ጸሐያማ የአየር ሁኔታ ንብረት
+🌥️			ከትልቅ ጸሓይ sun ደመና ብድሕሪ behind ጀርባ ዓቢ large ያለች ደበና cloud ፀሐይ አየር weather ከፊል ደመናማ የአየር ሁኔታ ንብረት
+🌦️			ዝናብ ጸሓይ sun ካለው ብድሕሪ behind ደመና rain ጀርባ ደበና cloud ያለች አየር weather ፀሐይ ዝዘንብ የአየር ንብረት
+🌧️		ዝናብ ክረምት ይዘንባል ክረምቲ rooba ganna rain rainy raining	ደመና ደበና cloud ከዝናብ አየር weather የአየር ዝዘንብ ሁኔታ ንብረት
+🌨️			ደመና ደበና cloud ከበረዶ በረድ snow ቀዝቃዛ አየር cold በረዶ ዝሑል weather ዝናብ የአየር ንብረት
+🌩️			ደመና ደበና cloud ከመብረቅ በርቂ lightning ነጎድጓድ አየር weather የአየር ንብረት
+🌪️			ቶርኔዶ ህቦብላ tornado ነፋስ ንፋስ cloud አምድ ዕንፍሩር weather አውሎ ኩነታት whirlwind የአየር ኣየር ንብረት ዕስለ ደመና ኣንበጣ ደበና
+🌫️			ጉም ግመ fog የአየር አየር cloud ሁኔታ ዕንበባ weather ንብረት ደበና ደመና
+🌬️			የነፋስ ንፋስ wind ፊት ገጽ face መንፈስ ደበና blow ነፋስ ጽፍዒት cloud እስትንፋስ የአየር ንብረት ደመና
+🌀			ሳይክሎን cyclone ታይፉን ህቦብላ dizzy ትዊስተር ንፋስ hurricane አውሎ ምድንዛዝ twister ነፋስ ምጥዋይ typhoon ውሽንፍር አየር weather የአየር ንብረት ዲዚ ጥቅልል
+🌈		ቀስተደመና rainbow	ቀስተ ደመና ደበና gay ኤልጂቢቲ ሌዝቢያን genderqueer ዝናብ ልግብት glbt የአየር glbtq ንብረት ተፈጥሮ lesbian ትምክሕቲ lgbt ትራንስ lgbtq ትራንስጀንደር lgbtqia አየር nature ኲየር pride queer ዝዘንብ rain ጂኤልቢቲ trans ጂኤልቢቲኪው transgender ጂኤልቢቲኪውአዬ weather ግብረሰዶማውያን ጾታዊ ርክብ ዝምልከት
+🌂			የታጠፈ ዕጹው closed ዣንጥላ ጽላል umbrella አልባሳት ተዓጽዩ clothing ክረምት ክዳውንቲ rain ዝናብ የአየር ዝዘንብ ሁኔታ ንብረት ጥላ
+☂️			ዣንጥላ ጽላል umbrella አልባሳት ክዳውንቲ clothing ዝናብ rain የአየር ዝዘንብ ሁኔታ ንብረት
+☔			የዝናብ ጽላል umbrella ጠብታዎች ነጠብጣብ rain ያሉበት ዝናብ drops ዣንጥላ አየር clothing አልባሳት ክዳውንቲ drop ዝዘንብ weather የአየር ድሮፕ ንብረት ጋሻ
+⛱️			የመሬት ጽላል umbrella ዣንጥላ መሬት ground ዝናብ rain የአየር ዝዘንብ sun ንብረት ጸሓይ ጥላ ፀሐይ
+⚡			ከፍተኛ ልዑል high ቮልቴጅ voltage መብረቅ ሓይሊ danger ነጎድጓድ ኤሌክትሪክ electric አደጋ ሓደጋ electricity በርቂ lightning ኤሌክትሪክሲቲ ተፈጥሮ nature ነጎዳ thunder ዛፕ thunderbolt zap
+❄️			ስኖውፍሌክ ንጣብ snowflake ቀዝቃዛ በረድ cold በረዶ አየር snow አመዳይ ዝሑል weather የአየር ንብረት
+☃️			በበረዶ ሰብ snowman ግግር በረድ cold የተሠራ ሰብኣይ man ስኖማን ዝሑል snow ቀዝቃዛ በረዶ የአየር ንብረት
+⛄			በበረዶ በረድ snowman ግግር ዘይብሉ without የተሠራ ሰብ snow ያለበረዶ ሰብኣይ cold ስኖማን ዝሑል man ቀዝቃዛ በረዶ ክረምት የአየር ንብረት
+☄️			ኮሜት comet ህዋ ጠፈር space ሚቲዮራይት ተወርዋሪ ኮከብ
+🔥		ደመራ እሳት ያቃጥላል ሓዊ ibidda fire lit	መለኮስ ባርዕ af መሣሪያ burn ቃጠሎ flame ነበልባል hot litaf tool
+💧		ውሃ ውኃ ማይ bishaan water	ጠብታ ነጠብጣብ droplet ላብ cold ቀዝቃዛ ረሃጽ comic አስቂኝ ተፈጥሮ drop እንባ ንብዓት nature የላብ ንጣብ sad የአየር አየር sweat ንብረት ኮሚክ tear የእንባ ዘሕዝን የውሃ ዝሑል weather ድሮፕ
+🌊		ባህር ባሕር ሐይቅ ባሕሪ galaana sea ocean lake wave	የውሃ ማዕበል water ሞገድ ማይ ተንሳፋፊ ሰርፈር nature ተፈጥሮ ሰርፊንግ ካንጋዋ ሰርፍ surf ውሃ surfer ውቅያኖስ surfing የአየር ንብረት
+@activities
+🎃			ጆክ-ኦ-ላንተርን ጃክ-ኦ-ላንተርን jack-o-lantern ሃሎዊን celebration ላንተርን ዱባ halloween ክብረ ጃክ jack በዓል ጽምብል lantern ፋኑስ pumpkin ፋኖስ
+🎄		ገና christmas xmas	የገና ገረብ ዛፍ ልደት tree ክብረ በዓል celebration ኦም ጽምብል
+🎆			ርችት ርችታት fireworks መዝናናት ሪችት boom ክብረ celebration በዓል entertainment ብልሓታዊ yolo ሓዊ ጽምብል
+🎇			የእሳት ስፓርለር sparkler ፍንጣሪ ርችት boom መሥሪያ ቡም celebration ብልጭታ fireworks ክብረ ጽምብል sparkle በዓል
+🧨			ርችቶች ርችት firecracker ብልጭታ ሓዊ dynamite ብርሃን ስፓርክ explosive ብቅ ዝበሃል fire የሚል fireworks እሳት ነታጒ light ተቀጣጣይ ዝኾነ pop አቀጣጣይ ዳይናሚት popping የሚፈነዳ ፖፒንግ spark ደማሚት ፖፕ
+✨			የእሳት ስፓርክ sparkles ፍንጣሪዎች ማጂክ magic ማብረቅረቅ ብልጭ sparkle ብልጭታ ይብል star ንጹሕ አስማት ኮኾብ አብረቅራቂ አንጸባራቂ ኮከብ
+🎈			አፉፋ ባላንቺና balloon ልደት በዓል birthday ክብረ ባሉን celebrate ጽምብል celebration ፊኛ
+🎉		በዓል በዓሉ በዓላት ፓርቲ ድግስ ደስአለህ ደስአለሽ ደስአላችሁ ዮሃና ርሑስ ayyaana party celebrate celebration congratulations congrats holiday	የድግስ ኮፍያ ፖፐር popper ልደት ሑርቃን awesome ታዳ ምጽንባል birthday አስደሳች ተሓጒሱ ክብረ ኣዝዩ excited የፓርቲ ዘደንቕ hooray ዉሁ tada ውድብ woohoo ግብዣ ዕለተ ጽምብል
+🎊			የከረሜላ ኮንፈቲ confetti ኳስ ኩዕሶ ball በዓል ምጽንባል celebrate ክብረ ዉሁ celebration ኮንፌቲ ውድብ party ከረሜላ ጽምብል woohoo ፌሽታ ፓርቲ
+🎋			ታንባታ ታናባታ tanabata ዛፍ ዝበሃል tree ሰንደቅ ገረብ banner ክብረ ባነር celebration በዓል ኦም japanese የጃፓን ጃፓናዊ ጽምብል
+🎍			የጽድ ጽሕዲ pine ጌጥ ስልማት decoration ቀርቅሃ ባምቡላ bamboo ተክል ተኽሊ celebration ክብረ ጃፓናዊ japanese በዓል ጽምብል plant የጃፓን
+🎎			የጃፓን ጃፓናዊ japanese አሻንጉሊቶች ባምቡላ dolls አሻንጉሊት በዓል celebration ክብረ ኣሻንጉሊት doll ጽምብል festival ፌስቲቫል
+🎏			ካርፕ carp ተወርዋሪ ስትሪመር streamer ዓሣዎች ጽምብል celebration ባንዲራ በአሳ ቅርጽ ክብረ በዓል
+🎐			የነፋስ ንፋስ wind ቺም ምውቃዕ chime መርገፍ ደወል bell ቃጭል ድምጺ celebration ቻይም ጽምብል ነፋስ ክብረ በዓል
+🎑			የጨረቃ ስነ-ስርዓት moon በዓል ምርኣይ viewing ክብረ ወርሒ ceremony የበዓል ጽምብል celebration ሥነ ሥርዓት የጨረታ ምልከታ ጨረቃ
+🧧			ቀይ ቀይሕ red ፖስታ envelope መልካም hóngbāo gift ዕድል ህያብ good ስጦታ ላይ የቻይና ረአ lai ገንዘብ luck money ጽቡቕ see
+🎀			ሪባን ribbon ከረባት ጽምብል celebration ክብረ በዓል
+🎁		ስጦታ ስጦታዬ ህያብ kennaa gift present	የተጠቀለለ wrapped ህሉው ሣጥን ልደት birthday ሳጥን ሳንዱቕ bow ተጠቅልሏል ስግንጢር box አስቀድሞ ቀስቲ celebration ተልኳል ተጠቕሊሉ christmas ክብረ ዕለተ በዓል ጽምብል surprise የልደት ቀን ገና
+🎗️			የመታሰቢያ መዘኻኸሪ reminder ሪባን ribbon አስታዋሽ ጽምብል celebration ክብረ በዓል
+🎟️			የመግቢያ መእተዊ admission ትኬቶች ትኬት tickets መግቢያ ticket ፈቃድ
+🎫			ትኬት ቲከት ticket መግቢያ መእተዊ admission ፈቃድ ስቱብ stub የቀጥታ ኮንሰርት
+🎖️			ወታደራዊ ወተሃደራዊ military ሜዳይ መዳልያ medal ሽልማት award ክብረ ኣገልግሎት celebration በዓል ጽምብል ጀብዱ
+🏆		ዋንጫ አሸናፊ አሸነፍን አሸንፈናል ሻምፒዮን waancaa champion champions winner won	trophy ማሸነፍ ምዕዋት ስፖርት champs ሻምፕዮናት prize ሽልማት ሻምፕዮን slay ድል sport ቅትለት victory ዓወት win winning
+🏅			የስፖርት ስፖርታዊ sports ሜዳሊያ መዳልያ medal 1ኛ ስፖርት award ሜዳልያ ሽልማት gold ተዓዋቲ winner አሸናፊ ወርቂ አንደኛ ወርቅ የወርቅ
+🥇		ሜዳሊያ ወርቅ ወርቂ warqee medal gold	የ1ኛ 1ይ 1st ስፍራ ደረጃ place መዳልያ 1ኛ መጀመርታ first ሜዳልያ ቦታ አሸናፊ አንደኛ የወርቅ
+🥈			የ2ኛ 2ይ 2nd ስፍራ ደረጃ place ሜዳሊያ መዳልያ2ይ medal ሁለተኛ መዳልያ second ሜዳልያ ቦታ silver ብር ነሓስ የብር ካልኣይ
+🥉			የ3ኛ 3ይ 3rd ስፍራ ደረጃ place ሜዳሊያ መዳልያ medal መዳብ ሳልሳይ bronze ሜዳልያ ቦታ third ሶስተኛ ነሓስ የነሐስ
+⚽		ኳስ እግርኳስ ጎል ኩዕሶ kubbaa goolii football soccer goal	የእግር እግሪ ball ሜሲ ስፖርት ሮናልዶ futbol sport እግር መጫወቻ ፉትቦል
+⚾			ቤዝቦል baseball ኳስ ስፖርት ball ጨዋታ ኩዕሶ sport
+🥎			ስስ softball ኳስ ስፖርት ball ሶፍትቦል glove ብብት ትሕቲ sports ከብብት ቅልጽም underarm ስር ኩዕሶ የሜዳ ጓንቲ ቴኒስ ጓንት
+🏀			የቅርጫት ኩዕሶ basketball ኳስ ሰኪዔት ball ጨዋታ ሑጻ hoop ግብ ስፖርት sport
+🏐			የመረብ ቮሊቦል volleyball ኳስ ዝበሃል ball ጸወታ game ጨዋታ ኩዕሶ
+🏈			የአሜሪካ ኣሜሪካዊ american እግር ኩዕሶ football ኳስ እግሪ ball ሱፐት ሳእኒ bowl ቦውል ስፖርት sport ብሉፅ super
+🏉			የራግቢ ራግቢ rugby እግር ኩዕሶ football ኳስ እግሪ ball ስፖርት sport
+🎾			ቴኒስ tennis ሜዳ ራኬት ball ስፖርት racquet ኳስ ዝበሃል sport ውድድር ኩዕሶ
+🥏			የሚበር ዝነፍር flying ዲስክ disc የመጨረሻ መወዳእታ ultimate ጨዋታ ጭርስታዊ ፍሪስቢ
+🎳			ቦውሊንግ bowling መምታት ስፖርት ball ኣድማ game ኳስ ኩዕሶ sport ጨዋታ ጸወታ strike
+🏏			የክሪኬት ጸወታ cricket ጨዋታ ክሪኬት game ባት ball ኳስ ኩዕሶ bat
+🏑			የሜዳ ሜዳ field ሆኪ hockey መስክ ኩዕሶ ball ሩር ዕንጨይቲ game ኳስ ጸወታ stick ዘንግ ገና ጨዋታ
+🏒			የበረዶ በረድ ice ሆኪ hockey ዘንግ ዕንጨይቲ game ፑክ ጸወታ puck መስክ ፓክ stick ሩር ኳስ የገና ጨዋታ
+🥍			ላክሮስ lacrosse መጫወቻ ዝበሃል ball ዘንግ ውድድር goal ስፖርት sports ሽመል ሸቶ stick ኳስ ኩዕሶ ጎል ዕንጨይቲ
+🏓			ጠረጴዛ ፒንግ ping ቴኒስ ፖንግ pong ራኬት ሰደቓ ball ባት bat ኳስ game ጨዋታ ዝበሃል paddle ፓድል ውድድር pingpong ኩዕሶ table ጸወታ tennis ፒንግፖንግ
+🏸			ባድሜንተን ባድሚንተን badminton ራኬት birdie ሻትልኮክ game በርዲ racquet ጨዋታ ጸወታ shuttlecock
+🥊			የቦክስ ቦክሲንግ boxing ጓንት ጓንቲ glove ስፖርት ቡጢ ቦክስ ጡጫ
+🥋			የማርሻል ማርሻል martial አርት ኣርት arts ልብስ ዩኒፎርም uniform ስነ judo ስፖርት ጥበብ karate ቴኩዋንዶ ተመሳሳሊ taekwondo ኩንግ ቴኳንዶ ካራቴ ካራተ ጁዶ
+🥅			የጎል ሸቶ goal መረብ መርበብ net ስፖርት ዝተጻረየ ጎል
+⛳			በቀዳዳ ባንዴራ flag የተሰካ ጉድጓድ hole ሰንደቅ ስፖርት golf ዓላማ ጎልፍ sport ቀዳዳ የጎልፍ ባንዲራ
+⛸️			የበረዶ በረድ ice መንሸራተት ስኬት skate ምግባር skating አይስ የስኬቲንግ ጫማ መንሸራተቻ ሸርተቴ
+🎣			የዓሣ ዓንዲ fishing ማጥመጃ ምግፋፍ pole ዘንግ ዓሳ entertainment መንጠቆ መዘናግዒ fish መዝናኛ ስፖርት sport ስልክ እንጨት ዓሣ ማጥመድ
+🤿			የመጥለቂያ ምጥላቕ diving ጭምብል ማስክ mask መነጽር ስኖርኪሊንግ scuba መጥለቅ ምግባር snorkeling ስኖርሊንግ ስኩባ ውሃ ዋና የውሃ ጠለቃ ጭንብል ጠላቂ ዋናተኛ
+🎽			መሮጫ ጉያ running ቀሚስ ማልያ shirt ሩጫ ምጉያይ athletics ሳሽ sash ሸሚዝ ኣትሌቲክስ ካናቴራ ከናቲራ
+🎿			ስኪ ስኪስ skis ስፖርት ski በረዶ snow በረድ sport
+🛷			የበረዶ ስልዝ sled መንሸራተቻ ሉጅ luge ስሊግ sledge በረዶ በረድ sleigh መንሸራተት ቶቦጋን snow ዝበሃል toboggan ጋሪ ትካል
+🥌			የተጠረበ ቁርጽራጽ curling ድንጋይ እምኒ stone ጨዋታ ምጥምዛዝ game ከውሒ rock ጸወታ
+🎯			ቀጥታ ዓይኒ bullseye የዳርት ብዕራይ bull ውርወራ ሂት dart ውጤት መዘናግዒ direct ምት ቀጥታዊ entertainment ስኬት ዒላማ game ዳርት hit የበሬ ጸወታ target ዓይን ጨዋታ
+🪀			በከራ ዮ-ዮ yo-yo መጫወቻ መጻወቲ fluctuate ተለዋዋጭ ምልውዋጥ toy አሻንጉሊት ክብ ኮኮብ
+🪁			ካይት kite መሮጥ ምልዓል fly መብረር ዕንቅርቢት soar ማብረር ጽንጽያ ሰማይ ወጣ አንዣበበ ጨዋታ
+🔫			ሽጉጥ ማይ water መሣሪያ pistol መጫወቻ መሳርሒ gun ሪቮልቨር handgun አሻንጉሊት ኢድ revolver የውሃ ኣጽዋር tool ጦር weapon
+🎱			የከረንቦላ ፑል pool ድንጋይ ኩዕሶ ball ስምንት 8ኩዕሶ 8ball ከረንቦላ መሐመሲ billiard ኳስ ሸሞንተ eight ጨዋታ ቢልያርዶ game ጸወታ
+🔮			ክሪስታል crystal ኳስ ኩዕሶ ball ሀብት መሳርሒ fairy ምናባዊ መጻኢ fairytale ተረት ማጂክ fantasy ትንበያ ዕድል fortune ጽንጽዋይ future ጽውጽዋይ magic ፍንጣጣ tale tool
+🪄			ምትሃተኛ ስሕበት magic ዘንግ በትሪ wand ምትሃት ማጂክ magician አስማተኛ ስሒር witch አስማት ዝገብር wizard ዋዛ ጠንቋሊት
+🎮		ጌም ጨዋታ ጸወታ tapha game gaming	የቪዲዮ ቪድዮ video መቆጣጠሪያ መዘናግዒ controller ጆይ ቪዲዮ entertainment ስቲክ ተቖጻጻሪ
+🕹️			ጆይስቲክ joystick ቪዲዮ ቪድዮ game ጨዋታ ጸወታ video videogame
+🎰			በሳንቲም ስሎት slot የሚሠራ ማሽን machine ቁማር casino ማስገቢያ ምጽዋት gamble ማስገቢያዎች ካዚኖ gambling ቀዳዳ ጸወታ game slots ቤት ጨዋታ
+🎲			የጨዋታ ጌም game ዳይ መጻወቲ die ቁማር መዘናግዒ dice እጣ ሞት entertainment ዳዮች ዳስ ጨዋታ ጸወታ
+🧩			እንቆቅልሽ ቁራጽ puzzle መስቀለኛ ሕንቅልሕንቅሊተይ piece ቁራጭ ምትእስሳር clue ቁርጥራጭ ጂግሳው interlocking ምስሎችን ፍንጪ jigsaw የመገጣጠም ጨዋታ ፍንጭ
+🧸			ቴዲ teddy ቢር ድቢ bear መጫወቻ መጻወቲ plaything በጨርቅ ንብረት plush የተሞላ ዝተመልአ stuffed አሻንጉሊት ፕላሽ toy ቤር የተነፋ የተጠቀጠቀ ድብ
+🪅			ፒናታ ፒኛታ piñata ማክበር ማዮ candy ሜክሲካዊ ምጽንባል celebrate ሲንኮ celebration በዓላዊ cinco ከረሜላ ካራሜላ de ድግስ ውድብ festive ፌስቲቫል ጽምብል mayo ፒናዳ party pinada pinata
+🪩			የመስታወት መስትያት mirror ኳስ ኩዕሶ ball መስታወት ሳዕስዒት dance ብልጭልጭ ብልጭታ disco ክብ ዲስኮ glitter የሙዚቃ ጓይላ party ድግስ ዳንስ ፌሽታ ፓርቲ
+🪆			የመረብ ሰፈር nesting አሻንጉሊቶች ዝገብሩ dolls ማትሪዮሽካ ኣሻንጉሊት babooshka ሩሲያዊ baboushka ባቡሽካ ምድቃስ babushka ባቦሽካ ሩስያ doll ባቦውሽካ matryoshka የሩሲያ russia
+♠️			የካርታ ስፓድ spade ጦር ኮስትሞ suit ካርታ ሱፍ card እሽግ ካርድ game ጨዋታ ጸወታ
+♥️		ልቦች hearts	የካርታ ልቢ heart ልብ ኮስትሞ suit ስሜት ልብታት card ካርታ ሱፍ emotion እሽግ ስምዒት game ጨዋታ ካርድ ፍቅር ጸወታ
+♦️			የካርታ ኣልማዝ diamond አልማዝ ኮስትሞ suit ካርታ ሱፍ card እሽግ ካርድ game ጨዋታ ጸወታ
+♣️			የካርታ ክለብ club አበባ ኮስትሞ suit መጫወቻ ሱፍ card ካርታ ካርድ clubs አበቦች ክለባት game እሽግ ጸወታ ጨዋታ
+♟️			የቼዝ ቸስ chess መጫወቻ ወታደር pawn ሞኝ ምትላል dupe ቼዝ ዝውዕል expendable አላቂ ፓውን
+🃏			የካርታ ጆኬር joker ጆከር ካርድ card በመጫወት ዋዛ game ካርታ ዋይልድካርድ wildcard ጨዋታ ጸወታ
+🀄			ማህጆንግ mahjong ቀይ ቀይሕ red ድራጎን ገበል dragon ጨዋታ ጸወታ game
+🎴			ጀርባው ዕምባባ flower አበባ መጻወቲ playing መጫወቻ ካርድታት cards ካርታ ምፅዋት card በመጫወት ካርድ game የጃፓን ጃፓናዊ japanese የሆነ ጸወታ ጨዋታ
+🎭			ሙዚቃና ስነ-ጥበብ performing ትያትር ምርኢት arts ሥነ መዘናግዒ actor ጥበብ ማስክ actress ቲያትር ምፍጻም art ቴአትር ስነ entertainment ትርዒት mask ትወና ተዋሳኢት theater ትዕይንት ተዋሳኣይ theatre ኪነ ቴስፒያ thespian ኪን ጭንብል
+🖼️			ባለክፈፍ ፍሬም framed ሥዕል ዝተቐመጠ picture ምስል ስእሊ art ሥነ ስነ frame ጥበብ museum ቤተ painting መዘክር ዝገበረ
+🎨			የሠዓሊ ስነጥበባዊ artist ሳሕን ፓለቲካ palette ሥነ ሕብራዊ art ጥበብ መዘናግዒ artsy ቤተ ስነ arty መዘክር ጥበባዊ colorful የሥዕል creative ቅብ ስእሊ entertainment ሥራ ቀባኢ museum ፓሌት painter painting ፈጠራዊ
+🧵			ክር ፈትሊ thread ልብስ ሕብረ needle መርፌ ቃላት sewing መስፋት መርፍእ spool ገመድ ስፌት string ስፖል ክሪ
+🪡			የመስፊያ መርፍእ sewing መርፌ ስፌት needle ልብስ ክሪ embroidery መስፋት ጥልፊ sew ክር stitches sutures tailoring thread
+🧶			የስፌት ፈትሊታት yarn ክር ስፌት ball መፍተል ኩዕሶ crochet ክሮሸት knit ኪሮሽ ፈትሊ ኳስ ደንቴል ዳንቴል
+🪢			ቋጠሮ ዝተአሰረ knot ማሰር ምጥዋይ cord ገመድ ክራቫታ rope ዕንክሊል tangled ዝተሓላለኸ tie twine ፈትሊ twist
+@objects
+👓			መነጽር መስታወታት glasses አልባሳት clothing ዓይን ዓይኒ eye ተለባሽ ክዳውንቲ eyeglasses ዓይንመነጽር eyewear
+🕶️		መነፅር መነጽር sunglasses glasses	የፀሐይ ጸሓይ dark ዓይን ዓይኒ eye ተለባሽ ጸልማት eyewear ጥቁር ጨለማ
+🥽			የመዋኛ መነጽር goggles ምሕንባስ dive መበየድ ምክልኻል eye መነጽሮች ምውህሃድ protection መዋኘት ምግባር scuba ብየዳ ምጥላቕ swimming የአይን ስኩባ welding መከላከያ ዓይኒ የውሃ መተንፈሻ ጠልቆ መግባት
+🥼			የቤተ ላብራቶሪ lab ሙከራ ካቦት coat ቤት ሓኪም clothes ልብሶች ሳይንቲስት doctor ቤተ dr ነጭ ፈተነ experiment ኮት ክዳውንቲ jacket ዶክተር scientist ጃኬት white ፃዕዳ
+🦺			የአደጋ ድሕነት safety መከላከያ ቬስት vest ልብስ ህጹጽ emergency ሰደርያ እዋን ደህንነት ድንገተኛ አደጋ
+👔			ከረባት ክራቫታ necktie ሸሚዝ ማልያ clothing ተቀጣሪ ተቖጺሩ employed አልባሳት ዝሰርሕ serious የአንገት ከረባታ shirt ክራቫት ክዳውንቲ tie ደንበኛ ዕቱብ
+👕		ሸሚዝ ቲሸርት ካልቲ shurraaba shirt tshirt	t-shirt ማልያ blue አልባሳት ሰማያዊ casual ካናቴራ ቀዳመ-ሰንበት clothes ኮሌታ ተኸዲኑ clothing ንቡር collar ክዳውንቲ dressed ኮላር ዕዳጋ shopping weekend
+👖		ሱሪ ስረ kofoo trousers jeans pants	ጂንስ ሰማያዊ blue አልባሳት ሱሩዕ casual የሰንበት ቀዳመ-ሰንበት clothes የአዘቦት ተኸዲኑ clothing ገበያ ንቡር denim ካምቻ dressed ክዳውንቲ ዕዳጋ shopping ዲኒም weekend
+🧣			ስካርፍ መሃረብ scarf ልብስ ሓፍ bundle ደርቢ cold ደርብ ክሳድ neck ቅዝቃዜ ዝሑል up አንገት ጽንጽዋይ
+🧤			ጓንት ጓንትታት gloves ሰማያዊ ኢድ hand እጅ ጓንቲ ያደረገ
+🧥			ኮት coat ልብስ ሓፍ brr ደርቢ ብርር bundle ደርብ ካቦት cold መንቀጥቀጥ ዝሑል jacket ቀዝቃዛ ጃኬት up ብርድ ጽንጽዋይ
+🧦			ካልሲ ካልስታት socks ረጅም ስቶኪንግ stocking የእግር ምግባር
+👗		ቀሚስ ልብስ ክዳን uffata dress clothes	ቀምሽ አልባሳት ምዕዳግ ግብይት ተኸዲኑ clothing ኣከዳድና dressed ክዳውንቲ fancy ፋንሳዊ shopping
+👘			የጃፓን ኪሚኖ kimono ቀሚስ ምቹእ clothing ምቹ ዝኾነ comfortable አልባሳት ኪሞኖ ክዳውንቲ
+🥻			ሴሪ ሳሪ sari ልብስ ኣከዳድና clothing ቀሚስ ክዳውንቲ dress የሕንድ የሴት
+🩱			ወጥ ሓደ one-piece የዋና ቁራጽ swimsuit ልብስ መሐንበሲ bathing ነጠላ ክዳን suit የሴት ምሕጻብ ኮስትሞ
+🩲			አጭር ፕታንቲ briefs መግለጫ ሓደ bathing ቁምጣ ቁራጽ one-piece ወጥ ሓጺር suit የመዋኛ ጽሑፍ swimsuit ልብስ ምሕጻብ underwear የወንድ መሐንበሲ ፓንት ክዳን የዋና ውሽጢ ኮስትሞ
+🩳			ቁምጣ ሓጺር shorts ሙታንታና ስረ bathing ካናቴራ ምሕጻብ pants ዋና መሐንበሲ suit የዋና ክዳን swimsuit ልብስ ውሽጢ underwear ፓንት ካምቻ ኮስትሞ
+👙			ቢኪኒ bikini አልባሳት ምሕማስ bathing ዋና ምሕጻብ beach የዋና ክዳውንቲ clothing ልብስ ኮስትሞ pool ገማግም suit ባሕሪ swim ፑል
+👚			የሴት ክዳውንቲ woman’s ልብስ ጓል clothes ሴት ኣንስተይቲ blouse አላባሽ ማልያ clothing አልባሳት ሰበይቲ collar ብሉዝ dress ተኸዲኑ dressed ኣከዳድና lady እመቤት shirt ኮላር shopping ዕዳጋ woman
+🪭			ተጣጣፊ ዝዕጸፍ folding የእጅ ኢድ hand ማቀዝቀዣ ፋን fan መቀዝቀዝ ሓፋር clack ሙቀት ምዕጻፍ clap ማራገቢያ ምዝሓል cool ማርገብገብ ምፍልላይ cooling ማሽኮርመም ሳዕስዒት dance ማወዛወዝ ክላክ flirt አይን ውዑይ flutter አፋር ዝሑል hot ዓይን ደጋፊ shy ዳንስ ጣቕዒት ፍሉተር
+👛			የሴት ቦርሳ purse የእጅ ምዕዳግ clothes ሳንቲም clothing ኢድ coin ሸመታ ኣከዳድና dress ቀሚስ ክዳውንቲ fancy አልባሳት ፋንሳዊ handbag የቅንጦት shopping
+👜		ቦርሳ ቦርሳዬ boorsaa bag handbag	የእጅ ኢድ ሴት ምዕዳግ clothes ሸመታ ኣከዳድና clothing ቀሚስ እመቤት dress አልባሳት ክዳውንቲ lady purse shopping
+👝			የሴት ክላች clutch ቦርሳ bag ቀሚስ ኢድ clothes አልባሳት ኣከዳድና clothing የእጅ ክዳውንቲ dress handbag pouch purse
+🛍️			የመገበያያ ዕዳጋ shopping ቦርሳዎች ቦርሳታት bags ሆቴል bag ቦርሳ ምዕዳግ hotel የወረቀት ከረጢት የገበያ ገበያ መውጣት
+🎒			የትምህርት ቦርሳ backpack ቤት ድሕሪት backpacking ምውሳድ bag ቀይ ሳችል bookbag ትምህርት education ክርታስ ትምህርቲ rucksack የሚታዘል መጽሓፍ satchel school
+🩴			የነጠላ ቶንግ thong ጫማ ሳንዱቕ sandal ማሰሪያ flip beach ሰንደል ቶንግስ ነጠላ ዞሪ flop የባህር ገማግም sandals ዳርቻ ባሕሪ shoe thongs ፍሎፕ zōri
+👞			የወንድ ሰብኣይ man’s ጫማ shoe ቆዳ ምዕዳግ brown ቡኒ ርግጽ clothes አልባሳት ቡናዊ clothing ወንድ ሰብ feet ግብይት እግሪ foot ክዳውንቲ kick man shoes shopping
+👟		ጫማ ሳእኒ kophee shoes sneakers	የሩጫ ጉያ running shoe ምት ምጉያይ athletic ሩጫ ርግጽ clothes ስኒከር clothing ቴኒስ ቅልጡፍ fast አልባሳት kick አትሌቲክስ ዝበሃል አትሌታዊ ውድድር shopping ግብይት ኣትሌቲክስ sneaker ጫማዎች ክዳውንቲ tennis ፈጣን ዕዳጋ
+🥾			የእግር እግሪ hiking ሽርሽር ጉዕዞ boot ጫማ ምጉዓዝ backpacking ቡናማ ብእግሪ brown ከቤት ቡናዊ camping ውጭ ቦርሳ outdoors ካምፕ ድሕሪት shoe ጉዞ ቦት የጀርባ ደገ ካምፒንግ
+🥿			ጠፍጣፋ ጸፍሒ flat ጫማ shoe ምቹ ምቹእ ballet ባሌ ስሊፐር comfy ዳንስ ስሊፕ-ኦን flats ተንሸራታች slip-on ነጠላ ፍላት slipper የባሌ ጠለቅ አደረገ ጫማዎች
+👠			ባለ ልዑል high-heeled ተረከዝ ሸኾና shoe የሴት ጫማ clothes ሰበይቲ clothing ሴት ስቲለቶ dress ቀይ ሸኾናታት fashion አልባሳት ኣከዳድና heel ክዳውንቲ heels ዕዳጋ shoes ፋሽን shopping stiletto woman
+👡			የሴት ሰበይቲ woman’s ሰንደል ሳንዱቕ sandal ጫማ ክዳውንቲ clothing ሴት ጓል shoe አልባሳት woman ክፍት ሂል
+🩰			የባሌ ጫማ ballet ዳንስ ባሌ shoes ሳዕስዒት dance ሙዚቃ ጫማታት
+👢			የሴት ጓል woman’s ቡትስ ኣንስተይቲ boot ጫማ ቦቲ clothes ሴት ሰበይቲ clothing አልባሳት ቦት dress ኣከዳድና shoe ክዳውንቲ shoes ዕዳጋ shopping woman
+🪮			ጸጉር ጸጉሪ hair ማንሻ መሰንተር pick መረጣ መርዓዊ afro ማበጠሪያ ምልዓል comb አፍሮ ቆርበት groom ማስዋብ ኣፍሮ
+👑		ንጉሥ ንጉስ ዘውድ ንጉሠነገሥት mootii king crown boss	ዘውዲ ታያራ ማእከላይ clothing ዘመን family ንግሥት ስድራቤት አልባሳት ንጉሳዊ medieval አክሊል ንጉሳውያን queen royal ንግስቲ royalty ክዳውንቲ win ዓወት
+👒			የሴት ቆቢዕ woman’s ባርኔጣ ጓል hat ሴት ኣንስተይቲ clothes አልባሳት ሰበይቲ clothing ኮፊያ ክዳውንቲ garden ውድብ hats ጀርዲን party woman
+🎩			የወንድ ላዕለዋይ top የሙሉ ቆቢዕ hat ልብስ ላዕሊ clothes ባርኔጣ ማጂክ clothing ቱክሲዶ ክዳውንቲ fancy ቶፕ ወግዓዊ formal ኮፊያ ፋንሳዊ magic አልባሳት tophat ከላይ ተለባሽ
+🎓		ምረቃ ተመረቅኩ ተመራቂ ዩኒቨርሲቲ ኮሌጅ ዲግሪ ምረቓ ዩኒቨርስቲ eebba yuunivarsiitii graduation graduated graduate university college degree	የምርቃት ኮፍያ ቆቢዕ cap ምርቃት ምሁር celebration ትምህርት ትምህርቲ clothing አልባሳት ክዳውንቲ education እውቀት ጽምብል hat ኬፕ scholar ክብረ በዓል ኮፊያ
+🧢			የተከፈለበት ሕሳብ billed ባርኔጣ ካፕ cap ኮፍያ ዝሓትት baseball የቤዝቦል ቆቢዕ bent የታጠፈ ቤዝቦል dad የአባት ተጠውዩ hat ኣቦይ
+🪖			የወታደር ወተሃደራዊ military ቆብ መክላኸሊ helmet ወታደር ርእሲ army የብረት ሰራዊት soldier የጦር ቁራዕ war ተዋጋኢ warrior ጦርነት ኲናት ወተሃደር
+⛑️			ነጭ ቁራዕ rescue መስቀል ርእሲ worker’s ያለበት ሰራሕተኛ helmet ብረት ህይወት aid ኮፍያ ኣድሕን cross እርዳታ ሓገዝ face ኮፊያ hat የራስ ምድሓን ቁር ቆቢዕ የነፍስ ገጽ አድን ሰራተኛ
+📿			መቁጸሪያ ጸሎት prayer መቁጠሪያ ሃይማኖት beads ኃይማኖት መንጠልጠሊ clothing አልባሳት ኣንሶላ necklace እግዚኦ ክዳውንቲ religion መሐረነ ክርስቶስ የአንገት ሀብል ጌጥ ጨሌ ጨሌዎች
+💄			የከንፈር ልፕስቲክ lipstick ቀለም መመላኽዒታት cosmetics ሊፕስቲክ ዕለት date መዋቢያ ዝተሰረሐ makeup ሜክአፕ ቀይ
+💍		ቀለበት ቀለቤት qubeelaa ring engaged engagement	የጣት ሕጸ diamond መተጫጨት መርዓ አልማዝ ብልጭ አብረቅራቂ ዝብል married አንጸባራቂ ተሓጽዩ romance አገባ ተመርዕዩ shiny አገባች ንብሩህ sparkling ፍቅር ኣልማዝ wedding ፍቕራዊ ርክብ
+💎			አልማዝ ዕንቊ gem ጄም እምኒ stone ጌጥ ሕጸ diamond ፍቅር መርዓ engagement ኣልማዝ jewel ገንዘብ money ፍቕራዊ romance ርክብ wedding
+🔇			ስፒከር ድምጺ muted ጠፍቷል ኣልቦ speaker ዝም ዝኾነ mute ድምጸ-ከል quiet የተደረገ ስቕ silent ድምጽ ኢሉ sound ማጉያ ተዛራባይ ድምፀ ከል ጸጥታ
+🔈			ስፒከር speaker ዝቅ ትሑት low ድምጽ ድምጺ volume ማጉያ ልስሉስ soft ድምፅ ተዛራባይ sound መጠን ትሕዝቶ
+🔉			ስፒከር speaker በርቷል ማእከላይ medium መካከለኛ ድምጺ volume ድምጽ ተዛራባይ sound ሞገድ ትሕዝቶ ዝቅ የድምጽ መጠን ማጉያ ድምፅ
+🔊			ስፒከር speaker ድምፁ ልዑል high ከፍ ድምጺ volume ብሏል ሙዚቃ loud ድምጽ ተዛራባይ music ከፍተኛ ትሕዝቶ sound የድምጽ ዓው ብክለት ኢሉ ማጉያ ድምፅ መጠን ጮክ
+📢			ላውድ መጉልሒ loudspeaker ስፒከር ድምጺ address አዋጅ ህዝባዊ communication ከፍ ርክብ loud ድምጽ ኣድራሻ public ይፋ ዓው sound አድራሻ ኢሉ ማጉያ ጮክ
+📣			ሜጋፎን megaphone ቺሪንግ ዕልልታ cheering ድምጽ ድምጺ sound ፈንጠዝያ
+📯			የፖስተኛ ቀርኒ postal ጥሩንባ ፖስታ horn መለከት ፖስት post ቤት
+🔔			ደውል ደወል bell ቃጭል ምብታኽ break ቤተ church ክርስቲያን sound ድምጺ
+🔕			የተሰረዘ ደወል bell ስላሽ slash ዝም ስቕ forbidden ድምጸ ኢሉ mute ከል ኣይኮነን no ጸጥታ ኣይፋልን not ክልክል ክልኩል prohibited እዩ quiet ድምጺ silent ኣልቦ sound
+🎼			ሙዚቃዊ musical ውጤት ስኮር score ሙዚቃ መተሓሳሰቢ music ኖታ note የሙዚቃ ነጥቢ ጽሁፍ
+🎵			ሙዚቃዊ musical ኖታ note ሙዚቃ መተሓሳሰቢ music ማስታወሻ sound የሙዚቃ ድምጺ
+🎶		ሙዚቃ ዘፈን ዘፈኖች ዜማ ደርፊ muuziqaa music song songs	ሙዚቃዊ musical ኖታዎች ኖታታት notes መተሓሳሰቢ ማስታወሻ መዘኻኸሪታት note ማስታወሻዎች sound ድምጺ
+🎙️			የስቲዲዮ ስቱድዮ studio ማይክራፎን ማይክሮፎን microphone ሙዚቃ mic ማይክ music ስቱዲዮ ስቲዲዮ ኦልዲስ ዘፈን
+🎚️			ማመጣጠኛ ደረጃ level አንሸራታች ስላይደር slider ሙዚቃ music
+🎛️			መቆጣጠሪያ ምቁጽጻር control ቁልፎች መቆጻጸሪታት knobs ሙዚቃ music ቁጽጽር
+🎤		ዘፋኝ ድምፃዊ singer sing	ማይክራፎን ማይክሮፎን microphone ማይክ ሙዚቃ karaoke mic ካሮኬ ካራኦኬ music ደርፍ ድምጺ sound
+🎧			የጆሮ ርእሲ headphone ማዳመጫ ስልኪ earbud ድምጽ እዝኒ sound ጆሮ ድምጺ ተሰኪ
+📻			ሬዲዮ ራድዮ radio መዝናኛ መዘናግዒ entertainment ራዲዮ ሬድዮ tbt ቪዲዮ video ትብት
+🎷			ሳክስፎን saxophone መሣሪያ መሳርሒ instrument ሙዚቃ music ሳክስ sax
+🎺			ትራምፔት መለኸት trumpet መሣሪያ መሳርሒ instrument ሙዚቃ music
+🪊			ትሮምቦን trombone መሳሪያ መሳርሒ brass ሙዚቃ instrument ስላይድ ኣስራዚ jazz ናስ ዘሕዝን music አሳዛኝ ጃዝ sad ገጽታ slide
+🪗			አኮርዲዮን ኣኮርድዮን accordion ሙዚቃ መሳርሒ box ስኩዊዝቦክስ concertina የሙዚቃ ምጭብባጥ instrument መሳሪያ ሳንዱቕ music ስክዊዝቦክስ squeeze ኮንሰርቲና squeezebox
+🎸		ክራር ጊታር guitar	መሣሪያ መሳርሒ instrument ሙዚቃ music ኤሌክትሪክ ስትራት strat የሙዚቃ
+🎹			የሙዚቃ ሙዚቃዊ musical ቁልፍ ቁልፊ keyboard ሰሌዳ instrument መሣሪያ መሳርሒ music ሙዚቃ piano ኪቦርድ ፒያኖ
+🎻			ቫዮሊን ክራር violin መሣሪያ መሳርሒ instrument ሙዚቃ music የሙዚቃ መሳሪያ
+🪕			ባንጆ banjo ሙዚቃ music ባለ ስርርዕ stringed ጭራ የሙዚቃ መሳሪያ የክር
+🥁		ከበሮ dibbee drum	ሙዚቃ drumsticks ታምቡር በትሪ music ነጋሪት መምቻ የከበሮ እንጨት ጉሰማ
+🪘			ረጅም ነዊሕ long ከበሮ drum ሙዚቃ መሳርሒ beat ኮንጋ conga የሙዚቃ ምህራም instrument መሳሪያ ስኒት rhythm
+🪇			ማራካ ማራካስ maracas መሳሪያ መሳርሒ cha መንቀጥቀጥ ሙዚቃ dance ምውጥዋጥ instrument ማራከስ ራታል music ማንቀጥቀጫ ሳዕስዒት party ማንገጫገጭ ሸከር percussion ቻቻ ውድብ rattle አቀናብሮ ድምጺ shake መምታት ምውቃዕ shaker የሙዚቃ መሣሪያ ድግስ ግርፋት ፓርቲ
+🪈			ዋሽንት ዋጣ flute መቅጃ fife band ሙዚቃ መሳርሒ ማርች flautist ባንድ መቕረጺ instrument ቱቦ ሰልፊ marching ኦርኬስትራ ሻምብቆ music ነፊ orchestra የሙዚቃ ንፋስ piccolo መሳሪያ ዕንጨይቲ pipe ቡድን recorder የትንፋሽ ፍላውቲስት woodwind የእንጨት ፒኮሎ ፊፍ
+🪉			በገና harp መሳሪያ መሳርሒ cupid ሙዚቃ instrument ኦርኬስትራ love ኩፒድ music ፍቅር ፍቕሪ orchestra
+📱		ስልክ ስልኬ ሞባይል ስልኪ bilbila phone mobile cellphone	ቴሌፎን ተንቀሳቃሽ ርክብ cell communication ግንኙነት ዋህዮ telephone
+📲			ሞባይል mobile ስልክ ፍላጻ phone ከቀስት ምህናጽ arrow መቀበል ምቕባል build መገንባት ርክብ call ቀስት ስልኪ cell ያለበት ቴሌፎን communication የሞባይል ዋህዮ receive ተቀበል ጻውዒት telephone ግንኙነት ጥሪ
+☎️			ቴሌፎን ተለፎን telephone ስልክ ስልኪ phone የድሮ
+📞		ደውል ደውይ ደውልልኝ ደውይልኝ ልደውል ደወልኩ ደውለለይ bilbili call calling	የቴሌፎን ተቐባሊ telephone መነጋገሪያ ቴሌፎን receiver ሪሲቨር ርክብ communication ስልክ ስልኪ phone ቮይፕ voip የስልክ እጀታ
+📟			ወረቀት ፔጀር pager ግንኙነት ርክብ communication
+📠			ፋክስ fax ማሽን machine ግንኙነት ርክብ communication
+🔋		ባትሪ ቻርጅ baatirii battery charger	
+🪫			አነስተኛ ትሑት low ባትሪ battery ሞባይል ሓይሊ drained ስልክ ማይ electronic ሊዘጋ ዝፈሰሰ energy ነው ኤሌክትሮኒካዊ power ሊያልቅ ጸዓት ኃይል ኤሌክትሮኒክ ዝቅተኛ
+🔌			የኤሌክትሪክ ኤሌክትሪክ electric ሶኬት ፕላግ plug ሓይሊ electricity ኃይል ምስኳዕ ኤሌክትሪክሲቲ ኮረንቲ
+💻		ኮምፒውተር ኮምፒተር ላፕቶፕ kompiitara computer laptop	ቤት የግል ጽሕፈት office ፒሲ pc ውልቃዊ personal ፕሲ
+🖥️			ዴስክቶፕ desktop ኮምፒውተር ኮምፒተር computer ሞኒተር ምቁጽጻር monitor
+🖨️			ማተሚያ ሓታሚት printer ኮምፒውተር ኮምፕዩተር computer ፕሪንተር
+⌨️			የቁልፍ ቁልፊ keyboard ሰሌዳ computer መተየብ ኮምፒተር ኮምፒውተር
+🖱️			የኮምፒውተር ኮምፒተር computer መዳፊት ማውስ mouse ኮምፒውተር
+🖲️			ትራክቦል trackball ኮምፒውተር ዝበሃል computer ጸወታ ኮምፒተር
+💽			ሚኒዲስክ ኮምፒተር computer ኦፕቲካል ዲስክ disk ኮምፒውተር minidisk ብርሃናዊ optical
+💾			ፍሎፒ floppy ዲስክ disk 3.5 ኮምፒተር computer ኢንች ኮምፒውተር
+💿			ኦፕቲካል optical ዲስክ disk ሲዲ blu-ray ኮምፒውተር ብሉ-ራይ cd ብርሃናዊ computer ኮምፒተር dvd ዲቪዲ
+📀			ዲቪዲ dvd ሉ-ሬይ ብሉ-ራይ blu-ray ማከማቻ ብርሃናዊ cd ብሉ-ሬይ ኮምፒተር computer ኦፕቲካል ዲስክ disk ኮምፒውተር optical
+🧮			አባከስ abacus ሂሳብ ስሌት calculation ማስሊያ ኣባኩስ calculator ካልኩሌተር የሂሳብ
+🎥			የፊልም ፊልም movie ካሜራ camera ሆሊውድ ሆሊዉድ bollywood ሲኒማ ሲነማ cinema ቅዳሕ film ቦሊዉድ hollywood record
+🎞️			የፊልም ፊልም film ፍሬሞች ፍሬማት frames ሲኒማ ሲነማ cinema ክፈፎች ፊልሚ movie
+📽️			የፊልም ፊልም film ፕሮጄክተር ፕሮጀክተር projector ሲኒማ ሲነማ cinema ቪዲዮ movie የድሮ video
+🎬		ፊልም ድራማ ሲኒማ fiilmii movie film cinema	የፊልም ክላፐር clapper ቀረጻ ቦርድ board መቀንጠቢያ ተግባር action ሰሌዳ ጣቕዒት ቁረጥ ፊልሚ
+📺		ቴሌቪዥን ቲቪ tv television	ተለቪዥን ሲአርቲ ቪዲዮ video የድሮ
+📷		ፎቶ ፎቶዬ ካሜራ ስእሊ suuraa photo photos picture camera selfie	ሰልፊ መገሻ ቪዲዮ ሴልፊ ኢንስታግራም ስናፕ snap ጉዞ tbt trip ትብት video
+📸		ፎቶአንሳ ፎቶግራፍ photography	ባለፍላሽ ካሜራ camera ፍላሽ flash ቪዲዮ video
+📹			የቪዲዮ ቪድዮ video ካሜራ camera ቪዲዮ camcorder መቅረጫ ትብት tbt ማንሻ ካምኮርደር
+📼			የቪዲዮ ቪድዮ videocassette ካሴት old ቪዲዮ ቤት school ቴፕ ትምህርቲ tape የድሮ ቪሲአር vcr ድሮ ቪቼስ vhs video ኣረጊት
+🔍			ግራ መጉልሒ magnifying ጠቋሚ ብርጭቆ glass ማጉያ ንጸጋም tilted መነጽር ተገልቢጡ left መሣሪያ መሳርሒ lab አጉሊ ምዕባይ left-pointing ፍለጋ ምድላይ science ሳይንስ search ቤተ tool ፈተነ ዘመልክት ጸጋም
+🔎			ቀኝ መጉልሒ magnifying ጠቋሚ ብርጭቆ glass ማጉያ ንየማን tilted መነጽር ተገልቢጡ right መሣሪያ ልክዕ contact ፍለጋ እዩ lab መሳርሒ right-pointing ምዕባይ science ምድላይ search ርክብ tool ሳይንስ ቤተ ፈተነ ዘመልክት
+🕯️		ሻማ ጧፍ ነፍስይማር shamaa candle rip	ሽምዓ ብርሃን light
+💡		መብራት ሀሳብ ሐሳብ መብራህቲ ibsaa yaada idea light electricity	አምፖል ኣምፑል bulb ብልጭ ሓሳብ comic ማለት ብርሃን electric ኤሌክትሪክ አስቂኝ ኮሚክ አዲስ ፍንጭ
+🔦			የእጅ ፍላሽ flashlight ባትሪ ላምባ electric መሣሪያ መሳርሒ light ብርሃን ሽግ tool ኤሌክትሪክ torch
+🏮			ሬድ ቀይሕ red ፔፐር ወረቐት paper መብራት ፋኑስ lantern ቀይ ባር bar አሞሌ ቤት light የቀይ ብልዒ restaurant ወረቀት ብርሃን የጃፓን
+🪔			ኩራዝ ዲያ diya መብራት ላምባ lamp ብርሃን light ዘይት ዘይቲ oil ፋኖስ
+📔			ባለጌጥ ደፍተር notebook ሽፋን ስልማት decorative ማስታወሻ cover ደብተር መጽሓፍ book መጽሐፍ ምጽሓፍ decorated ያጌጠ ቤት education ትምህርቲ school ዝተሰለመ writing
+📕			የተዘጋ ዕጹው closed መጽሐፍ መጽሓፍ book 1ኛ ተዓጽዩ education ትምህርቲ
+📖			ክፍት ክፉት open መጽሐፍ መጽሓፍ book ልብ ልብ-ወለድ education ወለዶች ምንባብ fantasy ትምህርት ቤተ knowledge እውቀት መጻሕፍቲ library የተገለጠ ትምህርቲ novels ፍልጠት reading ፍንጣጣ
+📗			አረንጓዴ ቀጠልያ green መጽሐፍ መጽሓፍ book ተረት ምንባብ education ትምህርት ቤተ fantasy መጻሕፍቲ library ትምህርቲ reading ፍንጣጣ
+📘			ሰማያዊ blue መጽሐፍ መጽሓፍ book 3ኛ ምንባብ education ቤተ fantasy መጻሕፍቲ library ትምህርቲ reading ፍንጣጣ
+📙			ብርትኳናማ ኣራንሺ orange መጽሐፍ መጽሓፍ book 4ኛ ምንባብ education ቤተ fantasy መጻሕፍቲ library ትምህርቲ reading ፍንጣጣ
+📚		መጽሐፍ መጽሃፍ መፅሐፍ መጻሕፍት ጥናት ማጥናት እያጠናሁ መጽሓፍ kitaaba qo'annoo book books study studying reading	መጽሐፍት መጻሕፍቲ መጽሓፍቲ education ማንበብ fantasy ትምህርት knowledge ቤት library እውቀት novels ድብ ወለዶች school
+📓			ማስታወሻ ደፍተር notebook ደብተር
+📒			መዝገብ ledger ማስታወሻ ደፍተር notebook ደብተር የሂሳብ
+📃			ሸብለል ገጽ page ወረቀት ቁርጽራጽ curl ሰነድ document ወረቐት paper ጥቅልል
+📜			ሽብልል ስክሮል scroll ወረቀት ምግባር paper ወረቐት
+📄			የተቀመጠ ገጽ page ወረቀት ንላዕሊ facing ሰነድ ገጹ up ደብዳቤ ዝጥምት document paper ወረቐት ዝገጥም
+📰		ዜና ጋዜጣ oduu news	newspaper ወረቀት ርክብ communication ወረቐት ግንኙነት paper
+🗞️			የተጠቀለለ ዝተጠቕለለ rolled-up ጋዜጣ newspaper ወረቀት ተጠቕሊሉ news ዜና ተጠቕሊሉ-ዝተጠቕለለ paper ጥቅል ወረቐት rolled
+📑			እልባት ዕልባት bookmark ማድረጊያ ትቦታት tabs ትሮች mark መጽሐፍምልክት marker ማርከር ማውጫ ሰነዶች ወረቀት ፋይል
+🔖			እልባት ዕልባት bookmark መቆንጠጫ ምግባር mark
+🏷️			መለያ መፍለዪ label መሰየሚያ ምልጣፍ tag ጉትቻ ስያመ
+🪙			ሳንቲም ሰልዲ coin ሀብታም ሃብታም dollar ሀብት ሃፍቲ euro ባንክ gold ወርቅ ብረት metal ዩሮ ብሩር money ዶላር ወርቂ rich ገንዘብ silver treasure
+💰		ብር ገንዘብ ደመወዝ ደሞዝ ሀብት ሀብታም ገንዘበይ maallaqa qarshii mindaa money salary cash rich paid	የገንዘብ ከረጢት ቦርሳ bag ሃብታም bank መክፈል ሚልዮን bet ሚሊዮን ምኽፋል billion ቋጣሪ ቢልዮን ቢሊየን ባንክ cost ወርቂ dollar ወጻኢታት gold አሸናፊ ውርርድ million ወጪ ዓወት moneybag ዝተኸፍለ የተከፈለ ድስቲ paying የወርቅ ዶላር pot ማሰሮ ጥረ win ማውጣት ጥሬ
+🪎			ግምጃ ሳንዱቕ treasure ቤት ሐብቲ chest ሀብት ሃፍቲ gem ሽልማት ምምጣል gold ብር jewels ወርቅ ብሩር loot ውድ ንብረታት money ዕቃዎች ወርቂ prize ዕንቁ ዕንቊ silver ዘረፋ ዕንቊታት valuables ገንዘብ wealth ጌጣጌጦች
+💴			የን yen የወረቀት ኖት banknote ገንዘብ ባንክ bank መክፈያ ሕሳብ bill ምንዛሬ መተሓሳሰቢ currency ባጤራ money የባንክ note የየን
+💵			ዶላር dollar የወረቀት ኖት banknote ገንዘብ ሕሳብ bank መክፈያ መዝገብ bill ምንዛሬ ባንክ currency ባጤራ money የባንክ note
+💶			ዩሮ euro የወረቀት ኖት banknote ገንዘብ 100 መክፈያ ሓፍታም bank ምንዛሬ ሕሳብ bill ወረቀት መተሓሳሰቢ currency ባንክ money ባጤራ note rich
+💷			ፓውንድ pound የወረቀት ኖት banknote ገንዘብ ሕሳብ bank መክፈያ መተሓሳሰቢ bill ምንዛሬ ቢልዮን billion የገንዘብ ባንክ cash ባጤራ currency money ጥረ note pounds
+💸			ክንፍ ገንዘብ money ክንፊ wings መክፈያ ሕሳብ bank ብረር መተሓሳሰቢ banknote የብር ሚልዮን bill ኖት ቢልዮን billion የወረቀት ባንክ cash የገንዘብ dollar ክፍሊት fly ዶላር million ጥረ note ጽንጽያ pay
+💳		ካርድ card	ክሬዲት ልቓሕ credit ባንክ bank ኤቲኤም cash ካርታ ክሲ charge ዴቢት ክፈል money ገንዘብ pay ጥረ
+🧾			ደረሰኝ ቅብሊት receipt ሂሳብ መርትዖ accounting አያያዝ መርትዖታት bookkeeping ማረጋገጫ ምሕላው evidence ማስረጃ መዝገብ invoice ክፍያ ኣካውንቲንግ proof መጠየቂያ ፋክቱር የመዝገብ
+💹			ከየን ቻርት chart የሚጨምር የን increasing ሰንጠረዥ እናወሰኸ yen ዕድገት ይኸይድ bank ምልዓል currency ገንዘብ graph ባንክ growth ባጤራ market ትረንድ money ንላዕሊ rise ዝኸይድ trend ዘሎ upward ዕብየት ዕዳጋ ግራፍ
+✉️			ኤንቨሎፕ መዐሸጊ envelope መልዕክት ኢ-መይል e-mail ኢሜይል ኢመይል email ፖስታ ደብዳበ letter
+📧			ኢሜይል ኢመይል e-mail ደብዳቤ ኢ-መይል email ፖስታ letter mail ምልኣኽ
+📨			ገቢ ዝኣቱ incoming ኤንቨሎፕ ፖስታ envelope ተቀበል ምቕባል delivering ኢሜይል ምብጻሕ e-mail ኤንቬሎፕ ተላኢኹ email ደብዳቤ ኢ-መይል letter ኢመይል mail receive sent
+📩			ባለ ፖስታ envelope ቀስት ፍላጻ arrow ኤንቨሎፕ ርክብ communication መረጃ ስደድ down ልውውጥ ተላኢኹ e-mail ሜይል ንታሕቲ email ወጪ ኢ-መይል letter ደብዳቤ ኢመይል mail ግንኙነት ዝወጽእ outgoing send sent
+📤			የወጪ ኣውትቦክስ outbox ኤንቨሎፕ ትሬይ tray ማስቀመጫ ልኢኹ box ትሪ ሳንዱቕ email ሣጥን ሸሓነ letter ተልኳል ኢመይል mail ወጪ ደብዳቤ sent መልእክት ፖስታ
+📥			የገቢ ኢንቦክስ inbox ኤንቨሎፕ ትሬይ tray ማስቀመጫ ምቕባል box ትሪ ሳንዱቕ email ሣጥን ሳጹን letter ተቀበል ባዶ mail ደብዳቤ ኢመይል receive ገቢ zero መልእክት ፖስታ
+📦			ጥቅል ጥቕላል package መልዕክት ምልኣኽ box ሣጥን ምብጻሕ communication ርክብ delivery ሳንዱቕ parcel ዕሹግ shipping ፓርሰል
+📫			ባንዲራ ዕጹው closed የተሰቀለበት ሳጹን mailbox የተዘጋ ፖስታ raised የፖስታ ልዕል flag ሳጥን ዝበለ communication መልዕክት ባንዴራ mail ደብዳቤ ርክብ postbox ተሰአ ሣጥን ተዓጽዩ ቤት
+📪			ባንዲራ ዕጹው closed የወረደበት ሳጹን mailbox የተዘጋ ፖስታ lowered የፖስታ ዝወረደ flag ሳጥን ባንዴራ mail መልዕክት ተዓጽዩ postbox ዝቅ ኣውሪዱ ደብዳቤ ሣጥን ቤት
+📬			ባንዲራ ልዕል open የተሰቀለበት ዝበለ mailbox ክፍት ባንዴራ raised የፖስታ ሳጹን flag ሳጥን ፖስታ mail ደብዳቤ ክፈት postbox ተሰአ ሣጥን ክፉት ቤት
+📭			ባንዲራ ሳጹን open የወረደበት ፖስታ mailbox ክፍት ዝወረደ lowered የፖስታ ባንዴራ flag ሳጥን ክፈት mail ዝቅ ኣውሪዱ postbox ክፉት ሣጥን
+📮			ፖስታ ሳጹን postbox ሳጥን mail መልዕክት mailbox የፖስታ ደብዳቤ ሣጥን
+🗳️		ምርጫ ድምፅ መረጻ filannoo election vote	የድምፅ ሳንዱቕ ballot መስጫ ድምጺ box ሳጥን ምሃብ ከድምፅ ወረቐት ካርድ ሣጥን ድምጽ
+✏️		ጻፍ ፃፍ መጻፍ እርሳስ barreessi write writing pencil	ርሳስ አርትዖት ጽሁፍ
+✒️			ጥቁር ጸሊም black የብዕር ኒብ nib ጫፍ ቢሮ pen ብዕር እስኪብርቶ
+🖋️			ፋውንቴን ፈልፋሊ fountain ፔን ብርዒ pen ብዕር ቢሮ እስኪብርቶ ማይ
+🖊️			እስኪብርቶ ቢሮ pen ብዕር ብርዒ ballpoint ኳስነጥብ
+🖌️			የሠዓሊ ብራሽ paintbrush ብሩሽ ቀለም painting ቅብ ስእሊ ሥዕል ሥራ
+🖍️			የመጻፊያ ክራዮን crayon ከለር ጭቃ
+📝		ፈተና ፈተናዬ ማስታወሻ qormaata exam test quiz homework	መዘክር memo መገናኛ መዘኻኸሪታት communication ሚዲያ ሚድያ media ማስታወሻዎች ርክብ notes እርሳስ pencil
+💼		ሥራ ስራ ሥራዬ ስራዬ ቢሮ ስራሕ hojii waajjira work job office	ቦርሳ መትሓዚ briefcase ሰነድ ሻንጣ ቤት-ፅሕፈት የጠበቃ ጠበቃ
+📁			የፋይል ፋይል file አቃፊ ማህደር folder
+📂			ክፍት ፋይል open የፋይል ፎልደር file አቃፊ ክፈት folder ማህደር
+🗂️			ካርድ card መጥቁም ኢንዴክስ index ከፋፋዮች መከፋፈልቲ dividers መሰደሪያ መከፋፈያ ካርታ
+📅		ቀጠሮ ካላንደር ቆጸራ beellama appointment calendar date	ቀን ዓውደ መቁጠሪያ ኣዋርሕ ዕለት ጁላይ 17
+📆			ተቀዳጅ ምቕዳድ tear-off ቀን ካላንደር calendar መቁጠሪያ ዓውደ ኣዋርሕ
+🗒️			ባለሽቦ ስፓይራል spiral ማስታወሻ ኖትፓድ notepad ደብተር መተሓሳሰቢ note ሰሌዳ መዘኻኸሪ pad ጽሑፍ ፓድ
+🗓️			ባለሽቦ ስፓይራል spiral ቀን ካላንደር calendar መቁጠሪያ ዓውደ pad ሰሌዳ ኣዋርሕ ፓድ
+📇			ካርድ card መጥቁም ኢንዴክስ index ሮሎዴክስ old ካርታ ቤት rolodex የካርድ ትምህርቲ school የድሮ ኣረጊት
+📈			የሚጨምር ቻርት chart ገበታ እናወሰኸ increasing ሰንጠረዥ ይኸይድ data ሽቅብ ልክዕ graph አዝማሚያ እዩ growth ዕድገት right ግራፍ ትረንድ trend ንላዕሊ up ዝኸይድ upward ዘሎ ዕብየት ዳታ
+📉			የሚቀንስ ሰንጠረዥ chart ገበታ እናነከየ decreasing ይኸይድ data ቁልቁል ንታሕቲ down ታች ኣሉታዊ downward አሉታዊ ኣንፈት graph አዝማሚያ ዝኸይድ negative እየቀነሰ ዘሎ trend ነው ዳታ ግራፍ
+📊			ባለ ባር bar አሞሌ ቻርት chart ገበታ ሰንጠረዥ data ዳታ graph ውሂብ ግራፍ
+📋			ወረቀት ሰሌዳ clipboard ማስደገፊያ ቅንጣብ do ባይንደር መዘኻኸሪታት list የሚሰሩ ምግባር notes ሥራዎች ቅንጥብጣብ የቅንጥብ ዝርዝር
+📌			ፑሽ ፑሽፒን pushpin እስፒል ኮላጅ collage አጭር ​​ pin ስፒል ዝበሃል ንጥረ ነገር ፒን
+📍		የት አድራሻ ቦታ ኣበይ ኣድራሻ eessa iddoo where location address	ክብ ክቢ round ፑሽ ፑሽፒን pushpin እስፒል ባለ ካርታ map ጫፍ ዓንኬል pin ስፒል ፒን
+📎			ወረቀት መቐመጢ paperclip ማያያዣ ወረቐት አባሪ አግራፍ
+🖇️			የተያያዙ ዝተኣሳሰሩ linked የወረቀት ወረቐት paperclips ክሊፖች መቐመጢታት link አያይዝ ሊንክ paperclip ክሊፕ መቐመጢ መትሓዚ ዝተኣሳሰረ
+📏			ቀጥ ትኽ straight ማስመሪያ ዝበለ ruler ሂሳብ ገዛኢ angle ጂኦሜትሪ ሒሳብ edge ጫፍ math ኩርናዕ straightedge ወሰን
+📐			ባለ ስሉስ triangular ሦስት ኩርናዕ ruler ማዕዘን ገዛኢ angle ማስመሪያ ሒሳብ math 45 ሕጊ rule ዲግሪ ሴት set ስላይድ slide ስኩዌር triangle ስብስብ ስኳድራ ዘጠና ድግሪ
+✂️			መቀስ መቐሳት scissors መሣሪያ መሳርሒ cut መሳሪያ መቑረጺ cutting መቁረጥ ምቑራጽ paper መገልገልያ ቆሪጽካ tool ወረቐት
+🗃️			የካርድ ካርድ card ፋይል file ሳጥን ሳጹን box ሣጥን መዝገብ ካርታ ሳንዱቕ
+🗄️			ፋይል file ካቢኔት ካቢነ cabinet ወረቐት filing ምግባር paper
+🗑️			የቆሻሻ መሶብ wastebasket መጣያ ጎሓፍ can ቅርጫት ብኽነት garbage ይኽእል trash እዩ waste ጉሓፍ ጐሓፍ ጓሓፍ
+🔒			መሸጎጫ ተዓጽዩ locked መቆለፊያ መዕጸዊ closed ቁልፍ ብሕታዊ lock የተዘጋ private
+🔓			ክፍት ተኸፊቱ unlocked መሸጎጫ መዕጸዊ cracked መክፈት ምኽፋት lock ቁልፍ ክፉት open የተከፈተ ዝተሰነጠቐ unlock የተፈታ
+🔏			መሸጎጫ ብብርዒ locked ከብዕር ዝተዓጽወ pen መቆለፊያ መዕጸዊ ink መቆለፊያና ቀለም lock ብዕር ብርዒ nib ተዓጽዩ privacy ቁልፍ ኒብ እስኪብርቶ ብሕቲ የብዕር ጉዳይ ጫፍ ግላዊነት
+🔐			በቁልፍ ብመፍትሕ locked የተዘጋ ዝተዓጽወ key መሸጎጫ መዕጸዊ bike ቁልፍ መፍትሕ closed መፍቻ ብሽክለታ lock ደህንነቱ ተዓጽዩ secure አስተማማኝ ውሑስ
+🔑		ቁልፍ መፍትሕ furtuu key keys	መክፈቻ መኽፈቲ መፍቻ ቃል lock የይለፍ መዕጸዊ major መፍትሕታት password ምኽፋት unlock ዓቢ
+🗝️			አሮጌ ቀደም old ቁልፍ መፍትሕ key ሽማግሌ መዕጸዊ clue የድሮ ዓብይ lock ፍንጭ ፍንጪ
+🔨			መዶሻ መርቴሎ hammer መሣሪያ መሳርሒ home መሳሪያ improvement መገልገያ ምምሕያሽ repairs ገዛ tool ጽገናታት
+🪓			መጥረቢያ መፍለጽ axe መሰንጠቅ ሃቸት ax መቁረጥ ምሳር chop መክፈል ምፍንጫል hatchet መፍለጫ ቆሪጽካ split እንጨት ምቑራጽ wood ፋስ ዕንጨይቲ
+⛏️			አነስተኛ ምልዓል pick ዶማ መሳርሒ hammer መሣሪያ መዶሻ mining መቆፈሪያ ምልቃም tool ዕደና ማዕድን ማውጣት ማውጫ
+⚒️			መዶሻ መዶሻን hammer አነስተኛ ምልቃምን pick ዶማ ምግባር tool መሣሪያ መሳርሒ ምልቃም
+🛠️			መዶሻ መዶሻን hammer መፍቻ መፍትሕን wrench መሣሪያ መሳርሒ spanner መገልገያ tool ሜካኒክ መፍትሕ ጋራዥ ስፓነር
+🗡️			አነስተኛ ዳጋር dagger ሰይፍ ኣጽዋር knife ቢላዋ ካራ weapon ጦር መሣሪያ ጩቤ
+⚔️			የተጠላለፉ ኣስያፍ crossed ሰይፎች ዝሰገሩ swords የተጣመረ ሰጊሩ weapon ጦር ኣጽዋር መሣሪያ
+💣			ቦምብ bomb ቃጠሎ ሓደገኛ boom ቡም ምዉቅ comic አስቂኝ dangerous አደገኛ ቦምባ explosion ፍንዳታ ኮሚክ hot ፍንጀራ
+🪃			ቡምራንግ ቡመራንግ boomerang ተወላጅ ሪባውንድ rebound የጦር ሳዕቤን repercussion መሣሪያ ቡሜራንግ weapon ኣጽዋር
+🏹			ደጋን ቀስቲን bow ቀስት ፍላጻን arrow ሆሮስኮፕ መሳርሒ archer መልህቅ ሳጂታሪየስ archery ቀስተ sagittarius አስትሮሎጂ ደመና tool ኮከብ ቀስቲ weapon ዞዲያክ ቅስቀሳ zodiac ፍካሬ ዕጥቂ ከዋክብት ዞድያክ ፍላጻ
+🛡️			ጋሻ ዋልታ shield ጦር ኣጽዋር weapon መሣሪያ
+🪚			የአናጢ ጸራቢ carpentry መጋዝ ስርናይ saw መሳሪያ መሳርሒ carpenter መቁረጥ ርእዩ cut መከርከም ቆሪጽካ lumber ግንባታ ዕንጨይቲ tool ዝተስተኻኸለ trim ስራሕ
+🔧			መፍቻ መላሕልሒ wrench መሣሪያ መሳርሒ home መገልገያ መፍትሕ improvement ሬንች ምምሕያሽ spanner ስፓነር tool ገዛ
+🪛			መፍቻ ስክሩድራይቨር screwdriver መሳሪያ መሳርሒ flathead ምቹ ሽጉጥ handy ካቻቢቴ ኢድካ screw ጠፍጣፋ ዝኣቱ tool ፍላትሄድ
+🔩			ዳዶ ናትን nut ማፈኛ ቦልትን bolt መሣሪያ መሳርሒ home ብሎን ምምሕያሽ improvement ቦልት tool ናቱ ገዛ
+⚙️			ሞተር ማርሺ gear ጥርስ መሳርሒ cog መሣሪያ መንኰርኰር cogwheel ጊር ስኒ tool ማርሻ ኮግ
+🗜️			መጨፍለቂያ ምጭባጥ clamp መሣሪያ መሳርሒ compress መቆንጠጫ መትሓዚ tool መጭመቂያ ምክትል vice ክፋት ምጽቃጥ
+⚖️		ፍትህ ፍትሕ ሕግ haqa justice law	ሚዛን balance ሆሮስኮፕ ስኬል scale ሊብራ መሳርሒ አስትሮሎጂ ክብደት libra ዞድያክ scales ኮከብ ዝበሃል tool ዞዲያክ ምዃኑ weight የተመጣጠነ ይፍለጥ zodiac ፍካሬ ፍትሒ ከዋክብት
+🦯			ከዘራ ጻዕዳ white ተደራሽነት በትሪ cane እውር መርመራ accessibility ዓይነ ምግባር blind ስውር ተበጻሕነት probing የዓይነ ዕዉር ፃዕዳ
+🔗			ማገናኛ ሊንክ link ሰንሰለት መላግቦታት links ትስስር
+⛓️‍💥			የተሰበረ ዝተሰብረ broken ሰንሰለት chain መስበር ምብታኽ break መሰባበር ነፃነት breaking ማሰር ካፍስ cuffs freedom
+⛓️			ሰንሰለቶች ሰንሰለታት chains ሰንሰለት chain
+🪝			መንጠቆ መፈንጠሪ hook ማጥመጃ መስመር catch ዓሳ ምጥዋይ crook ማጥመድ መንጠልጠሊ curve መጻወድያ ensnare ምእታው point ምሓዝ selling ምሻጥ ነጥቢ ዕሱብ
+🧰			የመፍቻ ሳንዱቕ toolbox ሳጥን መሳርሒታት box መሳሪያ መሳርሒ chest መሳሪያዎች መካኒክ mechanic መያዣ ቀይሕ red ሜካኒክ ኣፍልቢ tool ቀይ
+🧲			ማግኔት magnet መሳሳብ ማግኔታዊ attraction ማግኔቲክ ስሕበት horseshoe አወንታዊ ቅርጺ magnetic አሉታዊ ኣሉታዊ negative የፈረስ ኣወንታዊ positive ጫማ shape ቅርጽ ፈረስ
+🪜			መሰላል መሳልል ladder መውጣት ምድያብ climb ደረጃ rung መወጣጫ step ግንባታ
+🪏			አካፋ shovel መቅበር bury መቆፈር dig ስካፕ garden በረዶ hole ተክል plant አጭር የአትክልት scoop ስፍራ snow ጉድጓድ spade
+⚗️			አለምቢክ ኣለምቢክ alembic መሣሪያ መሳርሒ chemistry ኬምስትሪ ኬሚስትሪ tool
+🧪			መፈተኛ መርመራ test ቱቦ ሻምብቆ tube ሙከራ ሳይንስ chemist ቤተ chemistry ቀማሚ ፈተነ experiment lab ኬሚስትሪ ኬሚስት science የሙከራ ክፍል ፈተና
+🧫			የፔትሪ ፔትሪ petri ዲሽ dish ባህል ስነ bacteria ባክቴሪያ ህይወት biologist ባዮሎጂ ባህሊ biology ቤተ ባክተርያ culture ሙከራ lab ናሙና ፈተነ የባዮሎጂ ተመራማሪ ባለሙያ ድስቲ የናሙና ማስቀመጫ ብልቃጥ
+🧬			ዲኤንኤ dna ህይወት biologist ለውጥ ተመራማሪ evolution ዘረመል ስነ gene ዝግመተ ጀነቲክስ genetics የባዮሎጂ ጂን life ባለሙያ ፍልቀት ጄኔቲክስ ጅን
+🔬			ማይክሮስኮፕ microscope ላቦራቶሪ መሳርሒ experiment መሣሪያ ሳይንስ lab መግልገያ ቤተ science ምርምር ፈተነ tool
+🔭			ቴሌስኮፕ ቴለስኮፕ telescope መሣሪያ መሳርሒ contact ስለላ ርክብ extraterrestrial ከዋክብትን ሳይንስ science መመልከት ውጽእ tool መሬት
+📡			ሳተላይት satellite አንቴና ኣንቴና antenna ዲሽ ርክብ aliens ሳይንስ contact ወጻእተኛታት dish ድስቲ science
+💉		ክትባት መርፌ talaallii vaccine injection	ስሪንጅ መርፍእ syringe ሕክምና ምውሳድ doctor ሓኪም flu ተኩስ መሳርሒ medicine መድሃኒት needle የታመመ ተኲሱ shot የደም sick ናሙና ዝሓመመ tool ጠብታ ጉንፋዕ vaccination ደም
+🩸			የደም ንጣብ drop ጠብታ ደም blood ህክምና መድሃኒት bleed መድማት መጉዳእቲ donation ቀይ ወርሓዊ injury የወር ጽግያት medicine አበባ ወፈያ menstruation ምፍሳስ ልገሳ ድሮፕ ጉዳት
+💊		መድኃኒት መድሃኒት መድኃኒቴ qoricha medicine pill pills	ክኒን ከኒና ሕክምና ሓኪም doctor drugs መድኃኒቶች ቪታሚን medicated በሽተኛ ዝበሃሉ ቫይታሚን ምዃኖም የታመመ ይፍለጥ sick ዶክተር ከኒናታት vitamin ዝሓመመ
+🩹			ፋሻ ተጣባቒ adhesive ማጣበቂያ ፋስ bandage ቁስል ምግባር የመቆረጥ መጣበቒ አደጋ የቁስል ፕላስተር ጉዳት
+🩼			ክራንች በትሪ crutch በትር ሓገዝ aid ተጎዳ ምንቅስቓስ cane አገዳ ስንክልና disability እርዳታ ተጎዲኡ help የአካል ዕንጨይቲ hurt ጉዳት ዝተጎድአ injured የእንቅስቃሴ mobility ድጋፍ stick ዱላ የደረሰበት የደረሰባት
+🩺			ማዳመጫ ስቴቶስኮፕ stethoscope ሃኪም ልቢ doctor ህክምና ሓኪም heart ልብ መድሃኒት medicine ዶክተር
+🩻			ኤክስ-ሬይ ራጂ x-ray ሃኪም ሓኪም bones ህክምና ሕክምናዊ doctor አጥንቶች ርእሲ medical አጽም ምትካል skeleton አፅም ኣዕጽምቲ skull ኤክስሬይ ዓጽሚ xray የህክምና የራስ ቅል
+🚪		በር ማዕጾ balbala door	የኋላ ሽቓቕ back የጓሮ ቅድሚት closet የፊት ንድሕሪት front
+🛗			አሳንሱር ሊፍት elevator ምልዓል accessibility ሕንጻ ተበጻሕነት hoist lift
+🪞			መስታወት መስተዋት mirror ሜካፕ መመላኽዒ makeup ነጸብራቅ መስትያት reflection የውበት ስፔኩሉም reflector መጠበቂያ ኣስተንትኖ speculum ኣንጸባራቒ
+🪟			መስኮት window መቃን ምኽፋት air ቤት ርእይቶ frame አራት ኣየር fresh ማእዘን ግሉጽነት opening ፍረሽ transparent ፍሬም view
+🛏️		አልጋ ዓራት siree bed	ሆቴል hotel መኝታ ደቅስ sleep እንቅልፍ
+🛋️			ሶፋ ሶፋን couch መብራት ላምባን lamp ሆቴል hotel መብራህቲ
+🪑			መቀመጫ ወንበር chair ተቀመጠ መንበር seat ተቀመጭ ሰድያ sit እቀመጥ ኮፍ ምባል የቤት እቃ
+🚽			ሽንት ሽቓቕ toilet ቤት bathroom መቀመጫ መታጠቢያ መጸዳጃ ወገብን መፈተሽ የሽንት
+🪠			መወርወሪያ ፕላንጀር plunger መምጠጥ ሓይሊ cup መጸዳጃ ምምጣጥ force ቤት ሰራሕ plumber ሰገራ ቧንቧ poop ሽንት ሽቓቕ suction አር ሽንቲ toilet የተደፈነ ጽዋእ ትቦ መክፈቻ
+🚿		ሻወር shower bath	መሕጸቢ ንጽህና ማይ water ውሃ
+🛁			የገላ ባኞ bathtub መታጠቢያ መሕጸቢ bath ገንዳ ገላን መታጠብ
+🪤			የአይጥ መጻወድያ mouse ማጥመጃ ኣንጭዋ trap ማታለያ መመላእታ bait ቺዝ መሳርሒ cheese አይጥ ስሕበት lure ወጥመድ ማውስ mousetrap በርበረ snare
+🪒			ምላጭ መላጸ razor መላጨት ምልጻይ sharp ስለት በሊሕ shave ሹል ንጽሕና መጠበቂያ
+🧴			የቅባት ጥርሙዝ lotion ጠርሙስ ሎሽን bottle መከላኸሊ moisturizer ሻምፖ ጸሓይ shampoo ሻወር ሞይስቸራይዘር sunscreen ቅባት የቆዳ የጸሃይ የፀሐይ መከላከያ
+🧷			መርፌ ድሕነት safety ቁልፍ ፒን pin መሳሪያ ከውሒ diaper የተልባ ዳያፐር punk እግር ድሕንነት rock ፐንክ ፓንክ ሮክ
+🧹		ጽዳት ማጽዳት ጽሬት qulqullina cleaning clean	መጥረጊያ መኾስተር broom መጥረግ መንጽቢት ምጽራይ sweeping አስማተኛ ጠንቋሊ witch ጠንቋይ
+🧺			ቅርጫት መሶብ basket ልብስ ሕርሻ farming ማጠቢያ ምሕጻብ laundry ሽርሽር ክዳውንቲ picnic እርሻ ፒክኒክ ምግባር
+🧻			የወረቀት ጥቕላል roll ጥቅል ወረቐት paper ሶፍት መንጸፍ toilet የሽንት ምጥቃም towels ቤት ሽቓቕ ወረቀት ፎጣ
+🪣			ባልዲ ሸንኬሎ bucket መገልገያ በርሚል cask የውሃ ባልጃ pail ማጠራቀሚያ ቫት vat ፓይል
+🧼			ሳሙና soap ማጽዳት ላተር bar ሻወር ምሕጻብ bathing አሞሌ ድስቲ clean አረፋ ባር cleaning የሳሙና ጽሩይ lather ሳህን ጽሬት soapdish ገላ መታጠብ
+🫧			ሽፋኖች ፍንጣጣታት bubbles ሳሙና ሉል bubble በርፕ ምብርባር burp ተንሳፋፊ clean ንፁህ floating አረፋ ትሕቲ pearl አረፋዎች ማይ soap ዕንቁ ዕንፍሩር underwater የከርሰ ጽሩይ ምድር ውሃ የከሰርሰ የውሃ ጠብታ
+🪥			የጥርስ ብራሽ toothbrush ብሩሽ ስኒ bathroom ንፁህ ሽቓቕ brush የንጽሕና ኣቑሑት clean መጠበቂያ ኣስናን dental እቃዎች ጽሩይ hygiene ጽሬት teeth toiletry
+🧽			ስፖንጅ ሰፍነግ sponge መምጠጥ ምምጣጥ absorbing ማጽዳት ምጥላቕ cleaning እርጥብ ጽሬት porous ወንፊት ፖሮስ soak
+🧯			እሳት መጥፋኢ fire ማጥፊያ ሓዊ extinguisher ማጥፋት መጥፋእቲ extinguish አጠፋ ምጥፋእ quench ጥንቃቄ
+🛒		ገበያ ሱቅ መርካቶ ዕዳጋ gabaa market shop shopping	የመገብያ ጋሪ ዓረብያ cart መገብየት trolley ሱፐርማርኬት ኢኮሜርስ ዘንቢል
+🚬			ሲጋራ ሽጋራ cigarette ማጨስ ምትካኽ smoking
+⚰️			ሬሳ ሳንዱቕ coffin ሣጥን dead ሞት death ቀብር ሞይቱ vampire ቫምፓየር
+🪦			ሃውልት እምኒ headstone ሃዘን ርእሲ cemetery መታሰቢያ መቓብር dead ሞት መካነ grave ነብስህ ሞይቱ graveyard በሰላም ሪፕ memorial ይረፍ ዝኽሪ rip ነብስሽ tomb የመቃብር tombstone ድንጋይ
+⚱️			የቀብር ቀብሪ funeral ማሰሮ ሳንዱቕ urn ማድጋ ሓሙኽሽቲ ashes ሞት death ቀብር ስነ-ስርዓት እንስራ ድብኝት ጋን
+🧿			ናዛር nazar አምዩሌት ኣምልኾ amulet ማራኪ ሰማያዊ bead ስሕበት blue ሰይጣን ኣሙሌት charm የሚያርቅ ክፉእ-ዓይኒ evil-eye ድንጋይ ጣኦት talisman አስደሳች አሸንክታብ ዓይን ዛጎል የክፋት ዶቃ
+🪬			ሐመሳ ሓዝምዛ hamsa ሀብት ሓምዛ amulet መመሪያ መምርሒ fatima መከላከያ ሚርያም fortune መዳፍ ማርያም guide ሚሪም ምክልኻል hand ስየ mary አሙሌት ኢድ miriam እጅ ኣሙሌት palm የማርያም ዕድል protect የፋጢማ ፋጢማ protection ጌጣጌጥ ጥበቃ
+🗿			ማኦዬ ሞዋ moai ፊት ሓወልቲ face ሐውልት ምጉዓዝ moyai ሞያዬ ሞኣይ statue ሞዬ ሞያይ stoneface ሟይ ገጽ travel የሰው እምኒ ጉዞ
+🪧			ማስታወቂያ ፕላካርድ placard ሰሌዳ ምልክታ card ካርድ ሰልፊ demonstration የመፈክር ተቓውሞ notice picket ጽላት plaque ፒኬት protest
+🪪			መታወቂያ መለለዪ identification ካርድ ወረቐት card መለያ መንነት credentials ማስረጃ መረጋገጺ document ምስክርነቶች ሰነድ id license የማንነት ድሕንነት security ደህንነት ፍቓድ ፈቃድ
+@symbols
+🏧			የኤቲኤም atm ራስ-ሰር ቅልጡፍ automated ባንክ bank ኤቲኤም ተሓዚ cash ገንዘብ money ከፋይ teller
+🚮			በቆሻሻ ጎሓፍ litter መጣያ መጉሓፊ bin ጣሉ litterbin ቆሻሻ ቆሻሻሣጥን የቆሻሻ ቅርጫት
+🚰			የሚጠጣ ጽሩይ potable ውሃ ዝስተ water መጠጣት ማይ drinking ጠጣ
+♿			የአካል መበጻጽሒ wheelchair ጉዳተኛ ሰድያ access ዊልቸር handicap መዳረሻ
+🚹			የወንድ ክፍሊ men’s መጸዳጃ ሰብኡት room ሽንት wc bathroom ቤት ሰብኣይ lavatory ወንድ ሽቃቅ man ደብልዩ ክዳውንቲ restroom መሕጸቢ toilet ኣቕሓ
+🚺			የሴት ክፍሊ women’s መጸዳጃ ኣንስቲ room መታጠቢያ wc bathroom ቤት ሰበይቲ lavatory ሴት ሽቃቅ restroom ሽንት ክዳውንቲ toilet ደብልዩ መሕጸቢ ኣቕሓ woman
+🚻			መጸዳጃ ሽቃቅ restroom ቤት wc bathroom ሽንት ክዳውንቲ lavatory ደብልዩ መሕጸቢ toilet ኣቕሓ
+🚼			የሕፃን ቆልዓ baby ሕፃን ምልዋጥ changing መለወጥ ዳዴ
+🚾			ባኞ መዕቆሪ water ቤት ማይ closet መጸዳጃ wc bathroom ቁም ሽቃቅ lavatory ሣጥን ክዳውንቲ restroom ውሃ መሕጸቢ toilet ደብልዩ ኣቕሓ
+🛂			የፖስፖርት ፓስስፖርት passport መቆጣጠሪያ ቁጽጽር control ኤርፖርት ፓስፖርት መግቢያ ኬላ ፖስፖርት
+🛃			ጉምሩክ customs ማሸግ ልምዲ packing ምዕሻግ
+🛄			ሻንጣ መበጻጽሒ baggage መረከቢያ ሳንጣ claim መጠየቂያ ባልጃ arrived አውሮፕላን bags ኬላ case ያለፈ checked ጉዞ journey ጓዝ packing plane ready travel trip
+🛅			የተረሳ ጸጋማይ left ሻንጣ ሳንጣ luggage ቦርሳ መዕጸዊ baggage ተቆላፊ ባልጃ case የግድግዳ locker ሣጥን የጉዞ
+⚠️		ተጠንቀቅ ተጠንቀቂ ጥንቃቄ ተጠንቀቕ of-eeggannoo careful warning danger	ማስጠንቀቂያ መጠንቀቕታ ማሳሰቢያ caution ቅድመ
+🚸			ሕፃናት መሕለፊ children መንገድ ቆልዑ crossing ያቋርጣሉ ትራፊክ child ልጅ ኣጋር pedestrian መሻገር traffic እግረኛ የሕጻናት ማቋረጫ
+⛔			መግባት ምእታው no አይቻልም ክልኩል entry መግቢያ መእተዊ do ማለፍ ትራፊክ fail የተከለከለ ኣይኮነን forbidden ዝተኣገደ not አይደለም pass ክልክል prohibited የትራፊክ traffic
+🚫		ክልክል አይቻልም forbidden banned	የተከለከለ ዝተኣገደ prohibited መግቢያ ብሽክለታ entry አይ ኣይፍቀድን አይደለም ኣይኮነን no not smoke
+🚳			ብስክሌት ብሽክለታ no አይፈቀድም ኣይፍቀድን bicycles ተሽከርካሪ ኣይኮነን bicycle አይደለም ዝተኣገደ bike ክልክል forbidden not prohibited
+🚭			ማጨስ ሽጋራ no ክልክል ኣይፍቀድን smoking ነው ኣይኮነን forbidden አይደለም ዝተኣገደ not የተከለከለ prohibited ጭስ smoke
+🚯			ቆሻሻ ምጉሓፍ no መጣል ኣይፍቀድን littering ክልክል መጉሓፊ forbidden ነው ኣይኮነን litter አይ ዝተኣገደ not አይደለም prohibited የተከለከለ
+🚱			የማይጠጣ ዘይጽሩይ non-potable ውሃ ማይ water ለመጠጥ dry የማይሆን non-drinking የማይቀዳ prohibited የማይንቀሳቀስ የተከለከለ ደረቅ
+🚷			ለእግረኞች ኣጋር no አይፈቀድም የለዉን pedestrians አይ ኣይኮነ forbidden አይደለም ኣይኮነን not እግረኛ ዝተኣገደ pedestrian ክልክል prohibited የተከለከለ
+📵			ሞባይል ተንቀሳቃሲ no ስልኮች ተለፎን mobile አይፈቀዱም ኣይፍቀድን phones ስልክ ኣይኮነን cell አይፈቀድም ዝተኣገደ forbidden የተከለከለ not phone prohibited telephone
+🔞			ከአስራ ትሕቲ no ስምንት 18 one ዓመት ዝዕድሚኦም under በታ ኣይኮኑን eighteen አይፈቀድም ዕድመ ዝተኣገደ age አስራ ገደብ forbidden በታች not ከዕድሜ prohibited ዕድሜ restriction underage የተከለከለ
+☢️			ራዲዮአክቲቭ ጸርገ-ንጥፈት radioactive ሬዲዮአክቲቭ አደጋ
+☣️			የባዮሎጂካል ሓደጋ biohazard አደገኛ አደጋ
+⬆️			ጠቋሚ ላዕሊ up ቀስት ሰሜን arrow ኣንፈት cardinal አቅጣጫ ካርዲናል direction አዝራር north
+↗️			ቀኝ ናብ-የማናይ up-right ጠቋሚ ላዕሊ arrow ቀስት ሰሜናዊ direction ሰሜን ምብራቅ intercardinal ምሥራቅ ኣንፈት northeast አቅጣጫ ውሽጣዊ ኢንተርካርዲናል ካርዲናል
+➡️			ቀኝ የማናይ right ጠቋሚ ምብራቅ arrow ቀስት ኣንፈት cardinal ምሥራቅ ካርዲናል direction አቅጣጫ east
+↘️			ታች ናብ-የማናይ down-right ቀኝ ታሕቲ arrow ጠቋሚ ኣንፈት direction ቀስት ውሽጣዊ intercardinal አቅጣጫ ካርዲናል southeast ኢንተርካርዲናል ደቡባዊ ደቡብ ምብራቅ ምሥራቅ
+⬇️			ታች ታሕቲ down ጠቋሚ ኣንፈት arrow ቀስት ካአዲናል cardinal አቅጣጫ ደቡብ direction ካርዲናል south
+↙️			ታች ናብ-ጸጋማይ down-left ግራ ታሕቲ arrow ጠቋሚ ኣንፈት direction ቀስት ውሽጣዊ intercardinal አቅጣጫ ካርዲናል southwest ኢንተርካርዲናል ደቡባዊ ደቡብ ምዕራብ
+⬅️			ግራ ናብ-ጸጋም left ጠቋሚ ምዕራብ arrow ቀስት ኣንፈት cardinal ካርዲና direction አቅጣጫ west አዝራር ካርዲናል
+↖️			ግራ ናብ-ጸጋማይ up-left ጠቋሚ ላዕሊ arrow ቀስት ሰሜናዊ direction ሰሜን ምዕራብ intercardinal ኣንፈት northwest አቅጣጫ ውሽጣዊ ኢንተርካርዲናል ካርዲናል
+↕️			ታች ናብ-ላዕሊ up-down ጠቋሚ ታሕቲ arrow ቀስት
+↔️			ግራ-ቀኝ ናብ-የማን left-right ጠቋሚ ጸጋም arrow ቀስት
+↩️			ግራ የማናይ right ታጣፊ ጸጋም arrow ቀኝ ዝተጠውየ curving ጠቋሚ left ቀስት ቀልብስ ተመለስ ኩርባ ወደግራ
+↪️			ቀኝ ጸጋማይ left ታጣፊ የማን arrow ግራ ዝተጠውየ curving ጠቋሚ right ቀስት
+⤴️			ታጣፊ የማናይ right ቀኝ ላዕሊ arrow ጠቋሚ ዝተጠውየ curving ቀስት up ኩርባ ወደላይ
+⤵️			ታች የማናይ right ታጣፊ ታሕቲ arrow ቀኝ ዝተጠውየ curving ጠቋሚ down ቀስት ኩርባ
+🔃			በሰዓት ከመ clockwise አዟዟር ሰዓት vertical አቅጣጫ ዝዘውር arrows ያሉ ትኹል arrow ቀጥ እንደገና refresh ቀስቶች ምጽዓን reload ቀስት አቆጣጠር ዳግም ጫን
+🔄			በሰዓት ኣንጻር counterclockwise አዟዟር ሰዓት arrows አቅጣጫ ዝዘውር button ተቃራኒ ትኹል again ያሉ መልጎም anticlockwise ቀስቶች withershins arrow አዝራር deja ቀስት refresh አቆጣጠር rewindershins ኋልዮሽ vu እንደገና ከሰዓት ወደኋላ አጠንጥን ዑደት ድገም
+🔙			ተመለስ ዳሕረዋይ back ቀስት ድሕሪት arrow
+🔚			ማብቂያ መወዳእታ end ቀስት arrow መጨረሻ
+🔛			በርቷል ልዕሊ arrow ቀስት መፈለጥታ mark አብራ
+🔜		በቅርቡ soon	ቕልጡፍ ይመጣል arrow ቀስት brb ወዲያው omw እመለሳለሁ
+🔝			ከፍተኛ ላዕለዋይ top ጠቋሚ ንላዕሊ arrow ቀስት homie ከላይ up ጀለስ
+🛐			የአምልኮ ኣምልኾ place ቦታ worship ልመና እምነት pray መጸለይ religion ማምለክ ተማጽኖ ኃይማኖት ጸሎት
+⚛️			የአቶም ኣቶም atom መናፍቅ ኣርማ atheist ምርምር ኣቴስት ሳይንስ አተም አቶም
+🕉️			ኦኤም om ሂንዱ hindu ኃይማኖት እምነት religion ኦም
+✡️			የዳዊት ኮኾብ star ኮከብ ዳዊት david ኃይማኖት ኣይሁድ jew አይሁዳዊ እምነት jewish አይሁድ judaism religion
+☸️			የዳርማ መንኮርኮር wheel መዘውር ዳርማ dharma ቡድሂስት buddhist ኃይማኖት እምኘጥ religion ዳህርማ
+☯️			ዩን ዪን yin ያንግ yang ታኦ ተኸታሊ difficult ታኦይስት lives ኃይማኖት እምነት religion አዝራር tao taoist total yinyang
+✝️		መስቀል ፋሲካ ትንሣኤ ትንሳኤ ክርስቶስ ኢየሱስ እየሱስ fannoo easter jesus christ	የላቲን ላቲን latin cross ኃይማኖት ሃይማኖት ክርስትያን christian religion
+☦️			የኦርቶዶክስ ኦርቶዶክስ orthodox መስቀል cross ኃይማኖት ሃይማኖት christian ክርስትያን religion
+☪️			ኮከብ ኮኾብ star ግማሽ ከምኡ`ውን crescent ጨረቃ ቅርጺ islam ሙስሊም ማዕጺድ muslim ኃይማኖት ሃይማኖት ramadan እስላም ምስልምና religion ሞስሊም
+☮️			የሰላም ሰላም peace ኣርማ healing peaceful
+🕎			ሜኖራሃ ቀንዴል menorah መቅረዝ ሃይማኖት candelabrum ሜኖራ candlestick ሻማ hanukkah ማብሪያ jewish ኃይማኖት judaism አይሁድ religion ካንድልቡረም የሻማ
+🔯			ባለነጥብ ነጥብጣብ dotted ስድስት 6-ጫፍ six-pointed አንጓ ኮኾብ star ኮከብ ዕድል fortune ሀብት jewish የዳዊት judaism
+🪯			ቻንዳ ካንዳ khanda ሃይማኖት deg ሲች ሲኪዝም fateh ሲክ khalsa ሲክሂዝም ቴግ religion እምነት ካስላ sikh ካልሳ ደግ sikhism ፍትህ tegh ተግ ፋቴህ
+♈			ኤሪስ ኣሬስ aries ሆሮስኮፕ ራም horoscope ወንድ ዞድያክ ram በግ zodiac ዞዲያክ ፍካሬ ከዋክብት
+♉			ታውረስ ታውሩስ taurus ሆሮስኮፕ bull በሬ zodiac horoscope አስትሮሎጂ ብዕራይ ox ኮርማ ኣርሓ ኮከብ ዞዲያክ ፍካሬ ከዋክብት
+♊			ጄሚኒ ጀሚኒ gemini ሆሮስኮፕ ማንታ horoscope መንትዮች ዞድያክ twins አስትሮሎጂ zodiac ኮከብ ዞዲያክ ፍካሬ ከዋክብት
+♋			ካንሰር መንሽሮ cancer ሆሮስኮፕ መንሾ crab ክራብ ክሮብ horoscope ዞዲያክ ዞድያክ zodiac ፍካሬ ከዋክብት
+♌			ሊዮ ሌዮ leo ሆሮስኮፕ horoscope አስትሮሎጂ ኣንበሳ lion አንበሳ ዞድያክ zodiac ኮከብ ዞዲያክ ፍካሬ ከዋክብት
+♍			ቪርጎ virgo ሆሮስኮፕ ዞድያክ horoscope ኮረዳ zodiac ኮከብ ዞዲያክ ድንግል ፍካሬ ከዋክብት
+♎			ሊብራ libra ሚዛን ምጡን balance ዞዲያክ ስካይልስ horoscope የተመጣጠነ ዞድያክ justice ፍትሕ ፍትሒ scales zodiac
+♏			ስኮርፒዮ ስኮርፕዮ scorpio ስኮርፒዮን ስኮርፒዩስ horoscope አስትሮሎጂ ዕንቅርቢት scorpion ኮከብ ዞድያክ scorpius ዞዲያክ zodiac ጊንጥ ፍካሬ ከዋክብት
+♐			ሳጂታሪየስ ሲጊታሩስ sagittarius ሆሮስኮፕ ኣንከር archer መልህቅ ዞድያክ horoscope ኮኮብ zodiac ቆጠራ ዞዲያክ
+♑			ካፕሪኮርን ወጠጦ capricorn ሆሮስኮፕ ዞዲያክ goat ኮከብ ጤል horoscope ቆጠራ zodiac ፍየል
+♒			አኳይረስ ኣክዋርዩስ aquarius ሆሮስኮፕ መበጻጽሒ bearer ተሸካሚ ማይ horoscope ኮከብ ዞድያክ water ቆጠራ zodiac ውሃ ዞዲያክ
+♓			ፓይሲስ ፒስከስ pisces ሆሮስኮፕ ዓሳ fish ትዕምርት ዞድያክ horoscope አሳ zodiac ዓሣ ዞዲያክ ፍካሬ ከዋክብት
+⛎			ኦፊዩቹስ ኦፊኩስ ophiuchus ተሸካሚ መበጻጽሒ bearer እባብ ሰርፐንት serpent ኦፊዩከስ ተመን snake ዞዲያክ ዞድያክ zodiac
+🔀			ትራኮችን ዝተሓላለፈ shuffle በውዝ ምልክታትመልጎም tracks አዝራር ምልክታት button ቀስት መልጎም arrow የተጣመረ crossed
+🔁			ድገም መድገሚ repeat አዝራር መልጎም button ቀስት መምለሲ arrow በሰዓት ምድጋም clockwise አቆጣጠር ከመ አቅጣጫ ሰዓት
+🔂			ነጠላ መድገሚ repeat ድገም ንጽል single አዝራር መልጎም button ጊዜ ሓደ arrow ቀስት ግዜ clockwise በሰዓት ኣንፈት once አቆጣጠር ከመ አቅጣጫ ሰዓት አንዴ አዙሪት ዑደት
+▶️			የአጫውት መጻወቲ play አዝራር መልጎም button ሦስት ስሉስ arrow ማዕዘን ኩርናዕ right ቀስት የማን triangle ቀኝ ጸወታ አጫውት
+⏩			ወደፊት መቀላጥፊ fast-forward አሳልፍ መልጎም button አዝራር መሕለፊ arrow ቀስት ቅልጡፍ double ድርብ fast ፈጣን forward
+⏭️			ቀጣይ መሰጋገሪ next ትራክ መልጎም track አዝራር መጻኢ button ሦስት ሙዚቃ arrow ማዕዘን ርእየት scene ቀስት ስሉስ triangle ትዕይንት ኩርናዕ
+⏯️			አጫውት መጻወቲ play ወይም ወይ pause ላፍታ መዕጸዊ button ግታ መልጎም arrow አዝራር ምዕጻው right ሦስት ስሉስ triangle ማዕዘን ኩርናዕ ቀስት የማን ባለበት ጸወት አቁም ፖዝ
+◀️			ኋላ መምለሲ reverse መልስ መልጎም button አዝራር ምምላስ arrow ሦስት ስሉስ left ማዕዘን ኩርናዕ triangle ቀስት ጸጋም ገልብጥ ግራ
+⏪			ወደኋላ ቅልጡፍ fast በፍጥነት መምለሲ reverse መልስ መልጎም button አዝራር ምምላስ arrow ቀስት ድርብ double ኋላ rewind መመለስ ፈጣን የተገላቢጦሽ ቁልፍ አጠንጥን
+⏮️			የመጨረሻው መወዳእታ last ትራክ መልጎም track ሂድ ሕሉፍ button አዝራር ሙዚቃ arrow ሦስት ርእየት previous ማዕዘን ስሉስ scene ቀስት ኩርናዕ triangle ቀዳሚ ትዕይንት ወደመጀመሪያው
+🔼			የላይ ኣንቃዕራሪ upwards አዝራር መልጎም button ቀስት ቀይሕ arrow ቀይ red up
+⏫			በፍጥነት መቀላጠፊ fast ሂድ መልጎም up አዝራር ድርብ button ቀስት arrow double
+🔽			ታች ኣንቈልቋሊ downwards አዝራር መልጎም button ቀስት ቀይሕ arrow ቀይ ታሕቲ down red
+⏬			ታች ቅልጡፍ fast በፍጥነት ኣንቈልቋሊ down ሂድ መልጎም button አዝራር ታሕቲ arrow ቀስት ድርብ double ወደታች አመልካች
+⏸️			ላፍታ መዕጸዊ pause ግታ መልጎም button አዝራር ሽራጥ bar አቁም ትኹል double ቁልቁል ድርብ vertical አሞሌ
+⏹️			አቁም መጥፍኢ stop አዝራር መልጎም button ካሬ ትርብዒት square ጠጠው መበሊ
+⏺️			ቅዳ መዐቀቢ record አዝራር መልጎም button ቅረጽ ምዕቃብ circle ክብ ዓንኬል
+⏏️			አስወጣ መትፍኢ eject አዝራር መልጎም button ምትፋእ
+🎦			ሲኒማ ሲነማ cinema በካሜራ ተንቀሳቃሲ camera ዕይታ ስእሊ film ካሜራ movie ፊልም
+🔅			አጨልም መደበኒ dim አዝራር መልጎም button ብሩህነት ሒደት brightness ብርሃን low ዝቅ ደባን ደብዛዛ
+🔆			ብሩህ bright አድርግ መልጎም button አዝራር ምብራህ brightness ሀሩር light ምልክቶች ብሩህነት ብራ ጸሐይ
+📶		ኔትወርክ ኢንተርኔት ዋይፋይ ኔትዎርክ neetworkii intarneetii network internet wifi	አንቴና ኣንተና antenna አሞሌዎች ሽራጣት bars ሞባይል ሽራጥ bar ስልክ ተለፎን cell አሞሌ ተንቀሳቃሲ communication የአንቴና ተለፎነ mobile phone signal telephone
+🛜			ገመድ wireless አልባ ኣልቦ broadband መገናኛ computer ነጥብ connectivity ራውተር hotspot ስማርትፎን internet ብሮድባንድ network አውታረ router መረብ smartphone ኢንተርኔት wi-fi ኮምፒውተር wifi ዋይ wlan ፋይ ዘመናዊ ስልክ ግንኙነት
+📳			የንዝረት ነዝነዝታዊ vibration ሁነታ ሃለዋት mode ሞባይል ተለፎን cell ሴልፎን ነዝነዝታ communication ስልክ mobile ቴሌፎን phone ንዝረት telephone ግንኙነት
+📴			ሞባይል ተንቀሳቃሲት mobile ስልክ ተለፎን phone ይጥፋ ምዕጽው off ያጥፉ ምዕጻው cell ተንቀሳቃሽ telephone ቴሌፎን አጥፋ ጠፍቷል
+♀️			የሴት ጋል-ኣንስተይቲ female ሴት ሰበይቲ woman
+♂️			የወንድ ወዲ-ተባዕታይ male ወንድ man
+⚧️			የትራንስጀንደር ጸታ transgender ዝቀየሩ
+✖️			የማባዛት ሕሳብ multiply ማባዛት ምርባሕ cancel ሰርዝ ምጥፋእ multiplication ተወው አባዛ የተሳሳተ
+➕			ወፍራም ምድማር plus የመደመር ሕሳብ ሒሳብ ጥቁር መስቀል
+➖			ማይነስ ምጉዳል minus ሒሳብ ሕሳብ heavy መቀነስ math
+➗			ማካፈል ምምቃል divide ሒሳብ ሕሳብ division የማካፈል heavy math
+🟰			ወፍራም ከቢድ heavy የእኩል ማዕረ equals ይሆናል ሒሳብ answer ሂሳብ መልሲ equal መልስ ማዕርነት equality እኩሌታ math እኩል እኩልነት የሂሳብ ትምህርት
+♾️			ወሰን ደረት infinity የሌለው ኣልቦነት forever አለም መወዳእታ unbounded አቀፍ ዘይብሉ universal እስከ ንዘልኣለም መጨራሻው ኣድማሳዊ ያልተገደበ ኣልቦ
+‼️			ድርብ double የቃለ ስምዒት exclamation አጋኖ ባንግባንግ mark ሥርዓተ bangbang ነጥብ punctuation ቃለ
+⁉️			ቃለ ቀይሕ exclamation አጋኖ ሕቶ question ከጥያቄ mark ሥርዓተ interrobang ነጥብ punctuation ቀይ ጽሁፍ ጥያቄ
+❓		ጥያቄ ለምን ሕቶ ስለምንታይ gaaffii maaliif question why	የጥያቄ ቀይሕ red ሥርዓተ ነጥብ ጻዕዳ mark ትዕምርት punctuation
+❔			ነጭ ጻዕዳ white የጥያቄ ሕቶ question ሥርዓተ ንድፊ mark ነጥብ outlined ትዕምርት punctuation የተነደፈ ጥያቄ
+❕			ነጭ ጻዕዳ white የቃለ ስምዒት exclamation አጋኖ ንድፊ mark ሥርዓተ bang ነጥብ outlined ቃለ punctuation የተነደፈ ድርብ
+❗			ቀይ ቀይሕ red የቃለ ስምዒት exclamation አጋኖ ስርዓተ-ነጥብታት mark ሥርዓተ bang ነጥብ punctuation ቃለ
+〰️			ሞገዳማ ሞገዳዊ wavy ሰረዝ ዳሽ dash ሥርዓተ ስርዓተ-ነጥብታት punctuation ነጥብ ሰርዝ
+💱			የውጭ ለውጢ currency ምንዛሬ ገንዘብ exchange ባንክ bank ምንዛሪ money የገንዘብ ልውውጥ
+💲			ወፍራም ከቢድ heavy የዶላር ዶላር dollar ሚሊዮን ገንዘብ billion ምንዛሬ cash ቢሊዮን charge ክፍያ currency million money ጥሬ pay
+⚕️			የመድሃኒት ኣርማ medical መድሃኒት ሕክምና aesculapius ቤት ኣስኩልፒዩስ medicine አስኩላፐስ ኣባላት staff እባብና ፈውሲ ዘንግ የስራ ባልደረባ
+♻️			የመልሶ ኣርማ recycling ጥቅም ረሳይክል recycle ማዋል መልሶ መጠቀም
+⚜️			የማጌጫ ፍሉር-ደ-ሊስ fleur-de-lis የሊስ knights አበባ ፈረሰኛ
+🔱			ትሪደንት ኣርማ trident አርማ emblem መልህቅ መልህቕ anchor መሣሪያ መርክብ poseidon መርከብ መሳርሒ ship tool
+📛			የስም ሽም name መለያ ባድጀ badge ምልክቶች ስም ባጅ
+🔰			የጃፓን ጃፓናዊ japanese የጀማሪ ጀማሪ beginner መሳሪያ ቆጽሊ chevron ሼቭሮን ቸቭሮን green ቅጠል leaf ቢጫ tool አረንጓዴ yellow ለጀማሪ
+⭕			ወፍራም ክፉት hollow ግዙፍ ቀይሕ red ክብ ዓንኬል circle ቀለበት ዓቢ heavy ቀይ large
+✅		ጨረስኩ ተሳክቷል አለቀ ተፈፀመ ወዲአ xumureera done finished completed	ነጭ መልጎም check ወፍራም ኣረጋግጽ mark ማድረጊያ button ራይት checked ትክክል checkmark ጭረት complete ፈትሽ fixed tick
+☑️			የድምፅ ነቲ check መስጫ ሳንዱቕ box ሳጥን ኣረጋግጾ ballot ከምልክት checked ማድረጊያ done የተደረገበት off ያድርጉ tick ሣጥን ተከናውኗል ካርድ ድምጽ ፈትሽ
+✔️			ወፍራም ኣረጋግጽ check ማድረጊያ mark ራይት checked ተጠናቅቋል checkmark ጭረት done ፈትሽ heavy tick
+❌		ስህተት ስሕተት አይሆንም አይደለም ጌጋ dogoggora lakki wrong no nope mistake	የስረዛ ተማሓላላፊ cross ማባዛት ምርባሕ mark ተወው ሰረዘ cancel አባዛ multiplication ኤክስ multiply
+❎			የስረዛ ተማሓላላፊ cross አዝራር መልጎም mark ማባዛት ትርብዒት button ኤክስ multiplication ካሬ multiply square
+➰			ጥቅልል ዕኽሉል curly ሸምቀቆ ጥውይዋይ loop ቋጠሮ curl
+➿			ድርብ double ጥቅልል ዕኽሉል curly ሸምቀቆ ጥውይዋይ loop ገመድ curl
+〽️			የክፍል ኣማራጺ part መቀየሪያ ክፋል alternation ክፍል mark
+✳️			ባለ ሻሙናይ-መሳልል eight-spoked ስምንት ኣስተሪስክ asterisk ቀስት አስትሪክስ ኮከብ
+✴️			ባለስምንት ሻሙናይ-ነጥቢ eight-pointed ነጥብ ኮኾብ star ኮከብ
+❇️			አንጸባራቂ ኣብለጭላጪ sparkle አብረቅራቂ
+©️			የቅጂ መሰል copyright መብት ደራሲ
+®️			የተመዘገበ ምዝጉብ registered ንግድ ተመዝግቧል የንግድ
+™️			የንግድ ንግዲ trade ንግድ tm mark trademark
+🫟			የውሃ ረሳሕ splatter መረጨት ፈሳሲ drip ሆሊ ምፍሳስ holi መፍሰስ ርስሓት ink ምስቅልቅል ስፕላተር liquid ቀለም mess ነጠብጣብ ንጣብ paint እድፍ ዕግርግር spill ፈሳሽ stain
+#️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ ቁልፍ ማብሪያ
+*️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ ቁልፍ ማብሪያ
+0️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ zero ቁልፍ ዜሮ ማብሪያ ባዶ
+1️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ one ቁልፍ ሓደ ማብሪያ አንድ
+2️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ two ቁልፍ ክልተ ማብሪያ ሁለት
+3️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ three ቁልፍ ሰለስተ ማብሪያ ሦስት
+4️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ four ቁልፍ ኣርባዕተ ማብሪያ አራት
+5️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ five ቁልፍ ሓሙሽተ ማብሪያ አምስት
+6️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ six ቁልፍ ሽዱሽተ ማብሪያ ስድስት
+7️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ seven ቁልፍ ሸውዓተ ማብሪያ ሰባት
+8️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ eight ቁልፍ ሸሞንተ ማብሪያ ስምንት
+9️⃣			የአብይ ዝምልከት keycap ሆሄ ቁልፊ nine ቁልፍ ትሸዓተ ማብሪያ ዘጠኝ
+🔟			የአብይ ዝምልከት keycap ሆሄ ቁልፊ 10 ቁልፍ ማብሪያ
+🔠			የላቲን ላቲን input ዓቢይ ዓበይቲ-ቃላት latin ፊደል ኣእቱ uppercase ግቤት abcd ቃላት letters ፊደላት
+🔡			የላቲን ላቲን input ንዑስ ነኣሽቱ-ቃላት latin ፊደል ኣእቱ lowercase ግቤት abcd ቃላት letters ፊደላት
+🔢			የቁጥር ቁጽርታት input ግቤት ኣእቱ numbers 1234 ቁጥሮች
+🔣			የግቤት ኣርማታት input ምልክቶች ኣእቱ symbols ግቤት 〒♪&%
+🔤			የላቲን ላቲን input ፊደላት ቃላት latin ግቤት ኣእቱ letters abc ኤቢሲ alphabet የፊደል ገበታ
+🅰️			አዝራር መልጎም button ምልክቶች ዓይነት blood የደም ደም type አይነት
+🆎			ኤቢ ab አዝራር መልጎም button የደም ዓይነት blood አይነት ደም type
+🅱️			አዝራር መልጎም button የደም ዓይነት blood አይነት ደም type
+🆑			መቆጣጠሪያ cl ካሬ መልጎም button አዝራር ኤል ቀይ
+🆒			ቀዝቃዛ cool ካሬ መልጎም button አሪፍ አዝራር
+🆓			ነጻ ክፉት free ካሬ መልጎም button አዝራር
+ℹ️			የመረጃ ሓበሬታ information ምንጭ መረጃ
+🆔			አይዲ id ካሬ መልጎም button መለያ መንነት identity መታወቂያ ማንነት አዝራር
+Ⓜ️			በክብ ዓንኬላዊ circled ኤም ዓንኬላ circle ፊደል ዓንኬል ሰማያዊ ክብ
+🆕		አዲስ ሓድሽ haaraa new	ሓዲሽ ካሬ መልጎም button አዝራር
+🆖			ኤንጂ ng ካሬ መልጎም button አዝራር ኤን
+🅾️			አዝራር መልጎም button የደም ዓይነት blood አይነት ደም type
+🆗			ኦኬ ok ካሬ መልጎም button እሺ okay አዝራር
+🅿️			አዝራር መልጎም button መኪና ፓርኪን parking ማቆሚያ ፓርኪንግ ፓርክ
+🆘			ኤስኦኤስ sos ካሬ መልጎም button እርዳታ ሓገዝ help እገዛ ድረሱልኝ አዝራር
+🆙			ወደላይ ንላዕሊ up አዝራር መልጎም button mark
+🆚			ቪኤስ vs ካሬ መልጎም button ይጋጠማል ብመንጽር versus
+🈁			ካታካና ጃፓን japanese ኮኮ ኣብዚ here ካሬ መልጎም button አዝራር katakana እዚህ የጃፓን ጃፓንኛ
+🈂️			ካታካና ጃፓን japanese ካሬ ክፍሊት service የጃፓን ኣገልግሎት charge መልጎም button katakana
+🈷️			የጨረቃ ጃፓን japanese ካሬ ወርሓዊ monthly አይዶግራፍ ድምር amount ወርሃዊ መልጎም button መጠን ኣይድዮግራፍ ideograph የጃፓን ጃፓንኛ
+🈶			ያኖረ ጃፓን japanese ካሬ ነጻ not አይዶግራፍ ዘይኮነ free ከክፍያ ክፍሊት charge መልጎም button ያልሆነ ኣይድዮግራፍ ideograph የጃፓን ጃፓንኛ
+🈯			የጣት ጃፓን japanese ካሬ ዝተዓቀበ reserved አይዶግራፍ መልጎም button ተይዟል ኣይድዮግራፍ ideograph አዝራር የጃፓን
+🉐			ባለክብ ጃፓን japanese ዕድል ምውጋይ bargain አይዶግራፍ መልጎም button መደራደር ኣይድዮግራፍ ideograph የጃፓን ጃፓንኛ
+🈹			የተከፋፈለ ጃፓን japanese ካሬ ምጉዳል discount አይዶግራፍ ዋጋ button ቅናሽ መልጎም ideograph አዝራር ኣይድዮግራፍ የጃፓን ጃፓንኛ
+🈚			የአሉታ ጃፓን japanese ካሬ ካብ free አይዶግራፍ ክፍሊት charge ነጻ button ከክፍያ መልጎም ideograph አዝራር ኣይድዮግራፍ የጃፓን
+🈲			የተከለከለ ጃፓን japanese ካሬ ዝተኣገደ prohibited አይዶግራፍ መልጎም button በጃፓንኛ ኣይድዮግራፍ ideograph የጃፓን ጃፓንኛ
+🉑			ክብ ጃፓን japanese የተቀበል ቅቡል acceptable አይዶግራፍ መልጎም button ተቀባይነት ኣይድዮግራፍ ideograph የቻይና የጃፓን ጃፓንኛ
+🈸			የተግብር ጃፓን japanese ካሬ ምልክታ application አይዶግራፍ መልጎም button መተግበሪያ ኣይድዮግራፍ ideograph ማመልከቻ የቻይና የጃፓን ጃፓንኛ
+🈴			አንድነት ጃፓን japanese ካሬ መሕለፊ passing አይዶግራፍ ነጥቢ grade ሐሳብ መልጎም button መግለጫ ኣይድዮግራፍ ideograph ማለፊያ ነጥብ አዝራር የቻይና
+🈳			ባዶ ጃፓን japanese ካሬ ክፉት vacancy አይዶግራፍ ቦታ button ክፍት ስራሕ ideograph መልጎም አይዲዮግራፍ ኣይድዮግራፍ የቻይና የጃፓን አዝራር ፊደል የያዘ ጃፓንኛ
+㊗️			ክብ ጃፓን japanese የደስታ እንቃዕ congratulations መግለጫ ሓጎሰኩም button አይዶግራፍ መልጎም ideograph እንኳን ኣይድዮግራፍ ደስ አለህ አለሽ አለዎ የቻይና መግለጫዎች የጃፓን
+㊙️			ክብ ጃፓን japanese የምስጢር ምስጢር secret አይዶግራፍ መልጎም button ሐሳብ ኣይድዮግራፍ ideograph መግለጫ አዝራር የቻይና የጃፓን ጃፓንኛ
+🈺			የስርዓተ ጃፓን japanese ክወና ቢዝነስ open ካሬ ክፉት business አይዶግራፍ መልጎም button ለሥራ ኣይድዮግራፍ ideograph ክፍት ነው የቻይና የጃፓን ጃፓንኛ
+🈵			ሙሉ ጃፓን japanese ካሬ ክፉት no አይዶግራፍ ቦታ vacancy አይዲዮግራፍ ስራሕ button ክፍት የለን ideograph መልጎም የለም ኣይድዮግራፍ የቻይና የጃፓን አዝራር ፊደል የያዘ ጃፓንኛ
+🔴			ቀይ ቀይሕ red ክብ ዓንኬል circle መብራት ጂኦሜትሪክ geometric አደጋ ክልክል ኳስ የተከለከለ ጂኦሜትሪያዊ
+🟠			ብርቱካን ኣራንሾኒ orange ክብ ዓንኬል circle ብርቱካናማ
+🟡			ቢጫ yellow ክብ ዓንኬል circle
+🟢			አረንጓዴ ቀጠልያ green ክብ ዓንኬል circle
+🔵			ሰማያዊ blue ክብ ዓንኬል circle ጂኦሜትሪያዊ ጂኦሜትሪክ geometric
+🟣			ሐምራዊ ሊላ purple ክብ ዓንኬል circle
+🟤			ቡናማ ቡናዊ brown ክብ ዓንኬል circle
+⚫			ጥቁር ጸሊም black ክብ ዓንኬል circle ጂኦሜትሪያዊ ጂኦሜትሪክ geometric
+⚪			ነጭ ጻዕዳ white ክብ ዓንኬል circle ሰንደቅ ጂኦሜትሪክ geometric ባንዲራ ጂኦሜትሪያዊ
+🟥			ቀይ ቀይሕ red አራት ትርብዒት square ማእዝን card ማእዘን penalty ካሬ
+🟧			ብርቱካናማ ኣራንሾኒ orange አራት ትርብዒት square ማእዝን ማእዘን ካሬ
+🟨			ቢጫ yellow አራት ትርብዒት square ማእዝን card ማእዘን penalty ካሬ
+🟩			አረንጓዴ ቀጠልያ green አራት ትርብዒት square ማእዝን ማእዘን ካሬ
+🟦			ሰማያዊ blue አራት ትርብዒት square ማእዝን ማእዘን ካሬ
+🟪			ሐምራዊ ሊላ purple አራት ትርብዒት square ማእዝን ማእዘን ካሬ
+🟫			ቡናማ ቡናዊ brown አራት ትርብዒት square ማእዝን ማእዘን ካሬ
+⬛			ጥቁር ጸሊም black ትልቅ ዓቢ large ካሬ ትርብዒት square ጂኦሜትሪያዊ ጂኦሜትሪክ geometric
+⬜			ነጭ ጻዕዳ white ትልቅ ዓቢ large ካሬ ትርብዒት square ጂኦሜትሪያዊ ጂኦሜትሪክ geometric
+◼️			ጥቁር ጸሊም black መካከለኛ ማእከላይ medium ካሬ ትርብዒት square መካከሉ ጂኦሜትሪክ geometric የሆነ ጂኦሜትሪያዊ
+◻️			ነጭ ጻዕዳ white መካከለኛ ማእከላይ medium ካሬ ትርብዒት square ጂኦሜትሪያዊ ጂኦሜትሪክ geometric
+◾			ጥቁር ጸሊም black መካከለኛ-ትንሽ ማእከላይ-ንኢሽተይ medium-small ካሬ ትርብዒት square ጂኦሜትሪያዊ ጂኦሜትሪክ geometric
+◽			ነጭ ጻዕዳ white መካከለኛ ማእከላይ-ንኢሽተይ medium-small ትንሽ ትርብዒት square ካሬ ጂኦሜትሪክ geometric ጂኦሜትሪያዊ
+▪️			ጥቁር ጸሊም black ትንሽ ንኢሽተይ small ካሬ ትርብዒት square ጂሎሜትሪያዊ ጂኦሜትሪክ geometric ጂኦሜትሪያዊ
+▫️			ነጭ ጻዕዳ white ትንሽ ንኢሽተይ small ካሬ ትርብዒት square ጂኦሜትሪያዊ ጂኦሜትሪክ geometric
+🔶			ትልቅ ዓቢ large ብርትኳናማ ኣራንሾኒ orange አልማዝ ኣልማዝ diamond ብርቱካናማ ጂኦሜትሪክ geometric የአልማዝ ቅርጽ ጂኦሜትሪያዊ
+🔷			ትልቅ ዓቢ large ሰማያዊ blue አልማዝ ኣልማዝ diamond ዳይመንድ ጂኦሜትሪክ geometric ቅርጽ ጂኦሜትሪያዊ
+🔸			ትንሽ ንኢሽተይ small ብርትኳናማ ሰማያዊ orange አልማዝ ኣልማዝ diamond ብርቱካናማ ኣራንሾኒ geometric የዳይመንድ ጂኦሜትሪክ ቅርጽ ዳይመንድ ጂኦሜትሪ ጂኦሜትሪያዊ
+🔹			ትንሽ ንኢሽተይ small ሰማያዊ ሰማያዊት blue አልማዝ ኣልማዝ diamond የአልማዝ geometric ቅርጽ ጂኦሜትሪክ ጂኦሜትሪያዊ
+🔺			ቀይ ቀያሕ red ሶስት ስሉስ-ኩርናዕ triangle ማዕዘን ኣርኣየ pointed ጠቋሚ ንላዕሊ up ጂኦሜትሪያዊ ጂኦሜትሪክ geometric
+🔻			ቀይ ቀያሕ red ሶስት ስሉስ-ኩርናዕ triangle ማዕዘን ንታሕቲ pointed ታች ኣርኣየ down ጠቋሚ ጂኦሜትሪክ geometric ጂኦሜትሪያዊ
+💠			ባለ ኣልማዝ diamond ነቁጥ ዶት dot አልማዝ መስሓቕ comic አስቂኝ ውሽጢ geometric ከውስጥ ጂኦሜትሪክ ጂኦሜትሪያዊ ፈርጥ
+🔘			የሬዲዮ መልጎም radio አዝራር ራድዮ button ራዲዮ ጂኦሜትሪክ geometric ሬዲዮ ጂኦሜትሪያዊ
+🔳			በነጭ ጻዕዳ white የተከበበ ትርብዒት square ካሬ መልጎም button አዝራር ንድፊ geometric አራት ጂኦሜትሪክ outlined ማዕዘን የተነደፈ ጂኦሜትሪያዊ ጥቁር
+🔲			በጥቁር ጸሊም black የተከበበ ትርብዒት square ካሬ መልጎም button አዝራር ጂኦሜትሪክ geometric ጂኦሜትሪያዊ
+@flags
+🏁			የዳማ ሸርጣን chequered ሰሌዳ ባንዴራ flag መሰል ስፖርት checkered ባንዴራታት finish ውድእ flags ባንዲራ ውድድር game ባንዲራዎች ዓሌት race አሸናፊ ዓወት racing እሽቅድድም ጸወታ sport win የመጨረሻ ቦታ ዳማ ጨዋታ
+🚩			የፖስታ ስሉስ triangular ባንዲራ ኩርናዕ flag ባለሶስት ባንዴራ construction ማዕዘን ህንጸት golf ኦም post ግንባታ ጎልፍ ፖስታ
+🎌			ጥሙር ዝሰገሩ crossed ሰንደቅ ባንዴራታት flags ዓላማዎች መስቀል celebration ሰጊሩ cross ባንዴራ ጃፓናዊ japanese ክብረ ጽምብል በዓል የተጠላለፉ የተጣመረ የጃፓን
+🏴			ጥቁር ጸሊም black ባንዴራ flag ማውለብለብ ምውጥዋጥ waving
+🏳️			ነጭ ጻዕዳ white ባንዴራ flag ማውለብለብ ምውጥዋጥ waving ፃዕዳ
+🏳️‍🌈			የቀስተ ባንዴራ rainbow ደመና ቀስተ flag ባንዲራ ደበና bisexual ሌዝቢያን gay genderqueer ትራንስ ትምክሕቲ glbt ትራንስጀንደር glbtq ንጥል lesbian ጾታዊ ኤልቢቲኪው lgbt ኩራት ኤልጂቢቲ lgbtq የግብረሰዶማውያን ኤልጂቢቲኪው lgbtqia ኤልጂቢቲኪውአይኤ pride ግብረ ክልተ queer ሰዶማዊ ጾታ trans ክዊር transgender ያለዩ ጀንደርክዊር ጂኤልቢቲ ግብረሰዶማውያን
+🏳️‍⚧️			ሰማያዊ ባንዴራ transgender ሓምራዊ ስግረ flag ነጭ ጾተኛ blue ሰንደቅ ሮዛ light pink ጻዕዳ white
+🏴‍☠️			የባሕር ባንዴራ pirate ወንበዴ ሽፍታ flag ሰንደቅ ባሕሪ jolly ማዕድን ሃፍቲ plunder ምርኮ ምዝማት roger ጆሊ ሮጀር treasure ሸፋቱ
+🇦🇨			ባንዲራ ባንዴራ flag አሴንሽን ደሴት ascension ኣሰንስዮን island
+🇦🇩			ባንዲራ ባንዴራ flag አንዶራ ኣንዶራ andorra
+🇦🇪			ባንዲራ ባንዴራ flag የተባበሩት ሕቡራት united ዓረብ ኢማራት arab ኤምሬትስ emirates
+🇦🇫			ባንዲራ ባንዴራ flag አፍጋኒስታን ኣፍጋኒስታን afghanistan
+🇦🇬			ባንዲራ ባንዴራ flag አንቲጓ ኣንቲጓን antigua ባርቡዳ ባርቡዳን barbuda
+🇦🇮			ባንዲራ ባንዴራ flag አንጉይላ ኣንጒላ anguilla
+🇦🇱			ባንዲራ ባንዴራ flag አልባኒያ ኣልባንያ albania
+🇦🇲			ባንዲራ ባንዴራ flag አርሜኒያ ኣርሜንያ armenia
+🇦🇴			ባንዲራ ባንዴራ flag አንጐላ ኣንጎላ angola
+🇦🇶			ባንዲራ ባንዴራ flag አንታርክቲካ ኣንታርክቲካ antarctica
+🇦🇷			ባንዲራ ባንዴራ flag አርጀንቲና ኣርጀንቲና argentina
+🇦🇸			ባንዲራ ባንዴራ flag የአሜሪካ ኣመሪካዊት american ሳሞአ ሳሞኣ samoa
+🇦🇹			ባንዲራ ባንዴራ flag ኦስትሪያ ኦስትርያ austria
+🇦🇺			ባንዲራ ባንዴራ flag አውስትራልያ ኣውስትራልያ australia
+🇦🇼			ባንዲራ ባንዴራ flag አሩባ ኣሩባ aruba
+🇦🇽			ባንዲራ ባንዴራ flag የአላንድ ደሴታት åland ደሴቶች ኣላንድ islands
+🇦🇿			ባንዲራ ባንዴራ flag አዘርባጃን ኣዘርባጃን azerbaijan
+🇧🇦			ባንዲራ ባንዴራ flag ቦስኒያ ቦዝንያን bosnia ሄርዞጎቪኒያ ሄርዘጎቪናን herzegovina
+🇧🇧			ባንዲራ ባንዴራ flag ባርቤዶስ ባርባዶስ barbados
+🇧🇩			ባንዲራ ባንዴራ flag ባንግላዲሽ ባንግላደሽ bangladesh
+🇧🇪			ባንዲራ ባንዴራ flag ቤልጄም ቤልጅዩም belgium
+🇧🇫			ባንዲራ ባንዴራ flag ቡርኪና burkina ፋሶ faso
+🇧🇬			ባንዲራ ባንዴራ flag ቡልጋሪያ ቡልጋርያ bulgaria
+🇧🇭			ባንዲራ ባንዴራ flag ባህሬን ባሕሬን bahrain
+🇧🇮			ባንዲራ ባንዴራ flag ብሩንዲ burundi
+🇧🇯			ባንዲራ ባንዴራ flag ቤኒን benin
+🇧🇱			ባንዲራ ባንዴራ flag ሴንት ቅዱስ st ባርቴሌሚ ባርተለሚ barthélemy
+🇧🇲			ባንዲራ ባንዴራ flag ቤርሙዳ በርሙዳ bermuda
+🇧🇳			ባንዲራ ባንዴራ flag ብሩኒ ብሩነይ brunei
+🇧🇴			ባንዲራ ባንዴራ flag ቦሊቪያ ቦሊቭያ bolivia
+🇧🇶			ባንዲራ ባንዴራ flag የካሪቢያን ካሪብያን caribbean ኔዘርላንድስ ኔዘርላንድ netherlands
+🇧🇷			ባንዲራ ባንዴራ flag ብራዚል brazil
+🇧🇸			ባንዲራ ባንዴራ flag ባሃማስ bahamas
+🇧🇹			ባንዲራ ባንዴራ flag ቡህታን ቡታን bhutan
+🇧🇻			ባንዲራ ባንዴራ flag ቡቬት ደሴት bouvet ቡቨት island
+🇧🇼			ባንዲራ ባንዴራ flag ቦትስዋና botswana
+🇧🇾			ባንዲራ ባንዴራ flag ቤላሩስ belarus
+🇧🇿			ባንዲራ ባንዴራ flag በሊዝ belize
+🇨🇦			ባንዲራ ባንዴራ flag ካናዳ canada
+🇨🇨			ባንዲራ ባንዴራ flag ኮኮስ ደሴታት cocos ኬሊንግ keeling ደሴቶች islands
+🇨🇩			ባንዲራ ባንዴራ flag ኮንጎ-ኪንሻሳ ደሞክራስያዊት congo ሪፓብሊክ kinshasa ኮንጎ
+🇨🇫			ባንዲራ ባንዴራ flag ማዕከላዊ ሪፓብሊክ central አፍሪካ ማእከላይ african ሪፑብሊክ ኣፍሪቃ republic
+🇨🇬			ባንዲራ ባንዴራ flag ኮንጎ congo ብራዛቪል brazzaville
+🇨🇭			ባንዲራ ባንዴራ flag ስዊዘርላንድ switzerland
+🇨🇮			ባንዲራ ባንዴራ flag ኮትዲቯር ኮት côte ዲቭዋር d’ivoire
+🇨🇰			ባንዲራ ባንዴራ flag ኩክ ደሴታት cook ደሴቶች islands
+🇨🇱			ባንዲራ ባንዴራ flag ቺሊ ቺሌ chile
+🇨🇲			ባንዲራ ባንዴራ flag ካሜሩን cameroon
+🇨🇳			ባንዲራ ባንዴራ flag ቻይና china
+🇨🇴			ባንዲራ ባንዴራ flag ኮሎምቢያ ኮሎምብያ colombia
+🇨🇵			ባንዲራ ባንዴራ flag ክሊፐርቶን ደሴት clipperton island
+🇨🇶			ባንዲራ ባንዴራ flag ሳርክ sark
+🇨🇷			ባንዲራ ባንዴራ flag ኮስታሪካ ኮስታ costa ሪካ rica
+🇨🇺			ባንዲራ ባንዴራ flag ኩባ cuba
+🇨🇻			ባንዲራ ባንዴራ flag ኬፕቨርዴ ኬፕ cape ቨርደ verde
+🇨🇼			ባንዲራ ባንዴራ flag ኩራሳዎ ኩራሳው curaçao
+🇨🇽			ባንዲራ ባንዴራ flag ክሪስማስ ደሴት christmas island
+🇨🇾			ባንዲራ ባንዴራ flag ሳይፕረስ ቆጵሮስ cyprus
+🇨🇿			ባንዲራ ባንዴራ flag ቼቺያ ቸክያ czechia
+🇩🇪			ባንዲራ ባንዴራ flag ጀርመን germany
+🇩🇬			ባንዲራ ባንዴራ flag ዲዬጎ ድየጎ diego ጋርሲያ ጋርስያ garcia
+🇩🇯			ባንዲራ ባንዴራ flag ጂቡቲ ጅቡቲ djibouti
+🇩🇰			ባንዲራ ባንዴራ flag ዴንማርክ ደንማርክ denmark
+🇩🇲			ባንዲራ ባንዴራ flag ዶሚኒካ dominica
+🇩🇴			ባንዲራ ባንዴራ flag ዶመኒካን ዶሚኒካዊት dominican ሪፑብሊክ ሪፓብሊክ republic
+🇩🇿			ባንዲራ ባንዴራ flag አልጄሪያ ኣልጀርያ algeria
+🇪🇦			ባንዲራ ባንዴራ flag ሴኡታና ሴውታን ceuta ሜሊላ መሊላን melilla
+🇪🇨			ባንዲራ ባንዴራ flag ኢኳዶር ኤኳዶር ecuador
+🇪🇪			ባንዲራ ባንዴራ flag ኤስቶኒያ ኤስቶንያ estonia
+🇪🇬			ባንዲራ ባንዴራ flag ግብጽ ግብጺ egypt
+🇪🇭			ባንዲራ ባንዴራ flag ምዕራባዊ western ሳህራ ሰሃራ sahara
+🇪🇷		ኤርትራ ኤርትራዊ ኤርትራዊት ኣስመራ eritrea eritrean asmara	ባንዲራ ባንዴራ flag
+🇪🇸			ባንዲራ ባንዴራ flag ስፔን ስጳኛ spain
+🇪🇹		ኢትዮጵያ ኢትዮጵያዊ ኢትዮጵያዊት ኢትዮጵያውያን ሀገሬ አገሬ ሃገሬ ኢትዮጵያዬ ዓድዋ አድዋ itoophiyaa ethiopia ethiopian habesha adwa	ባንዲራ ባንዴራ flag
+🇪🇺			ባንዲራ ባንዴራ flag የአውሮፓ ኤውሮጳዊ european ህብረት ሕብረት union
+🇫🇮			ባንዲራ ባንዴራ flag ፊንላንድ finland
+🇫🇯			ባንዲራ ባንዴራ flag ፊጂ fiji
+🇫🇰			ባንዲራ ባንዴራ flag የፎክላንድ ደሴታት falkland ደሴቶች ፎክላንድ islands
+🇫🇲			ባንዲራ ባንዴራ flag ማይክሮኔዢያ ማይክሮነዥያ micronesia
+🇫🇴			ባንዲራ ባንዴራ flag የፋሮ ደሴታት faroe ደሴቶች ፋሮ islands
+🇫🇷			ባንዲራ ባንዴራ flag ፈረንሳይ ፈረንሳ france
+🇬🇦			ባንዲራ ባንዴራ flag ጋቦን gabon
+🇬🇧			ባንዲራ ባንዴራ flag ዩናይትድ ብሪጣንያ united ኪንግደም kingdom
+🇬🇩			ባንዲራ ባንዴራ flag ግሬናዳ ግረናዳ grenada
+🇬🇪			ባንዲራ ባንዴራ flag ጆርጂያ ጆርጅያ georgia
+🇬🇫			ባንዲራ ባንዴራ flag የፈረንሳይ ፈረንሳዊት french ጉዊአና ጊያና guiana
+🇬🇬			ባንዲራ ባንዴራ flag ጉርነሲ ገርንዚ guernsey
+🇬🇭			ባንዲራ ባንዴራ flag ጋና ghana
+🇬🇮			ባንዲራ ባንዴራ flag ጂብራልተር ጂብራልታር gibraltar
+🇬🇱			ባንዲራ ባንዴራ flag ግሪንላንድ greenland
+🇬🇲			ባንዲራ ባንዴራ flag ጋምቢያ ጋምብያ gambia
+🇬🇳			ባንዲራ ባንዴራ flag ጊኒ guinea
+🇬🇵			ባንዲራ ባንዴራ flag ጉዋደሉፕ ጓደሉፕ guadeloupe
+🇬🇶			ባንዲራ ባንዴራ flag ኢኳቶሪያል ኢኳቶርያል equatorial ጊኒ guinea
+🇬🇷			ባንዲራ ባንዴራ flag ግሪክ ግሪኽ greece
+🇬🇸			ባንዲራ ባንዴራ flag ደቡብ ደሴታት south ጆርጂያ georgia የደቡብ ጆርጅያን sandwich ሳንድዊች ሳንድዊችን islands ደሴቶች
+🇬🇹			ባንዲራ ባንዴራ flag ጉዋቲማላ ጓቲማላ guatemala
+🇬🇺			ባንዲራ ባንዴራ flag ጉዋም ጓም guam
+🇬🇼			ባንዲራ ባንዴራ flag ጊኒ-ቢሳው guinea-bissau
+🇬🇾			ባንዲራ ባንዴራ flag ጉያና guyana
+🇭🇰			ባንዲራ ባንዴራ flag ሆንግ ፍሉይ hong ኮንግ ምምሕዳራዊ kong ልዩ ዞባ sar የአስተዳደር china ክልል ቻይና
+🇭🇲			ባንዲራ ባንዴራ flag ኽርድ ደሴታት heard ኣና ሄርድን island ማክዶናልድ ማክዶናልድን mcdonald ደሴቶች islands
+🇭🇳			ባንዲራ ባንዴራ flag ሆንዱራስ honduras
+🇭🇷			ባንዲራ ባንዴራ flag ክሮኤሽያ croatia
+🇭🇹			ባንዲራ ባንዴራ flag ሀይቲ ሃይቲ haiti
+🇭🇺			ባንዲራ ባንዴራ flag ሀንጋሪ ሃንጋሪ hungary
+🇮🇨			ባንዲራ ባንዴራ flag የካናሪ ደሴታት canary ደሴቶች ካናሪ islands
+🇮🇩			ባንዲራ ባንዴራ flag ኢንዶኔዢያ ኢንዶነዥያ indonesia
+🇮🇪			ባንዲራ ባንዴራ flag አየርላንድ ኣየርላንድ ireland
+🇮🇱			ባንዲራ ባንዴራ flag እስራኤል israel
+🇮🇲			ባንዲራ ባንዴራ flag አይል ኣይል isle ኦፍ man ማን
+🇮🇳			ባንዲራ ባንዴራ flag ህንድ ህንዲ india
+🇮🇴			ባንዲራ ባንዴራ flag የብሪታኒያ ብሪጣንያዊ british ህንድ ህንዳዊ indian ውቂያኖስ ውቅያኖስ ocean ግዛት ግዝኣት territory
+🇮🇶			ባንዲራ ባንዴራ flag ኢራቅ ዒራቕ iraq
+🇮🇷			ባንዲራ ባንዴራ flag ኢራን iran
+🇮🇸			ባንዲራ ባንዴራ flag አይስላንድ ኣይስላንድ iceland
+🇮🇹			ባንዲራ ባንዴራ flag ጣሊያን ኢጣልያ italy
+🇯🇪			ባንዲራ ባንዴራ flag ጀርዚ jersey
+🇯🇲			ባንዲራ ባንዴራ flag ጃማይካ jamaica
+🇯🇴			ባንዲራ ባንዴራ flag ጆርዳን ዮርዳኖስ jordan
+🇯🇵			ባንዲራ ባንዴራ flag ጃፓን japan
+🇰🇪			ባንዲራ ባንዴራ flag ኬንያ kenya
+🇰🇬			ባንዲራ ባንዴራ flag ኪርጊስታን ኪርጊዝስታን kyrgyzstan
+🇰🇭			ባንዲራ ባንዴራ flag ካምቦዲያ ካምቦድያ cambodia
+🇰🇮			ባንዲራ ባንዴራ flag ኪሪባቲ kiribati
+🇰🇲			ባንዲራ ባንዴራ flag ኮሞሮስ comoros
+🇰🇳			ባንዲራ ባንዴራ flag ቅዱስ st ኪትስ ኪትስን kitts ኔቪስ ኔቪስን nevis
+🇰🇵			ባንዲራ ባንዴራ flag ሰሜን north ኮሪያ ኮርያ korea
+🇰🇷			ባንዲራ ባንዴራ flag ደቡብ south ኮሪያ ኮርያ korea
+🇰🇼			ባንዲራ ባንዴራ flag ኩዌት kuwait
+🇰🇾			ባንዲራ ባንዴራ flag ካይማን ደሴታት cayman ደሴቶች islands
+🇰🇿			ባንዲራ ባንዴራ flag ካዛኪስታን kazakhstan
+🇱🇦			ባንዲራ ባንዴራ flag ላኦስ laos
+🇱🇧			ባንዲራ ባንዴራ flag ሊባኖስ lebanon
+🇱🇨			ባንዲራ ባንዴራ flag ሴንት ቅድስቲ st ሉቺያ ሉስያ lucia
+🇱🇮			ባንዲራ ባንዴራ flag ሊችተንስታይን ሊኽተንሽታይን liechtenstein
+🇱🇰			ባንዲራ ባንዴራ flag ሲሪላንካ ስሪ sri ላንካ lanka
+🇱🇷			ባንዲራ ባንዴራ flag ላይቤሪያ ላይበርያ liberia
+🇱🇸			ባንዲራ ባንዴራ flag ሌሶቶ lesotho
+🇱🇹			ባንዲራ ባንዴራ flag ሊቱዌኒያ ሊትዌንያ lithuania
+🇱🇺			ባንዲራ ባንዴራ flag ሉክሰምበርግ luxembourg
+🇱🇻			ባንዲራ ባንዴራ flag ላትቪያ ላትቭያ latvia
+🇱🇾			ባንዲራ ባንዴራ flag ሊቢያ ሊብያ libya
+🇲🇦			ባንዲራ ባንዴራ flag ሞሮኮ morocco
+🇲🇨			ባንዲራ ባንዴራ flag ሞናኮ monaco
+🇲🇩			ባንዲራ ባንዴራ flag ሞልዶቫ moldova
+🇲🇪			ባንዲራ ባንዴራ flag ሞንተኔግሮ montenegro
+🇲🇫			ባንዲራ ባንዴራ flag ሴንት ቅዱስ st ማርቲን martin
+🇲🇬			ባንዲራ ባንዴራ flag ማዳጋስካር madagascar
+🇲🇭			ባንዲራ ባንዴራ flag ማርሻል ደሴታት marshall ደሴቶች islands
+🇲🇰			ባንዲራ ባንዴራ flag ሰሜን north መቄዶንያ macedonia
+🇲🇱			ባንዲራ ባንዴራ flag ማሊ mali
+🇲🇲			ባንዲራ ባንዴራ flag ማይናማር ሚያንማር myanmar በርማ burma
+🇲🇳			ባንዲራ ባንዴራ flag ሞንጎሊያ ሞንጎልያ mongolia
+🇲🇴			ባንዲራ ባንዴራ flag ማካኦ ፍሉይ macao ልዩ ምምሕዳራዊ sar የአስተዳደር ዞባ china ክልል ማካው ቻይና
+🇲🇵			ባንዲራ ባንዴራ flag የሰሜናዊ ሰሜናዊ northern ማሪያና ደሴታት mariana ደሴቶች ማርያና islands
+🇲🇶			ባንዲራ ባንዴራ flag ማርቲኒክ martinique
+🇲🇷			ባንዲራ ባንዴራ flag ሞሪቴኒያ ማውሪታንያ mauritania
+🇲🇸			ባንዲራ ባንዴራ flag ሞንትሴራት ሞንትሰራት montserrat
+🇲🇹			ባንዲራ ባንዴራ flag ማልታ malta
+🇲🇺			ባንዲራ ባንዴራ flag ሞሪሸስ ማውሪሸስ mauritius
+🇲🇻			ባንዲራ ባንዴራ flag ማልዲቭስ maldives
+🇲🇼			ባንዲራ ባንዴራ flag ማላዊ malawi
+🇲🇽			ባንዲራ ባንዴራ flag ሜክሲኮ mexico
+🇲🇾			ባንዲራ ባንዴራ flag ማሌዢያ ማለዥያ malaysia
+🇲🇿			ባንዲራ ባንዴራ flag ሞዛምቢክ mozambique
+🇳🇦			ባንዲራ ባንዴራ flag ናሚቢያ ናሚብያ namibia
+🇳🇨			ባንዲራ ባንዴራ flag ኒው new ካሌዶኒያ ካለዶንያ caledonia
+🇳🇪			ባንዲራ ባንዴራ flag ኒጀር niger
+🇳🇫			ባንዲራ ባንዴራ flag ኖርፎልክ ደሴት norfolk island
+🇳🇬			ባንዲራ ባንዴራ flag ናይጄሪያ ናይጀርያ nigeria
+🇳🇮			ባንዲራ ባንዴራ flag ኒካራጓ nicaragua
+🇳🇱			ባንዲራ ባንዴራ flag ኔዘርላንድ netherlands
+🇳🇴			ባንዲራ ባንዴራ flag ኖርዌይ ኖርወይ norway
+🇳🇵			ባንዲራ ባንዴራ flag ኔፓል nepal
+🇳🇷			ባንዲራ ባንዴራ flag ናኡሩ ናውሩ nauru
+🇳🇺			ባንዲራ ባንዴራ flag ኒዌ ኒዩ niue
+🇳🇿			ባንዲራ ባንዴራ flag ኒው new ዚላንድ zealand
+🇴🇲			ባንዲራ ባንዴራ flag ኦማን ዖማን oman
+🇵🇦			ባንዲራ ባንዴራ flag ፓናማ panama
+🇵🇪			ባንዲራ ባንዴራ flag ፔሩ peru
+🇵🇫			ባንዲራ ባንዴራ flag የፈረንሳይ ፈረንሳዊት french ፖሊኔዢያ ፖሊነዥያ polynesia
+🇵🇬			ባንዲራ ባንዴራ flag ፓፑዋ ፓፕዋ papua ኒው new ጊኒ guinea
+🇵🇭			ባንዲራ ባንዴራ flag ፊሊፒንስ philippines
+🇵🇰			ባንዲራ ባንዴራ flag ፓኪስታን pakistan
+🇵🇱			ባንዲራ ባንዴራ flag ፖላንድ poland
+🇵🇲			ባንዲራ ባንዴራ flag ሴንት ቅዱስ st ፒዬር ፕየርን pierre ሚኩኤሎን ሚከሎንን miquelon
+🇵🇳			ባንዲራ ባንዴራ flag ፒትካኢርን ደሴታት pitcairn ደሴቶች ፒትካርን islands
+🇵🇷			ባንዲራ ባንዴራ flag ፑዌርቶ ፖርቶ puerto ሪኮ rico
+🇵🇸			ባንዲራ ባንዴራ flag የፍልስጤም ግዝኣታት palestinian ግዛት ፍልስጤም territories
+🇵🇹			ባንዲራ ባንዴራ flag ፖርቱጋል portugal
+🇵🇼			ባንዲራ ባንዴራ flag ፓላው palau
+🇵🇾			ባንዲራ ባንዴራ flag ፓራጓይ paraguay
+🇶🇦			ባንዲራ ባንዴራ flag ኳታር ቐጠር qatar
+🇷🇪			ባንዲራ ባንዴራ flag ሪዩኒየን ርዩንየን réunion
+🇷🇴			ባንዲራ ባንዴራ flag ሮሜኒያ ሩማንያ romania
+🇷🇸			ባንዲራ ባንዴራ flag ሰርብያ serbia
+🇷🇺			ባንዲራ ባንዴራ flag ሩስያ russia
+🇷🇼			ባንዲራ ባንዴራ flag ሩዋንዳ ርዋንዳ rwanda
+🇸🇦			ባንዲራ ባንዴራ flag ሳውድአረቢያ ስዑዲ saudi ዓረብ arabia
+🇸🇧			ባንዲራ ባንዴራ flag ሰለሞን ደሴታት solomon ደሴቶች ሰሎሞን islands
+🇸🇨			ባንዲራ ባንዴራ flag ሲሼልስ ሲሸልስ seychelles
+🇸🇩			ባንዲራ ባንዴራ flag ሱዳን sudan
+🇸🇪			ባንዲራ ባንዴራ flag ስዊድን ሽወደን sweden
+🇸🇬			ባንዲራ ባንዴራ flag ሲንጋፖር singapore
+🇸🇭			ባንዲራ ባንዴራ flag ሴንት ቅድስቲ st ሄለና helena ascension tristan da cunha
+🇸🇮			ባንዲራ ባንዴራ flag ስሎቬኒያ ስሎቬንያ slovenia
+🇸🇯			ባንዲራ ባንዴራ flag ስቫልባርድ ስቫልባርድን svalbard ጃን jan ማየን ማየንን mayen
+🇸🇰			ባንዲራ ባንዴራ flag ስሎቫኪያ ስሎቫክያ slovakia
+🇸🇱			ባንዲራ ባንዴራ flag ሴራሊዮን ሴራ sierra ልዮን leone
+🇸🇲			ባንዲራ ባንዴራ flag ሳን san ማሪኖ marino
+🇸🇳			ባንዲራ ባንዴራ flag ሴኔጋል ሰነጋል senegal
+🇸🇴			ባንዲራ ባንዴራ flag ሶማሊያ ሶማልያ somalia
+🇸🇷			ባንዲራ ባንዴራ flag ሱሪናም suriname
+🇸🇸			ባንዲራ ባንዴራ flag ደቡብ south ሱዳን sudan
+🇸🇹			ባንዲራ ባንዴራ flag ሳኦ são ቶሜ ቶመን tomé ፕሪንሲፔ ፕሪንሲፐን príncipe
+🇸🇻			ባንዲራ ባንዴራ flag ኤል el ሳልቫዶር salvador
+🇸🇽			ባንዲራ ባንዴራ flag ሲንት sint ማርተን maarten
+🇸🇾			ባንዲራ ባንዴራ flag ሶሪያ ሶርያ syria
+🇸🇿			ባንዲራ ባንዴራ flag ኤስዋቲኒ eswatini
+🇹🇦			ባንዲራ ባንዴራ flag ትሪስታን tristan ኩንሃ ኩንያ da cunha
+🇹🇨			ባንዲራ ባንዴራ flag የቱርኮችና ደሴታት turks የካኢኮስ ቱርካትን caicos ደሴቶች ካይኮስን islands
+🇹🇩			ባንዲራ ባንዴራ flag ቻድ chad
+🇹🇫			ባንዲራ ባንዴራ flag የፈረንሳይ ፈረንሳዊ french ደቡባዊ southern ግዛቶች ግዝኣታት antarctic lands
+🇹🇬			ባንዲራ ባንዴራ flag ቶጐ ቶጎ togo
+🇹🇭			ባንዲራ ባንዴራ flag ታይላንድ thailand
+🇹🇯			ባንዲራ ባንዴራ flag ታጃኪስታን ታጂኪስታን tajikistan
+🇹🇰			ባንዲራ ባንዴራ flag ቶክላው ቶከላው tokelau
+🇹🇱			ባንዲራ ባንዴራ flag ቲሞር ቲሞር-ለስተ timor-leste ሌስቴ
+🇹🇲			ባንዲራ ባንዴራ flag ቱርክሜኒስታን ቱርክመኒስታን turkmenistan
+🇹🇳			ባንዲራ ባንዴራ flag ቱኒዚያ ቱኒዝያ tunisia
+🇹🇴			ባንዲራ ባንዴራ flag ቶንጋ tonga
+🇹🇷			ባንዲራ ባንዴራ flag ቱርክ ቱርኪ türkiye
+🇹🇹			ባንዲራ ባንዴራ flag ትሪናዳድ ትሪኒዳድን trinidad ቶቤጎ ቶባጎን tobago
+🇹🇻			ባንዲራ ባንዴራ flag ቱቫሉ tuvalu
+🇹🇼			ባንዲራ ባንዴራ flag ታይዋን taiwan
+🇹🇿			ባንዲራ ባንዴራ flag ታንዛኒያ ታንዛንያ tanzania
+🇺🇦			ባንዲራ ባንዴራ flag ዩክሬን ukraine
+🇺🇬			ባንዲራ ባንዴራ flag ዩጋንዳ ኡጋንዳ uganda
+🇺🇲			ባንዲራ ባንዴራ flag የዩ ካብ u.s ኤስ ኣመሪካ outlying ጠረፍ ርሒቐን islands ያሉ ንኣሽቱ ደሴቶች ደሴታት
+🇺🇳			ባንዲራ ባንዴራ flag የተባበሩት ሕቡራት united መንግስታት ሃገራት nations
+🇺🇸			ባንዲራ ባንዴራ flag ዩናይትድ ኣመሪካ united ስቴትስ states
+🇺🇾			ባንዲራ ባንዴራ flag ኡራጓይ uruguay
+🇺🇿			ባንዲራ ባንዴራ flag ኡዝቤኪስታን ኡዝበኪስታን uzbekistan
+🇻🇦			ባንዲራ ባንዴራ flag ቫቲካን ከተማ vatican city
+🇻🇨			ባንዲራ ባንዴራ flag ሴንት ቅዱስ st ቪንሴንት ቪንሰንትን vincent ግሬናዲንስ ግረነዲነዝን grenadines
+🇻🇪			ባንዲራ ባንዴራ flag ቬንዙዌላ ቬኔዝዌላ venezuela
+🇻🇬			ባንዲራ ባንዴራ flag የእንግሊዝ ደሴታት british ቨርጂን ደናግል virgin ደሴቶች ብሪጣንያ islands
+🇻🇮			ባንዲራ ባንዴራ flag የአሜሪካ ደሴታት u.s ቨርጂን ደናግል virgin ደሴቶች ኣመሪካ islands
+🇻🇳			ባንዲራ ባንዴራ flag ቬትናም vietnam
+🇻🇺			ባንዲራ ባንዴራ flag ቫኑአቱ ቫንዋቱ vanuatu
+🇼🇫			ባንዲራ ባንዴራ flag ዋሊስ ዋሊስን wallis ፉቱና ፉቱናን futuna ደሴቶች
+🇼🇸			ባንዲራ ባንዴራ flag ሳሞአ ሳሞኣ samoa
+🇽🇰			ባንዲራ ባንዴራ flag ኮሶቮ kosovo
+🇾🇪			ባንዲራ ባንዴራ flag የመን yemen
+🇾🇹			ባንዲራ ባንዴራ flag ሜይኦቴ ማዮት mayotte
+🇿🇦			ባንዲራ ባንዴራ flag ደቡብ south አፍሪካ ኣፍሪቃ africa
+🇿🇲			ባንዲራ ባንዴራ flag ዛምቢያ ዛምብያ zambia
+🇿🇼			ባንዲራ ባንዴራ flag ዚምቧቤ ዚምባብዌ zimbabwe
+🏴󠁧󠁢󠁥󠁮󠁧󠁿			ባንዲራ flag እንግሊዝ england
+🏴󠁧󠁢󠁳󠁣󠁴󠁿			ባንዲራ flag ስኮትላንድ scotland
+🏴󠁧󠁢󠁷󠁬󠁳󠁿			ባንዲራ flag ዌልስ wales

@@ -1,0 +1,4 @@
+Pillow
+fonttools
+imagequant
+resvg_py

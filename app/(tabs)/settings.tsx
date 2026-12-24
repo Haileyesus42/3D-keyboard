@@ -15,18 +15,18 @@ import {
 import { KeyboardStylePicker } from '@/components/KeyboardStylePicker';
 import { useI18n } from '@/i18n';
 import type { TranslationKey } from '@/i18n/strings';
-import { CoreEngine } from '@/lib/core';
+import { CoreEngine, type KeyboardLanguage } from '@/lib/core';
 import { useSettings } from '@/lib/settings';
 import { spacing, type } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
 
 const MIN_HEIGHT = 40;
-const MAX_HEIGHT = 64;
+const MAX_HEIGHT = 72;
 
 function sizeName(heightDp: number): TranslationKey {
-  if (heightDp <= 44) return 'settings.sizeSmall';
-  if (heightDp <= 48) return 'settings.sizeMedium';
-  if (heightDp <= 56) return 'settings.sizeLarge';
+  if (heightDp <= 48) return 'settings.sizeSmall';
+  if (heightDp <= 56) return 'settings.sizeMedium';
+  if (heightDp <= 64) return 'settings.sizeLarge';
   return 'settings.sizeXLarge';
 }
 
@@ -66,6 +66,14 @@ export default function SettingsScreen() {
   };
 
   const version = Constants.expoConfig?.version;
+
+  // Globe-key order; the list below shows the common languages first.
+  const toggleLanguage = (code: KeyboardLanguage, on: boolean) => {
+    const order: KeyboardLanguage[] = ['am', 'ti', 'fidel', 'om', 'en'];
+    const next = order.filter((item) => (item === code ? on : settings.languages.includes(item)));
+    // The globe always needs one language to type in.
+    if (next.length > 0) updateSetting('languages', next);
+  };
 
   return (
     <Screen>
@@ -118,6 +126,12 @@ export default function SettingsScreen() {
           onValueChange={(value) => updateSetting('learning', value)}
         />
         <ToggleRow
+          label={t('settings.clipboard')}
+          description={t('settings.clipboardHint')}
+          value={settings.clipboard}
+          onValueChange={(value) => updateSetting('clipboard', value)}
+        />
+        <ToggleRow
           label={t('settings.comma')}
           description={t('settings.commaHint')}
           value={settings.commaToFidel}
@@ -139,6 +153,19 @@ export default function SettingsScreen() {
           value={settings.vibration}
           onValueChange={(value) => updateSetting('vibration', value)}
         />
+      </Section>
+
+      <Section label={t('settings.languages')}>
+        <Text style={[type.caption, styles.hint, { color: theme.muted }]}>{t('settings.languagesHint')}</Text>
+        {LANGUAGE_OPTIONS.map((option) => (
+          <ToggleRow
+            key={option.code}
+            label={t(option.label)}
+            description={option.hint ? t(option.hint) : undefined}
+            value={settings.languages.includes(option.code)}
+            onValueChange={(on) => toggleLanguage(option.code, on)}
+          />
+        ))}
       </Section>
 
       <Section label={t('settings.appearance')}>
@@ -195,12 +222,22 @@ export default function SettingsScreen() {
           Fidel {version}
         </Text>
       ) : null}
+      <Text style={[type.caption, styles.credit, { color: theme.muted }]}>{t('settings.wordListCredit')}</Text>
     </Screen>
   );
 }
 
+const LANGUAGE_OPTIONS: { code: KeyboardLanguage; label: TranslationKey; hint?: TranslationKey }[] = [
+  { code: 'am', label: 'settings.langAmharic', hint: 'settings.langAmharicHint' },
+  { code: 'en', label: 'settings.langEnglish' },
+  { code: 'ti', label: 'settings.langTigrinya' },
+  { code: 'fidel', label: 'settings.langFidel', hint: 'settings.langFidelHint' },
+  { code: 'om', label: 'settings.langOromo' },
+];
+
 const styles = StyleSheet.create({
   first: { marginTop: spacing.xs },
+  hint: { paddingBottom: spacing.xs },
   choice: { paddingVertical: spacing.sm, gap: spacing.xs },
   stepper: {
     flexDirection: 'row',
@@ -212,4 +249,5 @@ const styles = StyleSheet.create({
   },
   stepperRule: { width: 1, height: 24 },
   version: { marginTop: spacing.lg },
+  credit: { marginTop: spacing.xxs },
 });

@@ -1,76 +1,73 @@
 # Fidel Keyboard privacy policy / የግላዊነት መመሪያ
 
-Last updated / የተዘመነበት፦ 2026-12-22
+Last updated / የተዘመነበት፦ 2026-12-24
 
 ## English
 
-Fidel keeps typing, calendar and personal memory on your phone. Cloud voice and
-scanner OCR send data only when you explicitly trigger them, and only to
-Fidel's backend service.
+Fidel works entirely on your phone. It has no internet permission, so nothing
+you type, copy or save can be sent anywhere by the app.
 
-**What we collect.** Fidel itself collects nothing: no accounts, analytics,
-advertising SDKs, crash reporters or tracking. When you use cloud voice or OCR,
-the audio or page image is sent to Fidel's backend service, which forwards it
-to third-party AI providers under our agreements. No provider API keys are
-included in the app and users do not configure any external service.
+**What we collect.** Nothing. There are no accounts, analytics, advertising,
+crash reports or tracking, and there is no Fidel server.
 
-**What stays on your phone.** Personal memory, calendar events, settings, typed
-text, scanned page images and OCR text stay in app storage. Personal memory and
-calendar events are encrypted with a key held by the Android Keystore. Provider
-credentials are never stored in the app. Voice recordings are deleted after
-transcription. Scanned pages stay on the phone until you delete them.
+**What stays on your phone.** Personal memory, calendar events, settings, and
+the emoji and stickers you used last stay in Fidel's own storage. Personal
+memory and calendar events are encrypted with a key held by the Android
+Keystore. If you turn on clipboard history, text you copy is kept the same way
+for 1 hour, or until you unpin or delete it if you pinned it. Text an app marks
+as sensitive, such as a password, is never kept. Android's cloud
+backup includes none of this, and removing Fidel from the phone deletes all of it.
 
 **Password and email fields.** Fidel never learns from password fields,
 email-address fields, or fields that ask for no personalised learning. Android
-marks these fields, and Fidel turns learning, suggestions and cloud voice off
-for them.
+marks these fields, and Fidel turns learning and suggestions off for them.
 
-**Network.** Cloud voice and scanner OCR are the network features. After you tap
-the microphone and confirm, a short recording is sent to Fidel's backend
-service. After you choose Extract text and confirm, the page image is sent to
-the same service. The service holds third-party AI credentials and returns only
-the requested result. Fidel has no analytics. Camera permission is requested
-when you capture a page. No translation feature is included.
+**Internet.** Fidel does not ask Android for internet access, so it can neither
+send nor receive anything. A sticker you tap goes straight into the app you are
+writing in. If that app does not take pictures, Android's share menu opens and
+you choose where it goes.
 
 **Your choices.** You can turn personal memory off, review, edit, export or
-clear it. You can delete scanned pages and clear OCR text at any time. There is
-no API key to manage in the app. Voice recording and OCR uploads only start
-after you confirm.
+clear it; clearing it also clears recent emoji and stickers. Clipboard history
+is off until you turn it on, and turning it off deletes it. The only permission
+Fidel asks for is to show notifications, when you set a reminder.
 
-**Contact.** This is an open-source project. Please report privacy issues
-through the repository issue tracker.
+**Changes.** If a later version offers something that needs the internet, this
+policy will say so first, and that feature will send nothing until you use it.
+
+**Contact.** Fidel is an open-source project. Ask questions or report a privacy
+problem at <https://github.com/Haileyesus42/3D-keyboard/issues>.
 
 ## አማርኛ
 
-ፊደል ጽሕፈትዎን፣ ካላንደርዎንና የግል ትዝታዎን በስልክዎ ላይ ያቆያል። የክላውድ ድምፅና የስካነር OCR መረጃ
-የሚልኩት እርስዎ በግልጽ ሲጠይቁ እና ሁልጊዜም ወደ ፊደል የኋላ አገልግሎት ብቻ ነው።
+ፊደል ሙሉ በሙሉ በስልክዎ ላይ ይሰራል። የኢንተርኔት ፈቃድ ስለሌለው የሚጽፉትን፣ የሚቀዱትንም ሆነ
+የሚያስቀምጡትን መተግበሪያው ወደ የትም መላክ አይችልም።
 
-**ምን እንሰበስባለን።** ፊደል ራሱ ምንም አይሰበስብም፤ አካውንት፣ ትንተና፣ የማስታወቂያ
-ኤስዲኬ፣ የብልሽት ሪፖርትና ክትትል የለውም። የክላውድ ድምፅ ወይም OCR ሲጠቀሙ ድምፁ ወይም
-የገጹ ምስል ወደ ፊደል የኋላ አገልግሎት ይላካል፤ አገልግሎቱም በእኛ ስምምነት ወደ ውጭ የAI አቅራቢዎች
-ያስተላልፈዋል። የአቅራቢዎች API ቁልፎች በመተግበሪያው ውስጥ አይካተቱም፤ ተጠቃሚውም
-ምንም የውጭ አገልግሎት አያዋቅርም።
+**ምን እንሰበስባለን።** ምንም አንሰበስብም። አካውንት፣ ትንተና፣ ማስታወቂያ፣ የብልሽት ሪፖርትና
+ክትትል የለም፤ የፊደል ሰርቨርም የለም።
 
-**በስልክዎ ላይ የሚቆየው።** የግል ትዝታ፣ የካላንደር ክስተቶች፣ ቅንብሮች፣ የጻፉት ጽሑፍ፣
-የተስካኑ የገጽ ምስሎችና OCR ጽሑፍ በመተግበሪያው ማከማቻ ይቆያሉ። የግል ትዝታና የካላንደር
-ክስተቶች በአንድሮይድ ቁልፍ ማከማቻ በተጠበቀ ቁልፍ ተመስጥረዋል። የአቅራቢ ቁልፎች በመተግበሪያው
-ውስጥ አይቀመጡም። የድምፅ ቅጂዎች ከተጻፉ በኋላ ይሰረዛሉ። የተስካኑ ገጾች እርስዎ
-እስኪያጠፏቸው ድረስ ይቆያሉ።
+**በስልክዎ ላይ የሚቆየው።** የግል ትዝታ፣ የካላንደር ክስተቶች፣ ቅንብሮች እንዲሁም በቅርቡ
+የተጠቀሟቸው ኢሞጂዎችና ስቲከሮች በፊደል ማከማቻ ውስጥ ይቆያሉ። የግል ትዝታና የካላንደር ክስተቶች
+በአንድሮይድ ቁልፍ ማከማቻ በተጠበቀ ቁልፍ ተመስጥረዋል። የቅንጥብ ሰሌዳ ታሪክን ካበሩ የቀዱት
+ጽሑፍ በተመሳሳይ መንገድ ለ1 ሰዓት ይቆያል፤ የሰኩት ደግሞ እስኪነቅሉት ወይም እስኪሰርዙት ይቆያል።
+መተግበሪያዎች ሚስጥራዊ ብለው የሚያመለክቱት ጽሑፍ፣ ለምሳሌ የይለፍ ቃል፣ በፍጹም አይቀመጥም።
+የአንድሮይድ ምትኬ ከዚህ ውስጥ ምንም አያካትትም፤ ፊደልን ከስልኩ ሲያጠፉም ሁሉም አብሮ ይሰረዛል።
 
-**የይለፍ ቃልና የኢሜይል መስኮች።** ፊደል ከይለፍ ቃል መስኮች፣ ከኢሜይል መስኮች ወይም
-የግል ትምህርት እንዳይኖር ከሚጠይቁ መስኮች ፈጽሞ አይማርም። እነዚህ መስኮች በአንድሮይድ
-ምልክት ይደረግባቸዋል፤ ፊደልም ትምህርቱን፣ አማራጮቹንና የክላውድ ድምፅን ያጠፋል።
+**የይለፍ ቃልና የኢሜይል መስኮች።** ፊደል ከይለፍ ቃል መስኮች፣ ከኢሜይል መስኮች ወይም የግል
+ትምህርት እንዳይኖር ከሚጠይቁ መስኮች ፈጽሞ አይማርም። እነዚህ መስኮች በአንድሮይድ ምልክት
+ይደረግባቸዋል፤ ፊደልም ትምህርቱንና አማራጮቹን ያጠፋል።
 
-**ኔትወርክ።** የክላውድ ድምፅና የስካነር OCR የኔትወርክ ባህሪዎች ናቸው። ማይኩን መታውቅና
-ካረጋገጡ በኋላ አጭር ቅጂ ወደ ፊደል የኋላ አገልግሎት ይላካል። Extract text መርጠውና
-ካረጋገጡ በኋላ የገጹ ምስል ወደዚያው አገልግሎት ይላካል። አገልግሎቱ የውጭ የAI ቁልፎችን
-ያቆያል፤ የሚጠየቀውን ውጤት ብቻ ይመልሳል። ፊደል ትንተና የለውም። ገጽ ሲቀርጹ የካሜራ
-ፈቃድ ይጠየቃል። የትርጉም ባህሪ አልተካተተም።
+**ኢንተርኔት።** ፊደል አንድሮይድን የኢንተርኔት ፈቃድ አይጠይቅም፤ ስለዚህ ምንም መላክም ሆነ መቀበል
+አይችልም። የሚነኩት ስቲከር በቀጥታ ወደሚጽፉበት መተግበሪያ ይገባል። መተግበሪያው ምስል የማይቀበል
+ከሆነ የአንድሮይድ ማጋሪያ ይከፈታል፤ ወዴት እንደሚሄድ እርስዎ ይመርጣሉ።
 
-**ምርጫዎ።** የግል ትዝታን ማጥፋት፣ የተማረውን ቃል ማየት፣ ማስተካከል፣ በመረጡት ፋይል
-ማስወጣት ወይም በማንኛውም ጊዜ ማጽዳት ይችላሉ። የተስካኑ ገጾችንና OCR ጽሑፍን በማንኛውም
-ጊዜ ማጥፋት ይችላሉ። በመተግበሪያው ውስጥ የሚያስተዳድሩት API ቁልፍ የለም። የድምፅ ቅጂና
-የOCR ስልክ ማስተላለፍ የሚጀምረው እርስዎ ካረጋገጡ በኋላ ብቻ ነው።
+**ምርጫዎ።** የግል ትዝታን ማጥፋት፣ የተማረውን ቃል ማየት፣ ማስተካከል፣ በመረጡት ፋይል ማስወጣት
+ወይም በማንኛውም ጊዜ ማጽዳት ይችላሉ፤ ሲያጸዱት በቅርቡ የተጠቀሟቸው ኢሞጂዎችና ስቲከሮችም
+ይጸዳሉ። የቅንጥብ ሰሌዳ ታሪክ እስኪያበሩት ድረስ ጠፍቶ ይቆያል፤ ሲያጠፉትም ይሰረዛል። ፊደል
+የሚጠይቀው ብቸኛ ፈቃድ አስታዋሽ ሲያዘጋጁ ማሳወቂያ ለማሳየት ነው።
 
-**አግኙን።** ይህ ክፍት ምንጭ ፕሮጀክት ነው። የግላዊነት ችግሮችን በማከማቻው
-issue tracker ያሳውቁ።
+**ለውጦች።** ወደፊት ኢንተርኔት የሚፈልግ ነገር ከተጨመረ ይህ መመሪያ አስቀድሞ ይገልጸዋል፤ እርስዎ
+እስኪጠቀሙበት ድረስም ምንም አይልክም።
+
+**አግኙን።** ፊደል ክፍት ምንጭ ፕሮጀክት ነው። ጥያቄ ካለዎት ወይም የግላዊነት ችግር ካገኙ በዚህ ያሳውቁን፦
+<https://github.com/Haileyesus42/3D-keyboard/issues>።

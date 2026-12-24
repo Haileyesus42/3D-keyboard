@@ -23,23 +23,32 @@ data class LexiconEntry(
 class Lexicon private constructor(
     val entries: List<LexiconEntry>,
 ) {
+    /** An entry with its spelling written without spaces, prepared once. */
+    class Compact(val key: String, val entry: LexiconEntry)
+
     private val exact: Map<String, List<LexiconEntry>>
     private val compact: Map<String, List<LexiconEntry>>
-    private val compactByFirst: Map<Char, List<LexiconEntry>>
-    private val words: List<LexiconEntry>
+
+    /** By first letter, most common first. */
+    private val compactByFirst: Map<Char, List<Compact>>
+
+    /** Single words sorted by spelling, as typed and in lower case, so a prefix is one run. */
+    private val wordsBySpelling: List<Pair<String, LexiconEntry>>
+    private val wordsByLowerCase: List<Pair<String, LexiconEntry>>
+    private val phrases: List<String>
     private val nextByPrevious: Map<String, List<Pair<String, Double>>>
 
     init {
         val exact = LinkedHashMap<String, MutableList<LexiconEntry>>()
         val compact = LinkedHashMap<String, MutableList<LexiconEntry>>()
-        val compactByFirst = LinkedHashMap<Char, MutableList<LexiconEntry>>()
+        val compactByFirst = LinkedHashMap<Char, MutableList<Compact>>()
         val next = LinkedHashMap<String, MutableMap<String, Double>>()
 
         for (entry in entries) {
             exact.getOrPut(normalize(entry.latin)) { mutableListOf() }.add(entry)
             val compactKey = compactKey(entry.latin)
             compact.getOrPut(compactKey) { mutableListOf() }.add(entry)
-            compactByFirst.getOrPut(compactKey.first()) { mutableListOf() }.add(entry)
+            compactByFirst.getOrPut(compactKey.first()) { mutableListOf() }.add(Compact(compactKey, entry))
 
             val fidelWords = entry.fidel.split(' ').filter { it.isNotEmpty() }
             for (i in 0 until fidelWords.size - 1) {
@@ -50,8 +59,11 @@ class Lexicon private constructor(
 
         this.exact = exact.mapValues { it.value.sortedByDescending { e -> e.frequency } }
         this.compact = compact
-        this.compactByFirst = compactByFirst
-        this.words = entries.filter { !it.isPhrase }.sortedByDescending { it.frequency }
+        this.compactByFirst = compactByFirst.mapValues { it.value.sortedByDescending { c -> c.entry.frequency } }
+        val words = entries.filter { !it.isPhrase }.sortedByDescending { it.frequency }
+        this.wordsBySpelling = words.map { it.latin to it }.sortedBy { it.first }
+        this.wordsByLowerCase = words.map { it.latin.lowercase() to it }.sortedBy { it.first }
+        this.phrases = entries.filter { it.isPhrase }.sortedByDescending { it.frequency }.map { it.fidel }.distinct()
         this.nextByPrevious = next.mapValues { map ->
             map.value.entries
                 .sortedByDescending { it.value }
@@ -65,28 +77,23 @@ class Lexicon private constructor(
     fun lookupCompact(latin: String): List<LexiconEntry> =
         compact[compactKey(latin)].orEmpty()
 
-    /** Candidate entries for a segment starting at [start]. */
-    fun compactEntriesStartingAt(value: String, start: Int): List<LexiconEntry> {
+    /** The [limit] most common entries spelled by the letters of [value] from [start] on. */
+    fun compactEntriesStartingAt(value: String, start: Int, limit: Int): List<Compact> {
         val first = value.getOrNull(start) ?: return emptyList()
-        return compactByFirst[first].orEmpty().filter {
-            compactKey(it.latin).let { key -> value.startsWith(key, start) }
+        val found = ArrayList<Compact>(4)
+        for (compact in compactByFirst[first].orEmpty()) {
+            if (!value.startsWith(compact.key, start)) continue
+            found += compact
+            if (found.size == limit) break
         }
+        return found
     }
-
-    fun compactKeyOf(entry: LexiconEntry): String = compactKey(entry.latin)
 
     fun nextWords(previousFidel: String): List<Pair<String, Double>> =
         nextByPrevious[previousFidel].orEmpty()
 
     /** Common phrases are shown when the composing field is empty. */
-    fun commonPhrases(limit: Int = 6): List<String> =
-        entries.asSequence()
-            .filter { it.isPhrase }
-            .sortedByDescending { it.frequency }
-            .map { it.fidel }
-            .distinct()
-            .take(limit)
-            .toList()
+    fun commonPhrases(limit: Int = 6): List<String> = phrases.take(limit)
 
     /** Latin-prefix completions, e.g. "sel" -> ["ሰላም", "ሰላምታ"]. */
     fun complete(
@@ -97,17 +104,21 @@ class Lexicon private constructor(
     ): List<String> {
         if (latinPrefix.isEmpty()) return emptyList()
         val prefix = if (caseSensitive) latinPrefix else latinPrefix.lowercase()
-        return words.asSequence()
-            .filter { entry ->
-                val latin = if (caseSensitive) entry.latin else entry.latin.lowercase()
-                latin.startsWith(prefix)
-            }
-            .map { it.fidel to scoreWord(it, previousFidel) }
-            .distinctBy { it.first }
-            .sortedByDescending { it.second }
-            .map { it.first }
-            .take(limit)
-            .toList()
+        val sorted = if (caseSensitive) wordsBySpelling else wordsByLowerCase
+        var low = 0
+        var high = sorted.size
+        while (low < high) {
+            val middle = (low + high) ushr 1
+            if (sorted[middle].first < prefix) low = middle + 1 else high = middle
+        }
+        val scores = LinkedHashMap<String, Double>()
+        while (low < sorted.size && sorted[low].first.startsWith(prefix)) {
+            val entry = sorted[low++].second
+            val score = scoreWord(entry, previousFidel)
+            val old = scores[entry.fidel]
+            if (old == null || score > old) scores[entry.fidel] = score
+        }
+        return scores.entries.sortedByDescending { it.value }.take(limit).map { it.key }
     }
 
     private fun scoreWord(entry: LexiconEntry, previousFidel: String?): Double {
@@ -158,8 +169,11 @@ class Lexicon private constructor(
             return Lexicon(parsed)
         }
 
+        private val SPACES = Regex("\\s+")
+
+        /** Trims and joins runs of spaces. Typed letters have none, so they come back as they are. */
         fun normalize(value: String): String =
-            value.trim().replace(Regex("\\s+"), " ")
+            if (value.none { it.isWhitespace() }) value else value.trim().replace(SPACES, " ")
 
         fun compactKey(value: String): String =
             value.replace(" ", "").replace("\t", "")

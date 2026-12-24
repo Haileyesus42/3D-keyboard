@@ -3,7 +3,8 @@ package et.fidel.coreengine
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import expo.modules.kotlin.Promise
@@ -20,17 +21,18 @@ import et.fidel.engine.Holiday
 import et.fidel.engine.HolidayCalendar
 import et.fidel.engine.Lexicon
 import et.fidel.engine.Transliterator
-import et.fidel.keyboard.CloudVlmClient
+import et.fidel.keyboard.AmharicWords
+import et.fidel.keyboard.ClipboardHistory
+import et.fidel.keyboard.CloudBackend
 import et.fidel.keyboard.EncryptedStore
 import et.fidel.keyboard.EventRecord
 import et.fidel.keyboard.KeyboardPrefs
 import et.fidel.keyboard.KeyboardSettings
 import et.fidel.keyboard.LegacyCloudCleanup
 import et.fidel.keyboard.MemoryRecord
+import et.fidel.keyboard.RecentItems
 import et.fidel.keyboard.ReminderScheduler
-import org.json.JSONObject
-import java.io.File
-import java.util.concurrent.Executors
+import et.fidel.keyboard.StickerSync
 
 /**
  * Bridges the pure Kotlin engine, the encrypted store, and keyboard settings to
@@ -38,10 +40,9 @@ import java.util.concurrent.Executors
  * lexicon and SQLite database, so there is no second source of truth.
  */
 class CoreEngineModule : Module() {
-    private val engine by lazy { Transliterator.default() }
+    private val engine by lazy { Transliterator(Lexicon.loadDefault(), wordList = AmharicWords::get) }
     private val englishLexicon by lazy { Lexicon.loadEnglishDefault() }
     private var exportPromise: Promise? = null
-    private val ocrExecutor = Executors.newSingleThreadExecutor()
 
     private val context: Context
         get() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
@@ -54,6 +55,9 @@ class CoreEngineModule : Module() {
 
     override fun definition() = ModuleDefinition {
         Name("CoreEngine")
+
+        // Published builds have no server, and then no internet permission either.
+        Constant("hasServer") { CloudBackend.isConfigured }
 
         // ---- Language ---------------------------------------------------
         AsyncFunction("transliterate") { text: String, previous: String?, limit: Int? ->
@@ -87,6 +91,11 @@ class CoreEngineModule : Module() {
 
         Function("setSetting") { key: String, value: Any? ->
             keyboardSettings.set(key, value ?: "")
+            // Turning the clipboard off forgets everything it kept, right away.
+            if (key == "clipboard") {
+                val history = ClipboardHistory.getInstance(context)
+                Handler(Looper.getMainLooper()).post { history.settingChanged() }
+            }
             true
         }
 
@@ -201,22 +210,8 @@ class CoreEngineModule : Module() {
 
         OnCreate {
             LegacyCloudCleanup.purge(context)
-        }
-
-        AsyncFunction("ocrImage") { imagePath: String, promise: Promise ->
-            val appContext = context
-            val file = if (imagePath.startsWith("file://")) {
-                File(Uri.parse(imagePath).path ?: imagePath)
-            } else {
-                File(imagePath)
-            }
-            ocrExecutor.execute {
-                try {
-                    promise.resolve(CloudVlmClient.extractText(appContext, file))
-                } catch (error: Exception) {
-                    promise.reject("E_OCR", error.message ?: "Cloud OCR failed", error)
-                }
-            }
+            StickerSync.schedule(context)
+            AmharicWords.preload()
         }
 
         // ---- Personal memory -------------------------------------------
@@ -232,7 +227,7 @@ class CoreEngineModule : Module() {
                     count ?: 1,
                     language ?: "am",
                 ),
-            )
+            ).also { keyboardSettings.bumpMemoryGeneration() }
         }
 
         AsyncFunction("updateMemory") {
@@ -247,16 +242,20 @@ class CoreEngineModule : Module() {
                 language = language ?: existing.language,
             )
             store.replaceMemory(updated)
+            keyboardSettings.bumpMemoryGeneration()
             memoryMap(updated)
         }
 
         AsyncFunction("deleteMemory") { id: Long ->
             store.deleteMemory(id)
+            keyboardSettings.bumpMemoryGeneration()
             true
         }
 
         AsyncFunction("clearMemory") {
             store.clearMemory()
+            RecentItems(context).clear()
+            keyboardSettings.bumpMemoryGeneration()
             true
         }
 
@@ -459,6 +458,8 @@ class CoreEngineModule : Module() {
         "appLanguage" to prefs.appLanguage,
         "onboardingDone" to prefs.onboardingDone,
         "keyboardStyle" to prefs.keyboardStyle,
+        "languages" to prefs.languages,
+        "clipboard" to prefs.clipboard,
     )
 
     private fun styleOf(value: String?): EthiopianDateFormat = when (value) {

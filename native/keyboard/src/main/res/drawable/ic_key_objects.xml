@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Design Icons (Apache 2.0), "lightbulb-outline", same set as the app UI. Tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M12 2.02Q13.92 2.02 15.52 2.95Q17.11 3.89 18.05 5.48Q18.98 7.08 18.98 9Q18.98 10.73 18.19 12.26Q17.39 13.78 15.98 14.72V17.02Q15.98 17.44 15.7 17.72Q15.42 18 15 18H9Q8.58 18 8.3 17.72Q8.02 17.44 8.02 17.02V14.72Q6.61 13.78 5.81 12.26Q5.02 10.73 5.02 9Q5.02 7.08 5.95 5.48Q6.89 3.89 8.48 2.95Q10.08 2.02 12 2.02ZM9 21V20.02H15V21Q15 21.42 14.72 21.7Q14.44 21.98 14.02 21.98H9.98Q9.56 21.98 9.28 21.7Q9 21.42 9 21ZM12 3.98Q10.64 3.98 9.49 4.66Q8.34 5.34 7.66 6.49Q6.98 7.64 6.98 9Q6.98 10.5 7.83 11.74Q8.67 12.98 9.98 13.59V15.98H14.02V13.59Q15.33 12.98 16.17 11.74Q17.02 10.5 17.02 9Q17.02 7.64 16.34 6.49Q15.66 5.34 14.51 4.66Q13.36 3.98 12 3.98Z" />
+</vector>

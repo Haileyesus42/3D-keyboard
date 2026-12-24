@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "description": "Central Fidel backend proxy for voice transcription and VLM OCR.",
+  "description": "Optional Fidel server: voice transcription and sticker updates.",
   "engines": {
     "node": ">=22"
   },

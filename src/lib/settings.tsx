@@ -9,16 +9,18 @@ type SettingsContextValue = {
 
 const fallback: KeyboardSettings = {
   theme: 'system',
-  keyHeightDp: 48,
+  keyHeightDp: 56,
   sound: true,
   vibration: true,
   learning: true,
   suggestions: true,
-  autocorrect: true,
+  autocorrect: false,
   commaToFidel: true,
   appLanguage: 'system',
   onboardingDone: false,
   keyboardStyle: 'raised',
+  languages: ['am', 'en'],
+  clipboard: false,
 };
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);

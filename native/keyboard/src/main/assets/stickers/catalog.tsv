@@ -1,16 +1,246 @@
-jebena.webp	ጀበና	Jebena coffee ceremony	coffee	coffee,buna,ጀበና
-mesob.webp	መሶብ	Mesob table	food	food,mesob,መሶብ
-injera.webp	እንጀራ	Injera	food	food,injera,እንጀራ
-habesha_kemis.webp	የሀበሻ ቀሚስ	Habesha kemis	culture	culture,clothes,ቀሚስ
-netela.webp	ነጠላ	Netela	culture	culture,clothes,ነጠላ
-demera.webp	ደመራ	Demera	holiday	holiday,meskel,ደመራ
-timket.webp	ጥምቀት	Timket	holiday	holiday,timket,ጥምቀት
-lalibela.webp	ላሊበላ	Lalibela	country	country,lalibela,ቤተክርስቲያን
-eskista.webp	እስክስታ	Eskista	culture	culture,music,dance,እስክስታ
-flag.webp	የኢትዮጵያ ሰንደቅ	Ethiopian flag	country	country,flag,ሰንደቅ
-enkutatash.webp	እንቁጣጣሽ	Enkutatash	holiday	holiday,new year,እንቁጣጣሽ,አበባ
-meskel.webp	መስቀል	Meskel	holiday	holiday,meskel,መስቀል
-genna.webp	ገና	Genna	holiday	holiday,christmas,ገና
-eid.webp	ኢድ	Eid	holiday	holiday,eid,ኢድ
-coffee_cup.webp	ቡና	Coffee	coffee	coffee,cup,ቡና
-mehaber.webp	መሃበር	Mehaber	food	food,family,መሃበር
+# file<TAB>name in Amharic (or its own language)<TAB>name in English<TAB>group<TAB>search words
+# Written by scripts/stickers/build.py
+buni_hello.webp	ሰላም	Hello	buni	ሰላም,Hello,ሰላምታ,hi,wave
+buni_laugh.webp	ሳቅ	Laughing	buni	ሳቅ,Laughing,ሃሃሃ,haha,lol,funny
+buni_love.webp	ፍቅር	In love	buni	ፍቅር,In love,ልብ,heart,እወዳለሁ
+buni_kiss.webp	መሳም	Kiss	buni	መሳም,Kiss,ሳም,mwah,ፍቅር,love
+buni_joy.webp	ደስታ	Yay	buni	ደስታ,Yay,ደስ አለኝ,happy,hooray,party
+buni_cry.webp	ለቅሶ	Crying	buni	ለቅሶ,Crying,አዘንኩ,sad,cry
+buni_angry.webp	ተናደድኩ	Angry	buni	ተናደድኩ,Angry,ንዴት,mad
+buni_wow.webp	ገረመኝ	Wow	buni	ገረመኝ,Wow,ወይ ጉድ,surprised,omg
+buni_night.webp	ደህና እደሩ	Good night	buni	ደህና እደሩ,Good night,እንቅልፍ,sleep,tired,ሌሊት
+buni_morning.webp	እንደምን አደሩ	Good morning	buni	እንደምን አደሩ,Good morning,ጠዋት,ጥዋት,morning,sun,ፀሐይ
+buni_think.webp	ማሰብ	Thinking	buni	ማሰብ,Thinking,hmm,እ?,question,ጥያቄ
+buni_cool.webp	አሪፍ	Cool	buni	አሪፍ,Cool,አራዳ,swag,sunglasses
+buni_ok.webp	እሺ	Okay	buni	እሺ,Okay,ok,እሽ,fine,yes
+buni_shy.webp	አፈርኩ	Shy	buni	አፈርኩ,Shy,ሀፍረት,blush
+buni_sick.webp	አመመኝ	Sick	buni	አመመኝ,Sick,ህመም,ill,fever
+buni_pour.webp	ቡና ቀረበ	Coffee is served	buni	ቡና ቀረበ,Coffee is served,ቡና,coffee,buna,pour
+buni_thanks.webp	አመሰግናለሁ	Thank you	buni	አመሰግናለሁ,Thank you,ምስጋና,thanks,እናመሰግናለን
+buni_sorry.webp	ይቅርታ	Sorry	buni	ይቅርታ,Sorry,አዝናለሁ,apology,please
+buni_dance.webp	ጭፈራ	Dancing	buni	ጭፈራ,Dancing,ሙዚቃ,ዳንስ,dance,music,እስክስታ
+buni_rain.webp	ዝናብ	Rainy day	buni	ዝናብ,Rainy day,ክረምት,rain,umbrella,ጃንጥላ
+buni_call.webp	ደውልልኝ	Call me	buni	ደውልልኝ,Call me,ስልክ,phone,call,ደውይልኝ
+buni_hot.webp	ሞቀኝ	So hot	buni	ሞቀኝ,So hot,ሙቀት,sweat,ፀሐይ
+anbessa_hello.webp	ሰላም	Hi	anbessa	ሰላም,Hi,ሰላምታ,hello,wave,lion
+anbessa_roar.webp	አንበሳ!	Lion!	anbessa	አንበሳ!,Lion!,ጀግና,hero,roar,strong
+anbessa_laugh.webp	ሳቄ አመለጠኝ	Laughing out loud	anbessa	ሳቄ አመለጠኝ,Laughing out loud,ሳቅ,ሃሃሃ,haha,lol,funny
+anbessa_love.webp	ወደድኩት	Love it	anbessa	ወደድኩት,Love it,ፍቅር,love,ልብ,heart
+anbessa_heart.webp	እነሆ ልቤ	Here is my heart	anbessa	እነሆ ልቤ,Here is my heart,ፍቅር,love,ልብ,heart
+anbessa_cry.webp	አለቀስኩ	So sad	anbessa	አለቀስኩ,So sad,ለቅሶ,cry,sad,አዘንኩ
+anbessa_angry.webp	በጣም ተናደድኩ	Furious	anbessa	በጣም ተናደድኩ,Furious,ንዴት,angry,mad,fire
+anbessa_wow.webp	እንዴ!	What?!	anbessa	እንዴ!,What?!,ገረመኝ,wow,omg,surprised
+anbessa_sleep.webp	እንቅልፌ መጣ	Sleepy	anbessa	እንቅልፌ መጣ,Sleepy,እንቅልፍ,sleep,tired,ደክሞኛል,zzz
+anbessa_think.webp	እስቲ ላስብ	Let me think	anbessa	እስቲ ላስብ,Let me think,ማሰብ,hmm,thinking
+anbessa_cool.webp	ምርጥ!	The best	anbessa	ምርጥ!,The best,አሪፍ,cool,like,thumbs up,ጥሩ
+anbessa_please.webp	እባክህ	Pretty please	anbessa	እባክህ,Pretty please,እባክሽ,please,ልመና
+anbessa_tongue.webp	ቀልድ	Just kidding	anbessa	ቀልድ,Just kidding,joke,silly,tongue
+anbessa_king.webp	ንጉሥ	King	anbessa	ንጉሥ,King,crown,ዘውድ,boss,አለቃ
+anbessa_football.webp	ኳስ እንጫወት	Let's play football	anbessa	ኳስ እንጫወት,Let's play football,እግር ኳስ,ball,football,soccer,ስፖርት
+anbessa_gift.webp	ስጦታ	A gift for you	anbessa	ስጦታ,A gift for you,present,ልደት,birthday,gift
+anbessa_flowers.webp	አበባ ላንቺ	Flowers for you	anbessa	አበባ ላንቺ,Flowers for you,አበባ,flower,ፍቅር,love
+anbessa_study.webp	እያጠናሁ ነው	Studying	anbessa	እያጠናሁ ነው,Studying,ጥናት,study,book,መጽሐፍ,school,ፈተና
+anbessa_coffee.webp	የቡና ሰዓት	Coffee time	anbessa	የቡና ሰዓት,Coffee time,ቡና,coffee,buna,morning
+anbessa_graduate.webp	ተመረቅኩ!	I graduated	anbessa	ተመረቅኩ!,I graduated,ምረቃ,graduation,degree,ዲግሪ
+anbessa_strong.webp	ጎበዝ!	Well done	anbessa	ጎበዝ!,Well done,በርታ,bravo,strong,ጀግና
+anbessa_facepalm.webp	ኧረ በስመአብ	Facepalm	anbessa	ኧረ በስመአብ,Facepalm,ኧረ,oh no,አይይ
+anbessa_money.webp	ደመወዝ ገባ!	Payday	anbessa	ደመወዝ ገባ!,Payday,ብር,money,salary,ገንዘብ
+people_selam.webp	ሰላም	Hello	people	ሰላም,Hello,ሰላምታ,hi,wave,ሀበሻ ቀሚስ
+people_tena.webp	ጤና ይስጥልኝ	Good health to you	people	ጤና ይስጥልኝ,Good health to you,ሰላምታ,hello,doctor,ሐኪም,ጤና
+people_thanks.webp	አመሰግናለሁ	Thank you	people	አመሰግናለሁ,Thank you,ምስጋና,thanks,እናመሰግናለን,respect
+people_bless.webp	እግዜር ይስጥልኝ	God bless you	people	እግዜር ይስጥልኝ,God bless you,ምስጋና,thanks,ምርቃት,blessing,አባባ
+people_mother.webp	እናቴ	My mother	people	እናቴ,My mother,እማዬ,mom,mother,ፍቅር,love
+people_amen.webp	አሜን	Amen	people	አሜን,Amen,ጸሎት,pray,prayer,faith,እምነት
+people_alhamdulillah.webp	አልሐምዱሊላህ	Alhamdulillah	people	አልሐምዱሊላህ,Alhamdulillah,ዱዓ,dua,pray,prayer,faith,እምነት
+people_love.webp	እወዳችኋለሁ	I love you all	people	እወዳችኋለሁ,I love you all,ፍቅር,love,ልብ,heart
+people_dontknow.webp	እኔንጃ	I don't know	people	እኔንጃ,I don't know,shrug,አላውቅም,idk,ማን ያውቃል
+people_enough.webp	በቃ!	Enough!	people	በቃ!,Enough!,ንዴት,angry,stop,ተናደድኩ
+people_shock.webp	ወይ ጉድ!	Oh my goodness	people	ወይ ጉድ!,Oh my goodness,ገረመኝ,wow,omg,shock,ጉድ
+people_laugh.webp	ሃሃሃ	Hahaha	people	ሃሃሃ,Hahaha,ሳቅ,laugh,lol,funny
+people_best.webp	ያለቀለት	Top class	people	ያለቀለት,Top class,አሪፍ,cool,like,thumbs up,ምርጥ
+people_tired.webp	ደከመኝ	I'm tired	people	ደከመኝ,I'm tired,ድካም,tired,sleep,ደክሞኛል
+people_bye.webp	ቻው	Bye	people	ቻው,Bye,ደህና ሁኑ,goodbye,wave,ciao
+people_coming.webp	እየመጣሁ ነው	On my way	people	እየመጣሁ ነው,On my way,መጣሁ,coming,run,መንገድ
+people_hungry.webp	ራበኝ!	I'm hungry	people	ራበኝ!,I'm hungry,ርሃብ,hungry,food,ምግብ
+people_goal.webp	ጎል!	Goal!	people	ጎል!,Goal!,ኳስ,football,እግር ኳስ,ስፖርት,win
+people_gold.webp	ወርቅ!	Gold medal	people	ወርቅ!,Gold medal,ሩጫ,run,athletics,win,አሸነፍን,ስፖርት
+people_eskista.webp	እስክስታ	Eskista	people	እስክስታ,Eskista,ጭፈራ,dance,music,ሙዚቃ,ባህል,culture
+people_eskista_pair.webp	እንጨፍር	Let's dance	people	እንጨፍር,Let's dance,እስክስታ,ጭፈራ,dance,party,wedding,ሰርግ
+people_ceremony.webp	ቡና እንጠጣ	Let's have coffee	people	ቡና እንጠጣ,Let's have coffee,ቡና,coffee,buna,ceremony,ጀበና
+people_gursha.webp	ጉርሻ	Gursha	people	ጉርሻ,Gursha,ብላ,ብዪ,eat,food,ምግብ,እንጀራ,injera
+people_wedding.webp	መልካም ጋብቻ	Happy marriage	people	መልካም ጋብቻ,Happy marriage,ሰርግ,wedding,ሙሽራ,bride,groom,couple
+people_graduate.webp	እንኳን ደስ አላችሁ	Congratulations	people	እንኳን ደስ አላችሁ,Congratulations,ምረቃ,graduation,ምስራች,congrats
+people_student.webp	መልካም ፈተና	Good luck in your exam	people	መልካም ፈተና,Good luck in your exam,ፈተና,exam,study,መልካም እድል,luck,ተማሪ
+people_baby.webp	ልጄ	My baby	people	ልጄ,My baby,ህፃን,baby,እናት,mother,love,ፍቅር
+people_selfie.webp	ፎቶ አንሱኝ	Take my picture	people	ፎቶ አንሱኝ,Take my picture,photo,selfie,ፎቶ,camera
+people_music.webp	ሙዚቃ	Listening to music	people	ሙዚቃ,Listening to music,music,ዘፈን,song,headphones
+people_call.webp	ሃሎ?	Hello? (phone)	people	ሃሎ?,Hello? (phone),ስልክ,phone,call,ደውልልኝ
+people_dad.webp	አባቴ	My father	people	አባቴ,My father,አባዬ,dad,father,ፍቅር,love
+people_friends.webp	ጓደኛዬ	My friend	people	ጓደኛዬ,My friend,ጓደኛ,friend,bff,ፍቅር,ወዳጅ
+word_awo.webp	አዎ!	Yes!	words	አዎ!,Yes!,አዎን,yes,yeah
+word_ayhonim.webp	አይሆንም!	No way!	words	አይሆንም!,No way!,አይ,no,never
+word_betam_tiru.webp	በጣም ጥሩ!	Very good!	words	በጣም ጥሩ!,Very good!,ጥሩ,good,great,nice
+word_lik.webp	ልክ ነው	That's right	words	ልክ ነው,That's right,ትክክል,right,correct,true
+word_endet.webp	እንዴት ነው?	How is it going?	words	እንዴት ነው?,How is it going?,ሰላምታ,how are you,hello
+word_dehna.webp	ደህና ነኝ	I'm fine	words	ደህና ነኝ,I'm fine,ደህና,fine,good,ሰላም ነኝ
+word_min_addis.webp	ምን አዲስ?	What's new?	words	ምን አዲስ?,What's new?,ሰላምታ,news,what's up
+word_minim.webp	ምንም አይደል	You're welcome	words	ምንም አይደል,You're welcome,ችግር የለም,no problem,welcome
+word_chigir_yelem.webp	ችግር የለም	No problem	words	ችግር የለም,No problem,ምንም አይደል,ok,relax,no worries
+word_where_m.webp	የት ነህ?	Where are you? (to him)	words	የት ነህ?,Where are you? (to him),where,location,ቦታ,map
+word_where_f.webp	የት ነሽ?	Where are you? (to her)	words	የት ነሽ?,Where are you? (to her),where,location,ቦታ,map
+word_koy.webp	ቆይ!	Wait!	words	ቆይ!,Wait!,ጠብቅ,wait,stop,ቆዪ
+word_kum.webp	ቁም!	Stop!	words	ቁም!,Stop!,stop,ተው,sign
+word_ayzon.webp	አይዞን!	Hang in there!	words	አይዞን!,Hang in there!,አይዞህ,አይዞሽ,courage,support,በርታ
+word_ere.webp	ኧረ!	Come on!	words	ኧረ!,Come on!,እረ,hey,what,really
+word_enhid.webp	እንሂድ!	Let's go!	words	እንሂድ!,Let's go!,go,ሂድ,ጉዞ,travel,ኑ
+word_melkam_ken.webp	መልካም ቀን	Have a good day	words	መልካም ቀን,Have a good day,ቀን,day,good morning,ጠዋት
+word_melkam_mishit.webp	መልካም ምሽት	Good evening	words	መልካም ምሽት,Good evening,ምሽት,evening,night,ማታ
+word_melkam_edil.webp	መልካም እድል	Good luck	words	መልካም እድል,Good luck,እድል,luck,ይቅናህ,exam
+word_welcome.webp	እንኳን ደህና መጡ	Welcome	words	እንኳን ደህና መጡ,Welcome,እንግዳ,ሰላምታ
+word_temesgen.webp	እግዚአብሔር ይመስገን	Thanks be to God	words	እግዚአብሔር ይመስገን,Thanks be to God,ተመስገን,faith,እምነት,pray,God
+word_inshallah.webp	ኢንሻአላህ	Inshallah	words	ኢንሻአላህ,Inshallah,faith,እምነት,God willing,ኢንሻላህ
+word_mashallah.webp	ማሻአላህ	Mashallah	words	ማሻአላህ,Mashallah,faith,እምነት,beautiful,ማሻላህ
+word_des.webp	ደስ ይላል!	How lovely!	words	ደስ ይላል!,How lovely!,ደስታ,happy,nice,lovely
+word_agreed.webp	ተስማምተናል	It's a deal	words	ተስማምተናል,It's a deal,እሺ,deal,agreed,ok,handshake
+word_really.webp	የምር?	Seriously?	words	የምር?,Seriously?,እውነት,really,እውነትህን ነው,ገረመኝ
+word_girum.webp	ግሩም!	Wonderful!	words	ግሩም!,Wonderful!,ግሩም ነው,wonderful,excellent,wow
+word_bertu.webp	በርቱ!	Keep it up!	words	በርቱ!,Keep it up!,በርታ,በርቺ,strong,support,ጎበዝ
+love_you_f.webp	እወድሻለሁ	I love you (to her)	love	እወድሻለሁ,I love you (to her),ፍቅር,love,ልብ,heart
+love_you_m.webp	እወድሃለሁ	I love you (to him)	love	እወድሃለሁ,I love you (to him),ፍቅር,love,ልብ,heart
+love_miss_f.webp	ናፍቀሽኛል	I miss you (to her)	love	ናፍቀሽኛል,I miss you (to her),ናፍቆት,miss,ፍቅር,love
+love_miss_m.webp	ናፍቀኸኛል	I miss you (to him)	love	ናፍቀኸኛል,I miss you (to him),ናፍቆት,miss,ፍቅር,love
+love_wude.webp	ውዴ	My dear	love	ውዴ,My dear,ፍቅር,love,rose,አበባ,ጽጌረዳ
+love_fikre.webp	ፍቅሬ	My love	love	ፍቅሬ,My love,ፍቅር,love,letter,ደብዳቤ
+love_cups.webp	ሁለት ቡና	Coffee for two	love	ሁለት ቡና,Coffee for two,ቡና,coffee,couple,ፍቅር,love,date
+love_marry.webp	ታገቢኛለሽ?	Will you marry me?	love	ታገቢኛለሽ?,Will you marry me?,ቀለበት,ring,marry,ጋብቻ,propose,ፍቅር
+love_broken.webp	ልቤ ተሰበረ	Broken heart	love	ልቤ ተሰበረ,Broken heart,heartbreak,sad,አዘንኩ,ፍቅር
+love_beautiful.webp	የኔ ቆንጆ	My beautiful	love	የኔ ቆንጆ,My beautiful,ቆንጆ,beautiful,ፍቅር,love,ውብ
+love_hug.webp	እቅፍ	Hug	love	እቅፍ,Hug,ፍቅር,love,friends,ጓደኛ
+love_hero.webp	የኔ ጀግና	My hero	love	የኔ ጀግና,My hero,ጀግና,hero,ፍቅር,love,medal
+love_ti_f.webp	የፍቅረኪ እየ	I love you (Tigrinya, to her)	love	የፍቅረኪ እየ,I love you (Tigrinya,to her),ትግርኛ,tigrinya,ፍቕሪ,love,heart
+love_ti_m.webp	የፍቅረካ እየ	I love you (Tigrinya, to him)	love	የፍቅረካ እየ,I love you (Tigrinya,to him),ትግርኛ,tigrinya,ፍቕሪ,love,heart
+love_om.webp	Sin jaalladha	I love you (Oromo)	love	Sin jaalladha,I love you (Oromo),oromo,ኦሮምኛ,jaalala,love,heart
+holiday_adereh.webp	እንኳን አደረሳችሁ	Happy holiday to you all	holidays	እንኳን አደረሳችሁ,Happy holiday to you all,በዓል,holiday,greeting,መልካም በዓል
+holiday_genna.webp	መልካም ገና	Merry Christmas (Genna)	holidays	መልካም ገና,Merry Christmas (Genna),ገና,christmas,ልደት,በዓል,holiday,ታህሳስ
+holiday_genna_night.webp	ብርሃነ ልደቱ	Christmas star	holidays	ብርሃነ ልደቱ,Christmas star,ገና,christmas,ልደት,nativity,candle,ሻማ
+holiday_timket.webp	መልካም ጥምቀት	Happy Timket (Epiphany)	holidays	መልካም ጥምቀት,Happy Timket (Epiphany),ጥምቀት,epiphany,ጥር,በዓል,holiday,water
+holiday_meskel.webp	መልካም መስቀል	Happy Meskel	holidays	መልካም መስቀል,Happy Meskel,ደመራ,demera,መስቀል,መስከረም,በዓል,holiday,fire
+holiday_enkutatash.webp	መልካም አዲስ ዓመት	Happy New Year	holidays	መልካም አዲስ ዓመት,Happy New Year,እንቁጣጣሽ,enkutatash,new year,አዲስ ዓመት,መስከረም,በዓል,አደይ አበባ
+holiday_fasika.webp	መልካም ፋሲካ	Happy Easter (Fasika)	holidays	መልካም ፋሲካ,Happy Easter (Fasika),ፋሲካ,easter,ትንሣኤ,በዓል,holiday,ሚያዝያ
+holiday_rooster.webp	በዓል ደረሰ!	The holiday is coming!	holidays	በዓል ደረሰ!,The holiday is coming!,ዶሮ,chicken,funny,ቀልድ,በዓል,holiday
+holiday_eid.webp	ኢድ ሙባረክ	Eid Mubarak	holidays	ኢድ ሙባረክ,Eid Mubarak,ኢድ,eid,ዒድ,ሸዋል,በዓል,holiday,ረመዳን
+holiday_ramadan.webp	ረመዳን ከሪም	Ramadan Kareem	holidays	ረመዳን ከሪም,Ramadan Kareem,ረመዳን,ramadan,ጾም,fasting,ኢፍጣር,iftar,ተምር
+holiday_arefa.webp	መልካም አረፋ	Happy Eid al-Adha (Arefa)	holidays	መልካም አረፋ,Happy Eid al-Adha (Arefa),አረፋ,eid al adha,ኢድ አል አድሃ,በግ,sheep,በዓል
+holiday_mewlid.webp	መልካም መውሊድ	Happy Mawlid	holidays	መልካም መውሊድ,Happy Mawlid,መውሊድ,mawlid,በዓል,holiday,መስጊድ,mosque
+holiday_irreecha.webp	Baga Irreechaan isin gahe	Happy Irreecha	holidays	Baga Irreechaan isin gahe,Happy Irreecha,ኢሬቻ,irreecha,oromo,ኦሮሞ,በዓል,holiday,thanksgiving
+holiday_adwa.webp	ዓድዋ 1888	Victory of Adwa	holidays	ዓድዋ 1888,Victory of Adwa,አድዋ,adwa,የካቲት 23,victory,ድል,ኢትዮጵያ,ጀግና
+holiday_birthday.webp	መልካም ልደት	Happy birthday	holidays	መልካም ልደት,Happy birthday,ልደት,birthday,cake,ኬክ,party
+holiday_buhe.webp	ሆያ ሆዬ!	Hoya hoye (Buhe)	holidays	ሆያ ሆዬ!,Hoya hoye (Buhe),ቡሄ,buhe,ሙልሙል,ነሐሴ,በዓል,holiday,ዘፈን
+holiday_ashenda.webp	ኣሸንዳ	Ashenda	holidays	ኣሸንዳ,Ashenda,አሸንድዬ,ሻደይ,ትግራይ,ኤርትራ,በዓል,holiday,girls
+holiday_newborn.webp	እንኳን ማርያም ማረችሽ	Congratulations on your baby	holidays	እንኳን ማርያም ማረችሽ,Congratulations on your baby,ልጅ,baby,newborn,እናት,mother,ወለደች
+holiday_fireworks.webp	መልካም በዓል	Happy holiday	holidays	መልካም በዓል,Happy holiday,በዓል,holiday,fireworks,ርችት,party,celebration
+food_beyaynetu.webp	በያይነቱ	Injera platter	food	በያይነቱ,Injera platter,እንጀራ,injera,ምግብ,food,ጾም,fasting
+food_dorowot.webp	ዶሮ ወጥ	Doro wot	food	ዶሮ ወጥ,Doro wot,ምግብ,food,chicken,egg,በዓል
+food_kitfo.webp	ክትፎ	Kitfo	food	ክትፎ,Kitfo,ምግብ,food,ሥጋ,meat,ጉራጌ,gurage
+food_tibs.webp	ጥብስ	Sizzling tibs	food	ጥብስ,Sizzling tibs,ምግብ,food,ሥጋ,meat,ሸክላ
+food_shiro.webp	ሽሮ	Bubbling shiro	food	ሽሮ,Bubbling shiro,ምግብ,food,ጾም,fasting,hot
+food_buna.webp	ቡና	Coffee	food	ቡና,Coffee,buna,ሲኒ,cup,morning
+food_macchiato.webp	ማኪያቶ	Macchiato	food	ማኪያቶ,Macchiato,coffee,ቡና,milk,ወተት,café
+food_tej.webp	ጠጅ	Tej	food	ጠጅ,Tej,honey wine,ብርሌ,drink,መጠጥ,cheers,ጤናችን
+food_spris.webp	ስፕሪስ	Layered juice	food	ስፕሪስ,Layered juice,ጁስ,juice,ጭማቂ,fruit,አቮካዶ,ማንጎ
+food_sambusa.webp	ሳምቡሳ	Sambusa	food	ሳምቡሳ,Sambusa,ምግብ,food,snack,ረመዳን
+food_fendisha.webp	ፈንዲሻ	Popcorn	food	ፈንዲሻ,Popcorn,ቡና,ceremony,snack,movie
+food_dabo.webp	ድፎ ዳቦ	Holiday bread	food	ድፎ ዳቦ,Holiday bread,ዳቦ,bread,በዓል,holiday
+food_himbasha.webp	ሕምባሻ	Himbasha	food	ሕምባሻ,Himbasha,ኣምባሻ,bread,ዳቦ,ትግራይ,ኤርትራ,ሕብስቲ
+food_kolo.webp	ቆሎ	Kolo	food	ቆሎ,Kolo,snack,መክሰስ,barley,ገብስ
+food_bekolo.webp	በቆሎ እሸት	Roasted corn	food	በቆሎ እሸት,Roasted corn,corn,በቆሎ,ክረምት,rainy season
+food_beles.webp	በለስ	Prickly pear	food	በለስ,Prickly pear,fruit,ፍሬ,በለስ ትግራይ,cactus
+food_mango.webp	ማንጎ	Mango	food	ማንጎ,Mango,fruit,ፍራፍሬ,sweet,ጣፋጭ
+food_mar.webp	ማር	Honey	food	ማር,Honey,sweet,ጣፋጭ,የኔ ማር
+food_berbere.webp	ያቃጥላል!	So spicy!	food	ያቃጥላል!,So spicy!,በርበሬ,spicy,hot,ቃሪያ,pepper,ሚጥሚጣ
+food_burger.webp	በርገር	Burger	food	በርገር,Burger,fast food,ምግብ,food
+food_enbla.webp	እንብላ!	Let's eat!	food	እንብላ!,Let's eat!,ብላ,ብዪ,eat,food,ምግብ,ምሳ,lunch,እራት,dinner,መሶብ
+place_lalibela.webp	ላሊበላ	Lalibela	places	ላሊበላ,Lalibela,ቤተ ጊዮርጊስ,church,ቤተክርስቲያን,ሀገር,country
+place_fasil.webp	ጎንደር	Fasil Ghebbi, Gondar	places	ጎንደር,Fasil Ghebbi,Gondar,ፋሲለደስ,castle,ግንብ,ሀገር,country
+place_axum.webp	አክሱም	Axum obelisk	places	አክሱም,Axum obelisk,ሐውልት,obelisk,stele,ኣኽሱም,ሀገር,country,ትግራይ
+place_gojo.webp	ጎጆ ቤት	Home, a tukul	places	ጎጆ ቤት,Home,a tukul,ቤት,house,ሀገር ቤት,village,ገጠር
+place_nile.webp	ጢስ አባይ	Blue Nile Falls	places	ጢስ አባይ,Blue Nile Falls,አባይ,Abay,waterfall,ፏፏቴ,ሀገር,country,ባሕር ዳር
+place_simien.webp	ሰሜን ተራሮች	Simien Mountains	places	ሰሜን ተራሮች,Simien Mountains,ራስ ዳሽን,mountain,ተራራ,hiking,ሀገር,country
+place_erta.webp	ኤርታ አሌ	Erta Ale volcano	places	ኤርታ አሌ,Erta Ale volcano,ዳሎል,volcano,እሳተ ገሞራ,lava,hot,አፋር,ሀገር
+place_taxi.webp	ቦሌ ቦሌ!	Minibus taxi	places	ቦሌ ቦሌ!,Minibus taxi,ታክሲ,taxi,minibus,መንገድ,ሜክሲኮ,ፒያሳ,ride
+place_bajaj.webp	ባጃጅ	Bajaj	places	ባጃጅ,Bajaj,tuk tuk,taxi,ride,መንገድ,ታክሲ
+place_flag.webp	የኢትዮጵያ ሰንደቅ ዓላማ	Ethiopian flag	places	የኢትዮጵያ ሰንደቅ ዓላማ,Ethiopian flag,ኢትዮጵያ,Ethiopia,flag,ሰንደቅ,ባንዲራ,ሀገሬ
+place_fidel.webp	ሀ ሁ ሂ ሃ	The Fidel alphabet	places	ሀ ሁ ሂ ሃ,The Fidel alphabet,ፊደል,fidel,alphabet,letters,school,ትምህርት,ግዕዝ
+place_sunshine.webp	የ13 ወር ፀጋ	13 months of sunshine	places	የ13 ወር ፀጋ,13 months of sunshine,ኢትዮጵያ,Ethiopia,sun,ፀሐይ,calendar,ሀገሬ
+culture_mesob.webp	መሶብ	Mesob	places	መሶብ,Mesob,ምግብ,food,ባህል,culture,basket
+culture_kemis.webp	የሀበሻ ቀሚስ	Habesha kemis	places	የሀበሻ ቀሚስ,Habesha kemis,ቀሚስ,dress,ባህል,culture,ልብስ,clothes
+culture_krar.webp	ክራር	Krar	places	ክራር,Krar,ሙዚቃ,music,instrument,ባህል,culture,ዘፈን
+culture_masinqo.webp	መሰንቆ	Masinqo	places	መሰንቆ,Masinqo,ሙዚቃ,music,instrument,azmari,አዝማሪ,ባህል
+culture_kebero.webp	ከበሮ	Kebero drum	places	ከበሮ,Kebero drum,ሙዚቃ,music,drum,ባህል,ቤተክርስቲያን
+culture_cherries.webp	የቡና ፍሬ	Coffee cherries	places	የቡና ፍሬ,Coffee cherries,ቡና,coffee,buna,ከፋ,farm,ጅማ
+culture_acacia.webp	ግራር	Acacia at sunset	places	ግራር,Acacia at sunset,sunset,ዛፍ,tree,ምሽት,evening,safari
+culture_cross.webp	የላሊበላ መስቀል	Ethiopian cross	places	የላሊበላ መስቀል,Ethiopian cross,መስቀል,cross,faith,እምነት,ኦርቶዶክስ,church
+animal_gelada.webp	ጭላዳ	Gelada	animals	ጭላዳ,Gelada,ዝንጀሮ,monkey,laugh,ሳቅ,እንስሳ,ሰሜን
+animal_walia.webp	ዋልያ	Walia ibex	animals	ዋልያ,Walia ibex,walia,ibex,እንስሳ,ብሔራዊ ቡድን,football
+animal_wolf.webp	ቀይ ቀበሮ	Ethiopian wolf	animals	ቀይ ቀበሮ,Ethiopian wolf,ቀበሮ,fox,wolf,እንስሳ,ባሌ
+animal_hyena.webp	ጅብ	Hyena	animals	ጅብ,Hyena,laugh,እንስሳ,ሐረር,ሌሊት
+animal_donkey.webp	አህያ	Donkey	animals	አህያ,Donkey,እንስሳ,tired,ሥራ,ሸክም
+animal_sheep.webp	በግ	Sheep	animals	በግ,Sheep,እንስሳ,በዓል
+animal_rooster.webp	ዶሮ	Rooster	animals	ዶሮ,Rooster,chicken,እንስሳ,ጠዋት
+animal_ox.webp	በሬ	Ox	animals	በሬ,Ox,bull,cow,ላም,እንስሳ,strong
+animal_camel.webp	ግመል	Camel	animals	ግመል,Camel,እንስሳ,አፋር,ሶማሌ,desert
+animal_cat.webp	ድመት	Cat	animals	ድመት,Cat,kitty,እንስሳ,cute,ውሮ
+animal_dog.webp	ውሻ	Dog	animals	ውሻ,Dog,puppy,እንስሳ,cute,ቡቺ
+animal_cat_love.webp	ውሮ ወደደ	Cat in love	animals	ውሮ ወደደ,Cat in love,ድመት,cat,love,ፍቅር,heart,cute
+animal_dog_sad.webp	ውሻ አዘነ	Sad puppy	animals	ውሻ አዘነ,Sad puppy,ውሻ,dog,sad,cry,አዘንኩ
+life_light.webp	መብራት ጠፋ!	The power is out!	life	መብራት ጠፋ!,The power is out!,መብራት,power,electricity,ጨለማ,dark,funny
+life_network.webp	ኔትወርክ የለም	No network	life	ኔትወርክ የለም,No network,network,internet,ኢንተርኔት,wifi,signal,funny
+life_traffic.webp	ትራፊክ ይዞኛል	Stuck in traffic	life	ትራፊክ ይዞኛል,Stuck in traffic,ትራፊክ ላይ ነኝ,traffic,መንገድ,car,መኪና,late,አረፈድኩ
+life_broke.webp	ብር የለኝም	I'm broke	life	ብር የለኝም,I'm broke,ብር,money,ገንዘብ,broke,ድሃ,funny
+life_news.webp	ሰበር ዜና	Breaking news	life	ሰበር ዜና,Breaking news,ዜና,news,breaking,ወሬ,gossip,tv
+life_battery.webp	ባትሪዬ ሊያልቅ ነው	My battery is dying	life	ባትሪዬ ሊያልቅ ነው,My battery is dying,ባትሪ,battery,ቻርጅ,charge,phone,ስልክ
+life_monday.webp	ሰኞ ነው...	It's Monday...	life	ሰኞ ነው...,It's Monday...,ሰኞ,monday,work,ሥራ,tired,ጠዋት
+life_friday.webp	አርብ ነው!	It's Friday!	life	አርብ ነው!,It's Friday!,አርብ,friday,weekend,ቅዳሜ,party,ደስታ
+life_work.webp	ሥራ ላይ ነኝ	I'm at work	life	ሥራ ላይ ነኝ,I'm at work,ሥራ,work,busy,ስብሰባ,meeting,office,laptop
+life_driving.webp	እየነዳሁ ነው	I'm driving	life	እየነዳሁ ነው,I'm driving,መኪና,drive,car,busy,መንገድ,later
+life_trophy.webp	ዋንጫው የኛ ነው!	The cup is ours!	life	ዋንጫው የኛ ነው!,The cup is ours!,ዋንጫ,trophy,win,አሸነፍን,football,ኳስ,champion
+life_lost.webp	ተሸነፍን	We lost	life	ተሸነፍን,We lost,ኳስ,football,sad,lose,አዘንኩ
+life_hundred.webp	መቶ በመቶ!	One hundred percent!	life	መቶ በመቶ!,One hundred percent!,100,percent,perfect,ትክክል,true
+life_topup.webp	ካርድ ሙላልኝ	Top up my phone	life	ካርድ ሙላልኝ,Top up my phone,ካርድ,airtime,credit,phone,ስልክ,ብር
+life_exam.webp	ፈተና አለብኝ	I have an exam	life	ፈተና አለብኝ,I have an exam,ፈተና,exam,study,ጥናት,stress,school,ተማሪ
+ti_kemey.webp	ከመይ ኣለኹም?	How are you? (Tigrinya)	tigrinya	ከመይ ኣለኹም?,How are you? (Tigrinya),ትግርኛ,tigrinya,ሰላምታ,hello,ከመይ
+ti_yeqenyeley.webp	የቐንየለይ	Thank you (Tigrinya)	tigrinya	የቐንየለይ,Thank you (Tigrinya),ትግርኛ,tigrinya,ምስጋና,thanks
+ti_ewe.webp	እወ!	Yes! (Tigrinya)	tigrinya	እወ!,Yes! (Tigrinya),ትግርኛ,tigrinya,yes
+ti_ayfal.webp	ኣይፋል!	No! (Tigrinya)	tigrinya	ኣይፋል!,No! (Tigrinya),ትግርኛ,tigrinya,no
+ti_hiray.webp	ሕራይ	Okay (Tigrinya)	tigrinya	ሕራይ,Okay (Tigrinya),ትግርኛ,tigrinya,ok
+ti_yiqreta.webp	ይቕሬታ	Sorry (Tigrinya)	tigrinya	ይቕሬታ,Sorry (Tigrinya),ትግርኛ,tigrinya,sorry,apology
+ti_yohana.webp	ዮሃና!	Congratulations! (Tigrinya)	tigrinya	ዮሃና!,Congratulations! (Tigrinya),ትግርኛ,tigrinya,congrats,ሓጎስ,party
+ti_tsibuq.webp	ጽቡቕ!	Good! (Tigrinya)	tigrinya	ጽቡቕ!,Good! (Tigrinya),ትግርኛ,tigrinya,good,nice
+ti_dehan.webp	ደሓን ሕደሩ	Good night (Tigrinya)	tigrinya	ደሓን ሕደሩ,Good night (Tigrinya),ትግርኛ,tigrinya,ለይቲ,night,sleep
+ti_morning.webp	ከመይ ሓዲርኩም	Good morning (Tigrinya)	tigrinya	ከመይ ሓዲርኩም,Good morning (Tigrinya),ትግርኛ,tigrinya,morning,ንግሆ,ሰላምታ
+ti_enqua.webp	እንቋዕ ሓጎሰኩም	Congratulations to you all (Tigrinya)	tigrinya	እንቋዕ ሓጎሰኩም,Congratulations to you all (Tigrinya),ትግርኛ,tigrinya,congrats,ሓጎስ,ምረቓ
+ti_rihus.webp	ርሑስ በዓል	Happy holiday (Tigrinya)	tigrinya	ርሑስ በዓል,Happy holiday (Tigrinya),ትግርኛ,tigrinya,በዓል,holiday,ሓድሽ ዓመት
+om_akkam.webp	Akkam jirtu?	How are you? (Oromo)	oromo	Akkam jirtu?,How are you? (Oromo),oromo,ኦሮምኛ,akkam,hello,nagaa
+om_galatoomaa.webp	Galatoomaa	Thank you (Oromo)	oromo	Galatoomaa,Thank you (Oromo),oromo,ኦሮምኛ,galatoomi,thanks
+om_eeyyee.webp	Eeyyee!	Yes! (Oromo)	oromo	Eeyyee!,Yes! (Oromo),oromo,ኦሮምኛ,yes
+om_lakki.webp	Lakki!	No! (Oromo)	oromo	Lakki!,No! (Oromo),oromo,ኦሮምኛ,no
+om_tole.webp	Tole!	Okay! (Oromo)	oromo	Tole!,Okay! (Oromo),oromo,ኦሮምኛ,ok
+om_dhiifama.webp	Dhiifama	Sorry (Oromo)	oromo	Dhiifama,Sorry (Oromo),oromo,ኦሮምኛ,sorry
+om_gammaddan.webp	Baga gammaddan!	Congratulations! (Oromo)	oromo	Baga gammaddan!,Congratulations! (Oromo),oromo,ኦሮምኛ,congrats
+om_halkan.webp	Halkan gaarii	Good night (Oromo)	oromo	Halkan gaarii,Good night (Oromo),oromo,ኦሮምኛ,night,sleep
+om_guyyaa.webp	Guyyaa gaarii	Have a good day (Oromo)	oromo	Guyyaa gaarii,Have a good day (Oromo),oromo,ኦሮምኛ,day,morning
+om_dhuftan.webp	Baga nagaan dhuftan	Welcome (Oromo)	oromo	Baga nagaan dhuftan,Welcome (Oromo),oromo,ኦሮምኛ,welcome
+om_ayyaana.webp	Ayyaana gaarii	Happy holiday (Oromo)	oromo	Ayyaana gaarii,Happy holiday (Oromo),oromo,ኦሮምኛ,holiday,በዓል
+en_hello.webp	Hello!	Hello!	english	Hello!,hi,hey,ሰላም
+en_thanks.webp	Thank you	Thank you	english	Thank you,thanks,ty,አመሰግናለሁ
+en_yes.webp	Yes!	Yes!	english	Yes!,yeah,yep,አዎ
+en_no.webp	No!	No!	english	No!,nope,never,አይ
+en_ok.webp	OK	OK	english	OK,okay,fine,እሺ
+en_omg.webp	OMG	Oh my God	english	OMG,Oh my God,wow,shock,ወይ ጉድ
+en_lol.webp	LOL	Laughing out loud	english	LOL,Laughing out loud,haha,funny,ሳቅ
+en_love_you.webp	Love you	Love you	english	Love you,love,heart,ፍቅር
+en_good_morning.webp	Good morning	Good morning	english	Good morning,morning,sun,እንደምን አደሩ
+en_good_night.webp	Good night	Good night	english	Good night,night,sleep,ደህና እደሩ
+en_sorry.webp	Sorry	Sorry	english	Sorry,apology,ይቅርታ
+en_birthday.webp	Happy birthday	Happy birthday	english	Happy birthday,birthday,party,ልደት
+en_congrats.webp	Congrats!	Congratulations	english	Congrats!,Congratulations,well done,graduation,እንኳን ደስ አለህ

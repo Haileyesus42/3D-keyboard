@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Design Icons (Apache 2.0), "clipboard-text-outline", same set as the app UI. Tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M18.98,3L14.81,3Q14.39,1.83 13.27,1.31Q12.14,0.8 11.02,1.22Q9.7,1.64 9.19,3L5.02,3Q4.17,3 3.59,3.59Q3,4.17 3,5.02L3,18.98Q3,19.83 3.59,20.41Q4.17,21 5.02,21L18.98,21Q19.83,21 20.41,20.41Q21,19.83 21,18.98L21,5.02Q21,4.17 20.41,3.59Q19.83,3 18.98,3ZM12,3Q12.42,3 12.7,3.28Q12.98,3.56 12.98,3.98Q12.98,4.41 12.7,4.71Q12.42,5.02 12,5.02Q11.58,5.02 11.3,4.71Q11.02,4.41 11.02,3.98Q11.02,3.56 11.3,3.28Q11.58,3 12,3ZM6.98,6.98L17.02,6.98L17.02,5.02L18.98,5.02L18.98,18.98L5.02,18.98L5.02,5.02L6.98,5.02ZM17.02,11.02L6.98,11.02L6.98,9L17.02,9ZM15,15L6.98,15L6.98,12.98L15,12.98Z" />
+</vector>

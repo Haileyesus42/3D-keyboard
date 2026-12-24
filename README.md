@@ -2,15 +2,11 @@
 
 A free, ad-free Android keyboard that turns Latin letters into Ge’ez script as
 you type. Built with React Native + Expo for the app shell and a native Kotlin
-`InputMethodService` for the keyboard itself. Typing, calendar and personal
-memory work offline. Cloud voice and scanner OCR are provided by Fidel's
-central backend service; users never configure providers or supply API keys.
+`InputMethodService` for the keyboard itself. Everything works on the phone:
+published builds have no server, no API key and no internet permission.
 
-**Phases 0–3 are implemented at this snapshot.** Phase 2 has Tigrinya/Afaan
-Oromo typing and cloud voice; games were removed. Phase 3 is the cloud-VLM
-scanner with multi-page capture, searchable/editable OCR text and PDF export.
-Translation, Tesseract, automatic edge detection/perspective correction and the
-extra languages are out of scope. See the phase reports for results and gaps.
+Translation is out of scope. A document scanner was built and removed again
+(December 2026), so that the app depends on nothing outside the phone.
 
 | Home | Fidel keyboard | Fidel layout |
 | --- | --- | --- |
@@ -20,30 +16,44 @@ extra languages are out of scope. See the phase reports for results and gaps.
 | --- | --- | --- |
 | ![Calendar](docs/screenshots/calendar.png) | ![Emoji](docs/screenshots/emoji-panel.png) | ![Stickers](docs/screenshots/sticker-panel.png) |
 
-| Scan | Personal memory | Settings |
-| --- | --- | --- |
-| ![Scan](docs/screenshots/scanner.png) | ![Personal memory](docs/screenshots/memory.png) | ![Settings](docs/screenshots/settings.png) |
+| Personal memory | Settings |
+| --- | --- |
+| ![Personal memory](docs/screenshots/memory.png) | ![Settings](docs/screenshots/settings.png) |
 
 ![Onboarding](docs/screenshots/onboarding.png)
 
-Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
+Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone). The
+emoji and sticker panels are drawn by the keyboard's tests.
 
 ## What is in Phase 1
 
 - **Latin → Fidel translation** with a beam-search lattice, dictionary and
   frequency reranking. All required test vectors pass, including the loose
-  spellings `tenaystlgn` and `tena yistilign`.
+  spellings `tenaystlgn` and `tena yistilign`. A 60,000-word Amharic list
+  (counted from Amharic Wikipedia) picks the real word among the readings and
+  completes words from their first letters: on the 1,000 most common words
+  typed loosely, the first suggestion is right 95% of the time (70% from the
+  rules alone). Rebuild it with `scripts/build-amharic-words.py`.
 - **Native IME** with QWERTY Latin, a Fidel consonant layout (long-press or
-  swipe opens the seven orders plus wa), raw Latin mode, English, punctuation,
+  swipe opens the seven orders plus wa), an as-typed Latin choice in the suggestion bar, English, punctuation,
   Ge’ez numerals, and an insert-today’s-Ethiopian-date key.
 - **Candidate bar**, next-word predictions, English completion, and common
   Amharic phrases.
 - **Encrypted personal memory**: SQLite rows encrypted with AES-256-GCM and a
   key held by the Android Keystore. Password, email and
   `IME_FLAG_NO_PERSONALIZED_LEARNING` fields are never learned from.
-- **Emoji and sticker panel** with Amharic keyword filters, a built-in sticker
-  pack (original illustrations), `InputConnectionCompat.commitContent`, and a
-  share-sheet fallback.
+- **Clipboard**: one tap pastes what was just copied; a panel keeps copied text for
+  an hour (off until turned on, encrypted, pins stay), with select all, copy and cut.
+- **Fast typing**: keys act on press, two thumbs can overlap, and a key press takes
+  under a millisecond to read on a 2018 budget phone, however many words were learned.
+- **Emoji**: all 1,914 of Unicode 17 (a phone shows the ones its Android can draw)
+  in nine groups, with recents, one skin tone for all hands and people, and search in
+  Amharic, Tigrinya, Oromo and English. A word being typed offers its emoji in the bar:
+  ቡና gives ☕.
+- **Stickers**: 244 original drawings in 13 groups, from Buni the jebena and Anbessa the
+  lion to holidays, food, places and everyday phrases in four languages. They arrive as
+  real stickers in WhatsApp and Telegram, and as pictures elsewhere. The drawings are
+  code: see `scripts/stickers/`.
 - **Ethiopian calendar** with Gregorian dates side by side, month navigation,
   fixed and movable holidays/fasts, Bahire Hasab, a two-way converter, Ge’ez
   numerals, Amharic number words, and Ethiopian clock time.
@@ -54,7 +64,7 @@ Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
   follows the system language by default.
 - **No ads, analytics, crash reporting, accounts or tracking SDKs.**
 
-## Phase 2 (languages and cloud voice)
+## Languages, and voice with a server
 
 - **Tigrinya Latin → Fidel** mode with its own starter dictionary (including
   `Q`/ቐ and the `kh` series). The Tigrinya `ቀ` key exposes the ቐ row in the
@@ -64,7 +74,8 @@ Screenshots were taken on a Samsung SM-J610F (Android 10, 2018 low-end phone).
 - The globe key cycles **Amharic → Tigrinya → Fidel → Afaan Oromo → English**.
 - Personal memory is language-tagged, so Tigrinya and Amharic picks do not
   boost each other.
-- **Cloud voice typing** on the keyboard mic button. The app sends the
+- **Cloud voice typing**, only in builds with a Fidel server; otherwise there is no
+  mic button. The app sends the
   recording to Fidel's backend service, which holds all provider credentials.
   There is no API-key or provider configuration in the app. Audio is uploaded
   only after the mic is tapped and an upload confirmation is accepted.
@@ -81,30 +92,13 @@ depend on the server-side model and the network; no offline WER target is
 claimed. See the [Phase 2 report](docs/PHASE-2-REPORT.md) and
 [cloud architecture](docs/CLOUD-ARCHITECTURE.md).
 
-## Phase 3 (cloud-VLM scanner)
-
-- **Document capture** from the system camera with a manual crop step.
-- **Multi-page list** stored in app storage. Pages can be deleted or cleared.
-- **Cloud VLM OCR** through Fidel's backend service. Provider credentials,
-  base URLs and model choice live only on the server; there is no cloud
-  configuration UI in the app.
-- Each page is uploaded only after an explicit **Extract text** confirmation.
-- Extracted text is editable, searchable and copyable. No translation action.
-- **PDF export** through the share sheet, built locally from the page images.
-- Camera permission is requested when the first page is captured.
-
-Not implemented from the original scanner target: live edge detection, automatic
-perspective correction, filters and auto-capture. Capture currently uses the
-system camera and its manual crop screen.
-
 ## Repository layout
 
 ```text
 app/                         Expo Router screens
   (tabs)/index.tsx           Home: setup guide + try-it box
   (tabs)/calendar.tsx        Month view, converter, events
-  (tabs)/scan.tsx            Cloud-VLM scanner, pages, OCR text, PDF
-  (tabs)/settings.tsx        Theme, keyboard, language, cloud, data
+  (tabs)/settings.tsx        Theme, keyboard, language, data
   onboarding.tsx             Three-step first-launch guide
   privacy.tsx                Bilingual privacy page
   memory.tsx                 View/edit/export/clear personal memory
@@ -114,7 +108,8 @@ native/engine/               Pure Kotlin/JVM engine, no Android UI dependencies
 native/keyboard/             Kotlin InputMethodService, views, widget, reminders
 plugins/with-keyboard.js     Expo config plugin that wires the IME and library
 assets/dictionaries/         Source phrases, generated corpus
-assets/stickers/             Sticker artwork and CREDITS.md
+scripts/stickers/            The sticker drawings, as code
+backend/                     Optional server for voice typing and sticker updates
 docs/                        Architecture, transliteration notes, phase report
 artifacts/                   Final release APKs (not needed for a clean checkout)
 ```
@@ -136,57 +131,66 @@ Expo SDK 58 compiles against API 37. The app itself has `minSdk 26` (Android
 
 ## Build and run
 
-The cloud features require a build-time backend URL. No user-facing cloud
-configuration exists.
-
-For local development, run the reference backend and reverse its port:
-
 ```bash
-cd backend && cp .env.example .env   # fill server-only provider key
-cd .. && ./scripts/run-local-backend.sh
-adb reverse tcp:8787 tcp:8787
-# then build with FIDEL_BACKEND_URL=http://127.0.0.1:8787
-```
-
-```bash
-FIDEL_BACKEND_URL=https://api.your-domain.example npm run prebuild
 npm install --legacy-peer-deps
-npm run generate                    # regenerates lexicon + chat corpus + sticker illustrations
 npx expo prebuild --platform android
 npx expo run:android                # debug build on a connected device
 ```
 
-For a release APK:
+For a release APK, which needs no server and asks for no internet access:
 
 ```bash
-cd android
-FIDEL_BACKEND_URL=https://api.your-domain.example \
-  ./gradlew :app:assembleRelease    # builds arm64-v8a + armeabi-v7a split APKs
+cd android && ./gradlew :app:assembleRelease    # arm64-v8a and armeabi-v7a APKs
 ```
 
 The release variant is minified with R8, resource-shrunk, and uses
-`useLegacyPackaging` to compress native libraries into the split APK. It is
-signed with the generated debug keystore for local installation; create a real
-upload key before publishing.
+`useLegacyPackaging` to compress native libraries. It is signed with React
+Native's debug key, which everyone has: fine for test phones, not for publishing.
 
-The current APKs in [`artifacts/`](artifacts) are **local-development builds**
-wired to `http://127.0.0.1:8787`; they require the local backend plus
-`adb reverse`. A production APK must be rebuilt with the public HTTPS
-`FIDEL_BACKEND_URL`. Sizes:
+### Google Play
 
-| APK | Bytes | Download size |
-| --- | ---: | ---: |
-| `fidel-arm64-v8a-release.apk` | 15,047,269 | 14.35 MiB / 15.05 MB |
-| `fidel-armeabi-v7a-release.apk` | 14,260,539 | 13.60 MiB / 14.26 MB |
+```bash
+cd android && ./gradlew :app:bundleRelease -PfidelStore=true
+# app/build/outputs/bundle/release/app-release.aab
+```
 
-SHA-256 checksums are in [artifacts/README.md](artifacts/README.md).
+`-PfidelStore=true` signs with the upload key in `~/fidel-signing` (or
+`-PfidelSigning=<folder>`), which is never in this repository. The folder holds
+the keystore and a `signing.properties` with `storeFile`, `storePassword`,
+`keyAlias` and `keyPassword`. Raise `versionCode` in `app.json` and run
+`npx expo prebuild --platform android` before every upload. A phone with a test
+build must uninstall it before installing Fidel from Play, because the keys differ;
+export Personal memory first.
+
+The generated data can be rebuilt with `npm run generate`: the lexicon, the emoji
+catalog (`scripts/build-emoji.py`) and the stickers (`scripts/stickers/build.py`,
+with `pip install -r scripts/stickers/requirements.txt`).
+
+### With a server
+
+Voice typing and sticker updates need the server in [`backend/`](backend/README.md).
+Name it when building, and the APK gets the mic button, the sticker checks, and
+the internet and microphone permissions:
+
+```bash
+cd android
+FIDEL_BACKEND_URL=https://api.your-domain.example ./gradlew :app:assembleRelease
+```
+
+[PRIVACY.md](PRIVACY.md) describes builds without a server. Update it before
+publishing one with a server; the app's own privacy page changes by itself.
+
+The APKs listed in [`artifacts/`](artifacts) are older local-development builds.
 
 ## Tests and checks
 
 ```bash
-# Pure Kotlin engine: transliteration, 515-case corpus, calendar, Bahire Hasab, crypto
+# Pure Kotlin engine: transliteration, 515-case corpus, 1,000 common words, calendar, Bahire Hasab, crypto
 cd native && ./gradlew :fidel-engine:test
 ./gradlew :fidel-engine:benchmark
+
+# The real keyboard on the computer: typing, deleting, clipboard, emoji, stickers
+./gradlew :fidel-keyboard:testDebugUnitTest     # pictures land in keyboard/build/keyboard-pictures
 
 # TypeScript / Expo
 npm run typecheck
@@ -194,19 +198,15 @@ npm run lint
 npx expo-doctor
 ```
 
-Expected engine result: **15 tests pass**, **515/515 corpus cases in the top
-three**, and a warm JVM benchmark around **0.06 ms per transliteration call**.
-These numbers are reproduced in the phase report.
+All of them pass, with **515/515 corpus cases in the top three**.
 
 ## Privacy and network behaviour
 
-The app has no Firebase, analytics, install-referrer or tracking SDK. The
-manifest keeps `INTERNET`, `CAMERA`, `RECORD_AUDIO`, `POST_NOTIFICATIONS`,
-`VIBRATE` and the system-bound `BIND_INPUT_METHOD` service permission (plus
-AndroidX’s auto-generated receiver permission). `RECORD_AUDIO` is requested only
-when the mic button is first tapped, and `CAMERA` only when the scanner captures
-a page. The legacy `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE`
-permissions pulled by the image picker are explicitly blocked.
+The app has no Firebase, analytics, install-referrer or tracking SDK. A release
+built without a server declares only `POST_NOTIFICATIONS` (asked for when a
+reminder is set), `VIBRATE` and the system-bound `BIND_INPUT_METHOD` (plus
+AndroidX's auto-generated receiver permission). `INTERNET` and `RECORD_AUDIO` are
+removed by `plugins/with-keyboard.js` and only return in builds with a server.
 
 Personal memory and calendar events are encrypted with an Android Keystore key.
 A reminder is scheduled with the native `AlarmManager`; no notification or
@@ -220,26 +220,9 @@ See [PRIVACY.md](PRIVACY.md) for the bilingual privacy policy.
 
 ## Known gaps
 
-- Cloud voice and OCR require internet and a configured Fidel backend. The
-  local-backend APK was device-tested end-to-end with a mock provider: voice
-  inserted `mock transcript` and OCR returned `mock ocr text`. The real provider
-  was not tested because no server-side provider key was supplied. The backend
-  must still be deployed with HTTPS and protected at the edge.
-- The client contains no provider API key or provider setting. Provider
-  credentials exist only in the server environment; the server must be deployed
-  and protected with HTTPS/rate limits.
-- The scanner uses the system camera and manual crop. Live edge detection,
-  perspective correction, filters and auto-capture are not implemented.
-- Scanned pages and OCR text are stored unencrypted in app storage. They stay
-  until the user deletes them. This differs from the encrypted personal-memory
-  store.
-- The scanner adds native dependencies and was expected to raise APK size; see
-  the artifact table.
 - The corpus is 103 curated conversational utterances × 5 spellings = 515
   cases. All variants are in the dictionary, so the 100% score verifies
   coverage and ranking rather than generalisation to unseen chat text.
-- Emoji search is implemented as Amharic/English keyword chips, not a
-  free-text search field inside the IME.
 - The first launch after install took 2.1–4.0 s on the test phone; later cold
   launches were around 0.9–1.3 s. The < 1 s target is not guaranteed on 2018
   hardware.
@@ -273,4 +256,11 @@ The [phase report](docs/PHASE-0-1-REPORT.md) has the full list and next steps.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The Amharic word list,
+[`native/engine/src/main/resources/amharic-words.tsv`](native/engine/src/main/resources/amharic-words.tsv),
+holds word counts from the text of the [Amharic Wikipedia](https://am.wikipedia.org)
+by Wikipedia contributors, and is shared under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Its header
+names the dump it was counted from.
 # 3D-keyboard

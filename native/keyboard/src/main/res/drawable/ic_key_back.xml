@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Design Icons (Apache 2.0), "arrow-left", same set as the app UI. Tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M20.02 11.02V12.98H8.02L13.5 18.52L12.09 19.92L4.17 12L12.09 4.08L13.5 5.48L8.02 11.02Z" />
+</vector>

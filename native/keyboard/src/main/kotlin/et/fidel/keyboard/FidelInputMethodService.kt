@@ -4,12 +4,14 @@ import android.Manifest
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.text.SpannableString
 import android.text.Spanned
+import android.text.TextUtils
 import android.text.style.DynamicDrawableSpan
 import android.text.style.AbsoluteSizeSpan
 import android.text.style.ForegroundColorSpan
@@ -25,13 +27,17 @@ import android.os.SystemClock
 import android.text.InputType
 import android.util.Log
 import android.util.TypedValue
+import android.view.Choreographer
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
+import android.view.KeyEvent
 import android.view.SoundEffectConstants
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
 import android.inputmethodservice.InputMethodService
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
@@ -40,6 +46,7 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import et.fidel.engine.PersonalEntry
+import et.fidel.engine.PersonalWords
 import et.fidel.engine.EthiopianDate
 import et.fidel.engine.EthiopianCalendar
 import et.fidel.engine.EthiopianDateFormat
@@ -47,6 +54,7 @@ import et.fidel.engine.EthiopianDateFormatter
 import et.fidel.engine.Transliterator
 import et.fidel.engine.Lexicon
 import java.io.File
+import java.text.BreakIterator
 import java.util.concurrent.Executors
 import kotlin.math.abs
 import kotlin.math.max
@@ -59,6 +67,46 @@ class FidelInputMethodService : InputMethodService() {
     private companion object {
         const val TAG = "FidelIME"
 
+        /**
+         * Words offered at a time. On the 1,000 most common words, tapping one as
+         * soon as it shows saves 37% of the key presses with three, 40% with four
+         * and 42% with five, which no longer fit the bar.
+         */
+        private const val SUGGESTIONS = 4
+
+        /** Learned words are saved together this long after the first of them. */
+        private const val SAVE_LEARNED_MS = 5_000L
+
+        /** A cursor that moves this long after our last edit was moved by the user. */
+        private const val OWN_EDIT_MS = 500L
+
+        /** The bar's tools come back after this long without a key, so they never flicker between words. */
+        private const val TOOLS_BACK_MS = 1_500L
+
+        /** Two spaces this close together end the sentence. */
+        private const val DOUBLE_SPACE_MS = 500L
+
+        /** Marks that belong right after a word, before the space. */
+        private const val CLOSING_MARKS = ".,?!:;።፣፤፥፦"
+
+        /** Longer text is pasted by the app itself, straight from the phone's clipboard. */
+        private const val MAX_TYPED_PASTE = 100_000
+
+        // Holding backspace: a pause, then a letter at a time, then whole words.
+        private const val BACKSPACE_HOLD_MS = 400L
+        private const val BACKSPACE_LETTER_MS = 50L
+        private const val BACKSPACE_WORD_MS = 100L
+        private const val BACKSPACE_LETTERS_BEFORE_WORDS = 20
+        private const val TEXT_LOOKBACK = 64
+
+        /** Characters besides letters and digits that belong to a word: Ge'ez numerals, marks. */
+        private val WORD_CHARACTER_TYPES = setOf(
+            Character.OTHER_NUMBER.toInt(),
+            Character.LETTER_NUMBER.toInt(),
+            Character.NON_SPACING_MARK.toInt(),
+            Character.COMBINING_SPACING_MARK.toInt(),
+        )
+
         /** The vowel each Fidel order carries, in order, then the wa form. */
         val ORDER_VOWELS = listOf("ä", "u", "i", "a", "e", "ə", "o", "wa")
     }
@@ -67,7 +115,7 @@ class FidelInputMethodService : InputMethodService() {
 
     private val settings by lazy { KeyboardSettings(this) }
     private val store by lazy { EncryptedStore.getInstance(this) }
-    private val engine by lazy { Transliterator.default() }
+    private val engine by lazy { Transliterator(Lexicon.loadDefault(), wordList = AmharicWords::get) }
     private val tigrinyaEngine by lazy {
         Transliterator(
             Lexicon.loadTigrinyaDefault(),
@@ -77,22 +125,59 @@ class FidelInputMethodService : InputMethodService() {
     private val englishLexicon by lazy { Lexicon.loadEnglishDefault() }
     private val oromoLexicon by lazy { Lexicon.loadOromoDefault() }
 
-    private var prefs = KeyboardPrefs("system", 48, true, true, true, true, true, true, "system", false)
+    private var prefs = KeyboardPrefs("system", 48, true, true, true, true, false, true, "system", false)
     private var palette = KeyboardTheme.palette(false)
     private var keyHeightPx = 0
     private var candidateHeightPx = 0
     private var rootView: View? = null
     private var candidateBar: LinearLayout? = null
     private var candidateRow: LinearLayout? = null
-    private var rawButton: TextView? = null
     private var emojiButton: TextView? = null
     private var voiceButton: TextView? = null
-    private var body: LinearLayout? = null
+    private var body: KeyPad? = null
     private var tibebBand: View? = null
+
+    /** Behind the system's navigation bar, below the keys. Only Android 15 and later give it a height. */
+    private var barStrip: View? = null
     private var panel: KeyboardPanel? = null
     private var toolButtons: View? = null
     private var actionsDivider: View? = null
     private var candidateScroll: HorizontalScrollView? = null
+
+    /** The emoji for the word being typed or just typed, at the end of the suggestions. */
+    private var emojiChip: TextView? = null
+    private val recent by lazy { RecentItems(this) }
+
+    /** While set, the keys type into the emoji search instead of the app. */
+    private var search: EmojiSearch? = null
+
+    /** Suggestion chips, kept and refilled: building views for every letter cost more than reading it. */
+    private val chips = ArrayList<TextView>()
+    private var hintView: TextView? = null
+    private var rowShowsChips = false
+    private var shownVoiceState: String? = null
+
+    private val clipboard by lazy { ClipboardHistory.getInstance(this) }
+
+    /** Copied a moment ago: one tap in the bar pastes it. */
+    private var pasteOffer: ClipboardHistory.Current? = null
+    private var pasteChip: TextView? = null
+
+    /** When a key was last pressed; 0 when none has been since the keyboard opened. */
+    private var lastKeyAt = 0L
+    private val bringToolsBack = Runnable {
+        pasteOffer = clipboard.offer()
+        renderCandidates(candidates)
+    }
+
+    /** The space before the cursor was added after a tapped suggestion, not typed. */
+    private var autoSpace = false
+    private var lastSpaceAt = 0L
+    private var barScheduled = false
+    private val drawBar = Choreographer.FrameCallback {
+        barScheduled = false
+        drawCandidates()
+    }
     /** Orders of the Fidel consonant just typed, offered in the bar for one tap. */
     private var orderForms: List<String>? = null
     private var orderCommitted: String? = null
@@ -100,16 +185,47 @@ class FidelInputMethodService : InputMethodService() {
 
     private var currentMode = Mode.AMHARIC
     private var returnMode = Mode.AMHARIC
+
+    /** Changing shift relabels the letter keys in place instead of rebuilding them. */
     private var shift = false
-    private var userRaw = false
+        set(value) {
+            if (field == value) return
+            field = value
+            applyShift()
+        }
+
+    /** While true, the bar lists every language instead of suggestions (the globe key was held). */
+    private var languagePicker = false
+    private val letterKeys = ArrayList<Pair<TextView, String>>()
+    private var shiftKey: TextView? = null
+
+    /** The editor's cursor or selection, from onUpdateSelection; -1 when unknown. */
+    private var selectionStart = -1
+    private var selectionEnd = -1
+    private val backspaceHold = BackspaceHold()
+
+    /** What the key area shows now, so focusing a field skips an identical rebuild. */
+    private var renderedBody: String? = null
+    private var loadedMemoryGeneration = -1L
     private var sensitiveField = false
     private var learningAllowed = true
     private var latinBuffer = ""
     private var compositionPrevious: String? = null
     private var candidates: List<String> = emptyList()
 
-    @Volatile
-    private var memory: List<PersonalEntry> = emptyList()
+    /** The user's own words by language. Main thread only. */
+    private var personal: MutableMap<String, PersonalWords> = HashMap()
+    private var loadingMemory = false
+    private val learnedWhileLoading = ArrayList<LearnedWord>()
+
+    /** Words typed since the last save, and how often. */
+    private val unsaved = LinkedHashMap<LearnedWord, Int>()
+    private val saveLearned = Runnable { saveLearnedWords() }
+
+    /** The word before the cursor when it is known from typing; asking the app is a slow round trip. */
+    private var lastWord: String? = null
+    private var lastWordKnown = false
+    private var lastEditAt = 0L
     private val memoryExecutor = Executors.newSingleThreadExecutor()
     private val voiceExecutor = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -122,7 +238,32 @@ class FidelInputMethodService : InputMethodService() {
     private var voiceAutoStop: Runnable? = null
     private var editorInfo: EditorInfo? = null
 
-    private val isRaw: Boolean get() = sensitiveField || userRaw
+    /** Password and email fields type Latin letters as they are. */
+    private val isRaw: Boolean get() = sensitiveField
+
+    /** The order the globe key steps through, matching [KeyboardSettings.LANGUAGES]. */
+    private val languageOrder = listOf(Mode.AMHARIC, Mode.TIGRINYA, Mode.FIDEL, Mode.OROMO, Mode.ENGLISH)
+
+    private fun settingsCode(mode: Mode): String = when (mode) {
+        Mode.AMHARIC -> "am"
+        Mode.TIGRINYA -> "ti"
+        Mode.FIDEL -> "fidel"
+        Mode.OROMO -> "om"
+        Mode.ENGLISH -> "en"
+        Mode.SYMBOLS -> ""
+    }
+
+    private fun enabledModes(): List<Mode> =
+        languageOrder.filter { settingsCode(it) in prefs.languages }.ifEmpty { listOf(Mode.AMHARIC) }
+
+    private fun languageName(mode: Mode): String = when (mode) {
+        Mode.AMHARIC -> "አማርኛ"
+        Mode.TIGRINYA -> "ትግርኛ"
+        Mode.FIDEL -> "ፊደል"
+        Mode.OROMO -> "Oromoo"
+        Mode.ENGLISH -> "English"
+        Mode.SYMBOLS -> ""
+    }
 
     private val isTransliterationMode: Boolean
         get() = currentMode == Mode.AMHARIC || currentMode == Mode.TIGRINYA
@@ -144,51 +285,79 @@ class FidelInputMethodService : InputMethodService() {
         else -> "am"
     }
 
-    private fun personalFor(mode: Mode = currentMode) =
-        memory.filter { it.language == languageCode(mode) }
+    private fun personalFor(mode: Mode = currentMode): PersonalWords =
+        personal[languageCode(mode)] ?: PersonalWords.NONE
 
     override fun onCreate() {
         super.onCreate()
         LegacyCloudCleanup.purge(this)
+        StickerSync.schedule(this)
+        AmharicWords.preload()
+        EmojiData.preload(this)
         prefs = settings.snapshot()
         palette = KeyboardTheme.palette(settings.isDark(this), prefs.keyboardStyle)
-        keyHeightPx = dp(prefs.keyHeightDp)
+        keyHeightPx = keyHeight()
         candidateHeightPx = dp(46)
-        loadMemory()
+        reloadMemoryIfChanged()
         warmUp()
+        clipboard.onChange = {
+            pasteOffer = clipboard.offer()
+            (panel as? ClipboardPanel)?.refresh() ?: renderCandidates(candidates)
+        }
+        clipboard.start()
     }
 
     override fun onCreateInputView(): View {
         val started = SystemClock.elapsedRealtime()
         prefs = settings.snapshot()
         palette = KeyboardTheme.palette(settings.isDark(this), prefs.keyboardStyle)
-        keyHeightPx = dp(prefs.keyHeightDp)
+        keyHeightPx = keyHeight()
         val view = buildRoot()
         rootView = view
         applyWindowChrome()
-        Log.i(TAG, "createInputView ${SystemClock.elapsedRealtime() - started} ms")
+        Log.i(TAG, "createInputView ${SystemClock.elapsedRealtime() - started} ms, keys ${prefs.keyHeightDp} dp")
         return view
     }
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         val started = SystemClock.elapsedRealtime()
         super.onStartInputView(info, restarting)
+        if (restarting && (panel != null || search != null) && isSameField(editorInfo, info)) {
+            // Many apps restart the field after each emoji or sticker. The next
+            // one is often from the same panel, so it stays open.
+            editorInfo = info
+            return
+        }
+        dropSearch()
         editorInfo = info
         val previous = prefs
         val previousPalette = palette
         prefs = settings.snapshot()
         palette = KeyboardTheme.palette(settings.isDark(this), prefs.keyboardStyle)
-        keyHeightPx = dp(prefs.keyHeightDp)
+        keyHeightPx = keyHeight()
 
         sensitiveField = isSensitive(info)
         learningAllowed = prefs.learning && !sensitiveField && !hasNoPersonalisedLearning(info)
-        loadMemory()
+        reloadMemoryIfChanged()
+        // Some apps restart the field while text is being deleted; keep going then.
+        if (!restarting) backspaceHold.cancel()
+        // A word still being typed when the field restarts stays as shown;
+        // otherwise the next letter would replace it.
+        if (latinBuffer.isNotEmpty()) currentInputConnection?.finishComposingText()
         latinBuffer = ""
         compositionPrevious = null
         candidates = emptyList()
         panel = null
         orderForms = null
         orderCommitted = null
+        languagePicker = false
+        lastWordKnown = false
+        autoSpace = false
+        lastSpaceAt = 0L
+        lastKeyAt = 0L
+        pasteOffer = clipboard.offer()
+        selectionStart = info?.initialSelStart ?: -1
+        selectionEnd = info?.initialSelEnd ?: -1
 
         if (sensitiveField) {
             currentMode = Mode.AMHARIC
@@ -196,21 +365,35 @@ class FidelInputMethodService : InputMethodService() {
         } else if (currentMode == Mode.SYMBOLS) {
             currentMode = returnMode
         }
+        // A language turned off in Settings is left for the first one still on.
+        if (!sensitiveField && currentMode !in enabledModes()) {
+            currentMode = enabledModes().first()
+            returnMode = currentMode
+        }
 
         // A preference or theme change needs a fresh window tree. This is the
         // only expensive operation, and it never runs on a normal key press.
         if (rootView == null || previous.keyHeightDp != prefs.keyHeightDp || previousPalette != palette) {
             setInputView(buildRoot().also { rootView = it })
         } else {
-            renderBody()
+            if (renderedBody != bodyState()) renderBody()
             updateCandidates()
         }
         applyWindowChrome()
         Log.i(TAG, "startInputView ${SystemClock.elapsedRealtime() - started} ms")
     }
 
+    private fun isSameField(before: EditorInfo?, now: EditorInfo?): Boolean =
+        before != null && now != null && before.packageName == now.packageName &&
+            before.fieldId == now.fieldId && before.inputType == now.inputType
+
     override fun onFinishInput() {
+        backspaceHold.cancel()
+        dropSearch()
+        // The base class finishes the word being typed, keeping it as shown.
         super.onFinishInput()
+        selectionStart = -1
+        selectionEnd = -1
         cancelVoiceRecording()
         latinBuffer = ""
         compositionPrevious = null
@@ -220,7 +403,46 @@ class FidelInputMethodService : InputMethodService() {
         editorInfo = null
     }
 
+    /**
+     * The user put the cursor somewhere else, or selected text, while a word
+     * was being typed: keep the word as shown and start afresh, so the next
+     * letter lands at the cursor instead of replacing that word.
+     */
+    override fun onUpdateSelection(
+        oldSelStart: Int,
+        oldSelEnd: Int,
+        newSelStart: Int,
+        newSelEnd: Int,
+        candidatesStart: Int,
+        candidatesEnd: Int,
+    ) {
+        super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
+        selectionStart = newSelStart
+        selectionEnd = newSelEnd
+        // The word before the cursor is another one once the user has moved it.
+        if (SystemClock.uptimeMillis() - lastEditAt > OWN_EDIT_MS) {
+            lastWordKnown = false
+            autoSpace = false
+        }
+        // After our own edits the cursor sits at the end of the word being typed;
+        // an address bar may add a selected completion right after it. Late updates
+        // from before the word began show no word at all, so they do not count.
+        val typing = candidatesStart >= 0 && candidatesEnd > candidatesStart
+        if (latinBuffer.isNotEmpty() && typing && newSelStart != candidatesEnd) {
+            latinBuffer = ""
+            compositionPrevious = null
+            candidates = emptyList()
+            currentInputConnection?.finishComposingText()
+            updateCandidates()
+        }
+    }
+
     override fun onWindowHidden() {
+        backspaceHold.cancel()
+        body?.cancelTouches()
+        saveLearnedWords()
+        StickerImages.clear()
+        KeyTiming.report()
         cancelVoiceRecording()
         super.onWindowHidden()
     }
@@ -229,7 +451,11 @@ class FidelInputMethodService : InputMethodService() {
         cancelVoiceRecording()
         awaitingVoicePermission = false
         VoicePermissionBridge.clear()
-        memoryExecutor.shutdownNow()
+        clipboard.stop()
+        saveLearnedWords()
+        // Lets the last words be saved; the process usually lives on.
+        memoryExecutor.shutdown()
+        Choreographer.getInstance().removeFrameCallback(drawBar)
         voiceExecutor.shutdownNow()
         mainHandler.removeCallbacksAndMessages(null)
         orderTones.release()
@@ -239,19 +465,19 @@ class FidelInputMethodService : InputMethodService() {
     override fun onEvaluateFullscreenMode(): Boolean = false
 
     /**
-     * Samsung and other OEMs paint the area below the IME white by default.
-     * Match it to the keyboard background and pick navigation icons that read
-     * on it, otherwise the gesture bar and the hide-keyboard chevron look
-     * detached from the keyboard.
+     * Below the keys the phone shows its own navigation bar with the
+     * hide-keyboard arrow. Samsung paints it white by default, and in the
+     * keyboard's colour it read as an empty row of keys, so it is painted like
+     * the system bar: black, with light icons.
      */
     private fun applyWindowChrome() {
         val dialogWindow = window?.window ?: return
-        dialogWindow.navigationBarColor = palette.keyboardBackground
+        dialogWindow.navigationBarColor = Color.BLACK
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             dialogWindow.isNavigationBarContrastEnforced = false
         }
         WindowInsetsControllerCompat(dialogWindow, dialogWindow.decorView)
-            .isAppearanceLightNavigationBars = !palette.dark
+            .isAppearanceLightNavigationBars = false
     }
 
     private fun warmUp() {
@@ -269,13 +495,52 @@ class FidelInputMethodService : InputMethodService() {
         }
     }
 
+    /** Personal memory is read again only after it was edited in the app. */
+    private fun reloadMemoryIfChanged() {
+        val generation = settings.memoryGeneration()
+        if (generation == loadedMemoryGeneration) return
+        loadedMemoryGeneration = generation
+        loadMemory()
+    }
+
     private fun loadMemory() {
+        loadingMemory = true
+        learnedWhileLoading.clear()
         memoryExecutor.execute {
-            runCatching {
-                store.allMemory(limit = 3000).map {
-                    PersonalEntry(it.latin, it.fidel, it.count, it.language)
+            val started = SystemClock.elapsedRealtime()
+            val loaded = runCatching {
+                store.allMemory(limit = 3000)
+                    .map { PersonalEntry(it.latin, it.fidel, it.count, it.language) }
+                    .groupBy { it.language }
+                    .mapValuesTo(HashMap()) { PersonalWords(it.value) }
+            }.getOrNull()
+            Log.i(
+                TAG,
+                "Personal memory: ${loaded?.values?.sumOf { it.size } ?: "unreadable,"} words " +
+                    "in ${SystemClock.elapsedRealtime() - started} ms",
+            )
+            mainHandler.post {
+                loadingMemory = false
+                if (loaded != null) {
+                    // Words typed while the saved ones were being read count too.
+                    for (word in learnedWhileLoading) {
+                        loaded.getOrPut(word.language) { PersonalWords() }.learn(word.latin, word.fidel, word.language)
+                    }
+                    personal = loaded
                 }
-            }.onSuccess { memory = it }
+                learnedWhileLoading.clear()
+            }
+        }
+    }
+
+    private fun saveLearnedWords() {
+        mainHandler.removeCallbacks(saveLearned)
+        if (unsaved.isEmpty()) return
+        val words = LinkedHashMap(unsaved)
+        unsaved.clear()
+        if (memoryExecutor.isShutdown) return
+        memoryExecutor.execute {
+            runCatching { store.learnAll(words) }.onFailure { Log.w(TAG, "Learned words were not saved", it) }
         }
     }
 
@@ -299,6 +564,11 @@ class FidelInputMethodService : InputMethodService() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
+        chips.clear()
+        hintView = null
+        pasteChip = null
+        rowShowsChips = false
+        shownVoiceState = null
         val scroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
             // Lets the order row stretch its cells across the whole bar.
@@ -312,11 +582,11 @@ class FidelInputMethodService : InputMethodService() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             addView(
-                makeActionButton(null, R.drawable.ic_key_calendar, "Ethiopian calendar") { openCalendarPanel() },
+                makeActionButton(null, R.drawable.ic_key_clipboard, "Clipboard") { openClipboardPanel() },
                 LinearLayout.LayoutParams(dp(44), candidateHeightPx),
             )
             addView(
-                makeActionButton(null, R.drawable.ic_key_scan, "Scan text with the camera") { openScanner() },
+                makeActionButton(null, R.drawable.ic_key_calendar, "Ethiopian calendar") { openCalendarPanel() },
                 LinearLayout.LayoutParams(dp(44), candidateHeightPx),
             )
             addView(
@@ -327,53 +597,37 @@ class FidelInputMethodService : InputMethodService() {
         toolButtons = tools
         candidateBar.addView(tools)
         candidateBar.addView(scroll, LinearLayout.LayoutParams(0, candidateHeightPx, 1f))
+        // Outside the scrolling words, so it is always in sight and in one place.
+        emojiChip = TextView(this).apply {
+            textSize = 22f
+            gravity = Gravity.CENTER
+            includeFontPadding = false
+            visibility = View.GONE
+            setTextColor(palette.keyText)
+            background = pressableBackground(Color.TRANSPARENT, palette.keyPressed)
+            setOnClickListener {
+                feedback()
+                commitSuggestedEmoji(text.toString())
+            }
+        }
+        candidateBar.addView(emojiChip, LinearLayout.LayoutParams(dp(44), dp(38)))
         // A hairline separates suggestions from the bar's fixed actions.
         actionsDivider = View(this).apply { setBackgroundColor(palette.divider) }
         candidateBar.addView(
             actionsDivider,
             LinearLayout.LayoutParams(dp(1), dp(24)).apply { setMargins(dp(4), 0, dp(4), 0) },
         )
-        rawButton = makeActionButton("abc", null, "Toggle raw Latin mode") {
-            if (!sensitiveField) {
-                if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
-                userRaw = !userRaw
-                shift = false
-                updateRawButton()
-                renderBody()
-                updateCandidates()
-            }
-        }
         voiceButton = makeActionButton(null, R.drawable.ic_key_mic, "Cloud voice typing") {
             onVoiceButton()
         }
         emojiButton = makeActionButton(null, R.drawable.ic_key_emoji, "Emoji and stickers") {
-            if (panel == null) {
-                panel = EmojiStickerPanel(
-                    service = this,
-                    palette = palette,
-                    onEmoji = { insertEmoji(it) },
-                    onSticker = { sendSticker(it) },
-                    onClose = { closePanel() },
-                )
-                candidateBar?.visibility = View.GONE
-                renderBody()
-            } else {
-                closePanel()
-            }
+            openEmojiPanel()
         }
-        candidateBar.addView(
-            rawButton,
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(32)).apply {
-                setMargins(dp(2), 0, dp(4), 0)
-            },
-        )
         candidateBar.addView(voiceButton, LinearLayout.LayoutParams(dp(46), candidateHeightPx))
         candidateBar.addView(emojiButton, LinearLayout.LayoutParams(dp(46), candidateHeightPx))
         this.candidateBar = candidateBar
 
-        body = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-        }
+        body = KeyPad(this)
         root.addView(candidateBar, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, candidateHeightPx,
         ))
@@ -386,14 +640,71 @@ class FidelInputMethodService : InputMethodService() {
         root.addView(body, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT,
         ))
+        keepClearOfSystemBars(root)
         renderBody()
         updateCandidates()
+        // The first bar is drawn right away, so the keyboard never opens with it empty.
+        drawCandidates()
         return root
     }
+
+    /**
+     * From Android 15 on, windows run under the navigation bar, and a keyboard's
+     * does too: without this the space bar would lie below the system's buttons.
+     * Earlier versions keep the window clear of it themselves.
+     */
+    private fun keepClearOfSystemBars(root: LinearLayout) {
+        barStrip = View(this).apply { setBackgroundColor(Color.BLACK) }
+        root.addView(barStrip, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0))
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return
+        root.setOnApplyWindowInsetsListener { _, insets ->
+            // The row with the arrow that hides the keyboard counts as a caption bar.
+            val bars = insets.getInsets(WindowInsets.Type.navigationBars() or WindowInsets.Type.captionBar())
+            val cutout = insets.getInsets(WindowInsets.Type.displayCutout())
+            leaveRoom(maxOf(bars.left, cutout.left), maxOf(bars.right, cutout.right), bars.bottom)
+            insets
+        }
+        // Views added to a window that is already up are not told about its bars.
+        root.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(view: View) = view.requestApplyInsets()
+            override fun onViewDetachedFromWindow(view: View) = Unit
+        })
+    }
+
+    /** A black strip below the keys, like the system's own bar on older phones, and free space beside a camera cutout. */
+    private fun leaveRoom(left: Int, right: Int, bottom: Int) {
+        val root = rootView ?: return
+        if (root.paddingLeft != left || root.paddingRight != right) root.setPadding(left, 0, right, 0)
+        val strip = barStrip ?: return
+        if (strip.layoutParams.height != bottom) {
+            strip.layoutParams.height = bottom
+            strip.requestLayout()
+        }
+    }
+
+    /** The chosen key height. A phone on its side has room for shorter keys only. */
+    private fun keyHeight(): Int {
+        val screen = resources.configuration
+        val chosen = prefs.keyHeightDp
+        if (screen.orientation != Configuration.ORIENTATION_LANDSCAPE) return dp(chosen)
+        return dp(minOf(chosen, (screen.screenHeightDp * 0.11f).toInt().coerceAtLeast(38)))
+    }
+
+    /** Numbers and symbols have a fifth row, a little shorter so the keyboard hardly grows. */
+    private fun symbolHeight(): Int = maxOf(minOf(keyHeightPx, dp(48)), keyHeightPx * 4 / 5)
+
+    /** Letters grow with their keys. */
+    private fun letterSize(): Float = (keyHeightPx / resources.displayMetrics.density * 0.43f).coerceIn(20f, 26f)
+
+    private fun bodyState(): String = "$currentMode|$shift|$sensitiveField|${panel != null}"
 
     private fun renderBody() {
         val body = body ?: return
         body.removeAllViews()
+        body.clearKeys()
+        letterKeys.clear()
+        shiftKey = null
+        renderedBody = bodyState()
         val panel = panel
         if (panel != null) {
             body.addView(panel.view)
@@ -403,6 +714,8 @@ class FidelInputMethodService : InputMethodService() {
         }
         candidateBar?.visibility = View.VISIBLE
         tibebBand?.visibility = View.VISIBLE
+        // While searching, the search box and its results are in the bar's place.
+        if (search != null) candidateBar?.visibility = View.GONE
         body.addView(
             when (currentMode) {
                 Mode.AMHARIC, Mode.TIGRINYA -> buildQwerty(modernEthiopic = true)
@@ -455,15 +768,11 @@ class FidelInputMethodService : InputMethodService() {
                 }
                 val key = makeKey(display, isFunction)
                 if (rawLabel.length == 1 && rawLabel[0].isLetter()) {
-                    key.setOnClickListener {
-                        feedback()
-                        onCharacter(display)
-                    }
+                    letterKeys += key to rawLabel
+                    bindKey(key) { onCharacter(if (shift) rawLabel.uppercase() else rawLabel) }
                 } else {
-                    key.setOnClickListener {
-                        feedback()
-                        handleKey(rawLabel)
-                    }
+                    if (rawLabel == "⇧") shiftKey = key
+                    bindFunctionKey(key, rawLabel)
                 }
                 row.addView(key, keyParams(weight))
             }
@@ -504,18 +813,12 @@ class FidelInputMethodService : InputMethodService() {
                 }
                 val key = makeKey(forms[0], false)
                 key.contentDescription = "${forms[0]}, then pick another order above the keys"
-                key.setOnClickListener {
-                    feedback(order = 0)
-                    typeFidel(forms)
-                }
+                bindKey(key, order = 0) { typeFidel(forms) }
                 row.addView(key, keyParams(1f))
             }
             if (index == 2) {
                 val backspace = makeKey("⌫", true)
-                backspace.setOnClickListener {
-                    feedback()
-                    onBackspace()
-                }
+                bindFunctionKey(backspace, "⌫")
                 row.addView(backspace, keyParams(1.1f))
             }
             keyboard.addView(row)
@@ -530,10 +833,7 @@ class FidelInputMethodService : InputMethodService() {
         listOf("🌐" to 1.15f, "?123" to 1.35f, "፣" to 1f, "።" to 1f, " " to 3.6f, "⏎" to 1.4f)
             .forEach { (label, weight) ->
                 val key = makeKey(label, label in setOf("?123", "🌐", "⏎"))
-                key.setOnClickListener {
-                    feedback()
-                    handleKey(label)
-                }
+                bindFunctionKey(key, label)
                 bottom.addView(key, keyParams(weight))
             }
         keyboard.addView(bottom)
@@ -556,13 +856,12 @@ class FidelInputMethodService : InputMethodService() {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
+                    LinearLayout.LayoutParams.MATCH_PARENT, symbolHeight(),
                 )
             }
             labels.forEach { label ->
                 val key = makeKey(label, false)
-                key.setOnClickListener {
-                    feedback()
+                bindKey(key) {
                     if (label in setOf(".", ",", ":", "?", "!")) onSymbol(label) else commitDirect(label)
                 }
                 row.addView(key, keyParams(1f))
@@ -572,16 +871,13 @@ class FidelInputMethodService : InputMethodService() {
         val bottom = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
+                LinearLayout.LayoutParams.MATCH_PARENT, symbolHeight(),
             )
         }
         listOf("🌐" to 1.05f, "ABC" to 1.3f, "ቀን" to 1.15f, " " to 3.4f, "⌫" to 1.2f, "⏎" to 1.3f)
             .forEach { (label, weight) ->
                 val key = makeKey(label, true)
-                key.setOnClickListener {
-                    feedback()
-                    handleKey(label)
-                }
+                bindFunctionKey(key, label)
                 bottom.addView(key, keyParams(weight))
             }
         keyboard.addView(bottom)
@@ -595,7 +891,7 @@ class FidelInputMethodService : InputMethodService() {
         val ink = if (function) palette.functionKeyText else palette.keyText
         return KeyView(this, if (raised) keyDepthPx() else 0).apply {
             text = label
-            textSize = if (label.length > 1 && function) 15f else 21f
+            textSize = if (label.length > 1 && function) 15f else letterSize()
             typeface = Typeface.create("sans-serif", Typeface.NORMAL)
             gravity = Gravity.CENTER
             setTextColor(ink)
@@ -627,8 +923,15 @@ class FidelInputMethodService : InputMethodService() {
                 text = ""
                 setIcon(this, icon, ink)
             }
+            if (label == "🌐") {
+                setOnLongClickListener {
+                    feedback()
+                    showLanguagePicker()
+                    true
+                }
+            }
             if (label == " ") {
-                // The rubric mark: the active mode, in red, on the space bar.
+                // The rubric mark: the active mode, in red (gold on Genna), on the space bar.
                 val mode = modeLabel()
                 text = if (palette.festive) gennaSpaceLabel(mode) else mode
                 textSize = 13f
@@ -636,6 +939,46 @@ class FidelInputMethodService : InputMethodService() {
                 contentDescription = if (mode.isEmpty()) "Space" else "Space, $mode"
             }
         }
+    }
+
+    /** A key that types the moment it is pressed. Screen readers click the view instead of touching it. */
+    private fun bindKey(view: View, order: Int? = null, action: () -> Unit) {
+        view.setOnClickListener {
+            feedback(order)
+            action()
+        }
+        body?.add(KeyPad.Key(view, feedback = { feedback(order) }, action = action))
+    }
+
+    private fun bindFunctionKey(view: View, label: String) {
+        when (label) {
+            // Enter can send a message, so it waits for the finger to lift and can be slid off.
+            "⏎" -> {
+                bindForReaders(view, label)
+                body?.add(KeyPad.Key(view, { feedback() }, { handleKey(label) }, actsOnRelease = true))
+            }
+            "🌐" -> {
+                bindForReaders(view, label)
+                body?.add(
+                    KeyPad.Key(
+                        view, { feedback() }, { handleKey(label) },
+                        actsOnRelease = true, hold = { showLanguagePicker() },
+                    ),
+                )
+            }
+            "⌫" -> {
+                bindForReaders(view, label)
+                body?.add(
+                    KeyPad.Key(view, { feedback() }, { backspaceHold.press() }, letGo = { backspaceHold.release() }),
+                )
+            }
+            else -> bindKey(view) { handleKey(label) }
+        }
+    }
+
+    private fun bindForReaders(view: View, label: String) = view.setOnClickListener {
+        feedback()
+        handleKey(label)
     }
 
     private fun keyDepthPx(): Int = dp(4)
@@ -656,7 +999,7 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun groundDrawable(): Drawable = when {
-        palette.festive -> WeaveDrawable(palette.keyboardBackground, Color.argb(20, 120, 70, 30), dp(6))
+        palette.festive -> WeaveDrawable(palette.keyboardBackground, Color.argb(13, 255, 214, 170), dp(6))
         palette.style == KeyStyle.RAISED ->
             GrainyGround(palette.keyboardBackground, Grain.tile(resources.displayMetrics.density, palette.dark))
         else -> ColorDrawable(palette.keyboardBackground)
@@ -720,13 +1063,6 @@ class FidelInputMethodService : InputMethodService() {
         Mode.SYMBOLS -> ""
     }
 
-    private fun updateRawButton() {
-        val raw = rawButton ?: return
-        raw.visibility = if (isTransliterationMode && !sensitiveField) View.VISIBLE else View.GONE
-        raw.text = if (isRaw) "ፊደል" else "abc"
-        raw.contentDescription = if (isRaw) "Switch back to Fidel" else "Raw Latin mode"
-    }
-
     private fun onVoiceButton() {
         if (voiceBusy) {
             Toast.makeText(this, "Still transcribing…", Toast.LENGTH_SHORT).show()
@@ -736,15 +1072,7 @@ class FidelInputMethodService : InputMethodService() {
             stopVoiceRecording()
             return
         }
-        if (sensitiveField) return
-        if (!CloudBackend.isConfigured) {
-            Toast.makeText(
-                this,
-                "Cloud voice is unavailable in this build.",
-                Toast.LENGTH_LONG,
-            ).show()
-            return
-        }
+        if (sensitiveField || !CloudBackend.isConfigured) return
         if (
             ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !=
             PackageManager.PERMISSION_GRANTED
@@ -905,75 +1233,165 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun updateVoiceButton() {
         val button = voiceButton ?: return
-        button.visibility = if (sensitiveField) View.GONE else View.VISIBLE
-        when {
-            voiceBusy -> {
-                button.foreground = null
-                button.text = "…"
-            }
-            voiceRecording -> {
-                button.text = ""
-                setIcon(button, R.drawable.ic_key_stop, palette.rubric)
-            }
-            else -> {
-                button.text = ""
-                setIcon(button, R.drawable.ic_key_mic, palette.keyText)
-            }
-        }
-        button.contentDescription = when {
+        // Voice typing needs a Fidel server. Without one there is no button to tap in vain.
+        button.visibility = if (sensitiveField || !CloudBackend.isConfigured) View.GONE else View.VISIBLE
+        val state = when {
             voiceBusy -> "Transcribing"
             voiceRecording -> "Stop recording"
             else -> "Cloud voice typing"
         }
+        // This runs for every letter; the icon only changes with the recording.
+        if (state == shownVoiceState) return
+        shownVoiceState = state
+        button.text = if (voiceBusy) "…" else ""
+        when {
+            voiceBusy -> button.foreground = null
+            voiceRecording -> setIcon(button, R.drawable.ic_key_stop, palette.rubric)
+            else -> setIcon(button, R.drawable.ic_key_mic, palette.keyText)
+        }
+        button.contentDescription = state
         button.isEnabled = !voiceBusy
     }
 
+    /**
+     * Shows [items] in the bar with the next frame. Typing faster than the
+     * screen draws updates it once, with the latest suggestions.
+     */
     private fun renderCandidates(items: List<String>) {
+        candidates = items
+        search?.let { return it.update(if (latinBuffer.isEmpty()) emptyList() else items) }
+        if (barScheduled) return
+        barScheduled = true
+        Choreographer.getInstance().postFrameCallback(drawBar)
+    }
+
+    private fun drawCandidates() {
         val row = candidateRow ?: return
-        row.removeAllViews()
-        updateRawButton()
         updateVoiceButton()
         val forms = orderForms
-        if (forms != null) {
-            renderOrders(row, forms)
+        if (languagePicker || forms != null) {
+            row.removeAllViews()
+            rowShowsChips = false
+            if (languagePicker) renderLanguages(row) else renderOrders(row, forms.orEmpty())
             return
         }
         actionsDivider?.visibility = View.VISIBLE
         emojiButton?.visibility = View.VISIBLE
-        toolButtons?.visibility = if (latinBuffer.isEmpty() && !sensitiveField) View.VISIBLE else View.GONE
-        if (items.isEmpty()) {
-            row.addView(TextView(this).apply {
-                text = candidateHint()
-                textSize = 13f
-                setTextColor(palette.hint)
-                gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(8), 0, dp(8), 0)
-            })
-            return
-        }
-        items.forEachIndexed { index, candidate ->
-            val chip = TextView(this).apply {
-                text = candidate
-                textSize = 17f
-                // The first candidate is what the space bar will commit.
-                if (index == 0 && latinBuffer.isNotEmpty()) {
-                    typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-                }
-                gravity = Gravity.CENTER
-                setTextColor(palette.candidateText)
-                includeFontPadding = false
-                setPadding(dp(10), dp(3), dp(10), dp(3))
-                background = pressableBackground(Color.TRANSPARENT, palette.keyPressed)
-                contentDescription = "Candidate $candidate"
-                setOnClickListener {
-                    feedback()
-                    commitCandidate(candidate)
-                }
+        emojiChip?.let { chip ->
+            val emoji = suggestedEmoji()
+            chip.visibility = if (emoji == null) View.GONE else View.VISIBLE
+            if (emoji != null) {
+                setTextIfNew(chip, emoji)
+                chip.contentDescription = "Emoji $emoji"
             }
-            row.addView(chip, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, dp(34),
-            ).apply { setMargins(dp(2), 0, dp(2), 0) })
         }
+        // Tools and the paste button wait for a pause in typing, so the
+        // suggestions keep the whole bar and stay where they are between words.
+        val pausing = latinBuffer.isEmpty() &&
+            (lastKeyAt == 0L || SystemClock.uptimeMillis() - lastKeyAt >= TOOLS_BACK_MS)
+        toolButtons?.visibility = if (pausing && !sensitiveField) View.VISIBLE else View.GONE
+
+        val hint = hintView ?: makeHint().also { hintView = it }
+        val paste = pasteChip ?: makePasteChip().also { pasteChip = it }
+        if (!rowShowsChips) {
+            row.removeAllViews()
+            row.addView(paste)
+            row.addView(hint)
+            for (chip in chips) row.addView(chip)
+            rowShowsChips = true
+        }
+        val offer = pasteOffer.takeIf { pausing }
+        paste.visibility = if (offer == null) View.GONE else View.VISIBLE
+        if (offer != null) {
+            // Never show a password, whether the app marked it or the field is private.
+            val hidden = offer.sensitive || sensitiveField
+            val text = if (hidden) ClipboardPanel.MASK else offer.text.take(80).trim().replace('\n', ' ')
+            setTextIfNew(paste, text)
+            paste.contentDescription = if (hidden) "Paste hidden text" else "Paste $text"
+        }
+        hint.visibility = if (candidates.isEmpty()) View.VISIBLE else View.GONE
+        if (candidates.isEmpty()) setTextIfNew(hint, candidateHint())
+        while (chips.size < candidates.size) {
+            val chip = makeChip()
+            chips += chip
+            row.addView(chip)
+        }
+        chips.forEachIndexed { index, chip ->
+            val candidate = candidates.getOrNull(index)
+            chip.visibility = if (candidate == null) View.GONE else View.VISIBLE
+            if (candidate == null) return@forEachIndexed
+            // The letters exactly as typed, to keep an English word in Amharic text.
+            val asTyped = isTransliterationMode && latinBuffer.isNotEmpty() && candidate == latinBuffer
+            setTextIfNew(chip, candidate)
+            // The first candidate is what the space bar will commit.
+            chip.typeface = if (index == 0 && latinBuffer.isNotEmpty()) mediumType else regularType
+            chip.setTextColor(if (asTyped) palette.hint else palette.candidateText)
+            chip.contentDescription = if (asTyped) "Keep as typed: $candidate" else "Candidate $candidate"
+            chip.tag = candidate
+        }
+        candidateScroll?.scrollTo(0, 0)
+    }
+
+    private val mediumType by lazy { Typeface.create("sans-serif-medium", Typeface.NORMAL) }
+    private val regularType by lazy { Typeface.create("sans-serif", Typeface.NORMAL) }
+
+    private fun setTextIfNew(view: TextView, text: String) {
+        if (view.text?.toString() != text) view.text = text
+    }
+
+    private fun makeHint(): TextView = TextView(this).apply {
+        textSize = 13f
+        setTextColor(palette.hint)
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(8), 0, dp(8), 0)
+    }
+
+    private fun makePasteChip(): TextView = TextView(this).apply {
+        textSize = 15f
+        gravity = Gravity.CENTER_VERTICAL
+        maxLines = 1
+        ellipsize = TextUtils.TruncateAt.END
+        // What is left between the tools and the mic, so a long text ends in … instead of being cut.
+        maxWidth = (resources.displayMetrics.widthPixels - dp(256)).coerceIn(dp(96), dp(240))
+        includeFontPadding = false
+        setTextColor(palette.keyText)
+        setPadding(dp(10), 0, dp(12), 0)
+        compoundDrawablePadding = dp(6)
+        val icon = ContextCompat.getDrawable(context, R.drawable.ic_key_clipboard)?.mutate()?.apply {
+            setTint(palette.keyText)
+            setBounds(0, 0, dp(18), dp(18))
+        }
+        setCompoundDrawablesRelative(icon, null, null, null)
+        background = StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), rounded(palette.keyPressed, palette.divider, 1))
+            addState(intArrayOf(), rounded(palette.panelCard, palette.divider, 1))
+        }
+        setOnClickListener {
+            feedback()
+            pasteOffer?.let { offer ->
+                clipboard.offerUsed(offer)
+                pasteOffer = null
+                paste(offer.text)
+            }
+        }
+        layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, dp(36),
+        ).apply { setMargins(dp(4), 0, dp(4), 0) }
+    }
+
+    private fun makeChip(): TextView = TextView(this).apply {
+        textSize = 17f
+        gravity = Gravity.CENTER
+        includeFontPadding = false
+        setPadding(dp(9), dp(3), dp(9), dp(3))
+        background = pressableBackground(Color.TRANSPARENT, palette.keyPressed)
+        setOnClickListener {
+            feedback()
+            commitCandidate(it.tag as String)
+        }
+        layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, dp(34),
+        ).apply { setMargins(dp(2), 0, dp(2), 0) }
     }
 
     /**
@@ -981,6 +1399,7 @@ class FidelInputMethodService : InputMethodService() {
      * across the bar, so any other order is one more tap.
      */
     private fun typeFidel(forms: List<String>) {
+        languagePicker = false
         commitDirect(forms[0])
         orderForms = forms.filter { Character.isDefined(it.codePointAt(0)) }
         orderCommitted = forms[0]
@@ -1014,10 +1433,10 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun renderOrders(row: LinearLayout, forms: List<String>) {
         toolButtons?.visibility = View.GONE
+        emojiChip?.visibility = View.GONE
         actionsDivider?.visibility = View.GONE
         voiceButton?.visibility = View.GONE
         emojiButton?.visibility = View.GONE
-        rawButton?.visibility = View.GONE
         val fits = forms.size <= 8
         forms.forEachIndexed { index, form ->
             // The ቀ key carries a second row (ቐ); its orders repeat the vowels.
@@ -1081,7 +1500,6 @@ class FidelInputMethodService : InputMethodService() {
         sensitiveField -> "🔒 Private field — suggestions off"
         !prefs.suggestions -> "Suggestions off"
         currentMode == Mode.SYMBOLS -> "ፊደልና ቁጥሮች"
-        isRaw -> "Raw mode — Latin letters as typed"
         currentMode == Mode.ENGLISH -> "Type in English"
         currentMode == Mode.OROMO -> "Type in Afaan Oromoo"
         else -> "በላቲን ፊደል ይጻፉ · type Latin letters"
@@ -1094,34 +1512,37 @@ class FidelInputMethodService : InputMethodService() {
             latinBuffer.isNotEmpty() -> {
                 val translationEngine = transliterationEngine()
                 if (translationEngine != null) {
-                    translationEngine.candidates(
-                        latinBuffer,
-                        compositionPrevious,
-                        personalFor(),
-                        limit = 3,
+                    withTyped(
+                        translationEngine.candidates(
+                            latinBuffer,
+                            compositionPrevious,
+                            personalFor(),
+                            limit = SUGGESTIONS,
+                        ),
                     )
                 } else {
                     latinLexicon()?.complete(
                         latinBuffer,
                         compositionPrevious?.lowercase(),
-                        limit = 3,
+                        limit = SUGGESTIONS,
                         caseSensitive = false,
                     ).orEmpty()
                 }
             }
             !isTransliterationMode && latinLexicon() != null -> {
                 val dictionary = latinLexicon()!!
-                val previous = previousWordFromText()?.lowercase()
+                val previous = previousWord()?.lowercase()
                 val predicted = if (previous == null) emptyList() else dictionary.predictNext(previous, 4)
-                (predicted + dictionary.commonPhrases(4)).distinct().take(3)
+                (predicted + dictionary.commonPhrases(4)).distinct().take(SUGGESTIONS)
             }
             isRaw -> emptyList()
-            else -> transliterationEngine()?.suggestions(previousWordFromText(), limit = 3).orEmpty()
+            else -> transliterationEngine()?.suggestions(previousWord(), limit = SUGGESTIONS).orEmpty()
         }
         renderCandidates(candidates)
     }
 
     private fun onCharacter(label: String) {
+        dismissLanguagePicker()
         when (currentMode) {
             Mode.AMHARIC, Mode.TIGRINYA -> {
                 if (isRaw) {
@@ -1137,24 +1558,24 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun appendLatin(letter: String) {
-        if (latinBuffer.isEmpty()) compositionPrevious = previousWordFromText()
+        if (latinBuffer.isEmpty()) compositionPrevious = previousWord()
+        autoSpace = false
         if (latinBuffer.length >= 80) return
         latinBuffer += letter
         updateComposing()
     }
 
     private fun appendLatinWord(letter: String) {
-        if (latinBuffer.isEmpty()) compositionPrevious = previousWordFromText()
+        if (latinBuffer.isEmpty()) compositionPrevious = previousWord()
+        autoSpace = false
         if (latinBuffer.length >= 80) return
         latinBuffer += letter
-        if (shift) {
-            shift = false
-            renderBody()
-        }
+        shift = false
         updateComposing()
     }
 
     private fun updateComposing() {
+        lastEditAt = SystemClock.uptimeMillis()
         val inputConnection = currentInputConnection
         if (latinBuffer.isEmpty()) {
             inputConnection?.setComposingText("", 1)
@@ -1168,15 +1589,15 @@ class FidelInputMethodService : InputMethodService() {
                 latinBuffer,
                 compositionPrevious,
                 personalFor(),
-                limit = 3,
+                limit = SUGGESTIONS,
             )
-            candidates = result
+            candidates = withTyped(result)
             inputConnection?.setComposingText(result.firstOrNull() ?: latinBuffer, 1)
         } else {
             candidates = latinLexicon()?.complete(
                 latinBuffer,
                 compositionPrevious?.lowercase(),
-                limit = 3,
+                limit = SUGGESTIONS,
                 caseSensitive = false,
             ).orEmpty()
             inputConnection?.setComposingText(latinBuffer, 1)
@@ -1187,18 +1608,56 @@ class FidelInputMethodService : InputMethodService() {
     private fun commitCandidate(candidate: String) {
         if (latinBuffer.isNotEmpty()) {
             commitBufferWord(candidate, trailingSpace = true)
+            autoSpace = true
         } else {
             feedbackNoop()
             currentInputConnection?.commitText("$candidate ", 1)
+            rememberWord(candidate)
+            autoSpace = true
             updateCandidates()
         }
+    }
+
+    /** The emoji that goes with the word being typed, or with the one just typed. */
+    private fun suggestedEmoji(): String? {
+        if (!prefs.suggestions || sensitiveField || currentMode == Mode.SYMBOLS) return null
+        val tone = recent.tone
+        // Asking the app what is before the cursor would be too slow here.
+        if (latinBuffer.isEmpty()) return if (lastWordKnown) lastWord?.let { EmojiData.forWord(it, tone) } else null
+        val best = candidates.firstOrNull()
+        best?.let { EmojiData.forWord(it, tone) }?.let { return it }
+        EmojiData.forWord(latinBuffer, tone)?.let { return it }
+        // Half a word may be on its way to one with an emoji. A whole one, like
+        // እና (and), is not: the mother of እናቴ has no place there.
+        val whole = when (currentMode) {
+            Mode.AMHARIC -> best != null && AmharicWords.get()?.contains(best) == true
+            Mode.TIGRINYA -> false
+            else -> latinLexicon()?.lookup(latinBuffer.lowercase())?.isNotEmpty() == true
+        }
+        return if (whole) null else candidates.firstNotNullOfOrNull { EmojiData.forWord(it, tone) }
+    }
+
+    /** Takes the place of a word still being typed; after a finished word it is added. */
+    private fun commitSuggestedEmoji(emoji: String) {
+        currentInputConnection?.commitText("$emoji ", 1)
+        latinBuffer = ""
+        compositionPrevious = null
+        shift = false
+        candidates = emptyList()
+        lastWordKnown = false
+        lastEditAt = SystemClock.uptimeMillis()
+        autoSpace = true
+        if (learningAllowed) recent.useEmoji(emoji)
+        updateCandidates()
     }
 
     private fun commitBufferWord(word: String, trailingSpace: Boolean) {
         val inputConnection = currentInputConnection ?: return
         feedbackNoop()
         inputConnection.commitText(word + if (trailingSpace) " " else "", 1)
-        if (isTransliterationMode && !isRaw) learn(latinBuffer, word, languageCode())
+        rememberWord(word)
+        // A word kept in Latin letters is not an Amharic spelling to learn.
+        if (isTransliterationMode && !isRaw && word != latinBuffer) learn(latinBuffer, word, languageCode())
         latinBuffer = ""
         compositionPrevious = null
         shift = false
@@ -1207,24 +1666,66 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun onSpace() {
+        val now = SystemClock.uptimeMillis()
         if (latinBuffer.isNotEmpty()) {
-            val word = when {
-                currentMode == Mode.ENGLISH -> preferredEnglishWord()
-                isTransliterationMode -> candidates.firstOrNull()
-                    ?: transliterationEngine()?.toFidel(latinBuffer, compositionPrevious)
-                    ?: latinBuffer
-                else -> latinBuffer
-            }
-            commitBufferWord(word, trailingSpace = true)
-        } else {
-            currentInputConnection?.commitText(" ", 1)
-            updateCandidates()
+            commitBufferWord(pendingWord(), trailingSpace = true)
+            lastSpaceAt = now
+            return
         }
+        if (autoSpace) {
+            // Tapping a suggestion already added the space; the habit of
+            // pressing it too must not leave two.
+            autoSpace = false
+            lastSpaceAt = now
+            return
+        }
+        val inputConnection = currentInputConnection ?: return
+        val before = if (now - lastSpaceAt < DOUBLE_SPACE_MS && !sensitiveField && search == null) {
+            inputConnection.getTextBeforeCursor(2, 0)
+        } else {
+            null
+        }
+        // Only right after a word: one letter, one space.
+        if (before?.length == 2 && before[1] == ' ' && before[0].isLetterOrDigit()) {
+            val mode = if (currentMode == Mode.SYMBOLS) returnMode else currentMode
+            val mark = if (mode == Mode.ENGLISH || mode == Mode.OROMO) "." else "።"
+            inputConnection.beginBatchEdit()
+            inputConnection.deleteSurroundingText(1, 0)
+            inputConnection.commitText("$mark ", 1)
+            inputConnection.endBatchEdit()
+            lastSpaceAt = 0L
+        } else {
+            inputConnection.commitText(" ", 1)
+            lastSpaceAt = now
+        }
+        lastEditAt = now
+        updateCandidates()
     }
 
+    /** Types [mark] after a word. The space a tapped suggestion added moves behind it. */
+    private fun commitMark(mark: String) {
+        val inputConnection = currentInputConnection ?: return
+        if (autoSpace && inputConnection.getTextBeforeCursor(1, 0)?.toString() == " ") {
+            inputConnection.beginBatchEdit()
+            inputConnection.deleteSurroundingText(1, 0)
+            inputConnection.commitText("$mark ", 1)
+            inputConnection.endBatchEdit()
+        } else {
+            autoSpace = false
+            inputConnection.commitText(mark, 1)
+        }
+        lastEditAt = SystemClock.uptimeMillis()
+    }
+
+    /**
+     * What space commits in English: the letters typed. With "English
+     * autocorrect" on it finishes the word they begin, but never stretches a
+     * word that is already complete ("we" into "were") or a very short one.
+     */
     private fun preferredEnglishWord(): String {
         val typed = latinBuffer
-        if (!prefs.autocorrect || typed.isEmpty()) return typed
+        if (!prefs.autocorrect || typed.length < 3) return typed
+        if (englishLexicon.lookup(typed.lowercase()).isNotEmpty()) return typed
         val completion = candidates.firstOrNull() ?: return typed
         if (completion.length <= typed.length || !completion.lowercase().startsWith(typed.lowercase())) {
             return typed
@@ -1238,15 +1739,10 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun onEnter() {
         if (latinBuffer.isNotEmpty()) {
-            val word = when {
-                currentMode == Mode.ENGLISH -> preferredEnglishWord()
-                isTransliterationMode -> candidates.firstOrNull()
-                    ?: transliterationEngine()?.toFidel(latinBuffer, compositionPrevious)
-                    ?: latinBuffer
-                else -> latinBuffer
-            }
+            val word = pendingWord()
             commitBufferWord(word, trailingSpace = false)
         }
+        search?.let { return it.pickFirst() }
         if (!sendDefaultEditorAction(true)) {
             currentInputConnection?.commitText("\n", 1)
         }
@@ -1254,42 +1750,144 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun onBackspace() {
+        deleteBackward(byWord = false, firstPress = true)
+    }
+
+    /**
+     * One backspace. A word being typed loses its last Fidel letter, vowel and
+     * consonant together; selected text goes at once; otherwise the character
+     * (or, held long enough, the word) before the cursor. Returns false when
+     * there was nothing to delete.
+     */
+    private fun deleteBackward(byWord: Boolean, firstPress: Boolean): Boolean {
         clearOrders()
-        val inputConnection = currentInputConnection
+        dismissLanguagePicker()
+        val inputConnection = currentInputConnection ?: return false
         if (latinBuffer.isNotEmpty()) {
-            latinBuffer = latinBuffer.substring(0, latinBuffer.offsetByCodePoints(latinBuffer.length, -1))
+            val letters = when {
+                byWord -> latinBuffer.length
+                isTransliterationMode && !isRaw -> transliterationEngine()?.lastSyllableLength(latinBuffer) ?: 1
+                else -> 1
+            }
+            latinBuffer = latinBuffer.dropLast(letters.coerceIn(1, latinBuffer.length))
             if (latinBuffer.isEmpty()) {
                 compositionPrevious = null
-                inputConnection?.setComposingText("", 1)
+                inputConnection.setComposingText("", 1)
                 updateCandidates()
             } else {
                 updateComposing()
             }
-        } else {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                inputConnection?.deleteSurroundingTextInCodePoints(1, 0)
-            } else {
-                inputConnection?.deleteSurroundingText(1, 0)
-            }
+            return true
+        }
+
+        lastWordKnown = false
+        autoSpace = false
+        val selected = inputConnection.getSelectedText(0)
+        if (!selected.isNullOrEmpty() || (search == null && selectionStart >= 0 && selectionStart != selectionEnd)) {
+            inputConnection.commitText("", 1)
+            // Forget it, so an app that reported it wrongly costs one press, not every one.
+            selectionStart = -1
+            selectionEnd = -1
             updateCandidates()
+            return true
+        }
+
+        val before = inputConnection.getTextBeforeCursor(TEXT_LOOKBACK, 0)
+        if (before != null && before.isEmpty()) {
+            // Nothing before the cursor. Apps may still use the key, for example
+            // to remove an address chip, so the first press goes to them. Terminals
+            // and games take keys only and never report text: repeat it for them.
+            val keysOnly = editorInfo?.inputType == InputType.TYPE_NULL
+            if (firstPress || keysOnly) sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
+            if (firstPress) updateCandidates()
+            return keysOnly
+        }
+        if (before != null) {
+            val length = if (byWord) wordLengthBefore(before) else characterLengthBefore(before)
+            inputConnection.deleteSurroundingText(length, 0)
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            // The app does not say what is there: delete one code point.
+            inputConnection.deleteSurroundingTextInCodePoints(1, 0)
+        } else {
+            inputConnection.deleteSurroundingText(1, 0)
+        }
+        // While held, suggestions wait for the release: rebuilding the bar for
+        // every letter would slow the deleting down.
+        if (firstPress) updateCandidates()
+        return true
+    }
+
+    /** The last character as a reader sees it: an emoji made of several code points counts as one. */
+    private fun characterLengthBefore(text: CharSequence): Int {
+        val characters = BreakIterator.getCharacterInstance()
+        characters.setText(text.toString())
+        val end = characters.last()
+        val start = characters.previous()
+        return if (start == BreakIterator.DONE) 1 else (end - start).coerceAtLeast(1)
+    }
+
+    /** The last word in [text] with the spaces after it, or one symbol; never 0. */
+    private fun wordLengthBefore(text: CharSequence): Int {
+        var start = text.length
+        while (start > 0 && text[start - 1].isWhitespace()) start--
+        if (start > 0 && isWordCharacter(text[start - 1])) {
+            while (start > 0 && isWordCharacter(text[start - 1])) start--
+        } else if (start > 0) {
+            start -= characterLengthBefore(text.subSequence(0, start))
+        }
+        return (text.length - start).coerceAtLeast(1)
+    }
+
+    private fun isWordCharacter(char: Char): Boolean =
+        char.isLetterOrDigit() || Character.getType(char) in WORD_CHARACTER_TYPES
+
+    /**
+     * Backspace deletes as soon as it is pressed and keeps going while held:
+     * a letter at a time at first, then whole words, so holding it clears a
+     * long message in a few seconds.
+     */
+    private inner class BackspaceHold : Runnable {
+        private var held = false
+        private var repeats = 0
+
+        fun press() {
+            cancel()
+            held = true
+            deleteBackward(byWord = false, firstPress = true)
+            mainHandler.postDelayed(this, BACKSPACE_HOLD_MS)
+        }
+
+        override fun run() {
+            if (!held) return
+            repeats++
+            val byWord = repeats > BACKSPACE_LETTERS_BEFORE_WORDS
+            // Nothing more to delete: wait for the finger to lift.
+            if (!deleteBackward(byWord, firstPress = false)) return
+            mainHandler.postDelayed(this, if (byWord) BACKSPACE_WORD_MS else BACKSPACE_LETTER_MS)
+        }
+
+        fun release() {
+            val repeated = held && repeats > 0
+            cancel()
+            if (repeated) updateCandidates()
+        }
+
+        fun cancel() {
+            held = false
+            repeats = 0
+            mainHandler.removeCallbacks(this)
         }
     }
 
     private fun onPunctuation(label: String) {
         if (latinBuffer.isNotEmpty()) {
-            val word = when {
-                currentMode == Mode.ENGLISH -> preferredEnglishWord()
-                isTransliterationMode -> candidates.firstOrNull()
-                    ?: transliterationEngine()?.toFidel(latinBuffer, compositionPrevious)
-                    ?: latinBuffer
-                else -> latinBuffer
-            }
+            val word = pendingWord()
             commitBufferWord(word, trailingSpace = false)
         }
         val mapped = if (
             label == "," && currentMode == Mode.AMHARIC && !isRaw && prefs.commaToFidel
         ) "፣" else label
-        currentInputConnection?.commitText(mapped, 1)
+        commitMark(mapped)
         updateCandidates()
     }
 
@@ -1298,7 +1896,7 @@ class FidelInputMethodService : InputMethodService() {
             val inputConnection = currentInputConnection
             val before = inputConnection?.getTextBeforeCursor(1, 0)?.toString()
             if (before == ":" && returnMode != Mode.ENGLISH && returnMode != Mode.OROMO) {
-                inputConnection?.deleteSurroundingText(1, 1)
+                inputConnection?.deleteSurroundingText(1, 0)
                 inputConnection?.commitText("።", 1)
             } else {
                 inputConnection?.commitText(":", 1)
@@ -1318,11 +1916,9 @@ class FidelInputMethodService : InputMethodService() {
 
     private fun handleKey(label: String) {
         clearOrders()
+        dismissLanguagePicker()
         when (label) {
-            "⇧" -> {
-                shift = !shift
-                renderBody()
-            }
+            "⇧" -> shift = !shift
             "⌫" -> onBackspace()
             "?123" -> {
                 if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
@@ -1354,52 +1950,245 @@ class FidelInputMethodService : InputMethodService() {
         }
     }
 
+    /** The globe key: the next language turned on in Settings (Amharic and English by default). */
     private fun cycleLanguage() {
-        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
-        val base = if (currentMode == Mode.SYMBOLS) returnMode else currentMode
-        currentMode = when (base) {
-            Mode.AMHARIC -> Mode.TIGRINYA
-            Mode.TIGRINYA -> Mode.FIDEL
-            Mode.FIDEL -> Mode.OROMO
-            Mode.OROMO -> Mode.ENGLISH
-            Mode.ENGLISH -> Mode.AMHARIC
-            Mode.SYMBOLS -> Mode.AMHARIC
+        val enabled = enabledModes()
+        if (enabled.size < 2) {
+            // With one language on, the globe opens the full list instead of doing nothing.
+            showLanguagePicker()
+            return
         }
-        returnMode = currentMode
+        val base = if (currentMode == Mode.SYMBOLS) returnMode else currentMode
+        val start = languageOrder.indexOf(base)
+        val next = (1..languageOrder.size)
+            .map { languageOrder[(start + it).mod(languageOrder.size)] }
+            .first { it in enabled }
+        selectLanguage(next)
+    }
+
+    private fun selectLanguage(mode: Mode) {
+        languagePicker = false
+        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+        currentMode = mode
+        returnMode = mode
         shift = false
-        closePanel()
+        panel = null
         renderBody()
         updateCandidates()
     }
 
+    /** Holding the globe lists every language in the bar, for one tap to any of them. */
+    private fun showLanguagePicker() {
+        if (sensitiveField) return
+        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+        clearOrders()
+        languagePicker = true
+        renderCandidates(candidates)
+    }
+
+    private fun dismissLanguagePicker() {
+        if (!languagePicker) return
+        languagePicker = false
+        renderCandidates(candidates)
+    }
+
+    private fun renderLanguages(row: LinearLayout) {
+        toolButtons?.visibility = View.GONE
+        emojiChip?.visibility = View.GONE
+        actionsDivider?.visibility = View.GONE
+        voiceButton?.visibility = View.GONE
+        emojiButton?.visibility = View.GONE
+        val active = if (currentMode == Mode.SYMBOLS) returnMode else currentMode
+        languageOrder.forEach { mode ->
+            val chip = TextView(this).apply {
+                text = languageName(mode)
+                textSize = 16f
+                gravity = Gravity.CENTER
+                includeFontPadding = false
+                setTextColor(palette.candidateText)
+                setPadding(dp(12), 0, dp(12), 0)
+                background = if (mode == active) {
+                    rounded(palette.key, palette.keyText, 2)
+                } else {
+                    pressableBackground(Color.TRANSPARENT, palette.keyPressed)
+                }
+                contentDescription = if (mode == active) "${languageName(mode)}, current" else "Type in ${languageName(mode)}"
+                setOnClickListener {
+                    feedback()
+                    selectLanguage(mode)
+                }
+            }
+            row.addView(chip, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, dp(34),
+            ).apply { setMargins(dp(2), 0, dp(2), 0) })
+        }
+        candidateScroll?.scrollTo(0, 0)
+    }
+
+    /** Relabels the letter keys and the shift key for the current shift state. */
+    private fun applyShift() {
+        letterKeys.forEach { (key, letter) -> key.text = if (shift) letter.uppercase() else letter }
+        shiftKey?.let { key ->
+            setIcon(key, if (shift) R.drawable.ic_key_shift_on else R.drawable.ic_key_shift, palette.functionKeyText)
+        }
+        if (renderedBody != null) renderedBody = bodyState()
+    }
+
     private fun flushPending(trailingSpace: Boolean) {
         if (latinBuffer.isEmpty()) return
-        val word = when {
-            currentMode == Mode.ENGLISH -> preferredEnglishWord()
-            isTransliterationMode -> candidates.firstOrNull()
-                ?: transliterationEngine()?.toFidel(latinBuffer, compositionPrevious)
-                ?: latinBuffer
-            else -> latinBuffer
-        }
-        commitBufferWord(word, trailingSpace)
+        commitBufferWord(pendingWord(), trailingSpace)
     }
+
+    /** What space, enter or punctuation commits: the best Fidel word, never the as-typed choice. */
+    private fun pendingWord(): String = when {
+        currentMode == Mode.ENGLISH -> preferredEnglishWord()
+        isTransliterationMode -> candidates.firstOrNull { it != latinBuffer }
+            ?: transliterationEngine()?.toFidel(latinBuffer, compositionPrevious)
+            ?: latinBuffer
+        else -> latinBuffer
+    }
+
+    /** Adds the letters as typed after the Fidel candidates. */
+    private fun withTyped(fidel: List<String>): List<String> =
+        if (latinBuffer.any { it.isLetter() } && latinBuffer !in fidel) fidel + latinBuffer else fidel
 
     private fun commitDirect(text: String) {
+        languagePicker = false
+        lastWordKnown = false
         clearOrders()
         if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
-        currentInputConnection?.commitText(text, 1)
+        if (text.length == 1 && text[0] in CLOSING_MARKS) {
+            commitMark(text)
+        } else {
+            autoSpace = false
+            currentInputConnection?.commitText(text, 1)
+        }
         updateCandidates()
     }
 
-    private fun insertEmoji(emoji: String) {
+    /** Where text goes: the app, or the emoji search while it is open. */
+    override fun getCurrentInputConnection(): InputConnection? = search?.connection ?: super.getCurrentInputConnection()
+
+    /** For the emoji panel and the emoji search, which both write to the app itself. */
+    private val emojiActions = object : EmojiStickerPanel.Actions, EmojiSearch.Actions {
+        override fun feedback() = this@FidelInputMethodService.feedback()
+
+        override fun typeEmoji(emoji: String) {
+            appConnection()?.commitText(emoji, 1)
+            if (search == null) {
+                lastWordKnown = false
+                autoSpace = false
+            }
+            lastEditAt = SystemClock.uptimeMillis()
+            if (learningAllowed) recent.useEmoji(emoji)
+        }
+
+        override fun sendSticker(sticker: StickerItem) {
+            StickerCommitter.send(this@FidelInputMethodService, appConnection(), currentInputEditorInfo, sticker)
+            if (learningAllowed) recent.useSticker(sticker.file)
+        }
+
+        override fun search(stickersFirst: Boolean) = openSearch(stickersFirst)
+
+        override fun backspace(pressed: Boolean) = if (pressed) backspaceHold.press() else backspaceHold.release()
+
+        override fun closePanel() = this@FidelInputMethodService.closePanel()
+
+        override fun closeSearch() = openEmojiPanel()
+    }
+
+    private fun appConnection(): InputConnection? = super.getCurrentInputConnection()
+
+    private fun openEmojiPanel() {
+        if (search == null && latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+        val height = panelHeight()
+        dropSearch()
+        panel = EmojiStickerPanel(this, palette, recent, usesAmharic(), height, emojiActions)
+        renderBody()
+    }
+
+    /** As tall as the keys and the bar a panel replaces, so nothing jumps. */
+    private fun panelHeight(): Int {
+        val keys = body?.height ?: 0
+        val bar = if (panel == null) candidateHeightPx + (if (tibebBand != null) dp(8) else 0) else 0
+        return if (keys > 0) keys + bar else dp(300)
+    }
+
+    private fun openSearch(stickersFirst: Boolean) {
+        val root = rootView as? LinearLayout ?: return
+        panel = null
+        val search = EmojiSearch(this, palette, recent, usesAmharic(), stickersFirst, emojiActions)
+        search.onCleared = {
+            forgetTyping()
+            updateCandidates()
+        }
+        forgetTyping()
+        if (currentMode == Mode.SYMBOLS) currentMode = returnMode
+        this.search = search
+        root.addView(search.view, 0)
+        renderBody()
+    }
+
+    /** Leaves the emoji search, if it is open; the keys type into the app again. */
+    private fun dropSearch() {
+        val closing = search ?: return
+        search = null
+        (closing.view.parent as? ViewGroup)?.removeView(closing.view)
+        forgetTyping()
+    }
+
+    /** A word half typed in one place must not go on in another. */
+    private fun forgetTyping() {
+        latinBuffer = ""
+        compositionPrevious = null
+        candidates = emptyList()
+        lastWordKnown = false
+        autoSpace = false
+        shift = false
+    }
+
+    private fun openClipboardPanel() {
         if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
-        currentInputConnection?.commitText(emoji, 1)
+        panel = ClipboardPanel(
+            context = this,
+            palette = palette,
+            history = clipboard,
+            amharic = usesAmharic(),
+            heightPx = panelHeight(),
+            onPaste = { text ->
+                panel = null
+                renderBody()
+                paste(text)
+            },
+            onEdit = { action -> currentInputConnection?.performContextMenuAction(action) },
+            onTurnOn = {
+                settings.setClipboard(true)
+                prefs = settings.snapshot()
+                clipboard.settingChanged()
+            },
+            onClose = { closePanel() },
+        )
+        renderBody()
+    }
+
+    /** Puts copied text at the cursor. */
+    private fun paste(text: String) {
+        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
+        if (text.length > MAX_TYPED_PASTE) {
+            currentInputConnection?.performContextMenuAction(android.R.id.paste)
+        } else {
+            currentInputConnection?.commitText(text, 1)
+        }
+        lastWordKnown = false
+        autoSpace = false
         updateCandidates()
     }
 
-    private fun sendSticker(item: StickerItem) {
-        if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
-        StickerCommitter.send(this, item)
+    /** The app's language, for the keyboard's own words. */
+    private fun usesAmharic(): Boolean = when (prefs.appLanguage) {
+        "am" -> true
+        "en" -> false
+        else -> resources.configuration.locales[0].language == "am"
     }
 
     private fun openCalendarPanel() {
@@ -1416,23 +2205,10 @@ class FidelInputMethodService : InputMethodService() {
         renderBody()
     }
 
-    /** Opens Fidel's Scan screen with the camera; the text can be copied back from there. */
-    private fun openScanner() {
-        val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("fidelkeyboard://scan?capture=1")).apply {
-            setPackage(packageName)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        runCatching {
-            requestHideSelf(0)
-            startActivity(intent)
-        }.onFailure {
-            Toast.makeText(this, "Open Fidel to scan", Toast.LENGTH_SHORT).show()
-        }
-    }
-
     private fun closePanel() {
         if (panel == null) return
         panel = null
+        lastKeyAt = 0L
         renderBody()
         updateCandidates()
     }
@@ -1453,24 +2229,39 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun learn(latin: String, fidel: String, language: String) {
-        if (!learningAllowed || sensitiveField || latin.isBlank() || fidel.isBlank()) return
+        if (!learningAllowed || sensitiveField || search != null || latin.isBlank() || fidel.isBlank()) return
         if (fidel.contains(' ')) return
-        val existingCount = memory.firstOrNull {
-            it.latin == latin && it.fidel == fidel && it.language == language
-        }?.count ?: 0
-        val memoryEntry = PersonalEntry(latin, fidel, existingCount + 1, language)
-        val updated = memory.filterNot {
-            it.latin == latin && it.fidel == fidel && it.language == language
-        } + memoryEntry
-        memory = updated.takeLast(3000)
-        memoryExecutor.execute {
-            runCatching { store.upsertMemory(latin, fidel, 1, language) }
+        val word = LearnedWord(latin, fidel, language)
+        personal.getOrPut(language) { PersonalWords() }.learn(latin, fidel, language)
+        if (loadingMemory) learnedWhileLoading += word
+        // Saved together a little later, so typing never waits for the disk.
+        if (unsaved.isEmpty()) mainHandler.postDelayed(saveLearned, SAVE_LEARNED_MS)
+        unsaved[word] = (unsaved[word] ?: 0) + 1
+    }
+
+    /** The word before the cursor. Known from typing when possible, else read from the app. */
+    private fun previousWord(): String? {
+        if (!lastWordKnown) {
+            lastWord = previousWordFromText()
+            lastWordKnown = true
         }
+        return lastWord
+    }
+
+    /** Remembers what was just typed as the word before the cursor. */
+    private fun rememberWord(text: String) {
+        lastWord = lastWordOf(text)
+        lastWordKnown = true
+        lastEditAt = SystemClock.uptimeMillis()
     }
 
     private fun previousWordFromText(): String? {
         val before = currentInputConnection?.getTextBeforeCursor(160, 0)?.toString() ?: return null
-        val trimmed = before.trimEnd()
+        return lastWordOf(before)
+    }
+
+    private fun lastWordOf(text: String): String? {
+        val trimmed = text.trimEnd()
         if (trimmed.isEmpty()) return null
         val token = trimmed.substringAfterLast(' ')
         return token.trim { it in ".,!?;:\"'()[]{}።፣፤፥፦" }.ifEmpty { null }
@@ -1498,7 +2289,7 @@ class FidelInputMethodService : InputMethodService() {
         "⌫" -> "Backspace"
         "?123" -> "Numbers and symbols"
         "ABC" -> "Letters"
-        "🌐" -> "Switch language"
+        "🌐" -> "Switch language. Hold for every language"
         "ቀን" -> "Insert today's Ethiopian date"
         "⏎" -> "Enter"
         " " -> "Space"
@@ -1528,6 +2319,9 @@ class FidelInputMethodService : InputMethodService() {
      * order's note instead of the click, so each vowel has its own pitch.
      */
     private fun feedback(order: Int? = null) {
+        lastKeyAt = SystemClock.uptimeMillis()
+        mainHandler.removeCallbacks(bringToolsBack)
+        mainHandler.postDelayed(bringToolsBack, TOOLS_BACK_MS)
         if (prefs.vibration) {
             rootView?.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
         }

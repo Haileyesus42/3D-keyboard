@@ -21,11 +21,16 @@ export function useKeyboardStatus() {
     }
   }, []);
 
+  // Android's keyboard picker opens over the app without changing AppState,
+  // so until Fidel is both on and chosen, check again every second.
+  const done = status.enabled && status.selected;
   useFocusEffect(
     useCallback(() => {
       refresh();
-      return undefined;
-    }, [refresh]),
+      if (done) return undefined;
+      const id = setInterval(refresh, 1000);
+      return () => clearInterval(id);
+    }, [refresh, done]),
   );
 
   useEffect(() => {

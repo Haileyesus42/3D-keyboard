@@ -34,9 +34,20 @@ android {
     buildFeatures {
         buildConfig = true
     }
+
+    // Robolectric runs the real keyboard on the computer: see src/test.
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all { it.maxHeapSize = "1536m" }
+        }
+    }
 }
 
 dependencies {
     implementation(project(":fidel-engine"))
     implementation("androidx.core:core-ktx:1.16.0")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.16")
 }

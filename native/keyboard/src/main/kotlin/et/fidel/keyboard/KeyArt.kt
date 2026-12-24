@@ -106,7 +106,7 @@ object KeyArt {
 }
 
 /**
- * Woven ground for the Genna theme: a fine linen cross-hatch over cream,
+ * Woven ground for the Genna theme: a fine cross-hatch over the ground colour,
  * drawn once into a small tile and repeated.
  */
 class WeaveDrawable(base: Int, thread: Int, tilePx: Int) : Drawable() {
@@ -144,13 +144,14 @@ class WeaveDrawable(base: Int, thread: Int, tilePx: Int) : Drawable() {
 
 /**
  * A tibeb band, the woven border of a holiday dress: green edges, then a row
- * of red diamonds with gold beads between them.
+ * of red diamonds with gold beads between them, in the soft colours of cloth by
+ * candlelight.
  */
 class TibebBandDrawable(private val unitPx: Float) : Drawable() {
-    private val ground = Paint().apply { color = Color.parseColor("#F7E7C4") }
-    private val green = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#0B6B3A") }
-    private val red = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#B4231C") }
-    private val gold = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#C99A2E") }
+    private val ground = Paint().apply { color = Color.parseColor("#3A2A20") }
+    private val green = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#3E7F57") }
+    private val red = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#B9503F") }
+    private val gold = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#D6A547") }
     private val path = Path()
 
     override fun draw(canvas: Canvas) {

@@ -34,15 +34,66 @@ function withKeyboard(config) {
         "  implementation project(':fidel-keyboard')\n" +
         '}\n';
     }
+    if (!cfg.modResults.contents.includes('Fidel without a server')) {
+      // Decided when the APK is built, like the server address in the keyboard's
+      // BuildConfig, so the two can never disagree.
+      cfg.modResults.contents +=
+        '\n// Fidel without a server: no internet, no microphone (added by plugins/with-keyboard.js)\n' +
+        "def fidelServer = (findProperty('FIDEL_BACKEND_URL') ?: System.getenv('FIDEL_BACKEND_URL') ?: '').toString().trim()\n" +
+        'android {\n' +
+        '  sourceSets {\n' +
+        '    release {\n' +
+        "      manifest.srcFile fidelServer ? 'src/release/AndroidManifest.xml' : 'src/release/AndroidManifest.offline.xml'\n" +
+        '    }\n' +
+        '  }\n' +
+        '}\n';
+    }
+    if (!cfg.modResults.contents.includes('Fidel store signing')) {
+      // -PfidelStore=true signs the release for Google Play. The key and its
+      // password stay outside this public repository, in ~/fidel-signing or the
+      // folder named with -PfidelSigning. Other release builds keep the debug
+      // key, so they install over each other on test phones.
+      cfg.modResults.contents +=
+        '\n// Fidel store signing (added by plugins/with-keyboard.js)\n' +
+        "if ((findProperty('fidelStore') ?: 'false').toString().toBoolean()) {\n" +
+        "  def signingFolder = new File((findProperty('fidelSigning') ?: \"${System.getProperty('user.home')}/fidel-signing\").toString())\n" +
+        "  def signingFile = new File(signingFolder, 'signing.properties')\n" +
+        '  if (!signingFile.isFile()) {\n' +
+        '    throw new GradleException("No Play key: ${signingFile} is missing. See README.md, Google Play.")\n' +
+        '  }\n' +
+        '  def signing = new Properties()\n' +
+        '  signingFile.withInputStream { signing.load(it) }\n' +
+        '  android {\n' +
+        '    signingConfigs {\n' +
+        '      playUpload {\n' +
+        "        storeFile new File(signingFolder, signing.getProperty('storeFile'))\n" +
+        "        storePassword signing.getProperty('storePassword')\n" +
+        "        keyAlias signing.getProperty('keyAlias')\n" +
+        "        keyPassword signing.getProperty('keyPassword')\n" +
+        '      }\n' +
+        '    }\n' +
+        '    buildTypes {\n' +
+        '      release {\n' +
+        '        signingConfig signingConfigs.playUpload\n' +
+        '      }\n' +
+        '    }\n' +
+        '  }\n' +
+        '}\n';
+    }
     if (!cfg.modResults.contents.includes('Fidel ABI splits')) {
       // One APK per ABI, using the same architecture list as React Native's
       // native build. Release builds ship arm64-v8a and armeabi-v7a.
+      // -PfidelUniversalApk=true turns the splits off for one APK (or bundle)
+      // holding every listed ABI, to share with people who do not know their
+      // phone's ABI. React Native's Gradle plugin then limits all native
+      // libraries, its own prebuilt ones included, to reactNativeArchitectures,
+      // so no x86 half-set from prebuilt libraries is packaged.
       cfg.modResults.contents +=
         '\n// Fidel ABI splits (added by plugins/with-keyboard.js)\n' +
         'android {\n' +
         '  splits {\n' +
         '    abi {\n' +
-        '      enable true\n' +
+        "      enable !['fidelUniversalApk', 'fidelStore'].any { (findProperty(it) ?: 'false').toString().toBoolean() }\n" +
         '      reset()\n' +
         "      include(*((findProperty('reactNativeArchitectures') ?: 'arm64-v8a').toString().split(',') as String[]))\n" +
         '      universalApk false\n' +
@@ -84,8 +135,8 @@ function withKeyboard(config) {
       application.$['android:networkSecurityConfig'] = '@xml/network_security_config';
     }
 
-    // INTERNET is declared for future optional model packs only. Phase 1 makes
-    // no network call; the privacy tests scan for networking APIs.
+    // INTERNET is for developers (the Metro bundler) and for builds with a Fidel
+    // server. Without a server the release build removes it again, below.
     manifest['uses-permission'] = manifest['uses-permission'] || [];
     for (const permission of [
       'android.permission.INTERNET',
@@ -151,14 +202,27 @@ function withKeyboard(config) {
           '  </domain-config>\n' +
           '</network-security-config>\n',
       );
-      fs.writeFileSync(
-        path.join(releaseDir, 'AndroidManifest.xml'),
+      const release = (permissions, features = []) =>
         '<?xml version="1.0" encoding="utf-8"?>\n' +
-          '<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n' +
-          '    xmlns:tools="http://schemas.android.com/tools">\n' +
-          '    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" tools:node="remove" />\n' +
-          '    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" tools:node="remove" />\n' +
-          '</manifest>\n',
+        '<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n' +
+        '    xmlns:tools="http://schemas.android.com/tools">\n' +
+        permissions
+          .map((name) => `    <uses-permission android:name="android.permission.${name}" tools:node="remove" />\n`)
+          .join('') +
+        features
+          .map((name) => `    <uses-feature android:name="${name}" tools:node="remove" />\n`)
+          .join('') +
+        '</manifest>\n';
+      const developerOnly = ['SYSTEM_ALERT_WINDOW', 'ACCESS_LOCAL_NETWORK'];
+      fs.writeFileSync(path.join(releaseDir, 'AndroidManifest.xml'), release(developerOnly));
+      // Without a server Fidel works on the phone alone and does not even ask
+      // for internet access. See PRIVACY.md.
+      fs.writeFileSync(
+        path.join(releaseDir, 'AndroidManifest.offline.xml'),
+        release(
+          [...developerOnly, 'INTERNET', 'ACCESS_NETWORK_STATE', 'ACCESS_WIFI_STATE', 'RECORD_AUDIO'],
+          ['android.hardware.microphone'],
+        ),
       );
       return cfg;
     },

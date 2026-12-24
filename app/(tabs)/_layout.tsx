@@ -57,15 +57,6 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="scan"
-        options={{
-          title: t('tabs.scan'),
-          tabBarIcon: ({ focused }) => (
-            <TabIcon name="file-document-outline" activeName="file-document" focused={focused} />
-          ),
-        }}
-      />
-      <Tabs.Screen
         name="settings"
         options={{
           title: t('tabs.settings'),

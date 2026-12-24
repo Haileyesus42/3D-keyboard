@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Design Icons (Apache 2.0), "trash-can-outline", same set as the app UI. Tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M9,3L9,3.98L3.98,3.98L3.98,6L5.02,6L5.02,18.98Q5.02,19.83 5.6,20.41Q6.19,21 6.98,21L17.02,21Q17.81,21 18.4,20.41Q18.98,19.83 18.98,18.98L18.98,6L20.02,6L20.02,3.98L15,3.98L15,3ZM6.98,6L17.02,6L17.02,18.98L6.98,18.98ZM9,8.02L9,17.02L11.02,17.02L11.02,8.02ZM12.98,8.02L12.98,17.02L15,17.02L15,8.02Z" />
+</vector>

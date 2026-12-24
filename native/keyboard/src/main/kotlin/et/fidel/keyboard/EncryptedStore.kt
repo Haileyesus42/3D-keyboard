@@ -24,6 +24,9 @@ data class MemoryRecord(
     val language: String = "am",
 )
 
+/** A word the user typed, and how often since it was last saved. */
+data class LearnedWord(val latin: String, val fidel: String, val language: String)
+
 data class EventRecord(
     val id: String,
     val title: String,
@@ -45,24 +48,34 @@ class EncryptedStore private constructor(context: Context) {
     private val helper = DbHelper(appContext)
     private val key: SecretKey by lazy { loadOrCreateKey() }
 
+    /**
+     * Learned words by row, decrypted once per process. Every decryption is a
+     * round trip to the secure hardware, so reading the whole table again to
+     * save one word made typing slower with each word learned.
+     */
+    private var memoryRows: MutableMap<Long, MemoryRecord>? = null
+
     @Synchronized
-    fun allMemory(limit: Int = 5000): List<MemoryRecord> {
-        val result = mutableListOf<MemoryRecord>()
+    fun allMemory(limit: Int = 5000): List<MemoryRecord> =
+        memoryRows().values.sortedByDescending { it.updatedAt }.take(limit)
+
+    private fun memoryRows(): MutableMap<Long, MemoryRecord> = memoryRows ?: readMemory().also { memoryRows = it }
+
+    private fun readMemory(): MutableMap<Long, MemoryRecord> {
+        val rows = LinkedHashMap<Long, MemoryRecord>()
         helper.readableDatabase.query(
             TABLE_MEMORY,
             arrayOf(COL_ID, COL_CIPHERTEXT, COL_UPDATED_AT),
-            null, null, null, null,
-            "$COL_UPDATED_AT DESC",
-            limit.toString(),
+            null, null, null, null, null,
         ).use { cursor ->
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(0)
-                val payload = cursor.getString(1)
                 val updatedAt = cursor.getLong(2)
-                runCatching { SecretBox.decrypt(payload, key) }.getOrNull()?.let { plain ->
+                // A row that cannot be read is skipped, never deleted.
+                runCatching { SecretBox.decrypt(cursor.getString(1), key) }.getOrNull()?.let { plain ->
                     runCatching {
                         val json = JSONObject(plain)
-                        result += MemoryRecord(
+                        rows[id] = MemoryRecord(
                             id = id,
                             latin = json.getString("latin"),
                             fidel = json.getString("fidel"),
@@ -74,7 +87,27 @@ class EncryptedStore private constructor(context: Context) {
                 }
             }
         }
-        return result
+        return rows
+    }
+
+    /** Saves the words typed since the last call, in one write. */
+    @Synchronized
+    fun learnAll(words: Map<LearnedWord, Int>) {
+        if (words.isEmpty()) return
+        val database = helper.writableDatabase
+        try {
+            database.beginTransaction()
+            try {
+                for ((word, times) in words) upsertMemory(word.latin, word.fidel, times, word.language)
+                database.setTransactionSuccessful()
+            } finally {
+                database.endTransaction()
+            }
+        } catch (error: Throwable) {
+            // Nothing was saved: read the table again next time instead of trusting memory.
+            memoryRows = null
+            throw error
+        }
     }
 
     @Synchronized
@@ -84,9 +117,10 @@ class EncryptedStore private constructor(context: Context) {
         delta: Int = 1,
         language: String = "am",
     ): MemoryRecord {
-        val existing = allMemory(limit = 100_000).firstOrNull {
-            it.latin == latin && it.fidel == fidel && it.language == language
-        }
+        val rows = memoryRows()
+        val existing = rows.values
+            .filter { it.latin == latin && it.fidel == fidel && it.language == language }
+            .maxByOrNull { it.updatedAt }
         val now = System.currentTimeMillis()
         val record = if (existing == null) {
             MemoryRecord(0, latin, fidel, delta.coerceAtLeast(1), now, language)
@@ -99,54 +133,57 @@ class EncryptedStore private constructor(context: Context) {
             return record
         }
 
-        val payload = JSONObject()
-            .put("latin", record.latin)
-            .put("fidel", record.fidel)
-            .put("count", record.count)
-            .put("language", record.language)
-            .toString()
-        val ciphertext = SecretBox.encrypt(payload, key)
-        val values = ContentValues().apply {
-            put(COL_CIPHERTEXT, ciphertext)
-            put(COL_UPDATED_AT, now)
-        }
+        val values = memoryValues(record, now)
         val id = if (existing == null) {
-            helper.writableDatabase.insert(TABLE_MEMORY, null, values)
+            helper.writableDatabase.insertOrThrow(TABLE_MEMORY, null, values)
         } else {
             helper.writableDatabase.update(
                 TABLE_MEMORY, values, "$COL_ID = ?", arrayOf(existing.id.toString()),
             )
             existing.id
         }
-        return record.copy(id = id)
+        return record.copy(id = id).also { rows[id] = it }
+    }
+
+    private fun memoryValues(record: MemoryRecord, updatedAt: Long): ContentValues {
+        val payload = JSONObject()
+            .put("latin", record.latin)
+            .put("fidel", record.fidel)
+            .put("count", record.count)
+            .put("language", record.language)
+            .toString()
+        return ContentValues().apply {
+            put(COL_CIPHERTEXT, SecretBox.encrypt(payload, key))
+            put(COL_UPDATED_AT, updatedAt)
+        }
     }
 
     @Synchronized
     fun deleteMemory(id: Long) {
         helper.writableDatabase.delete(TABLE_MEMORY, "$COL_ID = ?", arrayOf(id.toString()))
+        memoryRows?.remove(id)
     }
 
     @Synchronized
     fun replaceMemory(record: MemoryRecord) {
-        val payload = JSONObject()
-            .put("latin", record.latin)
-            .put("fidel", record.fidel)
-            .put("count", record.count.coerceAtLeast(1))
-            .put("language", record.language)
-            .toString()
-        val values = ContentValues().apply {
-            put(COL_CIPHERTEXT, SecretBox.encrypt(payload, key))
-            put(COL_UPDATED_AT, System.currentTimeMillis())
-        }
+        val now = System.currentTimeMillis()
+        val saved = record.copy(count = record.count.coerceAtLeast(1), updatedAt = now)
         helper.writableDatabase.update(
-            TABLE_MEMORY, values, "$COL_ID = ?", arrayOf(record.id.toString()),
+            TABLE_MEMORY, memoryValues(saved, now), "$COL_ID = ?", arrayOf(record.id.toString()),
         )
+        memoryRows?.put(saved.id, saved)
     }
 
     @Synchronized
     fun clearMemory() {
         helper.writableDatabase.delete(TABLE_MEMORY, null, null)
+        memoryRows?.clear()
     }
+
+    /** Encrypts text for a private file, with the same key as the database. */
+    fun seal(plain: String): String = SecretBox.encrypt(plain, key)
+
+    fun open(sealed: String): String = SecretBox.decrypt(sealed, key)
 
     @Synchronized
     fun exportMemoryJson(): String {

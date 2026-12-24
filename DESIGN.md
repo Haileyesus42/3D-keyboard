@@ -1,6 +1,6 @@
 ---
 name: Fidel
-description: Amharic and Tigrinya keyboard, Ethiopian calendar and scanner for Android.
+description: Amharic and Tigrinya keyboard and Ethiopian calendar for Android.
 colors:
   page: "#FFFFFF"
   fill: "#F2F3F1"
@@ -187,17 +187,23 @@ Controls use 12px corners, keys 8px, the tab indicator and the key-height steppe
 - **Segmented control.** Outlined; the selected segment has the green tint and a check icon.
 - **Navigation.** Material 3 bottom bar: the selected tab is shown by a 56×30 tinted pill behind the filled icon.
 - **Setup steps.** A numbered circle per step: rubric ring on the current step, green check when done, and one primary button for the next step.
-- **Keyboard.** White keys on a grey ground, vector icons for shift, backspace, globe, enter, mic and emoji, the first suggestion in medium weight, a hairline before the abc/ፊደል pill, and the active mode in rubric on the space bar.
+- **Keyboard.** Keys are 52, 56 or 60dp tall depending on the screen (about 7% of its height), adjustable from 40 to 72dp in Settings, and their letters grow with them. White keys on a grey ground, vector icons for shift, backspace, globe, enter, mic and emoji, the first suggestion in medium weight, the letters as typed as the last, muted suggestion, and the active mode in rubric on the space bar. The globe cycles the languages turned on in Settings; holding it lists all of them in the bar.
 
-- **Keyboard tools.** While no word is being typed, the suggestion bar starts with a calendar and a scan button and a hairline after them. They hide once typing starts so suggestions keep the full width. The calendar opens a month panel in place of the keys: today has a ring, feasts are in rubric and the selected day is filled with ink. Date forms appear as chips below the grid, and tapping one types it. Scan opens the app's Scan screen with the camera.
+- **Keyboard tools.** The suggestion bar starts with a clipboard and a calendar button and a hairline after them. They hide once typing starts and come back after a pause of 1.5 seconds, so suggestions keep the full width and never shift between words. Text copied in the last two minutes sits beside them as an outlined chip with the clipboard icon; one tap pastes it. Text an app marks as sensitive shows as dots. The calendar opens a month panel in place of the keys: today has a ring, feasts are in rubric and the selected day is filled with ink. Date forms appear as chips below the grid, and tapping one types it. Scan opens the app's Scan screen with the camera.
 
+- **Clipboard panel.** Opens in place of the bar and the keys, at their height. The header has the title, then select all, copy, cut and back to keys as 48dp icons. Below it, hairline-ruled rows of at least 52dp: up to two lines of the copied text, a pin (outlined in muted ink, filled in green once pinned) and a delete icon. Pinned rows come first. While history is off, the panel still offers what is on the phone's clipboard, one sentence on what turning it on does, and the one green button.
+
+- **Emoji offered for a word.** One emoji at the end of the suggestion bar, before the hairline, in a fixed 44dp place, so the words never move. It replaces a word still being typed and follows a finished one.
+- **Emoji and sticker panel.** In place of the bar and the keys, at their height. A 44dp strip on top jumps between groups: MDI icons for emoji, a sticker of each group for stickers, the open one marked with a 3dp underline in green. Below it, one continuous list with 14sp muted titles: emoji at 27sp in 48dp cells, stickers four to a row. The bar at the bottom has back to keys, search, the switch between emoji and stickers, and delete, which repeats while held. Holding a hand or a person (a small corner mark says it has more) lays its skin tones across the strip, like the orders of a Fidel letter, with a 2px ink ring on the one in use.
+- **Emoji search.** The keys stay. A 44dp search box and a 56dp row of results take the bar's place; the caret is green. Enter types the first emoji.
+- **Stickers.** One family: a #3B1A10 ink outline, light from the upper left, a white die-cut border and a soft shadow. Colours come from tibeb and food, not from the app's tokens. Lettering is Noto Sans Ethiopic Black or Nunito Black with an ink outline and a coloured rim. Characters: Buni the jebena and Anbessa the lion cub; people have Ethiopian and Eritrean skin tones, hair and clothes.
 - **Fidel order bar.** Tapping a consonant types the first order and lays all of its orders across the suggestion bar, always in the same spots: ä u i a e ə o, then wa. Each cell shows the vowel in small Latin type under the letter. Its shade deepens 3% toward the ink from ä to o (wa stays plain), with a hairline border, and the order already typed has a 2px ink ring. With key sound on, each order plays its own note, rising through C major from C5 (ä) to B5 (o).
 
 ### Keyboard looks
 The keyboard has three looks, chosen under Settings › Keyboard look. They apply to the keyboard only; the app keeps Manuscript ink.
 - **Raised** (default): 3D keys in stone grey, dimmer than Plain so long sessions are easier on the eyes. By day: #DCDFDB keys with a #9AA29C side on a #C7CCC7 ground, and #B3BAB4 function keys; the rubric deepens to #A82A1F to keep its contrast. At night it uses the dark colours. A coarse, faint grain (1dp specks, at most 16/255 by day and 13/255 at night) covers the ground and every key face for a matte, tactile finish. Each key has a soft shadow, a 4dp darker side, a face lit from above and a faint light rim. Pressed, the face and its label drop onto the side. The rim is fainter at night.
 - **Plain**: the flat keys described above, with no texture.
-- **Genna**: a seasonal look for Ethiopian Christmas, the same in day and night. Cream keys (#FBF1E2 with a #D4B48C side) and red function keys (#B4231C with a #6E0F0B side and cream labels) sit on a woven linen ground (#F3E6D3). A tibeb band runs between the suggestions and the keys, and a gold eight-pointed star sits before the mode name on the space bar. All of the art is original and drawn in code. A plush, fabric finish would need painted image assets.
+- **Genna**: a seasonal look for Ethiopian Christmas, the same in day and night: a room lit by candles, dark and warm so that nothing glares. Cocoa keys (#4C382D with a #1A110D side and cream #F3E3CB letters) and wine-red function keys (#782B23 with a #35100C side) sit on a woven brown ground (#2C1E18). A tibeb band in muted green, red and gold runs between the suggestions and the keys, and a gold eight-pointed star sits before the mode name, itself in gold (#EBC06D), on the space bar. All of the art is original and drawn in code. A plush, fabric finish would need painted image assets.
 
 **The Seasonal Exception Rule.** Genna is the one place red appears on keys that are not the active mode. It stays inside the Genna look and never reaches the app screens.
 

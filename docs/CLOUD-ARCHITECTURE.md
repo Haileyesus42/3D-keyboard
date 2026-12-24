@@ -1,5 +1,10 @@
 # Cloud architecture refactor
 
+> **December 2026:** Fidel is published without a server. A build that names none
+> has no mic button, checks for no stickers, and asks for no internet permission
+> (`plugins/with-keyboard.js`). The scanner and its OCR route were removed. What
+> follows applies to builds made with `FIDEL_BACKEND_URL`.
+
 ## Audit before the refactor
 
 Two features required user-provided cloud configuration:
@@ -20,9 +25,15 @@ scanner pages remain on-device.
 Android app                         Fidel backend                  Provider
 -----------                         -------------                  --------
 mic recording ──POST /v1/voice/transcribe──▶ server-side key ──▶ speech API
-scanned page ───POST /v1/ocr──────────────▶ server-side key ──▶ vision API
                          ◀── { text } ──────────────
+sticker check ──GET /v1/stickers/manifest──▶ stickers/catalog.tsv
+              ──GET /v1/stickers/files/…───▶ stickers/*.webp
 ```
+
+Sticker checks run as JobScheduler jobs that
+need a network connection: when the keyboard or app starts (at most hourly)
+and every 12 hours. They send no identifier; an unchanged catalog costs one
+`304 Not Modified`.
 
 The backend is in [`backend/`](../backend). It holds provider credentials in
 environment variables and returns only `{ "text": ... }` to the client. The app

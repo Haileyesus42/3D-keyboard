@@ -1,0 +1,239 @@
+# Which emoji the bar offers for a word while typing. Written by hand for Fidel.
+# emoji (best first; the first one the phone can show is offered) | words
+# Amharic, Tigrinya, Afaan Oromo and English. scripts/build-emoji.py checks it.
+❤️ | ፍቅር ፍቅሬ ፍቅርዬ ውዴ ውዷ ውዶቼ ልብ ልቤ አፈቅርሻለሁ አፈቅርሃለሁ እወድሻለሁ እወድሃለሁ እወዳችኋለሁ ፍቕሪ ፍቕረይ ልበይ jaalala jaalalee onnee love lover heart loveyou
+😍 | ቆንጆ ውብ ቆንጂዬ ያምራል ታምሪያለሽ ወደድኩት ጽብቕቲ ጽቡቅቲ bareeda bareedduu beautiful gorgeous pretty handsome
+😘 | መሳም ስሞሽ ሳሚኝ ሳመኝ ስዕመት kiss kisses mwah
+💔 | ተለያየን ተለያዩ ተሰበረ heartbroken heartbreak breakup
+😂 | ሳቅ ሳቄ ሃሃሃ ሃሃሃሃ ሃሃ ሀሀ ሀሀሀ ሀሀሀሀ ቀልድ ቀልዴን አስቂኝ ያስቃል ሳቅኩ ሰሓቕ ዋዛ kolfa haha hahaha hahahaha lol lmao funny joke laugh
+😊 | ደስ ደስታ ደስተኛ ደስታዬ ፈገግታ ተደሰትኩ ሓጎስ ሕጉስ ተሓጒሰ gammachuu gammade happy glad smile happiness
+🥰 | ናፍቆት ናፈቅሽኝ ናፈቅከኝ ናፍቀሽኛል ናፍቀኸኛል ናፈቃችሁኝ ናፊቐኪ ናፊቐካ yaadeera missyou miss
+😭 | ለቅሶ አለቀስኩ እያለቀስኩ እንባ አልቅሺ ብኽያት ንብዓት boo'icha imimmaan cry crying cried tears
+😢 | አዘንኩ ሀዘን ሐዘን ያሳዝናል አዝናለሁ ሓዘን gadda sad sadness
+😡 | ንዴት ተናደድኩ ቁጣ ተቆጣሁ ያናድዳል ሕርቃን ተቖጢዐ aarii angry furious mad
+😱 | ደነገጥኩ ድንጋጤ ፈራሁ ፍርሃት ፍርሒ sodaa scared terrified scary
+😮 | ገረመኝ ይገርማል እንዴ ጉድ ድንቅ የሚገርም ይገርም dinqii wow omg amazing surprised
+🤔 | ምናልባት እያሰብኩ ላስብ ማሰብ ላስብበት ሓሳብ tarii maybe perhaps thinking hmm hmmm
+😴 | እንቅልፍ እንቅልፌ ልተኛ ተኛሁ ተኛ ተኚ መተኛት ተኝቻለሁ ድቃስ ክድቅስ hirriba sleep sleepy asleep sleeping
+😩 | ደከመኝ ደክሞኛል ድካም ደክሜያለሁ ደኺመ ደኺሙኒ dadhabe dadhabbii tired exhausted
+😎 | አሪፍ አራዳ ያለቀለት cool chill
+😋 | ይጣፍጣል ጣፋጭ ጣዕም ጥዑም mi'aa'aa yummy delicious tasty
+🤤 | ራበኝ ርሃብ ረሃብ ርቦኛል ጠምየ beela hungry starving
+🥺 | እባክህ እባክሽ እባካችሁ እባክዎ እባክዎን በጃኻ በጃኺ በጃኹም maaloo please pls plz
+😔 | ይቅርታ ይቅርታህን ይቅርታሽን ይቕሬታ dhiifama sorry apologies
+😳 | አፈርኩ ሀፍረት ሐፍረት embarrassed shy
+🙄 | ሰለቸኝ ደበረኝ ድብርት whatever
+🤒 | አመመኝ ታመምኩ ህመም ሕመም በሽታ ታሟል ታማለች ሕማም ሓሚመ dhukkuba dhukkubsate sick ill fever
+🤧 | ጉንፋን ሳል ሰዓል ጉንፋዕ qufaa flu cough
+🥵 | ሙቀት ሞቀኝ ይሞቃል ሙቐት ho'a hot
+🥶 | ብርድ በረደኝ ይበርዳል ቅዝቃዜ ቁሪ ቆሪረ qorra cold freezing
+🤫 | ዝም ሚስጥር ምስጢር ምሥጢር ምስጢር iccitii secret quiet shh
+🤯 | ጭንቅላቴ mindblown
+🤷 | አላውቅም እኔንጃ እንጃ ኣይፈልጥን idk dunno
+🤦 | ተሳሳትኩ ረሳሁ ረስቼዋለሁ ረሲዐ irraanfadhe oops forgot facepalm
+🙏 | አመሰግናለሁ እናመሰግናለን ምስጋና ተመስገን ይመስገን ጸሎት ፀሎት አሜን እግዚአብሔር ፈጣሪ ጌታ የቐንየለይ የቅንየለይ ጸሎት ኣሜን እግዚኣብሄር galatoomi galatoomaa galata kadhannaa waaqayyo ameen thanks thank thankyou thx pray prayer amen god blessed
+🤲 | አላህ ዱዓ ዱአ አልሐምዱሊላህ አልሃምዱሊላህ ኢንሻአላህ ኢንሻላህ ማሻአላህ ማሻላህ አሚን rabbi alhamdulillah inshallah mashallah allah dua
+👋 | ሰላም ቻው ታዲያስ ጤናይስጥልኝ ከመይ akkam nagaa hello hi hey bye goodbye ciao
+👍 | እሺ ጥሩ ምርጥ ትክክል ተስማማሁ ሕራይ ጽቡቕ ብሉጽ tole gaarii ok okay good great nice yes yep sure
+👎 | መጥፎ አልወደድኩትም ሕማቕ hamaa bad dislike
+👏 | ጎበዝ ብራቮ ጭብጨባ ንፉዕ cimaa bravo applause welldone
+💪 | በርታ በርቺ በርቱ ጠንካራ ጉልበት ብርታት ጥንካሬ ኃይል በርትዕ በርትዒ ሓይሊ jabaadhu jabaadhaa humna strong strength power
+🦸 | ጀግና ጀግናዬ ጅግና goota hero
+🤝 | ስምምነት ተስማምተናል ትብብር ስምምዕ waliigaltee deal agreement agreed partnership
+🤗 | እቅፍ ልቀፍሽ ልቀፍህ እንኳንደህና ሕቝፊ hammachuu hug hugs welcome
+🤞 | እድል ዕድል ዕድለኛ ይቅናህ ይቅናሽ carraa luck goodluck
+✌️ | ድል ዓወት injifannoo victory peace
+👀 | ተመልከት ተመልከቺ እየው አየሁ ርአ ilaali look see watching
+🎉 | በዓል በዓሉ በዓላት ፓርቲ ድግስ ደስአለህ ደስአለሽ ደስአላችሁ ዮሃና ርሑስ ayyaana party celebrate celebration congratulations congrats holiday
+🎂 | ልደት ልደቴ ልደትህ ልደትሽ ልደቱ ልደቷ ኬክ ዕለተልደት birthday bday cake
+🎁 | ስጦታ ስጦታዬ ህያብ kennaa gift present
+🎄 | ገና christmas xmas
+💦 | ጥምቀት timket epiphany
+🔥 | ደመራ እሳት ያቃጥላል ሓዊ ibidda fire lit
+🌼 | እንቁጣጣሽ አደይ መስከረም ዓዲአበባ birraa enkutatash
+✝️ | መስቀል ፋሲካ ትንሣኤ ትንሳኤ ክርስቶስ ኢየሱስ እየሱስ fannoo easter jesus christ
+🌙 | ረመዳን ኢድ ዒድ ሙባረክ ጨረቃ ወርሒ ramadaanaa ramadan eid mubarak moon
+💒 | ሰርግ ሰርጉ ሠርግ ጋብቻ መርዓ cidha wedding marriage
+👰 | ሙሽራ ሙሽሪት መርዓት misirroo bride
+💍 | ቀለበት ቀለቤት qubeelaa ring engaged engagement
+🎓 | ምረቃ ተመረቅኩ ተመራቂ ዩኒቨርሲቲ ኮሌጅ ዲግሪ ምረቓ ዩኒቨርስቲ eebba yuunivarsiitii graduation graduated graduate university college degree
+👶 | ህፃን ሕፃን ህጻን ሕጻን ማሙሽ ልጄ daa'ima baby newborn
+👩‍👧 | እናት እናቴ እማዬ እማ እማማ ኣደ ኣደይ haadha haadhakoo mom mother mum mama
+👨‍👧 | አባት አባቴ አባዬ አባባ ኣቦ ኣቦይ abbaa abbaakoo dad father daddy papa
+👨‍👩‍👧‍👦 | ቤተሰብ ቤተሰቤ ቤተሰቦቼ ቤተሰባችን ስድራቤት ስድራ maatii family
+👭 | እህት እህቴ እህቶቼ ሓፍተይ ሓፍቲ obboleettii sister sisters sis
+👬 | ወንድም ወንድሜ ወንድሞቼ ሓወይ ሓው obboleessa brother brothers bro
+🧑‍🤝‍🧑 | ጓደኛ ጓደኛዬ ጓደኞቼ ጓደኞች ወዳጄ ዓርከይ ዓርኪ መሓዛ መሓዛይ hiriyaa hiriyaakoo friend friends bestie bff
+👵 | አያት አያቴ ዓባየይ akkoo grandma grandmother granny
+👴 | ሽማግሌ ኣቦሓጎ akaakayyuu grandpa grandfather
+👸 | ልዕልት ንግሥት ንግስት princess queen
+👑 | ንጉሥ ንጉስ ዘውድ ንጉሠነገሥት ንጉስ mootii king crown boss
+👮 | ፖሊስ poolisii police cop
+🧑‍⚕️ | ሐኪም ሀኪም ሓኪም ዶክተር ነርስ hakiima doctor nurse
+🧑‍🏫 | መምህር መምህሬ አስተማሪ አስተማሪዬ መምህር barsiisaa teacher
+🧑‍🎓 | ተማሪ ተማሪዎች ተምሃራይ barataa student students
+🧑‍🌾 | ገበሬ አርሶአደር ሓረስታይ qonnaan farmer
+💃 | ጭፈራ ዳንስ እስክስታ እንጨፍር ሳዕስዒት sirba dance dancing
+🏃 | ሩጫ ሮጥ እሮጣለሁ መጣሁ እየመጣሁ ጉያ fiigicha run running coming
+🚶 | እግረኛ ወክ walk walking
+🏋️ | ጂም gym workout exercise
+🦁 | አንበሳ አንበሶች ኣንበሳ leenca lion
+🐶 | ውሻ ውሻዬ ቡችላ ከልቢ saree dog puppy
+🐱 | ድመት ድመቴ ድሙ adurree cat kitten
+🐔 | ዶሮ ደርሆ lukkuu chicken
+🐑 | በግ በጎች አረፋ በጊዕ hoolaa sheep
+🐐 | ፍየል ጤል re'ee goat
+🐂 | በሬ ብዕራይ sangaa ox bull
+🐄 | ላም ላሞች sa'a cow
+🫏 🐴 | አህያ ኣድጊ harree donkey
+🐴 | ፈረስ ፈረሶች farda horse
+🐫 | ግመል ግመሎች ገመል gaala camel
+🐒 | ዝንጀሮ ጦጣ ህበይ jaldeessa monkey
+🐺 | ጅብ ቀበሮ ዝብኢ waraabessa wolf hyena
+🦋 | ቢራቢሮ billaacha butterfly
+🐝 | ንብ ንህቢ kanniisa bee
+🍯 | ማር ማሬ ጠጅ መዓር ሜስ damma daadhii honey
+🐍 | እባብ ተመን bofa snake
+🐘 | ዝሆን ሓርማዝ arba elephant
+🐟 | ዓሣ ዓሳ አሳ qurxummii fish
+🐦 | ወፍ ወፎች ዑፍ simbirroo bird
+🕊️ | ርግብ እርግብ dove
+🌳 | ዛፍ ዛፎች ጫካ ገረብ muka tree forest
+🌱 | አረንጓዴ ተክል ችግኝ ችግኞች plant seedling green
+🌹 | ጽጌረዳ ፅጌረዳ rose roses
+🌸 | አበባ አበቦች አበባዬ ዕምባባ abaaboo flower flowers
+☀️ | ቀን መዓልቲ guyyaa day ፀሐይ ፀሀይ ጸሐይ ጸሀይ ጸሓይ aduu biiftuu sun sunny sunshine
+🌅 | ጠዋት ንጋት ጥዋት ማለዳ ንግሆ ganama morning sunrise
+🌆 | ምሽት ምሸት galgala evening sunset
+🌃 | ሌሊት ለሊት ማታ ለይቲ halkan night tonight
+🌧️ | ዝናብ ክረምት ይዘንባል ክረምቲ rooba ganna rain rainy raining
+⛈️ | ነጎድጓድ መብረቅ ማዕበል storm thunder
+⭐ | ኮከብ ኮከቤ ኮኾብ urjii star
+🌈 | ቀስተደመና rainbow
+☁️ | ደመና ደበና duumessa cloud cloudy
+💨 | ንፋስ ነፋስ bubbee wind windy
+💧 | ውሃ ውኃ ማይ bishaan water
+🌊 | ባህር ባሕር ሐይቅ ባሕሪ galaana sea ocean lake wave
+⛰️ | ተራራ ተራሮች ጎቦ እምባ gaara tulluu mountain mountains hiking
+🌍 | ዓለም አለም አፍሪካ መሬት ኣፍሪቃ addunyaa afrikaa world africa earth
+🇪🇹 | ኢትዮጵያ ኢትዮጵያዊ ኢትዮጵያዊት ኢትዮጵያውያን ሀገሬ አገሬ ሃገሬ ኢትዮጵያዬ ዓድዋ አድዋ itoophiyaa ethiopia ethiopian habesha adwa
+🇪🇷 | ኤርትራ ኤርትራዊ ኤርትራዊት ኣስመራ eritrea eritrean asmara
+☕ | ቡና ቡናዬ ቡናችን ማኪያቶ ጀበና ቡን ጀበና buna coffee macchiato
+🍵 | ሻይ ሻሂ shaayii tea
+🍽️ | ምግብ ምሳ እራት ቁርስ እንብላ ብላ ብዪ ብሉ በላሁ መብላት መሶብ ምሳሕ ድራር ቁርሲ ንብላዕ nyaata laaqana irbaata ciree food lunch dinner breakfast eat eating
+🫓 🍽️ | እንጀራ እንጀራዬ በያይነቱ ጣይታ buddeena injera
+🍲 | ወጥ ሽሮ ምስር ጸብሒ ittoo stew soup
+🍗 | ዶሮወጥ ጥብስ ጥብሲ
+🥩 🍖 | ሥጋ ስጋ ክትፎ ቁርጥ foon meat steak
+🥚 | እንቁላል እንቋቍሖ hanqaaquu egg eggs
+🥛 | ወተት እርጎ ጸባ aannan milk
+🍞 | ዳቦ ድፎ ሕብስቲ ባኒ daabboo bread
+🌶️ | በርበሬ ቃሪያ ሚጥሚጣ በርበረ barbaree spicy pepper chili
+🍌 | ሙዝ ባናና muuzii banana
+🥭 | ማንጎ maangoo mango
+🍊 | ብርቱካን ኣራንሺ burtukaana orange
+🍎 | ፖም አፕል apple
+🍋 | ሎሚ ለሚን loomii lemon
+🥑 | አቮካዶ avokaadoo avocado
+🍅 | ቲማቲም ኮሚደረ timaatima tomato
+🧅 🥗 | ሽንኩርት ሽጉርቲ qullubbii onion
+🥔 | ድንች dinnicha potato
+🥬 | ጎመን ሓምሊ raafuu cabbage
+🌽 | በቆሎ ዕፉን boqqolloo corn maize
+🍿 | ፈንዲሻ popcorn
+🍕 | ፒዛ ፒሳ piizzaa pizza
+🍔 | በርገር burger hamburger
+🍝 | ፓስታ ማካሮኒ paastaa pasta spaghetti
+🍚 | ሩዝ ruuza rice
+🍰 | ጣፋጭምግብ dessert
+🍦 | አይስክሬም icecream
+🍫 | ቸኮላት chocolate
+🍺 | ቢራ ጠላ ስዋ biiraa farsoo beer
+🍷 | ወይን ነቢት wayinii wine
+🥤 | ጁስ ጭማቂ ስፕሪስ ለስላሳ juice soda
+🍻 | ጤናችን ቺርስ cheers
+🏠 | ቤት ቤቴ ቤቱ ቤታችን ገዛ ገዛና mana manakoo home house
+🏥 | ሆስፒታል ክሊኒክ ጤናጣቢያ ሆስፒታል hospitaala hospital clinic
+🏫 | ትምህርትቤት ትምህርት ትምህርቴ ቤትትምህርቲ ትምህርቲ mana barumsaa barnoota school class
+💼 | ሥራ ስራ ሥራዬ ስራዬ ቢሮ ስራሕ hojii waajjira work job office
+⛪ | ቤተክርስቲያን ቤተክርስትያን ቤተስኪያን bataskaana church
+🕌 | መስጊድ መስጂድ ጁምዓ ጁምአ masjiida mosque jumma jummah
+🏨 | ሆቴል hoteela hotel
+🏢 | ከተማ ህንፃ ሕንፃ magaalaa city town building
+🏦 | ባንክ baankii bank
+🛒 | ገበያ ሱቅ መርካቶ ዕዳጋ gabaa market shop shopping
+🚕 | ታክሲ taaksii taxi cab
+🛺 | ባጃጅ bajaajii bajaj
+🚌 | አውቶቡስ አውቶብስ ኣውቶቡስ awutoobisii bus
+🚐 | ሚኒባስ minibus
+🚗 | መኪና መኪናዬ መኪና konkolaataa car driving drive
+🏍️ | ሞተር ሞተርሳይክል motorbike motorcycle
+🚲 | ብስክሌት ሳይክል ብሽክለታ biskileetii bicycle bike
+🚆 | ባቡር baabura train
+✈️ | አውሮፕላን በረራ ጉዞ ነፋሪት መገሻ xiyyaara imala plane airplane flight travel trip
+🚦 | ትራፊክ traffic
+🛣️ | መንገድ መንገዴ ጎደና karaa road
+📍 | የት አድራሻ ቦታ ኣበይ ኣድራሻ eessa iddoo where location address
+⚽ | ኳስ እግርኳስ ጎል ኩዕሶ kubbaa goolii football soccer goal
+🏆 | ዋንጫ አሸናፊ አሸነፍን አሸንፈናል ሻምፒዮን ዋንጫ waancaa champion champions winner won
+🥇 | ሜዳሊያ ወርቅ ወርቂ warqee medal gold
+🎶 | ሙዚቃ ዘፈን ዘፈኖች ዜማ ደርፊ muuziqaa music song songs
+🥁 | ከበሮ dibbee drum
+🎸 | ክራር ጊታር guitar
+🎤 | ዘፋኝ ድምፃዊ singer sing
+🎬 | ፊልም ድራማ ሲኒማ fiilmii movie film cinema
+📺 | ቴሌቪዥን ቲቪ tv television
+📰 | ዜና ጋዜጣ oduu news
+📱 | ስልክ ስልኬ ሞባይል ስልኪ bilbila phone mobile cellphone
+📞 | ደውል ደውይ ደውልልኝ ደውይልኝ ልደውል ደወልኩ ደውለለይ bilbili call calling
+💬 | መልእክት መልዕክት ቻት መልእኽቲ ergaa message text chat
+💻 | ኮምፒውተር ኮምፒተር ላፕቶፕ kompiitara computer laptop
+📷 | ፎቶ ፎቶዬ ካሜራ ስእሊ suuraa photo photos picture camera selfie
+📚 | መጽሐፍ መጽሃፍ መፅሐፍ መጻሕፍት ጥናት ማጥናት እያጠናሁ መጽሓፍ kitaaba qo'annoo book books study studying reading
+📝 | ፈተና ፈተናዬ ማስታወሻ ፈተና qormaata exam test quiz homework
+✏️ | ጻፍ ፃፍ መጻፍ እርሳስ barreessi write writing pencil
+💰 | ብር ገንዘብ ደመወዝ ደሞዝ ሀብት ሀብታም ገንዘበይ ደሞዝ maallaqa qarshii mindaa money salary cash rich paid
+💳 | ካርድ card
+💡 | መብራት ሀሳብ ሐሳብ መብራህቲ ibsaa yaada idea light electricity
+🔋 | ባትሪ ቻርጅ baatirii battery charger
+📶 | ኔትወርክ ኢንተርኔት ዋይፋይ ኔትዎርክ neetworkii intarneetii network internet wifi
+⏰ | ሰዓት ሰአት ሰዓቱ sa'aatii clock alarm
+⏳ | ቆይ ጠብቅ ጠብቂ ጠብቁ ቆዪ ጊዜ ጸንሕ eegi yeroo wait waiting time
+📅 | ቀጠሮ ካላንደር ቆጸራ beellama appointment calendar date
+🔑 | ቁልፍ መፍትሕ furtuu key keys
+🚪 | በር ማዕጾ balbala door
+👗 | ቀሚስ ልብስ ክዳን uffata dress clothes
+👟 | ጫማ ሳእኒ kophee shoes sneakers
+👕 | ሸሚዝ ቲሸርት ካልቲ shurraaba shirt tshirt
+👖 | ሱሪ ስረ kofoo trousers jeans pants
+👜 | ቦርሳ ቦርሳዬ boorsaa bag handbag
+🕶️ | መነፅር መነጽር sunglasses glasses
+💊 | መድኃኒት መድሃኒት መድኃኒቴ መድሃኒት qoricha medicine pill pills
+💉 | ክትባት መርፌ talaallii vaccine injection
+🕯️ | ሻማ ጧፍ ነፍስይማር shamaa candle rip
+💯 | መቶ እውነት እውነቴን ሓቂ dhugaa true truth hundred exactly
+✅ | ጨረስኩ ተሳክቷል አለቀ ተፈፀመ ወዲአ xumureera done finished completed
+❌ | ስህተት ስሕተት አይሆንም አይደለም ጌጋ dogoggora lakki wrong no nope mistake
+❓ | ጥያቄ ለምን ሕቶ ስለምንታይ gaaffii maaliif question why
+⚠️ | ተጠንቀቅ ተጠንቀቂ ጥንቃቄ ተጠንቀቕ of-eeggannoo careful warning danger
+🚫 | ክልክል አይቻልም forbidden banned
+🎮 | ጌም ጨዋታ ጸወታ tapha game gaming
+🧹 | ጽዳት ማጽዳት ጽሬት qulqullina cleaning clean
+🚿 | ሻወር shower bath
+🛏️ | አልጋ ዓራት siree bed
+🌾 | ጤፍ ስንዴ ገብስ ጣፍ xaafii qamadii teff wheat barley
+📸 | ፎቶአንሳ ፎቶግራፍ photography
+🧳 | ሻንጣ shaanxaa luggage suitcase
+🗳️ | ምርጫ ድምፅ መረጻ filannoo election vote
+⚖️ | ፍትህ ፍትሕ ሕግ haqa justice law
+😷 | ማስክ mask
+🧠 | አእምሮ ኣእምሮ sammuu brain mind
+👂 | ጆሮ እዝኒ gurra ear listen
+👁️ | ዓይን አይን ዓይኒ ija eye
+🦷 | ጥርስ ስኒ ilkaan tooth teeth
+👻 | ጋኔን መንፈስ ghost
+🤖 | ሮቦት robot
+🚀 | ሮኬት rocket
+🆕 | አዲስ ሓድሽ haaraa new
+🔜 | በቅርቡ soon
+♥️ | ልቦች hearts

@@ -7,6 +7,7 @@ import { spacing, type } from '@/lib/theme';
 import { useAppTheme } from '@/lib/useAppTheme';
 
 const LATIN = /[A-Za-z]/;
+const FIDEL = /[\u1200-\u137F]/;
 
 /**
  * A place to try typing. With Fidel active the field fills with Fidel as you
@@ -22,7 +23,9 @@ export function KeyboardDemo({ autoFocus = false }: { autoFocus?: boolean }) {
     failed: false,
   });
 
-  const latin = LATIN.test(text);
+  // Tapping a reading replaces the whole field, so it is only offered for
+  // text typed entirely in Latin; it can never wipe Fidel already written.
+  const latin = LATIN.test(text) && !FIDEL.test(text);
 
   useEffect(() => {
     let alive = true;

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Design Icons (Apache 2.0), "car-outline", same set as the app UI. Tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M18.89 6Q18.75 5.58 18.35 5.3Q17.95 5.02 17.48 5.02H6.52Q6 5.02 5.62 5.27Q5.25 5.53 5.11 6L3 12V20.02Q3 20.39 3.3 20.7Q3.61 21 3.98 21H5.02Q5.44 21 5.72 20.7Q6 20.39 6 20.02V18.98H18V20.02Q18 20.39 18.3 20.7Q18.61 21 18.98 21H20.02Q20.39 21 20.7 20.7Q21 20.39 21 20.02V12ZM6.8 6.98H17.11L18.19 9.98H5.81ZM18.98 17.02H5.02V12H18.98ZM7.5 12.98Q8.11 12.98 8.55 13.45Q9 13.92 9 14.51Q9 15.09 8.55 15.54Q8.11 15.98 7.5 15.98Q6.89 15.98 6.45 15.54Q6 15.09 6 14.51Q6 13.92 6.45 13.45Q6.89 12.98 7.5 12.98ZM16.5 12.98Q17.11 12.98 17.55 13.45Q18 13.92 18 14.51Q18 15.09 17.55 15.54Q17.11 15.98 16.5 15.98Q15.89 15.98 15.45 15.54Q15 15.09 15 14.51Q15 13.92 15.45 13.45Q15.89 12.98 16.5 12.98Z" />
+</vector>
