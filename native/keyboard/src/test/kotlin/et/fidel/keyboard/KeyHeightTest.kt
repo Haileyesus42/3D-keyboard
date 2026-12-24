@@ -1,6 +1,9 @@
 package et.fidel.keyboard
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.drawable.Drawable
 import android.view.View
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -9,6 +12,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLog
 import org.robolectric.util.ReflectionHelpers
 
@@ -79,6 +83,30 @@ class KeyHeightTest {
                 assertTrue(a !== s)
                 a.state = intArrayOf(android.R.attr.state_pressed)
                 assertTrue(android.R.attr.state_pressed !in s.state)
+            }
+        }
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `a copied key looks exactly like the drawn one`() {
+        settings.setKeyboardStyle("raised")
+        settings.setTheme("light")
+        with(KeyboardHarness()) {
+            val palette = KeyboardTheme.palette(dark = false, style = "raised")
+            val density = app.resources.displayMetrics.density
+            val px = { dp: Int -> (dp * density + 0.5f).toInt() }
+            val drawn = KeyArt.raisedKey(
+                palette.key, palette.keyHighlight, palette.keyPressed, palette.keyEdge,
+                radiusPx = px(9).toFloat(), depthPx = px(4), onePx = px(1), rimAlpha = 90, grain = Grain.tile(density, dark = false),
+            )
+            fun picture(drawable: Drawable, state: IntArray) = Bitmap.createBitmap(px(38), px(52), Bitmap.Config.ARGB_8888).also {
+                drawable.setBounds(0, 0, it.width, it.height)
+                drawable.state = state
+                drawable.draw(Canvas(it))
+            }
+            for (state in listOf(intArrayOf(), intArrayOf(android.R.attr.state_pressed))) {
+                assertTrue("state ${state.size}", picture(drawn, state).sameAs(picture(view("a").background, state)))
             }
         }
     }

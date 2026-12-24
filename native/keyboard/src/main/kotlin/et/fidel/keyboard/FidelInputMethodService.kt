@@ -107,6 +107,21 @@ class FidelInputMethodService : InputMethodService() {
             Character.COMBINING_SPACING_MARK.toInt(),
         )
 
+        /** The key to the second page of symbols. */
+        private const val MORE_KEY = "፩፪፫"
+        private val SYMBOLS = listOf(
+            listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"),
+            listOf("@", "#", "$", "%", "&", "*", "-", "_", "+", "="),
+            listOf("(", ")", "/", "\"", "'", ":", ";", "!", "?", "ብር"),
+            listOf(MORE_KEY, "።", "፣", "፤", "፥", "፦", "«", "»", "⌫"),
+        )
+        private val MORE_SYMBOLS = listOf(
+            listOf("፩", "፪", "፫", "፬", "፭", "፮", "፯", "፰", "፱", "፲"),
+            listOf("፳", "፴", "፵", "፶", "፷", "፸", "፹", "፺", "፻", "፼"),
+            listOf("[", "]", "{", "}", "<", ">", "\\", "|", "~", "^"),
+            listOf("?123", "`", "€", "£", "°", "×", "÷", "ቀን", "⌫"),
+        )
+
         /** The vowel each Fidel order carries, in order, then the wa form. */
         val ORDER_VOWELS = listOf("ä", "u", "i", "a", "e", "ə", "o", "wa")
     }
@@ -184,6 +199,9 @@ class FidelInputMethodService : InputMethodService() {
     private val orderTones = OrderTones()
 
     private var currentMode = Mode.AMHARIC
+
+    /** The second page of symbols: Ge'ez numbers and rarer signs. */
+    private var moreSymbols = false
     private var returnMode = Mode.AMHARIC
 
     /** Changing shift relabels the letter keys in place instead of rebuilding them. */
@@ -700,7 +718,18 @@ class FidelInputMethodService : InputMethodService() {
     /** Letters grow with their keys. */
     private fun letterSize(): Float = (keyHeightPx / resources.displayMetrics.density * 0.43f).coerceIn(20f, 26f)
 
-    private fun bodyState(): String = "$currentMode|$shift|$sensitiveField|${panel != null}"
+    private fun bodyState(): String = "$currentMode|$moreSymbols|$shift|$sensitiveField|${fieldKey()}|${panel != null}"
+
+    /** The sign an address cannot do without, in the comma's place: @ for email, / for the web. */
+    private fun fieldKey(): String {
+        val type = editorInfo?.inputType ?: return ","
+        if (type and InputType.TYPE_MASK_CLASS != InputType.TYPE_CLASS_TEXT) return ","
+        return when (type and InputType.TYPE_MASK_VARIATION) {
+            InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS -> "@"
+            InputType.TYPE_TEXT_VARIATION_URI -> "/"
+            else -> ","
+        }
+    }
 
     private fun renderBody() {
         val body = body ?: return
@@ -748,7 +777,7 @@ class FidelInputMethodService : InputMethodService() {
                 add("⌫")
             },
             // The globe sits bottom-left, right above the system hide-keyboard arrow.
-            listOf("🌐", "?123", ",", " ", ".", "⏎"),
+            listOf("🌐", "?123", fieldKey(), " ", ".", "⏎"),
         )
 
         rows.forEachIndexed { rowIndex, labels ->
@@ -846,19 +875,21 @@ class FidelInputMethodService : InputMethodService() {
         return keyboard
     }
 
+    /**
+     * Digits and symbols. The first page has what everyone needs, the second
+     * the Ge'ez numbers and the rest; between them every sign of an email
+     * address, a web address or a password. Delete, enter, comma, space and
+     * full stop stay where they are on the letters page.
+     */
     private fun buildSymbols(): View {
         val keyboard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = groundDrawable()
             setPadding(dp(2), dp(2), dp(2), dp(3))
         }
-        val rows = listOf(
-            "1234567890".map { it.toString() },
-            listOf("፩", "፪", "፫", "፬", "፭", "፮", "፯", "፰", "፱", "፲"),
-            listOf("፳", "፴", "፵", "፶", "፷", "፸", "፹", "፺", "፻", "፼"),
-            listOf("።", "፣", "፤", "፥", "፦", "?", "!", ".", ",", ":"),
-        )
-        rows.forEach { labels ->
+        val rows = if (moreSymbols) MORE_SYMBOLS else SYMBOLS
+        val last = listOf("🌐", "ABC", ",", " ", ".", "⏎")
+        (rows + listOf(last)).forEach { labels ->
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 layoutParams = LinearLayout.LayoutParams(
@@ -866,27 +897,24 @@ class FidelInputMethodService : InputMethodService() {
                 )
             }
             labels.forEach { label ->
-                val key = makeKey(label, false)
-                bindKey(key) {
-                    if (label in setOf(".", ",", ":", "?", "!")) onSymbol(label) else commitDirect(label)
+                val weight = when (label) {
+                    " " -> 3.6f
+                    MORE_KEY, "?123", "⌫" -> 1.35f
+                    "⏎", "ABC" -> 1.4f
+                    "🌐" -> 1.15f
+                    else -> 1f
                 }
-                row.addView(key, keyParams(1f))
+                val function = label in setOf(MORE_KEY, "?123", "⌫", "⏎", "ABC", "🌐", "ቀን")
+                val key = makeKey(label, function)
+                if (function || labels === last) {
+                    bindFunctionKey(key, label)
+                } else {
+                    bindKey(key) { if (label == ":") onColon() else commitDirect(label) }
+                }
+                row.addView(key, keyParams(weight))
             }
             keyboard.addView(row)
         }
-        val bottom = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, symbolHeight(),
-            )
-        }
-        listOf("🌐" to 1.05f, "ABC" to 1.3f, "ቀን" to 1.15f, " " to 3.4f, "⌫" to 1.2f, "⏎" to 1.3f)
-            .forEach { (label, weight) ->
-                val key = makeKey(label, true)
-                bindFunctionKey(key, label)
-                bottom.addView(key, keyParams(weight))
-            }
-        keyboard.addView(bottom)
         return keyboard
     }
 
@@ -897,7 +925,7 @@ class FidelInputMethodService : InputMethodService() {
         val ink = if (function) palette.functionKeyText else palette.keyText
         return KeyView(this, if (raised) keyDepthPx() else 0).apply {
             text = label
-            textSize = if (label.length > 1 && function) 15f else letterSize()
+            textSize = if (label.length == 1) letterSize() else if (function) 15f else 17f
             typeface = Typeface.create("sans-serif", Typeface.NORMAL)
             gravity = Gravity.CENTER
             setTextColor(ink)
@@ -956,7 +984,8 @@ class FidelInputMethodService : InputMethodService() {
                 grain = Grain.tile(resources.displayMetrics.density, palette.dark),
             )
         }
-        return look.constantState?.newDrawable(resources) ?: look
+        // Without resources: with them Android would scale the sizes, which are already in pixels.
+        return look.constantState?.newDrawable() ?: look
     }
 
     /** A key that types the moment it is pressed. Screen readers click the view instead of touching it. */
@@ -1909,27 +1938,16 @@ class FidelInputMethodService : InputMethodService() {
         updateCandidates()
     }
 
-    private fun onSymbol(label: String) {
-        if (label == ":") {
-            val inputConnection = currentInputConnection
-            val before = inputConnection?.getTextBeforeCursor(1, 0)?.toString()
-            if (before == ":" && returnMode != Mode.ENGLISH && returnMode != Mode.OROMO) {
-                inputConnection?.deleteSurroundingText(1, 0)
-                inputConnection?.commitText("።", 1)
-            } else {
-                inputConnection?.commitText(":", 1)
-            }
-            return
+    /** Two colons are the old way to type the Ethiopic full stop. */
+    private fun onColon() {
+        val inputConnection = currentInputConnection
+        val fidel = !sensitiveField && returnMode != Mode.ENGLISH && returnMode != Mode.OROMO
+        if (fidel && inputConnection?.getTextBeforeCursor(1, 0)?.toString() == ":") {
+            inputConnection.deleteSurroundingText(1, 0)
+            inputConnection.commitText("።", 1)
+        } else {
+            commitDirect(":")
         }
-        if (
-            label == "," &&
-            (returnMode == Mode.AMHARIC || returnMode == Mode.TIGRINYA) &&
-            prefs.commaToFidel
-        ) {
-            commitDirect("፣")
-            return
-        }
-        commitDirect(label)
     }
 
     private fun handleKey(label: String) {
@@ -1938,7 +1956,12 @@ class FidelInputMethodService : InputMethodService() {
         when (label) {
             "⇧" -> shift = !shift
             "⌫" -> onBackspace()
+            MORE_KEY -> {
+                moreSymbols = true
+                renderBody()
+            }
             "?123" -> {
+                moreSymbols = false
                 if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
                 returnMode = if (currentMode == Mode.SYMBOLS) returnMode else currentMode
                 currentMode = Mode.SYMBOLS
@@ -1964,6 +1987,7 @@ class FidelInputMethodService : InputMethodService() {
             "⏎" -> onEnter()
             "," -> onPunctuation(",")
             "." -> onPunctuation(".")
+            "@", "/" -> commitDirect(label)
             else -> onCharacter(label)
         }
     }
@@ -2306,6 +2330,7 @@ class FidelInputMethodService : InputMethodService() {
         "⇧" -> "Shift"
         "⌫" -> "Backspace"
         "?123" -> "Numbers and symbols"
+        MORE_KEY -> "Ge'ez numbers and more symbols"
         "ABC" -> "Letters"
         "🌐" -> "Switch language. Hold for every language"
         "ቀን" -> "Insert today's Ethiopian date"

@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.text.InputType
 import android.view.View
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -100,6 +101,22 @@ class KeyboardPictures {
         with(KeyboardHarness()) { picture("height-new"); tap("Numbers and symbols"); picture("height-new-symbols") }
         settings.setKeyHeightDp(48)
         with(KeyboardHarness()) { picture("height-old") }
+    }
+
+    @Test
+    fun symbols() {
+        val settings = KeyboardSettings(RuntimeEnvironment.getApplication())
+        for ((style, theme) in listOf("raised" to "light", "genna" to "light", "default" to "dark")) {
+            settings.setKeyboardStyle(style)
+            settings.setTheme(theme)
+            with(KeyboardHarness()) {
+                tap("Numbers and symbols")
+                picture("symbols-1-$style-$theme")
+                tap("Ge'ez numbers")
+                picture("symbols-2-$style-$theme")
+            }
+        }
+        with(KeyboardHarness(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS)) { picture("email-default-dark") }
     }
 
     @Test fun genna() = draw("genna", "light", "am")
