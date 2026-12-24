@@ -202,6 +202,9 @@ class FidelInputMethodService : InputMethodService() {
 
     /** The second page of symbols: Ge'ez numbers and rarer signs. */
     private var moreSymbols = false
+
+    /** Shows big digits instead of the symbols page, in fields for numbers. */
+    private var numberPad = false
     private var returnMode = Mode.AMHARIC
 
     /** Changing shift relabels the letter keys in place instead of rebuilding them. */
@@ -389,6 +392,12 @@ class FidelInputMethodService : InputMethodService() {
         if (!sensitiveField && currentMode !in enabledModes()) {
             currentMode = enabledModes().first()
             returnMode = currentMode
+        }
+        numberPad = numberSigns() != null
+        if (numberPad) {
+            returnMode = currentMode
+            currentMode = Mode.SYMBOLS
+            shift = false
         }
 
         // A preference or theme change needs a fresh window tree. This is the
@@ -718,7 +727,15 @@ class FidelInputMethodService : InputMethodService() {
     /** Letters grow with their keys. */
     private fun letterSize(): Float = (keyHeightPx / resources.displayMetrics.density * 0.43f).coerceIn(20f, 26f)
 
-    private fun bodyState(): String = "$currentMode|$moreSymbols|$shift|$sensitiveField|${fieldKey()}|${panel != null}"
+    private fun bodyState(): String = "$currentMode|$moreSymbols|${if (numberPad) numberSigns() else null}|$shift|$sensitiveField|${fieldKey()}|${panel != null}"
+
+    /** The signs beside the digits in a field that takes only numbers, or null in any other field. */
+    private fun numberSigns(): List<String>? = when ((editorInfo?.inputType ?: 0) and InputType.TYPE_MASK_CLASS) {
+        InputType.TYPE_CLASS_NUMBER -> listOf("-", ",", ".")
+        InputType.TYPE_CLASS_PHONE -> listOf("+", "*", "#")
+        InputType.TYPE_CLASS_DATETIME -> listOf("/", ":", "-")
+        else -> null
+    }
 
     /** The sign an address cannot do without, in the comma's place: @ for email, / for the web. */
     private fun fieldKey(): String {
@@ -755,7 +772,7 @@ class FidelInputMethodService : InputMethodService() {
                 Mode.AMHARIC, Mode.TIGRINYA -> buildQwerty(modernEthiopic = true)
                 Mode.FIDEL -> buildFidelKeyboard()
                 Mode.OROMO, Mode.ENGLISH -> buildQwerty(modernEthiopic = false)
-                Mode.SYMBOLS -> buildSymbols()
+                Mode.SYMBOLS -> if (numberPad) buildNumberPad() else buildSymbols()
             },
         )
         Log.i(TAG, "Keys built in ${SystemClock.elapsedRealtime() - started} ms")
@@ -872,6 +889,36 @@ class FidelInputMethodService : InputMethodService() {
                 bottom.addView(key, keyParams(weight))
             }
         keyboard.addView(bottom)
+        return keyboard
+    }
+
+    /** Big digits for phone numbers, codes and amounts, as on a phone's dial pad. */
+    private fun buildNumberPad(): View {
+        val keyboard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = groundDrawable()
+            setPadding(dp(2), dp(2), dp(2), dp(3))
+        }
+        val (first, second, third) = numberSigns() ?: listOf("-", ",", ".")
+        val rows = listOf(
+            listOf("1", "2", "3", "⌫"),
+            listOf("4", "5", "6", first),
+            listOf("7", "8", "9", second),
+            listOf("ABC", "0", third, "⏎"),
+        )
+        rows.forEach { labels ->
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx)
+            }
+            labels.forEach { label ->
+                val function = label in setOf("⌫", "ABC", "⏎")
+                val key = makeKey(label, function)
+                if (function) bindFunctionKey(key, label) else bindKey(key) { commitDirect(label) }
+                row.addView(key, keyParams(1f))
+            }
+            keyboard.addView(row)
+        }
         return keyboard
     }
 
@@ -1544,9 +1591,9 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun candidateHint(): String = when {
-        sensitiveField -> "🔒 Private field — suggestions off"
-        !prefs.suggestions -> "Suggestions off"
-        currentMode == Mode.SYMBOLS -> "ፊደልና ቁጥሮች"
+        sensitiveField -> if (usesAmharic()) "🔒 ሚስጥራዊ ቦታ፦ አማራጮች የሉም" else "🔒 Private field: no suggestions"
+        !prefs.suggestions -> if (usesAmharic()) "አማራጮች ጠፍተዋል" else "Suggestions are off"
+        currentMode == Mode.SYMBOLS -> if (usesAmharic()) "ቁጥሮችና ምልክቶች" else "Numbers and symbols"
         currentMode == Mode.ENGLISH -> "Type in English"
         currentMode == Mode.OROMO -> "Type in Afaan Oromoo"
         else -> "በላቲን ፊደል ይጻፉ · type Latin letters"
@@ -1813,7 +1860,7 @@ class FidelInputMethodService : InputMethodService() {
         if (latinBuffer.isNotEmpty()) {
             val letters = when {
                 byWord -> latinBuffer.length
-                isTransliterationMode && !isRaw -> transliterationEngine()?.lastSyllableLength(latinBuffer) ?: 1
+                isTransliterationMode && !isRaw -> transliterationEngine()?.lastSyllableLength(latinBuffer, pendingWord()) ?: 1
                 else -> 1
             }
             latinBuffer = latinBuffer.dropLast(letters.coerceIn(1, latinBuffer.length))
@@ -1962,6 +2009,7 @@ class FidelInputMethodService : InputMethodService() {
             }
             "?123" -> {
                 moreSymbols = false
+                numberPad = false
                 if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
                 returnMode = if (currentMode == Mode.SYMBOLS) returnMode else currentMode
                 currentMode = Mode.SYMBOLS

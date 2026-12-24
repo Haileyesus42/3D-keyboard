@@ -40,7 +40,7 @@ class StorePictures {
     }
 
     private fun all(language: String) {
-        scene("typing", language) { type("betam amesegnalehu") }
+        scene("typing", language) { type("selam") }
         RecentItems(app).apply {
             for (file in listOf(
                 "animal_gelada", "place_lalibela", "food_dorowot", "people_eskista_pair",

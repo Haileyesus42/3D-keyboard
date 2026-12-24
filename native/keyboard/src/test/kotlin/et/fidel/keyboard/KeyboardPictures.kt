@@ -117,6 +117,11 @@ class KeyboardPictures {
             }
         }
         with(KeyboardHarness(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS)) { picture("email-default-dark") }
+        settings.setKeyboardStyle("raised")
+        settings.setTheme("light")
+        with(KeyboardHarness(InputType.TYPE_CLASS_PHONE)) { picture("phone-raised-light") }
+        settings.setAppLanguage("am")
+        with(KeyboardHarness(InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD)) { picture("pin-raised-light") }
     }
 
     @Test fun genna() = draw("genna", "light", "am")

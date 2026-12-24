@@ -281,7 +281,12 @@ object FakeKeystore {
     val keys = ConcurrentHashMap<String, SecretKey>()
 
     fun install() {
-        if (Security.getProvider("AndroidKeyStore") == null) Security.addProvider(FakeProvider())
+        // Security belongs to the whole computer process, but Robolectric loads
+        // the classes again for tests with other settings (real graphics). A
+        // store left by those knows other classes than ours and cannot be used.
+        if (Security.getProvider("AndroidKeyStore") is FakeProvider) return
+        Security.removeProvider("AndroidKeyStore")
+        Security.addProvider(FakeProvider())
     }
 
     class FakeProvider : Provider("AndroidKeyStore", 1.0, "Test keys") {

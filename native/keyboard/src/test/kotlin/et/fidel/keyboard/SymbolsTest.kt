@@ -69,6 +69,43 @@ class SymbolsTest {
     }
 
     @Test
+    fun `fields for numbers open on big digits`() {
+        val fields = mapOf(
+            InputType.TYPE_CLASS_PHONE to "+251911*#",
+            InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or InputType.TYPE_NUMBER_FLAG_SIGNED to "-1250.75",
+            InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD to "4096",
+            InputType.TYPE_CLASS_DATETIME or InputType.TYPE_DATETIME_VARIATION_TIME to "10:45",
+        )
+        for ((type, typed) in fields) {
+            with(KeyboardHarness(type)) {
+                for (key in typed) tap(key.toString())
+                assertEquals(typed, text)
+                tap("Backspace")
+                assertEquals(typed.dropLast(1), text)
+                assertNotNull(find("Enter"))
+                // The letters are one tap away, and lead to every symbol.
+                tap("Letters")
+                assertNotNull(find("q"))
+                tap("Numbers and symbols")
+                assertNotNull(find("%"))
+            }
+        }
+    }
+
+    @Test
+    fun `a message after a phone number opens on letters, in the same language`() = with(field(InputType.TYPE_TEXT_VARIATION_NORMAL)) {
+        tap("Switch language")
+        val language = visible().first { it.contentDescription?.startsWith("Space") == true }.contentDescription
+        editor.inputType = InputType.TYPE_CLASS_PHONE
+        focus()
+        assertNotNull(find("7"))
+        editor.inputType = InputType.TYPE_CLASS_TEXT
+        focus()
+        assertNotNull(find("q"))
+        assertEquals(language, visible().first { it.contentDescription?.startsWith("Space") == true }.contentDescription)
+    }
+
+    @Test
     fun `an at sign ends the word before it`() = with(field(InputType.TYPE_TEXT_VARIATION_NORMAL)) {
         type("selam")
         sign('@')
