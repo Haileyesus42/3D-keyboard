@@ -9,7 +9,7 @@ from PIL import Image
 POLICY = "https://github.com/Haileyesus42/3D-keyboard/blob/claude/play-store-release/PRIVACY.md"
 
 CSS = """
-:root { --page:#fff; --fill:#F2F3F1; --ink:#121513; --soft:#5A605C; --line:#DDE1DD; --green:#0B6B3A; --on:#fff }
+:root { color-scheme: light dark; --page:#fff; --fill:#F2F3F1; --ink:#121513; --soft:#5A605C; --line:#DDE1DD; --green:#0B6B3A; --on:#fff }
 @media (prefers-color-scheme: dark) { :root { --page:#0D0F0E; --fill:#1A1D1B; --ink:#F1F2EF; --soft:#A3A9A5; --line:#2B302D; --green:#5EC18C; --on:#04170C } }
 * { box-sizing: border-box } body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 Roboto, 'Noto Sans', 'Noto Sans Ethiopic', system-ui, sans-serif }
 main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px } h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px } p { margin: 0 0 14px } .soft { color: var(--soft) }
