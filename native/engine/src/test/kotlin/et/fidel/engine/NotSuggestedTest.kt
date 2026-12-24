@@ -17,9 +17,9 @@ class NotSuggestedTest {
     @Test
     fun `the words are known, with their prefixes and endings`() {
         assertTrue(NotSuggested.all().size > 40)
-        for (word in listOf("ጋላ", "የጋላ", "ባሪያዎችን", "ቂጥ", "ለደደብ")) assertTrue(word, NotSuggested.has(word))
+        for (word in listOf("ጋላ", "የጋላ", "ባሪያዎችን", "ባሮቹን", "ቂጥ", "ለቂጡ", "ቂጧን", "ለደደብ")) assertTrue(word, NotSuggested.has(word))
         // Words that only look alike.
-        for (word in listOf("ጋላክሲ", "ቡዳፔስት", "እንቁላል", "መንፈስ", "ፈሳሽ", "ደብዳቤ", "በዳዊት", "ኩላሊት", "እምስጋና", "ገላ", "ባል")) {
+        for (word in listOf("ጋላክሲ", "ቡዳፔስት", "እንቁላል", "መንፈስ", "ፈሳሽ", "ደብዳቤ", "በዳዊት", "ኩላሊት", "እምስጋና", "ገላ", "ባል", "ቂጣ", "ባንዲራ", "ቡድን", "አሜን")) {
             assertFalse(word, NotSuggested.has(word))
         }
     }
