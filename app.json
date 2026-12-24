@@ -9,7 +9,7 @@
     "icon": "./assets/images/icon.png",
     "android": {
       "package": "et.fidel.app",
-      "versionCode": 6,
+      "versionCode": 7,
       "adaptiveIcon": {
         "backgroundColor": "#0B6B3A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

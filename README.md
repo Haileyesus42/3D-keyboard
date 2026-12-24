@@ -33,7 +33,8 @@ emoji and sticker panels are drawn by the keyboard's tests.
   (counted from Amharic Wikipedia) picks the real word among the readings and
   completes words from their first letters: on the 1,000 most common words
   typed loosely, the first suggestion is right 95% of the time (70% from the
-  rules alone). Rebuild it with `scripts/build-amharic-words.py`.
+  rules alone). Rebuild it with `scripts/build-amharic-words.py`. Insults and
+  vulgar words (`not-suggested.txt`) are never offered, only written when typed in full.
 - **Native IME** with QWERTY Latin, a Fidel consonant layout (long-press or
   swipe opens the seven orders plus wa), an as-typed Latin choice in the suggestion bar, English, punctuation,
   Ge’ez numerals, and an insert-today’s-Ethiopian-date key.

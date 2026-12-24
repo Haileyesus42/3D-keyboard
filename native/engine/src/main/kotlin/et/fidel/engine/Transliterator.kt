@@ -189,18 +189,21 @@ class Transliterator(
         val ranked = scored.entries
             .sortedWith(compareByDescending<Map.Entry<String, Double>> { it.value }.thenBy { it.key })
             .map { Scored(it.key, it.value) }
-        if (completions.isEmpty() || ranked.isEmpty()) return ranked.map { it.text }.take(limit)
+        if (ranked.isEmpty()) return emptyList()
 
         // The first candidate is what space commits: always a reading of the
         // letters typed, never a longer word the user has not typed yet.
-        // Completions compete with the other readings for the rest.
+        // Completions compete with the other readings for the rest, and insults
+        // and vulgar words are never offered there.
         val first = ranked.first().text
         val rest = (ranked.drop(1) + completions)
             .sortedWith(BEST_FIRST)
+            .asSequence()
             .map { it.text }
-            .filter { it != first }
+            .filter { it != first && !NotSuggested.has(it) }
             .distinct()
-        return (listOf(first) + rest).take(limit)
+            .take((limit - 1).coerceAtLeast(0))
+        return listOf(first) + rest
     }
 
     fun toFidel(latin: String, previousWord: String? = null): String =

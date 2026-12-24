@@ -1,0 +1,56 @@
+# Words the keyboard never offers by itself: insults to a people or a person,
+# and vulgar words. Whoever types one out in full still gets what they typed.
+# Common prefixes and endings count too: see NotSuggested.kt. One word a line,
+# in the folded spelling of amharic-words.tsv.
+
+# Insults to a people, and political labels used as insults
+ጋላ
+ጋሎች
+ሻንቅላ
+ሻንቅሎች
+ፈላሻ
+ፈላሾች
+ፋላሻ
+ፋላሾች
+ባሪያ
+ባርያ
+ባሮች
+ቡዳ
+ነፍጠኛ
+ነፍጠኞች
+ወያኔ
+ጁንታ
+ሸኔ
+
+# Insults to a person
+ደደብ
+ደደቦች
+ደንቆሮ
+ደነዝ
+ቆማጣ
+ቆማጦች
+ባለጌ
+ጅል
+ቂል
+
+# Vulgar
+እምስ
+ቁላ
+ቂጥ
+ብዳ
+በዳ
+ቆለጥ
+ብልት
+ወሲብ
+ወሲባዊ
+ፈስ
+ሸርሙጣ
+ሸርሙጦች
+ሻርሙጣ
+ጋለሞታ
+ጋለሞቶች
+ሴተኛ
+ሴሰኛ
+ሴሰኞች
+ሰዶማዊ
+ሰዶማውያን

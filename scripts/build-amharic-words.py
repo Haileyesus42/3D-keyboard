@@ -34,6 +34,8 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORDS_PATH = os.path.join(ROOT, "native/engine/src/main/resources/amharic-words.tsv")
 EVAL_PATH = os.path.join(ROOT, "native/engine/src/test/resources/amharic-eval.tsv")
+NOT_SUGGESTED_PATH = os.path.join(ROOT, "native/engine/src/main/resources/not-suggested.txt")
+NOT_SUGGESTED_KT = os.path.join(ROOT, "native/engine/src/main/kotlin/et/fidel/engine/NotSuggested.kt")
 WA_EVAL_PATH = os.path.join(ROOT, "native/engine/src/test/resources/amharic-wa-eval.tsv")
 LEXICON_PATH = os.path.join(ROOT, "native/engine/src/main/resources/lexicon.tsv")
 
@@ -179,6 +181,16 @@ def lexicon_words():
     return words
 
 
+def never_suggested():
+    """A test for the insults and vulgar words of not-suggested.txt, with the
+    prefixes and endings NotSuggested.kt knows. They stay out of the list."""
+    stems = {line.strip() for line in open(NOT_SUGGESTED_PATH, encoding="utf-8") if line.strip() and not line.startswith("#")}
+    source = open(NOT_SUGGESTED_KT, encoding="utf-8").read()
+    prefixes, endings = (re.findall(r'"([^"]*)"', re.search(name + r" = arrayOf\((.*?)\)", source, re.S).group(1)) for name in ("PREFIXES", "ENDINGS"))
+    forms = {prefix + stem + ending for stem in stems for prefix in prefixes for ending in endings}
+    return lambda word: word in forms
+
+
 def write_wa_evaluation(words):
     """The most common words with a wa letter, typed with ua."""
     chosen = [word for word in words if len(word) > 1 and any(ch in WA_TO_BASE for ch in word)][:WA_EVAL_WORDS]
@@ -202,6 +214,8 @@ def main():
     counts, pages = count_words(args.dump)
     tokens = sum(counts.values())
     typable = {w: c for w, c in counts.items() if c >= MIN_COUNT and all(ch in TYPABLE for ch in w)}
+    rude = never_suggested()
+    typable = {word: count for word, count in typable.items() if not rude(word)}
     kept = sorted(typable.items(), key=lambda item: (-item[1], item[0]))[:MAX_WORDS]
     kept_tokens = sum(c for _, c in kept)
 
