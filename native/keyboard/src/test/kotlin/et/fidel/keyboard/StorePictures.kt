@@ -64,8 +64,9 @@ class StorePictures {
         }
         scene("calendar", language) {
             tap("Ethiopian calendar")
-            // Genna.
-            tapCell(names().first { it.contains("ታኅሣሥ 29 ቀን 2019") })
+            // The calendar opens on today's month: Genna when it is in it, else a day in the middle.
+            val days = names().filter { Regex(""" \d+ ቀን \d{4}""") in it }
+            tapCell(days.firstOrNull { "ታኅሣሥ 29 ቀን" in it } ?: days[days.size / 2])
         }
         scene("night", language, style = "genna") { type("melkam gena") }
         scene("private", language, style = "default", theme = "dark") { }

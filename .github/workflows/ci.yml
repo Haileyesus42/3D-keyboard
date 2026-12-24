@@ -25,6 +25,18 @@ jobs:
         run: cd native && ./gradlew :fidel-engine:benchmark --no-daemon
       - name: Keyboard tests
         run: cd native && ./gradlew :fidel-keyboard:testDebugUnitTest --no-daemon
+      - name: Say which tests failed
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          for path in glob.glob("native/*/build/test-results/**/*.xml", recursive=True):
+              for case in ET.parse(path).getroot().iter("testcase"):
+                  for bad in case.findall("failure") + case.findall("error"):
+                      lines = (bad.text or "no reason given").strip().splitlines()
+                      own = [line.strip() for line in lines if "et.fidel" in line and ".kt:" in line][:3]
+                      print(f"::error title={case.get('name')}::{case.get('classname')}: {' '.join(lines[:1] + own)[:700]}")
+          PY
 
   javascript:
     name: TypeScript, lint and Expo checks

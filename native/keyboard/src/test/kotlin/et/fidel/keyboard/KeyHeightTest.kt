@@ -15,6 +15,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLog
 import org.robolectric.util.ReflectionHelpers
+import java.io.PrintStream
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], qualifiers = "w411dp-h807dp-xhdpi")
@@ -70,12 +71,12 @@ class KeyHeightTest {
         for (style in listOf("raised", "genna", "default")) {
             settings.setKeyboardStyle(style)
             with(KeyboardHarness()) {
-                ShadowLog.clear()
-                tap("Numbers and symbols")
-                tap("Letters")
-                tapCell("Emoji and stickers")
-                tapCell("Back to keys")
-                val complaints = ShadowLog.getLogs().filter { it.type >= android.util.Log.WARN }
+                val complaints = complaintsWhile {
+                    tap("Numbers and symbols")
+                    tap("Letters")
+                    tapCell("Emoji and stickers")
+                    tapCell("Back to keys")
+                }
                 assertTrue("$style: ${complaints.take(2)}", complaints.isEmpty())
                 // Every key still has a look of its own, so pressing one does not press them all.
                 val a = view("a").background
@@ -85,6 +86,35 @@ class KeyHeightTest {
                 assertTrue(android.R.attr.state_pressed !in s.state)
             }
         }
+    }
+
+    /**
+     * The warnings and errors [work] itself logs. Java closes the databases of
+     * earlier tests whenever it likes, on a thread of its own, and warns about it.
+     */
+    private fun complaintsWhile(work: () -> Unit): List<String> {
+        val here = Thread.currentThread()
+        val complaints = ArrayList<String>()
+        val before = ShadowLog.stream
+        ShadowLog.stream = object : PrintStream(before, true) {
+            override fun println(line: String?) {
+                if (Thread.currentThread() === here && line != null && Regex("^[WEA]/").containsMatchIn(line)) complaints += line
+                super.println(line)
+            }
+        }
+        try { work() } finally { ShadowLog.stream = before }
+        return complaints
+    }
+
+    @Test
+    fun `complaints of the work itself are noticed, those of other threads are not`() {
+        ShadowLog.stream = System.out
+        val seen = complaintsWhile {
+            android.util.Log.w("Here", "a warning")
+            android.util.Log.i("Here", "only news")
+            Thread { android.util.Log.w("Elsewhere", "tidying up") }.apply { start(); join() }
+        }
+        assertEquals(listOf("W/Here: a warning"), seen.map { it.trim() })
     }
 
     @Test
