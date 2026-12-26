@@ -51,6 +51,7 @@ import et.fidel.engine.EthiopianDate
 import et.fidel.engine.EthiopianCalendar
 import et.fidel.engine.EthiopianDateFormat
 import et.fidel.engine.EthiopianDateFormatter
+import et.fidel.engine.FidelAlphabet
 import et.fidel.engine.Transliterator
 import et.fidel.engine.Lexicon
 import java.io.File
@@ -121,9 +122,6 @@ class FidelInputMethodService : InputMethodService() {
             listOf("[", "]", "{", "}", "<", ">", "\\", "|", "~", "^"),
             listOf("?123", "`", "€", "£", "°", "×", "÷", "ቀን", "⌫"),
         )
-
-        /** The vowel each Fidel order carries, in order, then the wa form. */
-        val ORDER_VOWELS = listOf("ä", "u", "i", "a", "e", "ə", "o", "wa")
     }
 
     private enum class Mode { AMHARIC, TIGRINYA, FIDEL, OROMO, ENGLISH, SYMBOLS }
@@ -134,7 +132,7 @@ class FidelInputMethodService : InputMethodService() {
     private val tigrinyaEngine by lazy {
         Transliterator(
             Lexicon.loadTigrinyaDefault(),
-            initialAGlottalOrder = et.fidel.engine.FidelAlphabet.ORDER_A,
+            initialAGlottalOrder = FidelAlphabet.ORDER_A,
         )
     }
     private val englishLexicon by lazy { Lexicon.loadEnglishDefault() }
@@ -845,7 +843,7 @@ class FidelInputMethodService : InputMethodService() {
         }
         val rows = listOf(
             listOf(0x1200, 0x1208, 0x1210, 0x1218, 0x1228, 0x1230, 0x1238, 0x1240, 0x1260, 0x1268),
-            listOf(0x1270, 0x1278, 0x1290, 0x1298, 0x12A8, 0x12B8, 0x12C8, 0x12D8, 0x12E0, 0x12E8),
+            listOf(0x1270, 0x1278, 0x1290, 0x1298, 0x12A0, 0x12A8, 0x12B8, 0x12C8, 0x12D8, 0x12E0, 0x12E8),
             listOf(0x12F0, 0x1300, 0x1308, 0x1320, 0x1328, 0x1330, 0x1338, 0x1348, 0x1350),
         )
 
@@ -859,9 +857,9 @@ class FidelInputMethodService : InputMethodService() {
             bases.forEach { base ->
                 // The ቀ key also exposes the Tigrinya ቐ row through its picker.
                 val forms = if (base == 0x1240) {
-                    et.fidel.engine.FidelAlphabet.row(base) + et.fidel.engine.FidelAlphabet.row(0x1250)
+                    FidelAlphabet.row(base) + FidelAlphabet.row(0x1250)
                 } else {
-                    et.fidel.engine.FidelAlphabet.row(base)
+                    FidelAlphabet.row(base)
                 }
                 val key = makeKey(forms[0], false)
                 key.contentDescription = "${forms[0]}, then pick another order above the keys"
@@ -1535,8 +1533,10 @@ class FidelInputMethodService : InputMethodService() {
         forms.forEachIndexed { index, form ->
             // The ቀ key carries a second row (ቐ); its orders repeat the vowels.
             val order = index % 8
-            val vowel = ORDER_VOWELS[order]
-            val label = SpannableString("$form\n$vowel").apply {
+            val base = forms[index - order].codePointAt(0)
+            // The letters that type this form on the Latin keys, so both agree.
+            val latin = FidelAlphabet.spelling(base, order)
+            val label = SpannableString("$form\n$latin").apply {
                 val start = form.length + 1
                 setSpan(AbsoluteSizeSpan(11, true), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 setSpan(ForegroundColorSpan(palette.hint), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -1549,7 +1549,9 @@ class FidelInputMethodService : InputMethodService() {
                 setLineSpacing(0f, 0.9f)
                 setTextColor(palette.keyText)
                 background = orderBackground(order, typed = index == 0)
-                contentDescription = if (index == 0) "$form, $vowel, typed" else "Change to $form, $vowel"
+                contentDescription = if (index == 0) "$form, $latin, typed" else "Change to $form, $latin"
+                // ወ and የ have no wa form; the others keep their places.
+                if (order == FidelAlphabet.ORDER_WA && !FidelAlphabet.hasWa(base)) visibility = View.INVISIBLE
                 setOnClickListener {
                     feedback(order = order)
                     if (index == 0) {
@@ -1572,7 +1574,7 @@ class FidelInputMethodService : InputMethodService() {
 
     /**
      * One shade per order: the key colour deepens a step toward the ink from
-     * ä to o, so each order keeps the same tone on every consonant. The wa
+     * se to so, so each order keeps the same tone on every consonant. The wa
      * form stays plain, and the order already typed gets an ink ring.
      */
     private fun orderBackground(order: Int, typed: Boolean): StateListDrawable {

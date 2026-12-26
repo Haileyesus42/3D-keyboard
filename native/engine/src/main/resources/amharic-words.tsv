@@ -1,7 +1,7 @@
 # Amharic words and how often each appears, for ranking and completing
 # transliteration readings. word <TAB> count, sorted by word.
 # Counted from the Amharic Wikipedia articles dump 20261201 (amwiki-20261201-pages-articles.xml.bz2, sha1 828d434196d6413d292058bb0bce3f0e7d5a9348):
-# 16395 articles, 1877903 words. Kept: 59894 words seen at least 3 times,
+# 16395 articles, 1877903 words. Kept: 59886 words seen at least 3 times,
 # covering 90.0% of the text. Older spellings are folded (ሠ→ሰ, ፀ→ጸ, ዐ→አ). Without the words of not-suggested.txt.
 # Source text: Wikipedia contributors, https://am.wikipedia.org, CC BY-SA 4.0.
 # This list is shared under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
@@ -13028,7 +13028,6 @@
 ሶፍትዌሮችን	12
 ሶፒ	5
 ሶፕራኖ	5
-ሷ	5
 ሷሊህን	4
 ሷይቩስ	8
 ሷዴሽ	50
@@ -14499,7 +14498,6 @@
 ቆፍረው	4
 ቆፍሮ	6
 ቆፓ	4
-ቋ	8
 ቋሊማ	4
 ቋሚ	276
 ቋሚነት	3
@@ -22357,7 +22355,6 @@
 ቦጌ	4
 ቦግ	7
 ቦጎታ	4
-ቧ	6
 ቧልታ	4
 ቧንቧ	20
 ቧንቧዎች	8
@@ -25890,7 +25887,6 @@
 ቶጎ	16
 ቶፋ	5
 ቶፕ	9
-ቷ	5
 ቸ	23
 ቸሃ	9
 ቸሃኛ	7
@@ -26194,7 +26190,6 @@
 ኆኄያት	9
 ኆኅተ	14
 ኆኅት	10
-ኋ	5
 ኋለኛ	9
 ኋለኛው	5
 ኋለኞቹ	5
@@ -40941,7 +40936,6 @@
 ኮፕቲክ	3
 ኮፕት	5
 ኮፕቶስ	3
-ኳ	13
 ኳሪ	5
 ኳርኮች	3
 ኳሱን	4
@@ -57752,7 +57746,6 @@
 ጎፋ	23
 ጎፋና	4
 ጎፋኛ	6
-ጓ	5
 ጓሉ	4
 ጓሮ	18
 ጓሳ	9
@@ -58770,7 +58763,6 @@
 ጾታ	105
 ጾታዊ	16
 ጾታዎች	13
-ጿ	4
 ጿሚዎች	4
 ፈ	22
 ፈለሰ	8

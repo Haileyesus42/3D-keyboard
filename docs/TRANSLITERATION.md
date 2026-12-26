@@ -9,14 +9,14 @@ Every consonant row has seven vowel orders plus the labialised `wa` form:
 
 | Order | Typed vowel | Example |
 | --- | --- | --- |
-| 1st | `e` (also `ä`) | ሰ |
+| 1st | `e` | ሰ |
 | 2nd | `u` | ሱ |
 | 3rd | `i` | ሲ |
 | 4th | `a` | ሳ |
 | 5th | `ie`, `E`, `é` | ሴ |
 | 6th | no vowel, or `I` | ስ |
 | 7th | `o` | ሶ |
-| wa | `wa` after the consonant | ሷ |
+| wa | `ua`, `wa` or `uwa` after the consonant | ሷ |
 
 Fidel rows are generated from Unicode: a row starts at one Ethiopic code point
 and the next eight code points are its forms. This avoids a hand-typed table
@@ -56,6 +56,9 @@ Real chat typing is not a one-to-one code. The engine handles:
 - `t` can be ተ or ጠ; `s` ሰ or ጸ; `ch` ቸ or ጨ; `k` ከ or ቀ; `h` prefers ሀ and
   considers ሐ/ኀ.
 - Doubled consonants collapse: `ss` is one ሰ.
+- Two letters that write one sound are read together (`sh` ሸ, `ts` ጸ, `kh` ኸ,
+  `ie` ሴ). Reading them apart, as in ኢስሃቅ for `ishaq`, costs a little, so it
+  needs a known word to win.
 - `wa` after a consonant is the wa column, but a literal consonant+wa reading
   is also generated.
 - `gn` can be ኘ or `g` + `n`; `ny` can be ኘ.
@@ -71,6 +74,17 @@ For a single Latin word the candidates are:
 2. Rule readings from the lattice.
 3. Personal memory with the same Latin spelling.
 4. Previous-word bigrams and personal frequency boosts.
+
+The first candidate is what space writes, and the letters typed decide it:
+
+- One consonant and one vowel always write their letter. `se` is ሰ and `sie` is
+  ሴ, whatever was typed or picked before; what was picked comes second.
+- A word written before with *other* letters only settles a near tie
+  (`WRITTEN_BEFORE`, less than the cost of any vowel). Having typed ሴ with `sie`
+  must not turn `se` into ሴ. In the rest of the bar such words go ahead.
+- A longer word tapped early (ሰላም after `sel`) is offered again right after the
+  first candidate, but space does not write it for those letters.
+- A reading chosen for exactly the letters typed does come first from then on.
 
 For a multi-word input, per-word candidate lists are combined with a beam. A
 spaceless input is split into known dictionary segments only when it is not a

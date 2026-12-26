@@ -124,6 +124,29 @@ class KeyboardPictures {
         with(KeyboardHarness(InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD)) { picture("pin-raised-light") }
     }
 
+    /** The Fidel keys on a narrow phone, with the forms of a letter in the bar. */
+    @Test
+    @Config(qualifiers = "w360dp-h740dp-xhdpi")
+    fun fidelKeys() {
+        val settings = KeyboardSettings(RuntimeEnvironment.getApplication())
+        for ((style, theme) in listOf("genna" to "light", "default" to "dark")) {
+            settings.setKeyboardStyle(style)
+            settings.setTheme(theme)
+            with(KeyboardHarness()) {
+                type("sie se")
+                picture("fidel-0-se-after-sie-$style-$theme")
+                down(0, "Switch language")
+                pause(600)
+                up(0)
+                tap("Type in ፊደል")
+                for ((index, letter) in listOf("ሰ", "አ", "ወ", "ቀ").withIndex()) {
+                    tap(letter)
+                    picture("fidel-${index + 1}-$letter-$style-$theme")
+                }
+            }
+        }
+    }
+
     @Test fun genna() = draw("genna", "light", "am")
     @Test fun raisedDay() = draw("raised", "light", "en")
     @Test fun plainNight() = draw("default", "dark", "am")

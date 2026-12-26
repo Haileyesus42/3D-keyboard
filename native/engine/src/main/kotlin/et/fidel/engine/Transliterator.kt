@@ -167,7 +167,7 @@ class Transliterator(
             }
 
             for (entry in personal.exact(token)) {
-                offer(entry.fidel, 70.0 + personalBoost(entry.count))
+                if (spells(token, entry.fidel, words)) offer(entry.fidel, OWN_CHOICE + personalBoost(entry.count))
             }
 
             // Only segment a spaceless string when it is not already a known
@@ -193,10 +193,14 @@ class Transliterator(
 
         // The first candidate is what space commits: always a reading of the
         // letters typed, never a longer word the user has not typed yet.
-        // Completions compete with the other readings for the rest, and insults
-        // and vulgar words are never offered there.
-        val first = ranked.first().text
-        val rest = (ranked.drop(1) + completions)
+        // Completions compete with the other readings for the rest, where words
+        // the user has written before go ahead, and insults and vulgar words
+        // are never offered.
+        val first = tokens.singleOrNull()?.let(::letterTyped) ?: ranked.first().text
+        val readings = ranked.map { (text, score) ->
+            Scored(text, score + (personal.count(text)?.let(::personalBoost) ?: 0.0))
+        }
+        val rest = (readings + completions)
             .sortedWith(BEST_FIRST)
             .asSequence()
             .map { it.text }
@@ -253,6 +257,50 @@ class Transliterator(
         return position + (vowel?.token?.length ?: 1)
     }
 
+    /**
+     * The letter that a consonant and a vowel write: se is always ሰ and sie
+     * always ሴ, whatever was typed before. Null when [latin] is anything else,
+     * or could be a word of two letters: gn is ግን (but) as well as ኝ, and dua
+     * is ዱአ (prayer) as well as ዷ.
+     */
+    private fun letterTyped(latin: String): String? {
+        val consonant = consonantByFirst[latin[0]].orEmpty().firstOrNull { latin.startsWith(it.token) }
+        if (consonant == null) {
+            val vowel = initialVowelRules.firstOrNull { it.token == latin } ?: return null
+            return FidelAlphabet.syllable(GLOTTAL_BASE, vowel.choices[0].first)
+        }
+        var end = consonant.token.length
+        while (latin.startsWith(consonant.token, end)) end += consonant.token.length
+        val order = if (end < latin.length) {
+            vowelRules.firstOrNull { it.token.length == latin.length - end && latin.endsWith(it.token) }?.choices?.get(0)?.first
+        } else {
+            FidelAlphabet.ORDER_SIXTH.takeIf { latin.length == 1 }
+        }
+        return order?.let { FidelAlphabet.syllable(consonant.specs[0].base, it) }
+    }
+
+    /**
+     * Whether [latin] can be meant to spell all of [fidel]. A longer word
+     * tapped early, such as ሰላም after sel, is offered again but must not be
+     * what space writes for those letters.
+     */
+    private fun spells(latin: String, fidel: String, words: WordList?): Boolean {
+        val typed = consonantsIn(latin)
+        val written = fidel.count { it.code !in GLOTTAL_BASE until GLOTTAL_BASE + 8 }
+        return written <= typed || lexicon.lookup(latin).any { it.fidel == fidel } ||
+            readingsOf(latin, words).any { it.text == fidel }
+    }
+
+    private fun consonantsIn(latin: String): Int {
+        var count = 0
+        var position = 0
+        while (position < latin.length) {
+            if (consonantByFirst[latin[position]].orEmpty().any { latin.startsWith(it.token, position) }) count++
+            position = syllableEnd(latin, position)
+        }
+        return count
+    }
+
     /** Next-word and common-phrase suggestions when no Latin letters are pending. */
     fun suggestions(previousWord: String? = null, limit: Int = 3): List<String> {
         val result = LinkedHashSet<String>()
@@ -283,15 +331,16 @@ class Transliterator(
             offer(reading.text, reading.score + wordBonus(weight))
         }
         for (entry in personal.exact(normalized)) {
+            if (!spells(normalized, entry.fidel, words)) continue
             offer(entry.fidel, 10.0 + personalBoost(entry.count) + wordBonus(entry.fidel, words))
         }
 
         return scored.map { (text, baseScore) ->
             var score = baseScore
             if (previousWord != null) score += nextWordBoost(previousWord, text.substringBefore(' '))
-            // Any personal word with the same Fidel spelling is a preference
-            // signal for it, even when typed through a different Latin alias.
-            personal.count(text)?.let { score += personalBoost(it) }
+            // A word the user has written with other letters wins a near tie and
+            // no more: having typed sie for ሴ must not turn se into ሴ.
+            if (personal.count(text) != null) score += WRITTEN_BEFORE
             Scored(text, score)
         }.sortedWith(BEST_FIRST).take(limit)
     }
@@ -321,6 +370,8 @@ class Transliterator(
             if (old == null || score > old) found[text] = score
         }
 
+        // Longer words tapped for these very letters come right after what they spell.
+        for (entry in personal.exact(token)) offer(entry.fidel, OWN_CHOICE + personalBoost(entry.count))
         personal.forEachLonger(token) { entry ->
             if (!entry.fidel.contains(' ')) offer(entry.fidel, PERSONAL_COMPLETION + personalBoost(entry.count))
         }
@@ -558,6 +609,9 @@ class Transliterator(
         var consonant = false
         for (rule in consonantByFirst[char].orEmpty()) {
             if (!at(rule.token, position)) continue
+            // Longest first, so after sh this is s with an h of its own: ኢስሃቅ
+            // for ishaq. Possible, but less likely than ሸ unless a word says so.
+            val split = if (consonant) SPLIT_PENALTY else 0.0
             consonant = true
             // Gemination is not written in Fidel. Typing "ss" means one ሰ.
             var end = position + rule.token.length
@@ -565,16 +619,16 @@ class Transliterator(
                 // ... unless the word really has two: kll -> ክልል, yhnn -> ይህንን.
                 // Rules alone keep preferring one; the word list may pick two.
                 for (spec in rule.specs) {
-                    steps += Step(end, letter(spec, FidelAlphabet.ORDER_SIXTH), spec.penalty + DOUBLE_SPLIT_PENALTY)
+                    steps += Step(end, letter(spec, FidelAlphabet.ORDER_SIXTH), spec.penalty + split + DOUBLE_SPLIT_PENALTY)
                 }
             }
             while (at(rule.token, end)) end += rule.token.length
 
             if (at("wa", end)) {
-                for (spec in rule.specs) steps += Step(end + 2, letter(spec, FidelAlphabet.ORDER_WA), spec.penalty)
+                for (spec in rule.specs) steps += Step(end + 2, letter(spec, FidelAlphabet.ORDER_WA), spec.penalty + split)
                 // Also allow the literal reading: consonant (6th) + wa.
                 for (spec in rule.specs) {
-                    steps += Step(end, letter(spec, FidelAlphabet.ORDER_SIXTH), spec.penalty - 0.15)
+                    steps += Step(end, letter(spec, FidelAlphabet.ORDER_SIXTH), spec.penalty + split - 0.15)
                 }
                 continue
             }
@@ -588,7 +642,7 @@ class Transliterator(
                 else -> 0
             }
             if (wa > 0) {
-                val penalty = if (wa == 3) UWA_PENALTY else 0.0
+                val penalty = split + if (wa == 3) UWA_PENALTY else 0.0
                 for (spec in rule.specs) {
                     if (FidelAlphabet.hasWa(spec.base)) {
                         steps += Step(end + wa, letter(spec, FidelAlphabet.ORDER_WA), spec.penalty + penalty)
@@ -599,9 +653,10 @@ class Transliterator(
             var vowelTyped = false
             for (vowel in vowelRules) {
                 if (!at(vowel.token, end)) continue
+                // Two letters after all, as in ሉአላዊ; the word list knows which
+                // words. Likewise i after ie: ሴ, or else ሲእ.
+                val apart = split + (if (wa > 0) TWO_LETTERS_PENALTY else 0.0) + if (vowelTyped) SPLIT_PENALTY else 0.0
                 vowelTyped = true
-                // Two letters after all, as in ሉአላዊ; the word list knows which words.
-                val apart = if (wa > 0) TWO_LETTERS_PENALTY else 0.0
                 val next = end + vowel.token.length
                 if (next + 1 > reach) reach = next + 1
                 for ((order, vowelPenalty) in vowel.choices) {
@@ -618,15 +673,16 @@ class Transliterator(
                 }
             }
             if (!vowelTyped) {
-                for (spec in rule.specs) steps += Step(end, letter(spec, FidelAlphabet.ORDER_SIXTH), spec.penalty)
+                for (spec in rule.specs) steps += Step(end, letter(spec, FidelAlphabet.ORDER_SIXTH), spec.penalty + split)
             }
         }
         if (consonant) return Steps(steps, reach)
 
         for (vowel in initialVowelRules) {
             if (!at(vowel.token, position)) continue
+            val split = if (steps.isEmpty()) 0.0 else SPLIT_PENALTY
             for ((order, vowelPenalty) in vowel.choices) {
-                steps += Step(position + vowel.token.length, FidelAlphabet.syllable(GLOTTAL_BASE, order)[0], vowelPenalty)
+                steps += Step(position + vowel.token.length, FidelAlphabet.syllable(GLOTTAL_BASE, order)[0], vowelPenalty + split)
             }
         }
         if (steps.isEmpty()) {
@@ -719,9 +775,21 @@ class Transliterator(
         private const val TRAILING_VOWEL_DROP_PENALTY = -1.0
         private const val UWA_PENALTY = -0.1
         private const val TWO_LETTERS_PENALTY = -0.3
+
+        /** Reading sh, ts, kh, ie … as two sounds instead of one. */
+        private const val SPLIT_PENALTY = -0.2
         private const val PREFIX_KEEP = 2.0
         private const val COMPLETION_PENALTY = 1.0
         private const val AHEAD_PENALTY = 0.15
+
+        /** What the user chose for exactly these letters goes before everything else. */
+        private const val OWN_CHOICE = 70.0
+
+        /**
+         * For a word the user has written with other letters. Smaller than the
+         * cost of any vowel, so it never outweighs the vowel typed.
+         */
+        private const val WRITTEN_BEFORE = 0.15
         private const val PERSONAL_COMPLETION = 6.0
         private const val LEXICON_COMPLETION = 4.0
         private const val MIN_COMPLETION_LETTERS = 2

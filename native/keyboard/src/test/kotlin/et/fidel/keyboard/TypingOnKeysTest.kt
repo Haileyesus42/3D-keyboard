@@ -26,6 +26,37 @@ class TypingOnKeysTest {
     }
 
     @Test
+    fun `s and e write the same letter after sie was typed`() = with(keyboard) {
+        type("sie se ")
+        assertEquals("ሴ ሰ ", text)
+        // Even when ሴ is then picked for the same two letters, twice.
+        repeat(2) {
+            type("se")
+            tap("Candidate ሴ")
+        }
+        type("se ")
+        assertEquals("ሴ ሰ ሴ ሴ ሰ ", text)
+    }
+
+    @Test
+    fun `the Fidel keys show the letters that type each form`() = with(keyboard) {
+        down(0, "Switch language")
+        pause(600)
+        up(0)
+        tap("Type in ፊደል")
+        tap("ሰ")
+        assertEquals("ሰ", text)
+        assertEquals(
+            listOf("ሰ se", "ሱ su", "ሲ si", "ሳ sa", "ሴ sie", "ስ s", "ሶ so", "ሷ sua"),
+            visible().map { it.text.toString() }.filter { '\n' in it }.map { it.replace('\n', ' ') },
+        )
+        tap("Change to ሴ")
+        assertEquals("ሴ", text)
+        for (letter in listOf("አ", "ነ", "መ")) tap(letter)
+        assertEquals("ሴአነመ", text)
+    }
+
+    @Test
     fun `a key types while the finger is still down`() = with(keyboard) {
         down(0, "s")
         assertEquals("ስ", text)

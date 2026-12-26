@@ -59,8 +59,9 @@ ROWS = {
     0x1338: "ts", 0x1348: "f", 0x1350: "p",
 }
 
-# Six rows keep their wa form in the labialised block (FidelAlphabet.syllable).
+# Seven rows keep their wa form in the labialised block (FidelAlphabet.syllable).
 LABIALISED_WA = {
+    0x1200: 0x128B,
     0x1240: 0x124B, 0x1250: 0x125B, 0x1280: 0x128B,
     0x12A8: 0x12B3, 0x12B8: 0x12C3, 0x1308: 0x1313,
 }
@@ -215,7 +216,8 @@ def main():
     tokens = sum(counts.values())
     typable = {w: c for w, c in counts.items() if c >= MIN_COUNT and all(ch in TYPABLE for ch in w)}
     rude = never_suggested()
-    typable = {word: count for word, count in typable.items() if not rude(word)}
+    # A wa letter alone (ኋ) is a scrap of a word, and would win over ህዋ for hwa.
+    typable = {word: count for word, count in typable.items() if not rude(word) and word not in WA_TO_BASE}
     kept = sorted(typable.items(), key=lambda item: (-item[1], item[0]))[:MAX_WORDS]
     kept_tokens = sum(c for _, c in kept)
 
