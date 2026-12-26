@@ -77,7 +77,7 @@ export default function HomeScreen() {
 
       <Divider />
       <View style={styles.try}>
-        <KeyboardDemo />
+        <KeyboardDemo ready={ready} />
       </View>
     </Screen>
   );

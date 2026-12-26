@@ -4,7 +4,7 @@
 Fidel: Amharic Keyboard
 
 ## Short description
-Type Amharic with Latin letters. Ethiopian stickers, emoji and calendar inside.
+Type Amharic with Latin letters or Fidel keys. Stickers, emoji and calendar.
 
 ## Full description
 Fidel turns the letters you already know into Amharic. Type selam and get ሰላም. Type endet neh and get እንዴት ነህ.
@@ -15,9 +15,12 @@ Write it the way you say it
 • Suggestions finish long words for you.
 • Delete takes off a whole letter in one press.
 
+Or type with Fidel keys
+• Every letter has its own key. Tap ሀ, then pick ሀ ሁ ሂ ሃ ሄ ህ ሆ above it.
+• In a hurry? Tap only the letters: ሰ ለ መ already offers ሰላም.
+
 Four languages, one keyboard
 • Amharic, Tigrinya, Afaan Oromoo and English. One key switches between them, and you choose which ones are on.
-• Prefer Fidel letters? There is a layout with the letters themselves. Hold one to see all its forms.
 • Ge'ez numbers and Ethiopian punctuation are on the symbols pages.
 
 Stickers and emoji

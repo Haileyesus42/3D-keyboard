@@ -209,7 +209,8 @@ class EmojiPanelTest {
 
     @Test
     fun `search takes English, several words, and enter for the first result`() = with(keyboard()) {
-        tap("Switch language")
+        // Amharic, then the Fidel keys, then English.
+        repeat(2) { tap("Switch language") }
         openPanel()
         tapCell("Search")
         type("red heart")
@@ -270,5 +271,16 @@ class EmojiPanelTest {
     fun `without a server there is no mic, and no scanner at all`() = with(keyboard()) {
         assertFalse(CloudBackend.isConfigured)
         assertFalse("${names()}", names().any { "voice" in it.lowercase() || "scan" in it.lowercase() })
+    }
+
+    @Test
+    fun `a word on the Fidel keys offers its emoji too`() = with(keyboard()) {
+        useFidelKeys()
+        typeFidel("ቡና")
+        tapCell("Emoji ☕")
+        assertEquals("☕ ", text)
+        typeFidel("ቡና ")
+        tapCell("Emoji ☕")
+        assertEquals("☕ ቡና ☕ ", text)
     }
 }

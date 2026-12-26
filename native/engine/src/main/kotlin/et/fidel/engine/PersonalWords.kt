@@ -14,6 +14,9 @@ class PersonalWords(entries: Iterable<PersonalEntry> = emptyList()) {
     private val byLatin = TreeMap<String, MutableList<PersonalEntry>>()
     private val countByFidel = HashMap<String, Int>()
 
+    /** The words by the consonant they begin with, for the Fidel keys. */
+    private val byFirstLetter = HashMap<Int, ArrayList<String>>()
+
     /** How many spellings are known. */
     var size = 0
         private set
@@ -24,7 +27,7 @@ class PersonalWords(entries: Iterable<PersonalEntry> = emptyList()) {
 
     private fun add(entry: PersonalEntry) {
         byLatin.getOrPut(Lexicon.normalize(entry.latin)) { ArrayList(1) } += entry
-        countByFidel[entry.fidel] = (countByFidel[entry.fidel] ?: 0) + entry.count
+        count(entry.fidel, entry.count)
         size++
     }
 
@@ -38,8 +41,19 @@ class PersonalWords(entries: Iterable<PersonalEntry> = emptyList()) {
             spellings += PersonalEntry(latin, fidel, 1, language)
             size++
         }
-        countByFidel[fidel] = (countByFidel[fidel] ?: 0) + 1
+        count(fidel, 1)
     }
+
+    private fun count(fidel: String, times: Int) {
+        val before = countByFidel.put(fidel, (countByFidel[fidel] ?: 0) + times)
+        if (before == null && fidel.isNotEmpty()) byFirstLetter.getOrPut(rowOf(fidel[0])) { ArrayList(4) } += fidel
+    }
+
+    /** ሥራ and ስራ are looked up in one place. */
+    private fun rowOf(letter: Char): Int = FidelAlphabet.baseOf(FidelAlphabet.fold(letter))
+
+    /** The words that begin with [letter] in any of its forms. */
+    fun beginningWith(letter: Char): List<String> = byFirstLetter[rowOf(letter)].orEmpty()
 
     /** What the user has typed with exactly these Latin letters. */
     fun exact(latin: String): List<PersonalEntry> = byLatin[latin].orEmpty()

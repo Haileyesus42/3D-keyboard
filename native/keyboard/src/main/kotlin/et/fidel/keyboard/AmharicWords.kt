@@ -2,9 +2,11 @@ package et.fidel.keyboard
 
 import android.os.SystemClock
 import android.util.Log
+import et.fidel.engine.FidelCompleter
 import et.fidel.engine.Lexicon
 import et.fidel.engine.Transliterator
 import et.fidel.engine.WordList
+import java.util.BitSet
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -59,6 +61,11 @@ object AmharicWords {
             .distinct()
             .take(PRACTICE_WORDS)
             .forEach { word -> for (end in 1..word.length) engine.candidates(word.substring(0, end)) }
+        val tapped = FidelCompleter(lexicon) { list }
+        val picked = BitSet()
+        for (entry in lexicon.entries.asSequence().filter { !it.isPhrase }.distinctBy { it.fidel }.take(PRACTICE_WORDS)) {
+            for (end in 1..entry.fidel.length) tapped.suggest(entry.fidel.substring(0, end), picked)
+        }
         Log.i(TAG, "Typing practised in ${SystemClock.elapsedRealtime() - began} ms")
     }
 }

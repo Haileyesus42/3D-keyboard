@@ -52,7 +52,7 @@ def page(english, amharic, folder):
         return f'<div class="field"><div><b>{label}</b><button data-of="f{count}">Copy</button></div>{note}<pre id="f{count}">{html.escape(text)}</pre></div>'
 
     def pictures(name):
-        files = [os.path.join(folder, name, f"{number}.png") for number in range(1, 8)]
+        files = [os.path.join(folder, name, f"{number}.png") for number in range(1, 9)]
         return '<div class="row">' + "".join(f'<img src="{small(file)}" alt="Picture {number}">' for number, file in enumerate(files, 1)) + "</div>"
 
     def texts(words):
@@ -74,11 +74,11 @@ def page(english, amharic, folder):
 <h1>Put Fidel on Google Play</h1><p class="soft">Open the Play Console and go down this page. The files are in the same folder as this one.</p>
 <ol class="steps">
 <li><h2>Create the app</h2><p>Language: English (United States). Type: App. Price: Free.</p>{field("App name", english["Name"])}</li>
-<li><h2>Upload it for testing first</h2><p>Go to Internal testing, create a release, and upload <b>Fidel-1.3.0-playstore.aab</b>. Let Google manage the signing key when it offers.</p>{field("Release notes", notes)}</li>
+<li><h2>Upload it for testing first</h2><p>Go to Internal testing, create a release, and upload <b>Fidel-1.4.0-playstore.aab</b>. Let Google manage the signing key when it offers.</p>{field("Release notes", notes)}</li>
 <li><h2>Fill in the English page</h2><p>Go to Main store listing.</p>{texts(english)}
-<p>Pictures: <b>icon.png</b>, <b>feature graphic.png</b>, then the seven in <b>screenshots English</b>, in order.</p>{pictures("screenshots English")}</li>
+<p>Pictures: <b>icon.png</b>, <b>feature graphic.png</b>, then the eight in <b>screenshots English</b>, in order.</p>{pictures("screenshots English")}</li>
 <li><h2>Add the Amharic page</h2><p>On the same screen, add a translation and choose Amharic.</p>{texts(amharic)}
-<p>The icon and banner are the same. Use the seven pictures in <b>screenshots Amharic</b>.</p>{pictures("screenshots Amharic")}</li>
+<p>The icon and banner are the same. Use the eight pictures in <b>screenshots Amharic</b>.</p>{pictures("screenshots Amharic")}</li>
 <li><h2>Answer Google's questions</h2><p>Go to App content.</p>{field("Privacy policy", POLICY)}
 <table>{"".join(f"<tr><td>{name}</td><td>{answer}</td></tr>" for name, answer in answers)}</table>
 <p style="margin-top:18px">Google also asks for a contact email and shows it to everyone, so use one you are happy to make public.</p></li>

@@ -92,7 +92,7 @@ export default function MemoryScreen() {
   const remove = () => {
     const record = records.find((item) => item.id === editingId);
     if (!record) return;
-    Alert.alert(t('common.delete'), `${record.latin} → ${record.fidel}`, [
+    Alert.alert(t('common.delete'), record.latin === record.fidel ? record.fidel : `${record.latin} → ${record.fidel}`, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
@@ -233,9 +233,9 @@ export default function MemoryScreen() {
             {visible.map((record) => (
               <Row
                 key={record.id}
-                accessibilityLabel={`${record.fidel}, ${record.latin}`}
+                accessibilityLabel={record.latin === record.fidel ? record.fidel : `${record.fidel}, ${record.latin}`}
                 title={<Text style={[styles.fidel, { color: theme.text }]}>{record.fidel}</Text>}
-                subtitle={record.latin}
+                subtitle={record.latin === record.fidel ? t('memory.fidelKeys') : record.latin}
                 trailing={
                   <View style={styles.trailing}>
                     {record.language === 'ti' ? <Tag label={languageLabel('ti')} /> : null}

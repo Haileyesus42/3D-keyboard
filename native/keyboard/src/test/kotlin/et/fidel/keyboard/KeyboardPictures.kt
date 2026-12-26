@@ -124,27 +124,32 @@ class KeyboardPictures {
         with(KeyboardHarness(InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD)) { picture("pin-raised-light") }
     }
 
-    /** The Fidel keys on a narrow phone, with the forms of a letter in the bar. */
+    /** The Fidel keys on a narrow phone: at rest, with the forms of a letter, and with words offered. */
     @Test
     @Config(qualifiers = "w360dp-h740dp-xhdpi")
     fun fidelKeys() {
         val settings = KeyboardSettings(RuntimeEnvironment.getApplication())
-        for ((style, theme) in listOf("genna" to "light", "default" to "dark")) {
+        for ((style, theme) in listOf("raised" to "light", "genna" to "light", "default" to "dark", "default" to "light")) {
             settings.setKeyboardStyle(style)
             settings.setTheme(theme)
             with(KeyboardHarness()) {
-                type("sie se")
-                picture("fidel-0-se-after-sie-$style-$theme")
-                down(0, "Switch language")
-                pause(600)
-                up(0)
-                tap("Type in ፊደል")
-                for ((index, letter) in listOf("ሰ", "አ", "ወ", "ቀ").withIndex()) {
-                    tap(letter)
-                    picture("fidel-${index + 1}-$letter-$style-$theme")
-                }
+                useFidelKeys()
+                picture("fidel-1-$style-$theme")
+                tapLetter('ሀ')
+                picture("fidel-2-$style-$theme")
+                tap("Backspace")
+                typeFidel("ሰላ")
+                tapLetter('መ')
+                picture("fidel-3-$style-$theme")
             }
         }
+        // The largest text size that must still fit the keys.
+        RuntimeEnvironment.setFontScale(1.3f)
+        with(KeyboardHarness()) {
+            tapLetter('ጨ')
+            picture("fidel-4-large-text")
+        }
+        RuntimeEnvironment.setFontScale(1f)
     }
 
     @Test fun genna() = draw("genna", "light", "am")

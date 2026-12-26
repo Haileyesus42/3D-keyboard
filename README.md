@@ -35,8 +35,8 @@ emoji and sticker panels are drawn by the keyboard's tests.
   typed loosely, the first suggestion is right 95% of the time (70% from the
   rules alone). Rebuild it with `scripts/build-amharic-words.py`. Insults and
   vulgar words (`not-suggested.txt`) are never offered, only written when typed in full.
-- **Native IME** with QWERTY Latin, a Fidel consonant layout (long-press or
-  swipe opens the seven orders plus wa), an as-typed Latin choice in the suggestion bar, English, punctuation,
+- **Native IME** with QWERTY Latin, Fidel keys (tap ሀ, then pick ሀ ሁ ሂ ሃ ሄ ህ ሆ in the top row; tapping
+  only the letters, ሰ ለ መ, already offers ሰላም), an as-typed Latin choice in the suggestion bar, English, punctuation,
   Ge’ez numerals, and an insert-today’s-Ethiopian-date key.
 - **Candidate bar**, next-word predictions, English completion, and common
   Amharic phrases.
@@ -68,11 +68,11 @@ emoji and sticker panels are drawn by the keyboard's tests.
 ## Languages, and voice with a server
 
 - **Tigrinya Latin → Fidel** mode with its own starter dictionary (including
-  `Q`/ቐ and the `kh` series). The Tigrinya `ቀ` key exposes the ቐ row in the
-  Fidel order picker.
+  `Q`/ቐ and the `kh` series). On the Fidel keys, holding ቀ types ቐ.
 - **Afaan Oromo Qubee** mode as a direct QWERTY layout with Oromo word
   suggestions and next-word hints.
-- The globe key cycles **Amharic → Tigrinya → Fidel → Afaan Oromo → English**.
+- The globe key goes back to the language used before, and on through the others
+  when pressed again. Amharic, Fidel keys and English are on from the start.
 - Personal memory is language-tagged, so Tigrinya and Amharic picks do not
   boost each other.
 - **Cloud voice typing**, only in builds with a Fidel server; otherwise there is no

@@ -28,7 +28,7 @@ Phonetic Latin-to-Fidel typing that learns the user's own spellings on device (e
 ## Capabilities and Constraints
 
 - App tabs: Home (keyboard status, try-it field), Calendar (Ethiopian calendar, holidays and fasts, personal events and reminders, date converter), Settings. Secondary screens: Personal memory, Onboarding, Privacy.
-- Keyboard modes: Amharic and Tigrinya transliteration, direct Fidel layout with seven-order picker, Afaan Oromo, English, symbols with Ge'ez numerals, emoji and stickers with search. Voice typing only in builds with a server.
+- Keyboard modes: Amharic and Tigrinya transliteration, Fidel keys (every letter on its own key, its forms in the top row, words offered from the letters alone), Afaan Oromo, English, symbols with Ge'ez numerals, emoji and stickers with search. Voice typing only in builds with a server.
 - Stack: Expo / React Native (app shell, Android only) and native Kotlin views (keyboard). No new runtime dependencies without need.
 - Terminology: "Fidel" is the product name and the script name; "Ge'ez" is used for numerals.
 

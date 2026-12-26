@@ -12,8 +12,9 @@ const FIDEL = /[\u1200-\u137F]/;
 /**
  * A place to try typing. With Fidel active the field fills with Fidel as you
  * type; with another keyboard, Latin text gets tappable Fidel readings below.
+ * Once Fidel is [ready], a line below says where the Fidel keys are.
  */
-export function KeyboardDemo({ autoFocus = false }: { autoFocus?: boolean }) {
+export function KeyboardDemo({ autoFocus = false, ready = false }: { autoFocus?: boolean; ready?: boolean }) {
   const theme = useAppTheme();
   const { t } = useI18n();
   const [text, setText] = useState('');
@@ -67,6 +68,8 @@ export function KeyboardDemo({ autoFocus = false }: { autoFocus?: boolean }) {
             <CandidateChip key={candidate} label={candidate} onPress={() => setText(candidate)} />
           ))}
         </View>
+      ) : ready ? (
+        <Text style={[type.secondary, styles.message, { color: theme.muted }]}>{t('demo.hint')}</Text>
       ) : null}
     </View>
   );

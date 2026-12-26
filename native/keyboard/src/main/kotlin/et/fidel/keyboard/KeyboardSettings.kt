@@ -17,7 +17,7 @@ data class KeyboardPrefs(
     val onboardingDone: Boolean = false,
     /** default (flat), raised or genna. Raised is the out-of-the-box look. */
     val keyboardStyle: String = "raised",
-    /** Languages the globe key cycles through, in [KeyboardSettings.LANGUAGES] order. */
+    /** Languages the globe key switches between, in [KeyboardSettings.LANGUAGES] order. */
     val languages: List<String> = KeyboardSettings.DEFAULT_LANGUAGES,
     /** Keep copied text for the clipboard panel. Off until the user turns it on. */
     val clipboard: Boolean = false,
@@ -51,6 +51,12 @@ class KeyboardSettings(context: Context) {
 
     fun setLanguages(values: List<String>) =
         prefs.edit().putString(KEY_LANGUAGES, normalizeLanguages(values).joinToString(",")).apply()
+
+    /** The languages typed in, the latest first. The keyboard opens with the first of them. */
+    fun recentLanguages(): List<String> = prefs.getString(KEY_RECENT_LANGUAGES, null)?.split(',').orEmpty()
+
+    fun setRecentLanguages(values: List<String>) =
+        prefs.edit().putString(KEY_RECENT_LANGUAGES, values.joinToString(",")).apply()
 
     /** Bumped by the app whenever Personal memory is edited there, so the IME reloads it. */
     fun memoryGeneration(): Long = prefs.getLong(KEY_MEMORY_GENERATION, 0L)
@@ -140,13 +146,16 @@ class KeyboardSettings(context: Context) {
         private const val KEY_ONBOARDING_DONE = "onboarding_done"
         private const val KEY_KEYBOARD_STYLE = "keyboard_style"
         private const val KEY_LANGUAGES = "languages"
+        private const val KEY_RECENT_LANGUAGES = "recent_languages"
         private const val KEY_MEMORY_GENERATION = "memory_generation"
         private const val KEY_CLIPBOARD = "clipboard"
         private val KEYBOARD_STYLES = setOf("default", "raised", "genna")
 
-        /** Every typing language, in the order the globe key steps through them. */
+        /** Every typing language, in the order they are listed. The globe key starts with the one used before. */
         val LANGUAGES = listOf("am", "ti", "fidel", "om", "en")
-        val DEFAULT_LANGUAGES = listOf("am", "en")
+
+        /** Amharic both ways, with Latin letters and with Fidel keys, so whoever wants the other finds it. */
+        val DEFAULT_LANGUAGES = listOf("am", "fidel", "en")
 
         /** Known codes only, in [LANGUAGES] order, never empty. */
         fun normalizeLanguages(values: List<String>?): List<String> {

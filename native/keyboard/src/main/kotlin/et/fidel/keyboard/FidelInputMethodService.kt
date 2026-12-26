@@ -52,10 +52,12 @@ import et.fidel.engine.EthiopianCalendar
 import et.fidel.engine.EthiopianDateFormat
 import et.fidel.engine.EthiopianDateFormatter
 import et.fidel.engine.FidelAlphabet
+import et.fidel.engine.FidelCompleter
 import et.fidel.engine.Transliterator
 import et.fidel.engine.Lexicon
 import java.io.File
 import java.text.BreakIterator
+import java.util.BitSet
 import java.util.concurrent.Executors
 import kotlin.math.abs
 import kotlin.math.max
@@ -84,11 +86,23 @@ class FidelInputMethodService : InputMethodService() {
         /** The bar's tools come back after this long without a key, so they never flicker between words. */
         private const val TOOLS_BACK_MS = 1_500L
 
+        /** The globe pressed again this soon goes on to the next language. */
+        private const val GLOBE_AGAIN_MS = 1_500L
+
         /** Two spaces this close together end the sentence. */
         private const val DOUBLE_SPACE_MS = 500L
 
         /** Marks that belong right after a word, before the space. */
         private const val CLOSING_MARKS = ".,?!:;።፣፤፥፦"
+
+        /** Letters of one word; more are ignored. */
+        private const val MAX_WORD = 80
+
+        /** The letters of the alphabet but ኀ and ፐ, which are beside the space bar. */
+        private val FIDEL_ROWS = listOf("ሀለሐመሠረሰሸቀበቨ", "ተቸየነኘአከኸወዐዘ", "ዠደጀገጠጨጰጸፀፈ")
+
+        /** Typed by holding a key. ቐ is a letter of Tigrinya. */
+        private val HELD_LETTERS = mapOf('ቀ' to 'ቐ')
 
         /** Longer text is pasted by the app itself, straight from the phone's clipboard. */
         private const val MAX_TYPED_PASTE = 100_000
@@ -128,13 +142,15 @@ class FidelInputMethodService : InputMethodService() {
 
     private val settings by lazy { KeyboardSettings(this) }
     private val store by lazy { EncryptedStore.getInstance(this) }
-    private val engine by lazy { Transliterator(Lexicon.loadDefault(), wordList = AmharicWords::get) }
+    private val amharicLexicon by lazy { Lexicon.loadDefault() }
+    private val engine by lazy { Transliterator(amharicLexicon, wordList = AmharicWords::get) }
     private val tigrinyaEngine by lazy {
         Transliterator(
             Lexicon.loadTigrinyaDefault(),
             initialAGlottalOrder = FidelAlphabet.ORDER_A,
         )
     }
+    private val fidelCompleter by lazy { FidelCompleter(amharicLexicon, AmharicWords::get) }
     private val englishLexicon by lazy { Lexicon.loadEnglishDefault() }
     private val oromoLexicon by lazy { Lexicon.loadOromoDefault() }
 
@@ -191,9 +207,13 @@ class FidelInputMethodService : InputMethodService() {
         barScheduled = false
         drawCandidates()
     }
-    /** Orders of the Fidel consonant just typed, offered in the bar for one tap. */
-    private var orderForms: List<String>? = null
-    private var orderCommitted: String? = null
+
+    /** The top row of the Fidel keys while they are shown: digits, or the forms of the last letter. */
+    private var formsRow: FormsRow? = null
+
+    /** The letter keys tapped for the word being typed on the Fidel keys, and which of them had a form picked. */
+    private val tappedLetters = StringBuilder()
+    private val pickedForms = BitSet()
     private val orderTones = OrderTones()
 
     private var currentMode = Mode.AMHARIC
@@ -212,6 +232,12 @@ class FidelInputMethodService : InputMethodService() {
             field = value
             applyShift()
         }
+
+    /** The languages by when they were last used, and where in them the globe key is while it is pressed repeatedly. */
+    private var recentModes: List<Mode> = emptyList()
+    private var globeRound: List<Mode> = emptyList()
+    private var globeStep = 0
+    private var lastGlobeAt = 0L
 
     /** While true, the bar lists every language instead of suggestions (the globe key was held). */
     private var languagePicker = false
@@ -262,7 +288,7 @@ class FidelInputMethodService : InputMethodService() {
     /** Password and email fields type Latin letters as they are. */
     private val isRaw: Boolean get() = sensitiveField
 
-    /** The order the globe key steps through, matching [KeyboardSettings.LANGUAGES]. */
+    /** Every language, in the order they are listed, matching [KeyboardSettings.LANGUAGES]. */
     private val languageOrder = listOf(Mode.AMHARIC, Mode.TIGRINYA, Mode.FIDEL, Mode.OROMO, Mode.ENGLISH)
 
     private fun settingsCode(mode: Mode): String = when (mode) {
@@ -316,6 +342,9 @@ class FidelInputMethodService : InputMethodService() {
         AmharicWords.preload()
         EmojiData.preload(this)
         prefs = settings.snapshot()
+        recentModes = settings.recentLanguages().mapNotNull { code -> languageOrder.firstOrNull { settingsCode(it) == code } }
+        currentMode = modesByUse().first()
+        returnMode = currentMode
         palette = KeyboardTheme.palette(settings.isDark(this), prefs.keyboardStyle)
         keyHeightPx = keyHeight()
         candidateHeightPx = dp(46)
@@ -369,8 +398,6 @@ class FidelInputMethodService : InputMethodService() {
         compositionPrevious = null
         candidates = emptyList()
         panel = null
-        orderForms = null
-        orderCommitted = null
         languagePicker = false
         lastWordKnown = false
         autoSpace = false
@@ -383,12 +410,10 @@ class FidelInputMethodService : InputMethodService() {
         if (sensitiveField) {
             currentMode = Mode.AMHARIC
             shift = false
-        } else if (currentMode == Mode.SYMBOLS) {
-            currentMode = returnMode
-        }
-        // A language turned off in Settings is left for the first one still on.
-        if (!sensitiveField && currentMode !in enabledModes()) {
-            currentMode = enabledModes().first()
+        } else {
+            // The language used last, also after a password or a restart of the
+            // phone. One turned off in Settings is left for one still on.
+            currentMode = modesByUse().first()
             returnMode = currentMode
         }
         numberPad = numberSigns() != null
@@ -600,8 +625,6 @@ class FidelInputMethodService : InputMethodService() {
         shownVoiceState = null
         val scroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
-            // Lets the order row stretch its cells across the whole bar.
-            isFillViewport = true
             addView(candidateRow)
         }
         candidateScroll = scroll
@@ -752,6 +775,7 @@ class FidelInputMethodService : InputMethodService() {
         body.clearKeys()
         letterKeys.clear()
         shiftKey = null
+        formsRow = null
         renderedBody = bodyState()
         val started = SystemClock.elapsedRealtime()
         val panel = panel
@@ -835,59 +859,89 @@ class FidelInputMethodService : InputMethodService() {
         return keyboard
     }
 
+    /**
+     * Every letter of the alphabet on its own key, in the order children learn
+     * it: ሀ ለ ሐ መ. A tap types the letter, and the row above the keys turns into
+     * its forms. ኀ and ፐ, the least used, sit beside the space bar.
+     */
     private fun buildFidelKeyboard(): View {
         val keyboard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = groundDrawable()
             setPadding(dp(2), dp(2), dp(2), dp(3))
         }
-        val rows = listOf(
-            listOf(0x1200, 0x1208, 0x1210, 0x1218, 0x1228, 0x1230, 0x1238, 0x1240, 0x1260, 0x1268),
-            listOf(0x1270, 0x1278, 0x1290, 0x1298, 0x12A0, 0x12A8, 0x12B8, 0x12C8, 0x12D8, 0x12E0, 0x12E8),
-            listOf(0x12F0, 0x1300, 0x1308, 0x1320, 0x1328, 0x1330, 0x1338, 0x1348, 0x1350),
-        )
+        val height = symbolHeight()
+        fun row() = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, height)
+        }
 
-        rows.forEachIndexed { index, bases ->
-            val row = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
-                )
-            }
-            bases.forEach { base ->
-                // The ቀ key also exposes the Tigrinya ቐ row through its picker.
-                val forms = if (base == 0x1240) {
-                    FidelAlphabet.row(base) + FidelAlphabet.row(0x1250)
-                } else {
-                    FidelAlphabet.row(base)
-                }
-                val key = makeKey(forms[0], false)
-                key.contentDescription = "${forms[0]}, then pick another order above the keys"
-                bindKey(key, order = 0) { typeFidel(forms) }
-                row.addView(key, keyParams(1f))
-            }
-            if (index == 2) {
+        formsRow = FormsRow(this, digits = row().apply { addDigits(this) }, forms = row().apply { addForms(this) }).also {
+            keyboard.addView(it, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, height))
+        }
+        for (letters in FIDEL_ROWS) {
+            val row = row()
+            for (letter in letters) row.addView(makeFidelKey(letter), keyParams(1f))
+            if (letters === FIDEL_ROWS.last()) {
                 val backspace = makeKey("⌫", true)
                 bindFunctionKey(backspace, "⌫")
-                row.addView(backspace, keyParams(1.1f))
+                row.addView(backspace, keyParams(1.2f))
             }
             keyboard.addView(row)
         }
-
-        val bottom = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, keyHeightPx,
-            )
-        }
-        listOf("🌐" to 1.15f, "?123" to 1.35f, "፣" to 1f, "።" to 1f, " " to 3.6f, "⏎" to 1.4f)
-            .forEach { (label, weight) ->
-                val key = makeKey(label, label in setOf("?123", "🌐", "⏎"))
-                bindFunctionKey(key, label)
-                bottom.addView(key, keyParams(weight))
+        val bottom = row()
+        val keys = listOf("🌐" to 1.15f, "?123" to 1.35f, "ፐ" to 1f, "፣" to 1f, " " to 3f, "።" to 1f, "ኀ" to 1f, "⏎" to 1.4f)
+        for ((label, weight) in keys) {
+            val key = if (FidelAlphabet.isFidel(label[0])) {
+                makeFidelKey(label[0])
+            } else {
+                makeKey(label, label in setOf("?123", "🌐", "⏎")).also {
+                    if (label == "?123") fitText(it, 15f, widest = 16)
+                    bindFunctionKey(it, label)
+                }
             }
+            bottom.addView(key, keyParams(weight))
+        }
         keyboard.addView(bottom)
         return keyboard
+    }
+
+    private fun makeFidelKey(letter: Char): TextView {
+        val key = makeKey(letter.toString(), false)
+        sizeLetter(key, widest = 24)
+        key.contentDescription = "$letter, ${FidelAlphabet.spelling(FidelAlphabet.baseOf(letter), 0)}"
+        val held = HELD_LETTERS[letter]
+        if (held != null) (key as KeyView).setCorner(held.toString(), palette.hint, dp(9).toFloat())
+        bindKey(key, order = 0, hold = held?.let { { holdFidel(it) } }) { tapFidel(letter) }
+        return key
+    }
+
+    private fun addDigits(row: LinearLayout) = "1234567890".forEach { digit ->
+        val key = makeKey(digit.toString(), false)
+        sizeLetter(key, smaller = 2f, widest = 26)
+        bindKey(key) { commitDirect(digit.toString()) }
+        row.addView(key, keyParams(1f))
+    }
+
+    /** Eight places: the seven forms and the wa form, labelled when a letter is typed. */
+    private fun addForms(row: LinearLayout) = repeat(8) { order ->
+        val key = makeKey(FidelAlphabet.syllable(0x1200, order), false)
+        sizeLetter(key, smaller = -1f, widest = 30)
+        key.background = formBackground(order)
+        bindKey(key, order = order) { pickForm(order) }
+        row.addView(key, keyParams(1f))
+    }
+
+    /**
+     * The keys are narrower and lower than the Latin ones. Large system text
+     * makes their letters larger only as far as the widest, ጨ, still fits.
+     */
+    private fun sizeLetter(key: TextView, widest: Int, smaller: Float = 0f) =
+        fitText(key, (symbolHeight() / resources.displayMetrics.density * 0.46f).coerceIn(19f, 24f) - smaller, widest)
+
+    private fun fitText(key: TextView, size: Float, widest: Int) {
+        val pixels = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, resources.displayMetrics)
+        key.setTextSize(TypedValue.COMPLEX_UNIT_PX, minOf(pixels, dp(widest).toFloat()))
     }
 
     /** Big digits for phone numbers, codes and amounts, as on a phone's dial pad. */
@@ -1033,13 +1087,24 @@ class FidelInputMethodService : InputMethodService() {
         return look.constantState?.newDrawable() ?: look
     }
 
-    /** A key that types the moment it is pressed. Screen readers click the view instead of touching it. */
-    private fun bindKey(view: View, order: Int? = null, action: () -> Unit) {
+    /**
+     * A key that types the moment it is pressed; [hold] does more if the finger
+     * stays. Screen readers click the view instead of touching it.
+     */
+    private fun bindKey(view: View, order: Int? = null, hold: (() -> Unit)? = null, action: () -> Unit) {
         view.setOnClickListener {
             feedback(order)
             action()
         }
-        body?.add(KeyPad.Key(view, feedback = { feedback(order) }, action = action))
+        if (hold != null) {
+            view.setOnLongClickListener {
+                feedback(order)
+                action()
+                hold()
+                true
+            }
+        }
+        body?.add(KeyPad.Key(view, feedback = { feedback(order) }, action = action, hold = hold))
     }
 
     private fun bindFunctionKey(view: View, label: String) {
@@ -1360,11 +1425,10 @@ class FidelInputMethodService : InputMethodService() {
     private fun drawCandidates() {
         val row = candidateRow ?: return
         updateVoiceButton()
-        val forms = orderForms
-        if (languagePicker || forms != null) {
+        if (languagePicker) {
             row.removeAllViews()
             rowShowsChips = false
-            if (languagePicker) renderLanguages(row) else renderOrders(row, forms.orEmpty())
+            renderLanguages(row)
             return
         }
         actionsDivider?.visibility = View.VISIBLE
@@ -1415,8 +1479,8 @@ class FidelInputMethodService : InputMethodService() {
             // The letters exactly as typed, to keep an English word in Amharic text.
             val asTyped = isTransliterationMode && latinBuffer.isNotEmpty() && candidate == latinBuffer
             setTextIfNew(chip, candidate)
-            // The first candidate is what the space bar will commit.
-            chip.typeface = if (index == 0 && latinBuffer.isNotEmpty()) mediumType else regularType
+            // The first candidate is what the space bar will commit. On the Fidel keys that is the word as typed.
+            chip.typeface = if (index == 0 && latinBuffer.isNotEmpty() && currentMode != Mode.FIDEL) mediumType else regularType
             chip.setTextColor(if (asTyped) palette.hint else palette.candidateText)
             chip.contentDescription = if (asTyped) "Keep as typed: $candidate" else "Candidate $candidate"
             chip.tag = candidate
@@ -1486,109 +1550,70 @@ class FidelInputMethodService : InputMethodService() {
         ).apply { setMargins(dp(2), 0, dp(2), 0) }
     }
 
-    /**
-     * Types the first order at once, then lays every order of that consonant
-     * across the bar, so any other order is one more tap.
-     */
-    private fun typeFidel(forms: List<String>) {
-        languagePicker = false
-        commitDirect(forms[0])
-        orderForms = forms.filter { Character.isDefined(it.codePointAt(0)) }
-        orderCommitted = forms[0]
-        renderCandidates(candidates)
+    /** A letter on the Fidel keys: its first form is typed at once, and the top row shows them all. */
+    private fun tapFidel(letter: Char) {
+        dismissLanguagePicker()
+        globeRound = emptyList()
+        if (latinBuffer.length >= MAX_WORD) return
+        tappedLetters.setLength(latinBuffer.length)
+        tappedLetters.append(letter)
+        pickedForms.clear(latinBuffer.length)
+        appendLatinWord(letter.toString())
     }
 
-    /** Swaps the consonant just typed for the chosen order. */
-    private fun pickOrder(form: String) {
-        val typed = orderCommitted
-        val inputConnection = currentInputConnection
-        if (typed != null && inputConnection != null &&
-            inputConnection.getTextBeforeCursor(typed.length, 0)?.toString() == typed
-        ) {
-            inputConnection.beginBatchEdit()
-            inputConnection.deleteSurroundingText(typed.length, 0)
-            inputConnection.commitText(form, 1)
-            inputConnection.endBatchEdit()
-        } else {
-            // The cursor moved since the key was typed: add the order instead.
-            inputConnection?.commitText(form, 1)
-        }
-        clearOrders()
-        updateCandidates()
+    /** A form in the top row takes the place of the letter before the cursor. */
+    private fun pickForm(order: Int) {
+        val last = latinBuffer.length - 1
+        if (last < 0) return
+        pickedForms.set(last)
+        latinBuffer = latinBuffer.dropLast(1) + FidelAlphabet.syllable(FidelAlphabet.baseOf(tappedLetters[last]), order)
+        updateComposing()
     }
 
-    private fun clearOrders() {
-        if (orderForms == null) return
-        orderForms = null
-        orderCommitted = null
+    /** The key was held: the letter in its corner takes the place of the one just typed. */
+    private fun holdFidel(letter: Char) {
+        if (latinBuffer.isEmpty()) return
+        latinBuffer = latinBuffer.dropLast(1)
+        tapFidel(letter)
     }
 
-    private fun renderOrders(row: LinearLayout, forms: List<String>) {
-        toolButtons?.visibility = View.GONE
-        emojiChip?.visibility = View.GONE
-        actionsDivider?.visibility = View.GONE
-        voiceButton?.visibility = View.GONE
-        emojiButton?.visibility = View.GONE
-        val fits = forms.size <= 8
-        forms.forEachIndexed { index, form ->
-            // The ቀ key carries a second row (ቐ); its orders repeat the vowels.
-            val order = index % 8
-            val base = forms[index - order].codePointAt(0)
-            // The letters that type this form on the Latin keys, so both agree.
-            val latin = FidelAlphabet.spelling(base, order)
-            val label = SpannableString("$form\n$latin").apply {
-                val start = form.length + 1
-                setSpan(AbsoluteSizeSpan(11, true), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                setSpan(ForegroundColorSpan(palette.hint), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            }
-            val cell = TextView(this).apply {
-                text = label
-                textSize = 20f
-                gravity = Gravity.CENTER
-                includeFontPadding = false
-                setLineSpacing(0f, 0.9f)
-                setTextColor(palette.keyText)
-                background = orderBackground(order, typed = index == 0)
-                contentDescription = if (index == 0) "$form, $latin, typed" else "Change to $form, $latin"
-                // ወ and የ have no wa form; the others keep their places.
-                if (order == FidelAlphabet.ORDER_WA && !FidelAlphabet.hasWa(base)) visibility = View.INVISIBLE
-                setOnClickListener {
-                    feedback(order = order)
-                    if (index == 0) {
-                        clearOrders()
-                        updateCandidates()
-                    } else {
-                        pickOrder(form)
-                    }
-                }
-            }
-            val params = if (fits) {
-                LinearLayout.LayoutParams(0, dp(42), 1f)
-            } else {
-                LinearLayout.LayoutParams(dp(44), dp(42))
-            }
-            row.addView(cell, params.apply { setMargins(dp(2), 0, dp(2), 0) })
-        }
-        candidateScroll?.scrollTo(0, 0)
+    /** Words for the letters tapped so far. The word as typed is on the screen, and what space keeps. */
+    private fun fidelWords(): List<String> =
+        if (!prefs.suggestions) emptyList()
+        else fidelCompleter.suggest(latinBuffer, pickedForms, compositionPrevious, personalFor(), SUGGESTIONS)
+
+    private fun showForms() {
+        val last = latinBuffer.length - 1
+        if (formsRow?.show(tappedLetters.getOrNull(last), latinBuffer.lastOrNull()) == true) body?.keysChanged()
     }
 
     /**
-     * One shade per order: the key colour deepens a step toward the ink from
-     * se to so, so each order keeps the same tone on every consonant. The wa
-     * form stays plain, and the order already typed gets an ink ring.
+     * One shade per form: the key colour deepens a step toward the ink from the
+     * first to the seventh, so each keeps its tone on every letter. The wa form
+     * stays plain, and the form in the text gets an ink ring.
      */
-    private fun orderBackground(order: Int, typed: Boolean): StateListDrawable {
+    private fun formBackground(order: Int): Drawable {
         val depth = if (order < 7) order * 0.03f else 0f
-        val face = ColorUtils.blendARGB(palette.key, palette.keyText, depth)
-        fun shape(color: Int) = GradientDrawable().apply {
-            cornerRadius = dp(8).toFloat()
-            setColor(color)
-            // A hairline keeps the deeper shades reading as keys on the ground.
-            if (typed) setStroke(dp(2), palette.keyText) else setStroke(dp(1), palette.divider)
+        fun shade(color: Int) = ColorUtils.blendARGB(color, palette.keyText, depth)
+        if (palette.style == KeyStyle.RAISED) {
+            return KeyArt.raisedKey(
+                face = shade(palette.key),
+                highlight = shade(palette.keyHighlight),
+                pressedFace = palette.keyPressed,
+                edge = palette.keyEdge,
+                radiusPx = dp(9).toFloat(),
+                depthPx = keyDepthPx(),
+                onePx = dp(1),
+                rimAlpha = if (palette.dark) 26 else 90,
+                grain = Grain.tile(resources.displayMetrics.density, palette.dark),
+                ring = palette.keyText,
+                ringPx = dp(2),
+            )
         }
         return StateListDrawable().apply {
-            addState(intArrayOf(android.R.attr.state_pressed), shape(palette.keyPressed))
-            addState(intArrayOf(), shape(face))
+            addState(intArrayOf(android.R.attr.state_pressed), rounded(palette.keyPressed, palette.keyPressed, 0))
+            addState(intArrayOf(android.R.attr.state_activated), rounded(shade(palette.key), palette.keyText, 2))
+            addState(intArrayOf(), rounded(shade(palette.key), palette.key, 0))
         }
     }
 
@@ -1598,6 +1623,7 @@ class FidelInputMethodService : InputMethodService() {
         currentMode == Mode.SYMBOLS -> if (usesAmharic()) "ቁጥሮችና ምልክቶች" else "Numbers and symbols"
         currentMode == Mode.ENGLISH -> "Type in English"
         currentMode == Mode.OROMO -> "Type in Afaan Oromoo"
+        currentMode == Mode.FIDEL -> if (usesAmharic()) "ፊደሉን ይንኩ፣ ከዚያ ቅርጹን ከላይ" else "Tap a letter, then its form above"
         else -> "በላቲን ፊደል ይጻፉ · type Latin letters"
     }
 
@@ -1605,6 +1631,8 @@ class FidelInputMethodService : InputMethodService() {
         if (panel != null) return
         candidates = when {
             !prefs.suggestions || sensitiveField || currentMode == Mode.SYMBOLS -> emptyList()
+            currentMode == Mode.FIDEL ->
+                if (latinBuffer.isNotEmpty()) fidelWords() else engine.suggestions(previousWord(), limit = SUGGESTIONS)
             latinBuffer.isNotEmpty() -> {
                 val translationEngine = transliterationEngine()
                 if (translationEngine != null) {
@@ -1634,11 +1662,13 @@ class FidelInputMethodService : InputMethodService() {
             isRaw -> emptyList()
             else -> transliterationEngine()?.suggestions(previousWord(), limit = SUGGESTIONS).orEmpty()
         }
+        showForms()
         renderCandidates(candidates)
     }
 
     private fun onCharacter(label: String) {
         dismissLanguagePicker()
+        globeRound = emptyList()
         when (currentMode) {
             Mode.AMHARIC, Mode.TIGRINYA -> {
                 if (isRaw) {
@@ -1648,15 +1678,15 @@ class FidelInputMethodService : InputMethodService() {
                 }
             }
             Mode.ENGLISH, Mode.OROMO -> appendLatinWord(label)
-            Mode.FIDEL -> commitDirect(label)
-            Mode.SYMBOLS -> commitDirect(label)
+            // Marks only: the letters have keys of their own kind, see tapFidel.
+            Mode.FIDEL, Mode.SYMBOLS -> commitDirect(label)
         }
     }
 
     private fun appendLatin(letter: String) {
         if (latinBuffer.isEmpty()) compositionPrevious = previousWord()
         autoSpace = false
-        if (latinBuffer.length >= 80) return
+        if (latinBuffer.length >= MAX_WORD) return
         latinBuffer += letter
         updateComposing()
     }
@@ -1664,7 +1694,7 @@ class FidelInputMethodService : InputMethodService() {
     private fun appendLatinWord(letter: String) {
         if (latinBuffer.isEmpty()) compositionPrevious = previousWord()
         autoSpace = false
-        if (latinBuffer.length >= 80) return
+        if (latinBuffer.length >= MAX_WORD) return
         latinBuffer += letter
         shift = false
         updateComposing()
@@ -1680,7 +1710,12 @@ class FidelInputMethodService : InputMethodService() {
             return
         }
         val translationEngine = transliterationEngine()
-        if (translationEngine != null) {
+        if (currentMode == Mode.FIDEL) {
+            // The letter is certain, so it goes out before the words are looked up.
+            inputConnection?.setComposingText(latinBuffer, 1)
+            showForms()
+            candidates = fidelWords()
+        } else if (translationEngine != null) {
             val result = translationEngine.candidates(
                 latinBuffer,
                 compositionPrevious,
@@ -1721,12 +1756,15 @@ class FidelInputMethodService : InputMethodService() {
         // Asking the app what is before the cursor would be too slow here.
         if (latinBuffer.isEmpty()) return if (lastWordKnown) lastWord?.let { EmojiData.forWord(it, tone) } else null
         val best = candidates.firstOrNull()
+        // On the Fidel keys the word typed is certain and the first suggestion a guess.
+        if (currentMode == Mode.FIDEL) EmojiData.forWord(latinBuffer, tone)?.let { return it }
         best?.let { EmojiData.forWord(it, tone) }?.let { return it }
         EmojiData.forWord(latinBuffer, tone)?.let { return it }
         // Half a word may be on its way to one with an emoji. A whole one, like
         // እና (and), is not: the mother of እናቴ has no place there.
         val whole = when (currentMode) {
             Mode.AMHARIC -> best != null && AmharicWords.get()?.contains(best) == true
+            Mode.FIDEL -> AmharicWords.get()?.contains(latinBuffer) == true
             Mode.TIGRINYA -> false
             else -> latinLexicon()?.lookup(latinBuffer.lowercase())?.isNotEmpty() == true
         }
@@ -1752,8 +1790,12 @@ class FidelInputMethodService : InputMethodService() {
         feedbackNoop()
         inputConnection.commitText(word + if (trailingSpace) " " else "", 1)
         rememberWord(word)
-        // A word kept in Latin letters is not an Amharic spelling to learn.
-        if (isTransliterationMode && !isRaw && word != latinBuffer) learn(latinBuffer, word, languageCode())
+        when {
+            // A word kept in Latin letters is not an Amharic spelling to learn.
+            isTransliterationMode -> if (!isRaw && word != latinBuffer) learn(latinBuffer, word, languageCode())
+            // Typed in Fidel, there is no Latin spelling: only the word itself is kept.
+            currentMode == Mode.FIDEL -> if (word.length > 1) learn(word, word, languageCode())
+        }
         latinBuffer = ""
         compositionPrevious = null
         shift = false
@@ -1856,7 +1898,6 @@ class FidelInputMethodService : InputMethodService() {
      * there was nothing to delete.
      */
     private fun deleteBackward(byWord: Boolean, firstPress: Boolean): Boolean {
-        clearOrders()
         dismissLanguagePicker()
         val inputConnection = currentInputConnection ?: return false
         if (latinBuffer.isNotEmpty()) {
@@ -2000,8 +2041,8 @@ class FidelInputMethodService : InputMethodService() {
     }
 
     private fun handleKey(label: String) {
-        clearOrders()
         dismissLanguagePicker()
+        if (label != "🌐") globeRound = emptyList()
         when (label) {
             "⇧" -> shift = !shift
             "⌫" -> onBackspace()
@@ -2042,20 +2083,39 @@ class FidelInputMethodService : InputMethodService() {
         }
     }
 
-    /** The globe key: the next language turned on in Settings (Amharic and English by default). */
-    private fun cycleLanguage() {
+    /** The languages turned on in Settings, the one used last first. */
+    private fun modesByUse(): List<Mode> {
         val enabled = enabledModes()
-        if (enabled.size < 2) {
+        return recentModes.filter { it in enabled } + (enabled - recentModes.toSet())
+    }
+
+    /**
+     * The globe goes to the language used before this one, so the two somebody
+     * switches between are always one press apart. Pressed again right away, it
+     * goes on through the others.
+     */
+    private fun cycleLanguage() {
+        val now = SystemClock.uptimeMillis()
+        if (globeRound.isEmpty() || now - lastGlobeAt > GLOBE_AGAIN_MS) {
+            globeRound = modesByUse()
+            globeStep = 0
+        }
+        if (globeRound.size < 2) {
             // With one language on, the globe opens the full list instead of doing nothing.
             showLanguagePicker()
             return
         }
-        val base = if (currentMode == Mode.SYMBOLS) returnMode else currentMode
-        val start = languageOrder.indexOf(base)
-        val next = (1..languageOrder.size)
-            .map { languageOrder[(start + it).mod(languageOrder.size)] }
-            .first { it in enabled }
-        selectLanguage(next)
+        lastGlobeAt = now
+        globeStep = (globeStep + 1) % globeRound.size
+        val mode = globeRound[globeStep]
+        // The ones passed on the way were not used: they keep their places.
+        remember(mode, before = globeRound)
+        selectLanguage(mode)
+    }
+
+    private fun remember(mode: Mode, before: List<Mode> = modesByUse()) {
+        recentModes = listOf(mode) + (before - mode)
+        settings.setRecentLanguages(recentModes.map(::settingsCode))
     }
 
     private fun selectLanguage(mode: Mode) {
@@ -2073,7 +2133,6 @@ class FidelInputMethodService : InputMethodService() {
     private fun showLanguagePicker() {
         if (sensitiveField) return
         if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
-        clearOrders()
         languagePicker = true
         renderCandidates(candidates)
     }
@@ -2107,6 +2166,7 @@ class FidelInputMethodService : InputMethodService() {
                 contentDescription = if (mode == active) "${languageName(mode)}, current" else "Type in ${languageName(mode)}"
                 setOnClickListener {
                     feedback()
+                    remember(mode)
                     selectLanguage(mode)
                 }
             }
@@ -2147,7 +2207,6 @@ class FidelInputMethodService : InputMethodService() {
     private fun commitDirect(text: String) {
         languagePicker = false
         lastWordKnown = false
-        clearOrders()
         if (latinBuffer.isNotEmpty()) flushPending(trailingSpace = false)
         if (text.length == 1 && text[0] in CLOSING_MARKS) {
             commitMark(text)
@@ -2237,6 +2296,7 @@ class FidelInputMethodService : InputMethodService() {
         lastWordKnown = false
         autoSpace = false
         shift = false
+        showForms()
     }
 
     private fun openClipboardPanel() {
@@ -2408,7 +2468,7 @@ class FidelInputMethodService : InputMethodService() {
     private fun feedbackNoop() = Unit
 
     /**
-     * Key feedback. With [order] set (0 = ä … 6 = o) the key sound is that
+     * Key feedback. With [order] set (0 = ሰ … 6 = ሶ) the key sound is that
      * order's note instead of the click, so each vowel has its own pitch.
      */
     private fun feedback(order: Int? = null) {

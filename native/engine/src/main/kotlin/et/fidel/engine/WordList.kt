@@ -27,11 +27,13 @@ class WordList private constructor(
 ) {
     val size: Int get() = words.size
 
+    private val logMax = ln(1.0 + (counts.maxOrNull() ?: 0)).coerceAtLeast(1.0)
+
     /** How common each word is on a log scale: near 0 for a rare word, 1 for the most common. */
-    private val weights: FloatArray = run {
-        val logMax = ln(1.0 + (counts.maxOrNull() ?: 0)).coerceAtLeast(1.0)
-        FloatArray(words.size) { (ln(1.0 + counts[it]) / logMax).toFloat() }
-    }
+    private val weights = FloatArray(words.size) { weightOf(counts[it]).toFloat() }
+
+    /** The weight of a word that appears [count] times. */
+    internal fun weightOf(count: Int): Double = ln(1.0 + count) / logMax
 
     /** Leaf count: the smallest power of two that holds every word. */
     private val leaves = Integer.highestOneBit(maxOf(1, words.size - 1)) shl 1
@@ -107,6 +109,12 @@ class WordList private constructor(
         val first = from(range)
         // The prefix itself sorts before every longer word.
         return if (first < to(range) && words[first].length == length) weights[first].toDouble() else 0.0
+    }
+
+    /** How common the most common word of [range] is. */
+    internal fun bestWeight(range: Long): Double {
+        val best = mostCommonIn(from(range), to(range))
+        return if (best < 0) 0.0 else weights[best].toDouble()
     }
 
     /** The [limit] most common words of [range] with at least [minLength] letters, with their weights. */

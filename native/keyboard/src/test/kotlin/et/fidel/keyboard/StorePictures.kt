@@ -27,6 +27,8 @@ class StorePictures {
         settings.setKeyboardStyle(style)
         settings.setTheme(theme)
         settings.setAppLanguage(language)
+        // Each scene starts with the Latin keys, not with what the last one used.
+        settings.setRecentLanguages(emptyList())
         with(KeyboardHarness()) {
             finishEmojiWork()
             play(language == "am")
@@ -41,6 +43,10 @@ class StorePictures {
 
     private fun all(language: String) {
         scene("typing", language) { type("selam") }
+        scene("fidel", language) {
+            useFidelKeys()
+            tapLetter('ሀ')
+        }
         RecentItems(app).apply {
             for (file in listOf(
                 "animal_gelada", "place_lalibela", "food_dorowot", "people_eskista_pair",

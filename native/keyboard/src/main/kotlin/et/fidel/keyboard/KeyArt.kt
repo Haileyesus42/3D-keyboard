@@ -22,6 +22,17 @@ import android.widget.TextView
  * with it. With a depth of 0 it behaves like a plain TextView.
  */
 class KeyView(context: Context, private val depthPx: Int) : TextView(context) {
+    /** What holding the key types, small in its corner. */
+    private var corner: String? = null
+    private val cornerPaint by lazy { Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.RIGHT } }
+
+    fun setCorner(text: String, color: Int, sizePx: Float) {
+        corner = text
+        cornerPaint.color = color
+        cornerPaint.textSize = sizePx
+        invalidate()
+    }
+
     private fun contentOffset(): Float = when {
         depthPx == 0 -> 0f
         isPressed -> depthPx / 6f
@@ -38,6 +49,7 @@ class KeyView(context: Context, private val depthPx: Int) : TextView(context) {
         canvas.save()
         canvas.translate(0f, offset)
         super.onDraw(canvas)
+        corner?.let { canvas.drawText(it, width - cornerPaint.textSize * 0.2f, cornerPaint.textSize * 1.35f, cornerPaint) }
         canvas.restore()
     }
 
@@ -66,6 +78,9 @@ object KeyArt {
         onePx: Int,
         rimAlpha: Int = 90,
         grain: Bitmap? = null,
+        /** Drawn around the face while the key is activated. */
+        ring: Int? = null,
+        ringPx: Int = 0,
     ): StateListDrawable {
         fun shape(color: Int) = GradientDrawable().apply {
             cornerRadius = radiusPx
@@ -100,6 +115,19 @@ object KeyArt {
 
         return StateListDrawable().apply {
             addState(intArrayOf(android.R.attr.state_pressed), pressed)
+            if (ring != null) {
+                val edgeLine = GradientDrawable().apply {
+                    cornerRadius = radiusPx
+                    setColor(Color.TRANSPARENT)
+                    setStroke(ringPx, ring)
+                }
+                val marked = LayerDrawable((normalLayers + edgeLine).toTypedArray()).apply {
+                    setLayerInset(0, 0, depthPx, 0, 0)
+                    setLayerInset(1, 0, 0, 0, onePx)
+                    for (i in 2 until numberOfLayers) setLayerInset(i, 0, 0, 0, depthPx)
+                }
+                addState(intArrayOf(android.R.attr.state_activated), marked)
+            }
             addState(intArrayOf(), normal)
         }
     }

@@ -67,7 +67,7 @@ export default function SettingsScreen() {
 
   const version = Constants.expoConfig?.version;
 
-  // Globe-key order; the list below shows the common languages first.
+  // The keyboard's own order; the list below shows the common languages first.
   const toggleLanguage = (code: KeyboardLanguage, on: boolean) => {
     const order: KeyboardLanguage[] = ['am', 'ti', 'fidel', 'om', 'en'];
     const next = order.filter((item) => (item === code ? on : settings.languages.includes(item)));
@@ -229,9 +229,9 @@ export default function SettingsScreen() {
 
 const LANGUAGE_OPTIONS: { code: KeyboardLanguage; label: TranslationKey; hint?: TranslationKey }[] = [
   { code: 'am', label: 'settings.langAmharic', hint: 'settings.langAmharicHint' },
+  { code: 'fidel', label: 'settings.langFidel', hint: 'settings.langFidelHint' },
   { code: 'en', label: 'settings.langEnglish' },
   { code: 'ti', label: 'settings.langTigrinya' },
-  { code: 'fidel', label: 'settings.langFidel', hint: 'settings.langFidelHint' },
   { code: 'om', label: 'settings.langOromo' },
 ];
 

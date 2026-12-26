@@ -38,6 +38,7 @@ class KeyPad(context: Context) : LinearLayout(context) {
 
     /** Left, top, right and bottom of each key; null until the keys have been laid out. */
     private var bounds: IntArray? = null
+    private var laidOut = false
     private val accessibility = context.getSystemService(AccessibilityManager::class.java)
     private var justPressed: Key? = null
     private var held: Key? = null
@@ -85,11 +86,18 @@ class KeyPad(context: Context) : LinearLayout(context) {
     fun add(key: Key) {
         keys += key
         bounds = null
+        laidOut = false
     }
 
     /** Forgets the keys. Fingers already down keep the key they pressed until they lift. */
     fun clearKeys() {
         keys.clear()
+        bounds = null
+        laidOut = false
+    }
+
+    /** Some keys were hidden or shown, in the places they already had. */
+    fun keysChanged() {
         bounds = null
     }
 
@@ -98,13 +106,28 @@ class KeyPad(context: Context) : LinearLayout(context) {
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         super.onLayout(changed, l, t, r, b)
         bounds = null
+        laidOut = true
+    }
+
+    private fun isHidden(key: Key): Boolean {
+        var view: View? = key.view
+        while (view != null && view !== this) {
+            if (view.visibility != VISIBLE) return true
+            view = view.parent as? View
+        }
+        return false
     }
 
     private fun measureKeys(): IntArray? {
-        if (keys.isEmpty() || isLayoutRequested) return null
+        if (keys.isEmpty() || !laidOut) return null
         val rect = Rect()
         val measured = IntArray(keys.size * 4)
         keys.forEachIndexed { index, key ->
+            if (isHidden(key)) {
+                // Out of reach of every finger.
+                measured.fill(NOWHERE, index * 4, index * 4 + 4)
+                return@forEachIndexed
+            }
             rect.set(0, 0, key.view.width, key.view.height)
             offsetDescendantRectToMyCoords(key.view, rect)
             measured[index * 4] = rect.left
@@ -140,6 +163,7 @@ class KeyPad(context: Context) : LinearLayout(context) {
 
     private companion object {
         const val HOLD_MS = 400L
+        const val NOWHERE = -1_000_000
     }
 }
 

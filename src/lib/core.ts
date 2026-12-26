@@ -56,7 +56,7 @@ export type MemoryLanguage = 'am' | 'ti';
 
 export type KeyboardStyle = 'default' | 'raised' | 'genna';
 
-/** Typing languages, in the order the globe key steps through them. */
+/** Typing languages, in the order the keyboard lists them. */
 export type KeyboardLanguage = 'am' | 'ti' | 'fidel' | 'om' | 'en';
 
 export type KeyboardSettings = {

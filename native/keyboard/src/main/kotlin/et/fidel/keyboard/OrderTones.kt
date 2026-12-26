@@ -9,7 +9,7 @@ import kotlin.math.sin
 
 /**
  * One short note per Fidel order, rising through a major scale from the
- * first order (ä) to the seventh (o), so the same vowel always sounds the
+ * first order (ሰ) to the seventh (ሶ), so the same vowel always sounds the
  * same whatever the consonant. The tones are synthesised once, kept as
  * static AudioTracks and replayed, so a key press never allocates.
  */
@@ -17,7 +17,7 @@ class OrderTones {
     private val sampleRate = 22050
     private val tracks = arrayOfNulls<AudioTrack>(FREQUENCIES.size)
 
-    /** Plays the note for [order] (0 = ä … 6 = o). Other orders are ignored. */
+    /** Plays the note for [order] (0 = ሰ … 6 = ሶ). Other orders are ignored. */
     fun play(order: Int) {
         if (order !in FREQUENCIES.indices) return
         runCatching {
@@ -70,7 +70,7 @@ class OrderTones {
         const val DURATION_MS = 70
         const val VOLUME = 0.22
 
-        /** C major from C5: ä u i a e ə o. */
+        /** C major from C5: ሰ ሱ ሲ ሳ ሴ ስ ሶ. */
         val FREQUENCIES = doubleArrayOf(523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77)
     }
 }

@@ -101,7 +101,7 @@ class SymbolsTest {
         assertNotNull(find("7"))
         editor.inputType = InputType.TYPE_CLASS_TEXT
         focus()
-        assertNotNull(find("q"))
+        assertNotNull("the Fidel keys, one press of the globe away", find("ሀ"))
         assertEquals(language, visible().first { it.contentDescription?.startsWith("Space") == true }.contentDescription)
     }
 

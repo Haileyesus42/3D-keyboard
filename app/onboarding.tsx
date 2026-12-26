@@ -44,7 +44,7 @@ export default function OnboardingScreen() {
 
       {ready ? (
         <View style={styles.ready}>
-          <KeyboardDemo autoFocus />
+          <KeyboardDemo autoFocus ready />
           <Button label={t('onboarding.finish')} onPress={finish} />
         </View>
       ) : (

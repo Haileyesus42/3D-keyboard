@@ -81,6 +81,8 @@ def shots(lang):
     return [
         shot(lang, t("Type “selam”,<br>get ሰላም", "selam ብለው ሲጽፉ<br>ሰላም ይሆናል"), t("Write Amharic with the letters you know", "በሚያውቋቸው ፊደላት አማርኛ ይጻፉ"),
              (GREEN, "#fff", "#CBE5D5"), "typing", "ሰላማዊት", [went("መልካም ምሽት!"), day(t("Today", "ዛሬ")), came("ሰላም!"), came("ዛሬ ቡና እንጠጣ?")], composing="ሰላም"),
+        shot(lang, t("Or use Fidel keys", "ወይም በፊደል ቁልፎች"), t("Tap a letter, then pick its form", "ፊደሉን ይንኩ፣ ቅርጹን ከላይ ይምረጡ"),
+             ("#EFE6D2", INK, "#5A4C2C"), "fidel", "ሀና", [came("የፊደል ቁልፎች አሉት?"), went("አዎ! ሀ ለ ሐ መ")], composing="ሀ"),
         shot(lang, t("244 Ethiopian stickers", "244 ኢትዮጵያዊ ስቲከሮች"), t("Coffee, taxis, holidays and more", "ቡና፣ ታክሲ፣ በዓላት እና ሌሎችም"),
              (GOLD, INK, "#4A3F12"), "stickers", "ዳዊት", [came("የት ደረሳችሁ?"), sticker("place_taxi", mine=True)]),
         shot(lang, t("Dressed up for Genna", "ለገና ያጌጠ ኪቦርድ"), t("Choose the look you like", "የሚወዱትን ገጽታ ይምረጡ"),

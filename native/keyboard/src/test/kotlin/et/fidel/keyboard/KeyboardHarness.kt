@@ -19,6 +19,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.FileProvider
 import androidx.core.view.inputmethod.EditorInfoCompat
+import et.fidel.engine.FidelAlphabet
 import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowLog
@@ -194,6 +195,8 @@ class KeyboardHarness(
     fun suggestions(): List<String> =
         visible().filter { it.tag is String && it.contentDescription != null }.map { it.text.toString() }
 
+    fun centreOf(view: View) = centre(view)
+
     private fun centre(view: View): Pair<Float, Float> {
         val at = IntArray(2)
         val origin = IntArray(2)
@@ -271,6 +274,50 @@ class KeyboardHarness(
     /** Types letters; a space is the space bar. */
     fun type(letters: String) {
         for (letter in letters) tap(if (letter == ' ') "Space" else letter.toString())
+    }
+
+    /** Presses and lifts the globe, holding it for the list of languages. */
+    fun holdGlobe() {
+        down(0, "Switch language")
+        pause(600)
+        up(0)
+    }
+
+    fun useFidelKeys() {
+        // It opens with them when they were used last.
+        if (views().any { it is FormsRow }) return
+        holdGlobe()
+        tap("Type in ፊደል")
+    }
+
+    /** The key with [letter] itself on the Fidel keys, not the same letter among the forms above. */
+    fun letterKey(letter: Char): View {
+        val name = "$letter, ${FidelAlphabet.spelling(FidelAlphabet.baseOf(letter), 0)}"
+        return views().firstOrNull { it is KeyView && it.contentDescription?.toString() == name } ?: error("no key $name in ${names()}")
+    }
+
+    fun tapLetter(letter: Char) {
+        down(0, centre(letterKey(letter)))
+        up(0)
+    }
+
+    /** Types on the Fidel keys: each letter, then its form in the top row unless it is the first. */
+    fun typeFidel(text: String) {
+        for (char in text) {
+            if (!FidelAlphabet.isFidel(char)) {
+                tap(if (char == ' ') "Space" else char.toString())
+                continue
+            }
+            tapLetter(FidelAlphabet.baseOf(char).toChar())
+            if (FidelAlphabet.orderOf(char) != 0) tap("Change to $char")
+        }
+    }
+
+    /** What the top row of the Fidel keys shows. */
+    fun topRow(): String {
+        val row = views().first { it is FormsRow } as ViewGroup
+        val shown = (0 until row.childCount).map { row.getChildAt(it) as ViewGroup }.single { it.visibility == View.VISIBLE }
+        return (0 until shown.childCount).map { shown.getChildAt(it) as TextView }.filter { it.visibility == View.VISIBLE }.joinToString("") { it.text }
     }
 
     fun close() = service.onWindowHidden()

@@ -137,15 +137,20 @@ The IME has four modes:
 
 - **Amharic Latin** — QWERTY, an internal Latin buffer, live Fidel composing
   text, and four candidates. Space commits the top candidate.
-- **Fidel** — base consonant layout; a long-press or swipe opens the eight
-  forms; the bottom row has ፣, ። and the date action.
+- **Fidel** — every letter on its own key. A tap types the letter and turns the
+  top row (`FormsRow`, digits between words) into its forms. `FidelCompleter`
+  finds words from the letters: a form that was picked is certain, a letter only
+  tapped may still be any form, so ሰ ለ መ is offered ሰላም. That halves the taps
+  on common words (`FidelCompleterTest`). Space keeps exactly what was typed.
 - **English** — QWERTY with completion. Space commits the letters typed;
   "English autocorrect" (off by default) finishes the word instead.
 - **Symbols** — Arabic digits, Ge’ez numerals, punctuation, with a date action.
 
-The globe cycles the languages turned on in Settings (Amharic and English by
-default; Tigrinya, Fidel keys and Afaan Oromoo are optional). Holding it lists
-every language in the candidate bar. While a Latin word is pending, the letters
+The globe goes to the language used before this one, among those turned on in
+Settings (Amharic, Fidel keys and English by default; Tigrinya and Afaan Oromoo
+are optional); pressed again within 1.5 seconds it goes on through the others.
+Holding it lists every language in the candidate bar. The order of use is saved,
+so the keyboard opens in the language used last. While a Latin word is pending, the letters
 as typed are the last, muted candidate, to keep an English word in Amharic text.
 The candidate bar is a horizontal strip with an emoji button.
 

@@ -19,7 +19,7 @@ const fallback: KeyboardSettings = {
   appLanguage: 'system',
   onboardingDone: false,
   keyboardStyle: 'raised',
-  languages: ['am', 'en'],
+  languages: ['am', 'fidel', 'en'],
   clipboard: false,
 };
 
