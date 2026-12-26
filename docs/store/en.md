@@ -46,4 +46,7 @@ To start, open Fidel. It shows you how to turn the keyboard on.
 Questions or ideas: https://github.com/Haileyesus42/3D-keyboard/issues
 
 ## What's new
-The first version of Fidel on Google Play.
+New: Fidel keys. Every letter has its own key: tap ሀ, then pick ሀ ሁ ሂ ሃ ሄ ህ ሆ above it. Press the globe key to find them.
+Faster: tap only ሰ ለ መ and ሰላም is offered.
+Fixed: se always gives ሰ, and sie gives ሴ.
+Tigrinya: sh, ts and kh each write one letter.
